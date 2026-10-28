@@ -1,0 +1,27 @@
+{
+  "title": "Market Risk Analytics: Five-Day Stock Volatility Forecasting",
+  "horizon_trading_days": 5,
+  "target_ddof": 1,
+  "annualised": false,
+  "splits": {
+    "train": [
+      2013,
+      2015
+    ],
+    "validation": [
+      2016,
+      2016
+    ],
+    "test": [
+      2017,
+      2017
+    ]
+  },
+  "historical_windows": [
+    5,
+    20
+  ],
+  "primary_metric": "MAE",
+  "seed": 1234,
+  "status": "Design reference; the stock inspection script does not consume this configuration."
+}
