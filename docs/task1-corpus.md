@@ -5,10 +5,10 @@ Task 1 includes ALL FOUR sources, following the user's clarification of the teac
 
 | Source | Required raw scope / reference from brief | Current evidence |
 |---|---|---|
-| Prices | Entire supplied daily OHLCV snapshot, 2013–2017 | Local file independently checked: 29,580,549 bytes, SHA-256 recorded in stock source record |
+| Prices | Entire supplied daily OHLCV snapshot, 2013-2017 | Local file independently checked: 29,580,549 bytes, SHA-256 recorded in stock source record |
 | GDELT Events | Daily archives 2015-07-01 through 2017-06-30; 731 planned files | URLs can be enumerated; local acquisition not yet established |
-| SEC EDGAR | Issued original 10-K/10-Q selection; reference 311 filings / 303 issuers, 2013–2017 | Exact accession/file manifest missing |
-| Wikinews | Two issued October 2026 history dumps; retain originals, later inspect 2013–2017 revisions | Candidate filenames identified; exact selection/checksums and local bytes unconfirmed |
+| SEC EDGAR | Original 10-K/10-Q filings, 2013-2017; reference 311 filings / 303 issuers | Official source supplied; index catalogue and documented filing selection pending |
+| Wikinews | Two October 2026 history dumps; retain originals, later inspect 2013-2017 revisions | Snapshot source supplied and part names identified; publisher checksums/local bytes unverified |
 
 Reference counts/sizes are not measured results. A local download is not HDFS staging, a checksum is not complete content-quality validation, and no local inventory alone completes Task 1.
 
@@ -37,25 +37,38 @@ Allow space for roughly 10 GB compressed GDELT plus the expanded data (brief ref
 
 The helper validates ZIP structure / bzip2 signatures and fingerprints bytes. It does not claim publisher-checksum equality for files without an expected hash, full ZIP CRC validation, successful XML parsing, row counts or content completeness. Obtain and verify publisher checksum files as additional evidence.
 
-### SEC dependency
-Obtain the lecturer's exact ZIP/list/accession manifest. data/sec-filings.csv is deliberately header-only. Each selected source file needs CIK, accession, form, filed date, official URL and a unique data/raw/sec/... destination; expected SHA-256 can be left blank until verified.
+### SEC catalogue and selection
+The supplied SEC link is an access guide rather than a fixed downloadable collection. The SEC quarterly master indexes identify individual filings and their original complete-submission text URLs. Build a catalogue from the 20 quarters covering 2013-2017:
+~~~powershell
+python scripts/sec_catalog.py download-indexes --user-agent "SIT corpus project YOUR_REAL_CONTACT_EMAIL" --all
+python scripts/sec_catalog.py catalogue
+~~~
+Replace YOUR_REAL_CONTACT_EMAIL with your actual address. Omitting --all checks just the first quarterly index. The helper saves original indexes and acquisition receipts under data/raw/sec/indexes/, validates the index format, and writes data/sec-candidates.csv only after all 20 indexes parse. This catalogue is metadata, not the filing corpus. It excludes amendments and forms other than 10-K and 10-Q, and retains issuer CIK, accession, filing date and source index.
 
-Do not fill it with an arbitrary sample to match the reference count. When the exact selection is established, document it and set selection_confirmed to true in config/corpus-sources.json. The helper refuses SEC downloads while unconfirmed.
+Use an issued accession/issuer list if one exists. Otherwise, document a reproducible selection within the course's permitted scope before downloading filings. The reference 311 filings / 303 issuers is not itself an accession list and must not be presented as our measured result. Do not select every candidate by default: that would collect a much larger corpus than the reference workload.
 
-For an approved manifest, use your actual project contact in the declared User-Agent:
+data/sec-filings.csv remains the final selection manifest. Each selected source file needs CIK, accession, form, filed date, official URL and a unique data/raw/sec/... destination; expected SHA-256 can be left blank until verified.
+
+Do not fill it with an arbitrary sample just to match a reference count. When the selection is documented, set selection_confirmed to true in config/corpus-sources.json. The helper refuses filing downloads while the selection remains empty/unconfirmed. No additional approval is required by this helper.
+
+For the completed manifest, use your actual project contact in the declared User-Agent:
 ~~~powershell
 python scripts/corpus.py download --source sec --all --sec-user-agent "SIT corpus project your-real-email@example.com"
 ~~~
 Replace the example email; it is not a valid project identity. The downloader is sequential and spaces SEC requests by one second. Respect SEC fair-access instructions and retry 403/429 responses only after resolving the cause.
 
-### Wikinews dependency and access issue
-The two candidate parts in config/corpus-sources.json are:
+### Wikinews selection and access issue
+The user supplied the October 2026 snapshot URL. Its mirrored dump listing identifies these two history parts, now selected in config/corpus-sources.json:
 - enwikinews-20261001-pages-meta-history1.xml-p1p481753.bz2
 - enwikinews-20261001-pages-meta-history1.xml-p481754p3096188.bz2
 
-Confirm these against the exact issued files/checksums before setting selection_confirmed true. The official October legacy endpoint was inaccessible during checking. Wikimedia documents a scheduled legacy-dump brownout from 26–31 October 2026.
+The official October legacy endpoint was inaccessible during checking. Wikimedia documents scheduled unavailability from 26-31 October 2026; the next expected access window begins 1 November. Once accessible, download both selected files:
+~~~powershell
+python scripts/corpus.py download --source wikinews --all
+~~~
+Also retain the snapshot's md5sums/sha1sums file and compare the two archive hashes. Selection confirmation identifies the intended files; it does not imply their bytes or publisher hashes have already been checked. The helper currently records SHA-256 and checks bzip2 signatures; complete archive/XML checks remain pending.
 
-Use a lecturer-provided copy if available. A mirror copy can be considered only with the same snapshot/files and matching publisher checksums, recording both canonical and actual acquisition source. Do not silently replace the history corpus with current articles, a newer dump or revision metadata without article text. Automatic downloads remain blocked until confirmed.
+A lecturer-provided copy or a verified mirror can supply the same snapshot/files, recording both canonical and actual acquisition source. The helper currently uses canonical URLs only; no mirror fallback has been enabled or verified. Preserve the specified history corpus rather than replacing it with current articles, a newer dump or revision metadata without article text.
 
 ## 3. Inventory every source
 Create a new dated evidence file, not an overwrite:
@@ -82,7 +95,7 @@ Transfer files, verify matching byte sizes/hashes before and after staging, and 
 | Prices | Actual row/series/date counts, missing/invalid values, OHLC consistency, exact and conflicting duplicates, calendar coverage |
 | GDELT | Expected versus present archive days, archive integrity, delimiter/field counts, parsed/rejected rows, duplicate identifiers, missing tone/geography, event versus addition dates |
 | SEC | Supplied versus present accessions, unique CIKs, form/date coverage, checksum/size, encoding, HTML/SGML/XML content, empty/truncated/error-response files and document units |
-| Wikinews | Both parts accounted for, bzip2/XML integrity, namespaces, page/revision IDs and timestamps, revision/text coverage in 2013–2017, duplicates and missing/deleted text |
+| Wikinews | Both parts accounted for, bzip2/XML integrity, namespaces, page/revision IDs and timestamps, revision/text coverage in 2013-2017, duplicates and missing/deleted text |
 
 Inspect the originals; preserve questionable observations and provenance. Do not clean, filter or overwrite them in place. Reconcile raw file/record units with later accepted/rejected outputs.
 

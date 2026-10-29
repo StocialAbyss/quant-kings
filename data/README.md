@@ -8,7 +8,7 @@ Task 1 requires all four supplied datasets. See docs/task1-corpus.md for the acq
 | SEC EDGAR | data/raw/sec/ |
 | Wikinews history | data/raw/wikinews/ |
 
-config/corpus-sources.json describes the selection and unresolved dependencies. data/sec-filings.csv is header-only until the exact lecturer-issued filing list is available.
+config/corpus-sources.json describes the selection and unresolved dependencies. scripts/sec_catalog.py can acquire quarterly SEC indexes and build data/sec-candidates.csv. Record the documented final selection in data/sec-filings.csv; it is currently header-only. Reference counts alone do not identify individual filings.
 
 Use original issued snapshots, record acquisition details and checksums, and keep all raw files out of Git. data/raw/ and data/processed/ are ignored. Preserve original archives alongside separately prepared data; never clean originals in place.
 

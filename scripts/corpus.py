@@ -54,10 +54,10 @@ def entries(root, config):
                 raise ValueError("SEC manifest is missing required columns.")
             for row in reader:
                 if row["form"] not in ("10-K", "10-Q"):
-                    raise ValueError("SEC manifest must identify the issued 10-K/10-Q filings.")
+                    raise ValueError("SEC manifest must identify the selected 10-K/10-Q filings.")
                 filed = date.fromisoformat(row["filed_date"])
                 if not 2013 <= filed.year <= 2017:
-                    raise ValueError("Unexpected SEC filing year; verify the issued selection.")
+                    raise ValueError("Unexpected SEC filing year; verify the documented selection.")
                 result.append({"source": "sec", **row})
     result.extend({"source": "wikinews", **item} for item in config["wikinews"]["files"])
     paths = [item["path"] for item in result]
@@ -203,7 +203,7 @@ def main():
     if not args.source:
         parser.error("download requires --source")
     if not config[args.source]["selection_confirmed"]:
-        parser.error("Exact selection is unconfirmed. Obtain issued manifest/checksums first.")
+        parser.error("Selection is unconfirmed. Record the selected files and scope first.")
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
     chosen = [item for item in items if item["source"] == args.source]

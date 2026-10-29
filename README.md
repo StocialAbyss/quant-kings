@@ -6,7 +6,7 @@ INF2006 group project.
 Can historical price and trading-volume features predict stock volatility over the next five trading days, and does adding GDELT event information improve those predictions?
 
 ## Task 1: all four sources
-Build and document a raw corpus containing prices, GDELT Events, the issued SEC filings and the two issued Wikinews history dumps. Follow [the four-source acquisition guide](docs/task1-corpus.md). Later modelling can use selected stock/GDELT features.
+Build and document a raw corpus containing prices, GDELT Events, a documented SEC filing selection and the two October 2026 Wikinews history dumps. Follow [the four-source acquisition guide](docs/task1-corpus.md). Later modelling can use selected stock/GDELT features.
 
 ## First milestone
 Resolve exact inputs, acquire original files, record provenance and inspect quality across all four sources. This starter contains no measured project results, trained models or completed EMR evidence.
