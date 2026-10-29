@@ -7,7 +7,7 @@ Task 1 includes ALL FOUR sources, following the user's clarification of the teac
 |---|---|---|
 | Prices | Entire supplied daily OHLCV snapshot, 2013-2017 | Local file independently checked: 29,580,549 bytes, SHA-256 recorded in stock source record |
 | GDELT Events | Daily archives 2015-07-01 through 2017-06-30; 731 planned files | URLs can be enumerated; local acquisition not yet established |
-| SEC EDGAR | Original 10-K/10-Q filings, 2013-2017; reference 311 filings / 303 issuers | Official source supplied; index catalogue and documented filing selection pending |
+| SEC EDGAR | Original 10-K/10-Q filings, 2013-2017; reference 311 filings / 303 issuers | 20 local indexes verified; a documented 300-submission project selection is prepared; original filing downloads pending |
 | Wikinews | Two October 2026 history dumps; retain originals, later inspect 2013-2017 revisions | Snapshot source supplied and part names identified; publisher checksums/local bytes unverified |
 
 Reference counts/sizes are not measured results. A local download is not HDFS staging, a checksum is not complete content-quality validation, and no local inventory alone completes Task 1.
@@ -49,15 +49,28 @@ Catalogue rows identify CIK/accession pairs. A joint submission can appear under
 
 Use an issued accession/issuer list if one exists. Otherwise, document a reproducible selection within the course's permitted scope before downloading filings. The reference 311 filings / 303 issuers is not itself an accession list and must not be presented as our measured result. Do not select every candidate by default: that would collect a much larger corpus than the reference workload.
 
-data/sec-filings.csv remains the final selection manifest. Each selected source file needs CIK, accession, form, filed date, official URL and a unique data/raw/sec/... destination; expected SHA-256 can be left blank until verified.
+### Prepared SEC project selection
+The repository now includes a bounded document-processing selection in data/sec-filings.csv: 300 distinct submissions, with 30 10-K and 30 10-Q submissions per filing year, 2013-2017. This is our declared project sample, not the brief's reference 311-filings/303-issuers collection. Follow any separately issued assessed profile if it specifies different inputs.
 
-Do not fill it with an arbitrary sample just to match a reference count. When the selection is documented, set selection_confirmed to true in config/corpus-sources.json. The helper refuses filing downloads while the selection remains empty/unconfirmed. No additional approval is required by this helper.
+The rule uses only index metadata. Collapse candidate entries by accession; use the lowest numeric registrant CIK to choose one original-submission URL for acquisition; rank accessions by SHA-256("2006|" + accession) within each year/form group and take 30. No price outcomes, model results or document content affect selection. Retain every indexed registrant association for selected accessions in data/sec-filing-registrants.csv.
 
-For the completed manifest, use your actual project contact in the declared User-Agent:
+Measured selection metadata: 300 distinct submissions, 295 primary CIKs, 313 registrant associations covering 308 CIKs. These units must not be conflated. config/sec-selection.json records the rule, input catalogue hash and counts. This sample supports corpus/document-processing work; historical stock-ticker links, market representativeness and predictive usefulness have not been established. Some selected issuers may be outside the price universe. Actual original-file byte size and acquisition success must be measured after download.
+
+The small filing list and selection record are committed to daryl, so pulling that branch is sufficient to use the selection. To reproduce it from the generated candidate catalogue:
+~~~powershell
+python scripts/select_sec_filings.py --per-stratum 30 --seed 2006
+~~~
+The selector refuses to overwrite a different existing selection and safely accepts an identical rerun. It sets SEC selection_confirmed true after preparing the documented manifest. Original quarterly indexes remain untouched. The optional --catalogue argument accepts an existing catalogue at another location.
+
+Start with three original submissions and use your actual project contact in the declared User-Agent:
+~~~powershell
+python scripts/corpus.py download --source sec --limit 3 --sec-user-agent "SIT corpus project your-real-email@example.com"
+~~~
+After checking the sample, download the complete 300-submission selection:
 ~~~powershell
 python scripts/corpus.py download --source sec --all --sec-user-agent "SIT corpus project your-real-email@example.com"
 ~~~
-Replace the example email; it is not a valid project identity. The downloader is sequential and spaces SEC requests by one second. Respect SEC fair-access instructions and retry 403/429 responses only after resolving the cause.
+Replace the example email with your real contact. The downloader is sequential and spaces SEC requests by one second. It requires SEC-DOCUMENT/SEC-HEADER markers and the expected accession near the start of a submission, rejecting HTML denial responses even when HTTP succeeds. These are initial format/identity checks, not a complete document-quality audit. Respect SEC fair-access instructions and retry 403/429 responses only after resolving the cause.
 
 ### Wikinews selection and access issue
 The user supplied the October 2026 snapshot URL. Its mirrored dump listing identifies these two history parts, now selected in config/corpus-sources.json:

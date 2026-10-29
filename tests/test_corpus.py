@@ -70,6 +70,19 @@ class CorpusTests(unittest.TestCase):
                     corpus.acquire(folder, item, "test")
             self.assertFalse(corpus.safe_path(folder, item["path"]).exists())
 
+    def test_sec_rejects_success_status_error_page_and_checks_accession(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]) as folder:
+            path = corpus.safe_path(folder, "data/raw/sec/filing.txt.part")
+            path.parent.mkdir(parents=True)
+            item = {"source": "sec", "accession": "0001193125-13-000001"}
+            path.write_bytes(b"<html>Request rate threshold exceeded</html>")
+            with self.assertRaisesRegex(ValueError, "Expected an original SEC submission"):
+                corpus.validate_file(path, item)
+            path.write_bytes(b"<SEC-DOCUMENT>0001193125-13-000001.txt\n<SEC-HEADER>\n")
+            self.assertEqual(len(corpus.validate_file(path, item)), 64)
+            with self.assertRaisesRegex(ValueError, "accession missing"):
+                corpus.validate_file(path, dict(item, accession="0001193125-13-000002"))
+
 
 if __name__ == "__main__":
     unittest.main()

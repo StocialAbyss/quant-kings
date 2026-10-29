@@ -79,6 +79,13 @@ def validate_file(path, item):
     expected_size = item.get("expected_bytes")
     if expected_size is not None and path.stat().st_size != expected_size:
         raise ValueError("Unexpected bytes: " + str(path))
+    if item.get("source") == "sec":
+        with path.open("rb") as handle:
+            prefix = handle.read(256 * 1024)
+        if b"<SEC-DOCUMENT>" not in prefix or b"<SEC-HEADER>" not in prefix:
+            raise ValueError("Expected an original SEC submission; possible HTML denial/error response.")
+        if item.get("accession") and item["accession"].encode("ascii") not in prefix:
+            raise ValueError("SEC accession missing from submission header.")
     if path.name.endswith(".zip"):
         with zipfile.ZipFile(path) as archive:
             if not archive.infolist():
