@@ -12,7 +12,7 @@ import zipfile
 
 SOURCES = ("prices", "gdelt", "sec", "wikinews")
 ALLOWED_HOSTS = {"raw.githubusercontent.com", "data.gdeltproject.org",
-                 "www.sec.gov", "dumps.wikimedia.org"}
+                 "www.sec.gov", "dumps.wikimedia.org", "wikipedia.c3sl.ufpr.br"}
 
 
 def utc_now():
@@ -27,8 +27,8 @@ def safe_path(root, relative):
     return path
 
 
-def checksum(path):
-    digest = hashlib.sha256()
+def checksum(path, algorithm="sha256"):
+    digest = hashlib.new(algorithm)
     with Path(path).open("rb") as handle:
         for block in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(block)
@@ -67,7 +67,7 @@ def entries(root, config):
         safe_path(root, item["path"])
         parsed = urlparse(item["url"])
         if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS:
-            raise ValueError("Use an approved official HTTPS source URL: " + item["url"])
+            raise ValueError("Use a configured HTTPS source or documented mirror URL: " + item["url"])
     return result
 
 
@@ -76,6 +76,9 @@ def validate_file(path, item):
     expected = item.get("sha256", "").strip().lower()
     if expected and actual != expected:
         raise ValueError("SHA-256 mismatch; original file left unchanged: " + str(path))
+    expected_md5 = item.get("md5", "").strip().lower()
+    if expected_md5 and checksum(path, "md5") != expected_md5:
+        raise ValueError("MD5 mismatch against the published checksum copy: " + str(path))
     expected_size = item.get("expected_bytes")
     if expected_size is not None and path.stat().st_size != expected_size:
         raise ValueError("Unexpected bytes: " + str(path))
@@ -133,11 +136,15 @@ def acquire(root, item, user_agent):
         raise FileExistsError("Destination appeared during download; refusing replacement.")
     partial.rename(target)
     record = {"source": item["source"], "path": item["path"], "url": item["url"],
+              "canonical_url": item.get("canonical_url", item["url"]),
               "resolved_url": final_url, "status": "downloaded", "bytes": target.stat().st_size,
               "sha256": digest, "acquisition_started_utc": started,
               "acquisition_completed_utc": utc_now(),
-              "quality_scope": "SHA-256 plus archive structure/magic; full raw quality pending.",
-              "expected_sha256_available": bool(item.get("sha256"))}
+              "quality_scope": "SHA-256; expected hashes/size and archive or SEC header checks when configured. Full raw quality pending.",
+              "expected_sha256_available": bool(item.get("sha256")),
+              "expected_md5_checked": bool(item.get("md5")),
+              "expected_md5": item.get("md5"),
+              "checksums_url": item.get("checksums_url")}
     receipt.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return record
 
@@ -146,7 +153,8 @@ def inventory(root, config, items):
     rows = []
     for item in items:
         path = safe_path(root, item["path"])
-        row = {"source": item["source"], "path": item["path"], "url": item["url"]}
+        row = {"source": item["source"], "path": item["path"], "url": item["url"],
+               "canonical_url": item.get("canonical_url", item["url"])}
         if path.exists():
             try:
                 row.update(status="present", bytes=path.stat().st_size,

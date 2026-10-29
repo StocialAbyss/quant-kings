@@ -77,13 +77,17 @@ The user supplied the October 2026 snapshot URL. Its mirrored dump listing ident
 - enwikinews-20261001-pages-meta-history1.xml-p1p481753.bz2
 - enwikinews-20261001-pages-meta-history1.xml-p481754p3096188.bz2
 
-The official October legacy endpoint was inaccessible during checking. Wikimedia documents scheduled unavailability from 26-31 October 2026; the next expected access window begins 1 November. Once accessible, download both selected files:
+The official October legacy endpoint was inaccessible during checking. Wikimedia documents scheduled unavailability from 26-31 October 2026. On 29 October, both original October history parts were confirmed available through C3SL, which Wikimedia lists as a dump mirror. config/corpus-sources.json now uses HTTPS URLs on wikipedia.c3sl.ufpr.br while preserving each canonical dumps.wikimedia.org URL. Exact expected sizes and MD5 values are taken from C3SL's copy of the dump metadata/checksum lists; see docs/wikinews-source-record.md.
+
+Pull the updated daryl branch, then download the same selected files through the mirror:
 ~~~powershell
+git switch daryl
+git pull --ff-only origin daryl
 python scripts/corpus.py download --source wikinews --all
 ~~~
-Also retain the snapshot's md5sums/sha1sums file and compare the two archive hashes. Selection confirmation identifies the intended files; it does not imply their bytes or publisher hashes have already been checked. The helper currently records SHA-256 and checks bzip2 signatures; complete archive/XML checks remain pending.
+Expected archive sizes are 482,143,381 and 179,859,131 bytes, totalling 662,002,512 bytes. The helper validates expected size, expected MD5 and bzip2 signatures, records SHA-256 and acquisition time, and retains actual, resolved and canonical URLs in each receipt. A download is published only after its initial checks pass. Expect two downloaded lines, or existing_checked if originals are already present. Silent periods while streaming are normal: there is currently no percentage progress display. Preserve the .bz2 originals for HDFS staging; complete bzip2/XML parsing and row/revision audits remain pending.
 
-A lecturer-provided copy or a verified mirror can supply the same snapshot/files, recording both canonical and actual acquisition source. The helper currently uses canonical URLs only; no mirror fallback has been enabled or verified. Preserve the specified history corpus rather than replacing it with current articles, a newer dump or revision metadata without article text.
+A lecturer-provided copy can also supply the same snapshot/files. Expected checksums here come from a mirrored copy of publisher metadata, not an independently retrieved checksum list from the temporarily inaccessible canonical endpoint; document that limitation. Preserve the specified history corpus rather than replacing it with current articles, a newer dump or revision metadata without article text.
 
 ## 3. Inventory every source
 Create a new dated evidence file, not an overwrite:

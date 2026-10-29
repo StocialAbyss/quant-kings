@@ -1,5 +1,7 @@
 """Offline tests: no project downloads and no network requests."""
 import io
+import bz2
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -82,6 +84,21 @@ class CorpusTests(unittest.TestCase):
             self.assertEqual(len(corpus.validate_file(path, item)), 64)
             with self.assertRaisesRegex(ValueError, "accession missing"):
                 corpus.validate_file(path, dict(item, accession="0001193125-13-000002"))
+
+    def test_mirror_archive_checksum_size_and_canonical_provenance(self):
+        data = bz2.compress(b"<mediawiki>Synthetic test only</mediawiki>")
+        item = {"source": "wikinews", "path": "data/raw/wikinews/test.xml.bz2",
+                "url": "https://wikipedia.c3sl.ufpr.br/enwikinews/test.xml.bz2",
+                "canonical_url": "https://dumps.wikimedia.org/enwikinews/test.xml.bz2",
+                "expected_bytes": len(data), "md5": hashlib.md5(data).hexdigest()}
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]) as folder:
+            with patch("corpus.urlopen", return_value=Response(data)):
+                record = corpus.acquire(folder, item, "test")
+            self.assertTrue(record["expected_md5_checked"])
+            self.assertEqual(record["canonical_url"], item["canonical_url"])
+            path = corpus.safe_path(folder, item["path"])
+            with self.assertRaisesRegex(ValueError, "MD5 mismatch"):
+                corpus.validate_file(path, dict(item, md5="0" * 32))
 
 
 if __name__ == "__main__":
