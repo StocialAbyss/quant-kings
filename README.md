@@ -5,8 +5,11 @@ INF2006 group project.
 ## Research question
 Can historical price and trading-volume features predict stock volatility over the next five trading days, and does adding GDELT event information improve those predictions?
 
+## Task 1: all four sources
+Build and document a raw corpus containing prices, GDELT Events, the issued SEC filings and the two issued Wikinews history dumps. Follow [the four-source acquisition guide](docs/task1-corpus.md). Later modelling can use selected stock/GDELT features.
+
 ## First milestone
-Inspect the supplied stock CSV before deciding how to clean it. This starter contains no measured project results, trained models or completed EMR evidence.
+Resolve exact inputs, acquire original files, record provenance and inspect quality across all four sources. This starter contains no measured project results, trained models or completed EMR evidence.
 
 1. Follow [the first-run guide](docs/first-run.md).
 2. Review [scope and evaluation](docs/project-scope.md).
@@ -35,8 +38,8 @@ Inspect the supplied stock CSV before deciding how to clean it. This starter con
 
 Clone the repository, then switch to your branch before editing:
 ~~~bash
-git clone https://github.com/StocialAbyss/stock-volatility-forecasting.git
-cd stock-volatility-forecasting
+git clone https://github.com/StocialAbyss/quant-kings.git
+cd quant-kings
 git switch daryl
 ~~~
 Replace daryl with your assigned branch. For a fresh clone, git switch finds the matching remote branch.

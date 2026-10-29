@@ -1,10 +1,14 @@
 # Scope and evaluation
 
-Predict after stock close on date t. Define r(t+k)=ln(close(t+k)/close(t+k-1)) for k=1,...,5. The regression target is the sample standard deviation (ddof=1) of these five daily source-price ratios, without annualisation.
+## Corpus versus modelling scope
+Task 1 includes all four supplied sources: prices, GDELT Events, SEC EDGAR and Wikinews. See docs/task1-corpus.md. Later modelling uses selected stock/GDELT features.
+
+## Revised weekly prediction
+Predict before Friday's market opening using only information available before that cutoff. Let O(t) be Friday's opening price and r(t+k)=ln(O(t+k)/O(t+k-1)) for k=1,...,5, with indices advancing by trading sessions. The target is sample standard deviation (ddof=1) of these five opening-price ratios, without annualisation. Holidays may shift the endpoint beyond the next calendar Friday. Stock daily price/volume features end at the preceding completed session.
 
 Require consecutive market sessions. Establish a calendar and investigate gaps before using row-offset windows. Do not bridge missing sessions or fill future targets. Historical features: past price changes, 5/20-session volatility, OHLC range and relative volume. Ticker/date are keys, not predictive features.
 
-Baseline: historical 20-session volatility. Initial models: linear regression and random forest. Primary metric: MAE; supporting metrics: RMSE and mean signed error.
+Baseline: the most recent completed five-trading-interval opening-price volatility available before prediction, using the same units as the target. Initial models: linear regression and random forest. Primary metric: MAE; supporting metrics: RMSE and mean signed error.
 
 ## Two studies
 A: price-only forecasting across eligible training (2013–2015), validation (2016), and test (2017) observations.

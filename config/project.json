@@ -23,5 +23,19 @@
   ],
   "primary_metric": "MAE",
   "seed": 1234,
-  "status": "Design reference; the stock inspection script does not consume this configuration."
+  "status": "Design reference; the stock inspection script does not consume this configuration.",
+  "prediction_time": "Before Friday market open; features available before cutoff only",
+  "target_price_field": "open",
+  "target_definition": "sample SD of five future daily log opening-price ratios",
+  "baseline": "most recent completed five-trading-interval opening-price volatility",
+  "corpus_sources": [
+    "prices",
+    "gdelt",
+    "sec",
+    "wikinews"
+  ],
+  "modelling_sources": [
+    "prices",
+    "gdelt"
+  ]
 }

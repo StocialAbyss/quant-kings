@@ -1,14 +1,15 @@
-# Supplied datasets
-Obtain the exact professor-supplied price snapshot and GDELT Events archive list.
+# Four-source corpus
+Task 1 requires all four supplied datasets. See docs/task1-corpus.md for the acquisition, inventory, HDFS staging and raw-quality checklist.
 
-The brief's reference price link is:
-https://raw.githubusercontent.com/plotly/datasets/master/all_stocks_5yr.csv
+| Source | Local raw location |
+|---|---|
+| Prices | data/raw/all_stocks_5yr.csv |
+| GDELT Events | data/raw/gdelt/archives/ |
+| SEC EDGAR | data/raw/sec/ |
+| Wikinews history | data/raw/wikinews/ |
 
-This URL is mutable. Prefer the issued file; record acquisition time, SHA-256, byte size and actual coverage. Do not assume that matching filenames imply matching snapshots.
+config/corpus-sources.json describes the selection and unresolved dependencies. data/sec-filings.csv is header-only until the exact lecturer-issued filing list is available.
 
-Expected header:
-date,open,high,low,close,volume,Name
+Use original issued snapshots, record acquisition details and checksums, and keep all raw files out of Git. data/raw/ and data/processed/ are ignored. Preserve original archives alongside separately prepared data; never clean originals in place.
 
-Keep original local inputs in data/raw/ and generated data in data/processed/ (both ignored by Git). Preserve original bytes. Put only source references and measured inventory in Git, not the full datasets.
-
-Do not substitute GKG/news files for the supplied GDELT Events collection. Preserve large audits and saved model checkpoints separately; include required checkpoints in final submission.
+The later prediction model can use a subset of the corpus. No outside macroeconomic data or replacement news sources are assumed.
