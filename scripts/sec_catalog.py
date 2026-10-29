@@ -76,9 +76,12 @@ def write_catalogue(root):
         writer.writeheader()
         for item in items:
             for row in parse_index(safe_path(root, item["path"]), item):
-                if row["accession"] in seen:
-                    raise ValueError("Duplicate accession in indexes: " + row["accession"])
-                seen.add(row["accession"])
+                # A joint submission can be indexed under multiple registrant CIKs.
+                # Preserve each association and its CIK-specific URL/destination.
+                key = (row["cik"], row["accession"])
+                if key in seen:
+                    raise ValueError("Duplicate CIK/accession in indexes: " + "/".join(key))
+                seen.add(key)
                 writer.writerow(row)
                 count += 1
     partial.rename(destination)
@@ -95,7 +98,7 @@ def main():
     root = args.project_root.resolve()
     if args.action == "catalogue":
         count = write_catalogue(root)
-        print(f"Catalogued {count} candidate filings in data/sec-candidates.csv.")
+        print(f"Catalogued {count} candidate filing/registrant entries in data/sec-candidates.csv.")
         print("Candidates are not the selected corpus. Document selection in data/sec-filings.csv.")
         return
     if not args.user_agent or not re.search(r"\S+@\S+\.\S+", args.user_agent):

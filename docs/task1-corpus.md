@@ -45,6 +45,8 @@ python scripts/sec_catalog.py catalogue
 ~~~
 Replace YOUR_REAL_CONTACT_EMAIL with your actual address. Omitting --all checks just the first quarterly index. The helper saves original indexes and acquisition receipts under data/raw/sec/indexes/, validates the index format, and writes data/sec-candidates.csv only after all 20 indexes parse. This catalogue is metadata, not the filing corpus. It excludes amendments and forms other than 10-K and 10-Q, and retains issuer CIK, accession, filing date and source index.
 
+Catalogue rows identify CIK/accession pairs. A joint submission can appear under multiple registrant CIKs with the same accession; retain these associations and their CIK-specific URLs. Count distinct accessions separately from filing/registrant entries when reporting corpus size. A repeated identical CIK/accession pair still stops publication for investigation. Failed runs leave only a .part output, which the next run rebuilds automatically; original indexes are unchanged.
+
 Use an issued accession/issuer list if one exists. Otherwise, document a reproducible selection within the course's permitted scope before downloading filings. The reference 311 filings / 303 issuers is not itself an accession list and must not be presented as our measured result. Do not select every candidate by default: that would collect a much larger corpus than the reference workload.
 
 data/sec-filings.csv remains the final selection manifest. Each selected source file needs CIK, accession, form, filed date, official URL and a unique data/raw/sec/... destination; expected SHA-256 can be left blank until verified.
