@@ -1,2 +1,1 @@
-# stock-volatility-forecasting
-Market Risk Analytics: Five-Day Stock Volatility Forecasting
+# The guys who solved the market
