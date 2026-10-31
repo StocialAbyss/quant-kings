@@ -1,3 +1,9 @@
+# Active implementation: Task 2
+
+The user authorized Task 2 on daryl on 31 October 2026. Use [the pipeline specification](task2-pipeline.md) and config/project.json as the executable target/feature/timing definitions. The discussions below are retained as historical proposals; they do not override the active specification.
+
+---
+
 # Scope status: new direction proposed for team discussion
 
 **31 October 2026:** A replacement direction is proposed: conditional momentum/reversal and next-week stock performance relative to an internal basket. See [the full proposal](project-direction-proposal-20261031.md) and [project guideline](../projectguideline.md).

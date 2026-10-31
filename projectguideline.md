@@ -2,7 +2,7 @@
 
 INF2006 group project.
 
-**Status:** Updated proposal for team discussion, 31 October 2026. Task 2 remains paused.
+**Status:** Task 2 implementation authorized on daryl, 31 October 2026. See [the executable pipeline specification](docs/task2-pipeline.md) and config/project.json for the chosen weekly target, timing, features and eligibility rules.
 **Authority:** The revised guidance here incorporates the subsequent feedback discussion. Where it differs from the [initial proposal](docs/project-direction-proposal-20261031.md), use this updated guideline for discussion. Final implementation choices still require team agreement.
 
 ## Business problem and research questions
@@ -160,7 +160,7 @@ HDFS SHA-256 matched 1,044 acquisition receipts. The price CSV hash is a measure
 - [Verified summaries, manifest and job records](evidence/task1/)
 - [Professor reference configuration](config/emr-task1-reference.json)
 
-The cluster auto-terminated after 1,800 idle seconds. HDFS was ephemeral; S3 inputs and evidence persist. **Task 2 remains paused.** No prepared modelling dataset, features, trained models or assessed full processing benchmark are claimed.
+The cluster auto-terminated after 1,800 idle seconds. HDFS was ephemeral; S3 inputs and evidence persist. **Task 2 is in progress on daryl.** Actual execution outcomes are recorded in the Task 2 evidence; no trained models or assessed full processing benchmark are claimed.
 
 ## Structure
 | Path | Purpose |

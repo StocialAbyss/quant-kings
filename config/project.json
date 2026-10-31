@@ -1,7 +1,12 @@
 {
-  "title": "Market Risk Analytics: Five-Day Stock Volatility Forecasting",
-  "horizon_trading_days": 5,
-  "target_ddof": 1,
+  "title": "Quant Kings: When Do Stock Trends Continue or Reverse?",
+  "horizon_trading_days": null,
+  "scope_start": "2013-02-08",
+  "scope_end": "2017-12-29",
+  "basket_minimum_coverage": 0.95,
+  "basket_minimum_stocks": 100,
+  "gdelt_availability_lag_calendar_days": 2,
+  "extreme_move_review_threshold": 0.4,
   "annualised": false,
   "splits": {
     "train": [
@@ -19,15 +24,20 @@
   },
   "historical_windows": [
     5,
-    20
+    20,
+    60
   ],
-  "primary_metric": "MAE",
+  "primary_metric": "mean weekly Spearman correlation",
+  "price_features": ["relative_move_5", "relative_move_20", "relative_move_60", "relative_move_60_skip_5", "log_relative_volume_20", "daily_range"],
+  "event_features": ["tone_7", "event_intensity", "conflict_share_7"],
+  "interaction_features": ["move5_x_tone", "move60_x_intensity", "volume_x_tone"],
   "seed": 1234,
-  "status": "Design reference; the stock inspection script does not consume this configuration.",
-  "prediction_time": "Before Friday market open; features available before cutoff only",
+  "status": "Task 2 implementation on daryl; user authorized 31 October 2026",
+  "prediction_time": "00:00 UTC on first panel session in each Friday-through-Thursday bucket; stock features through preceding session",
   "target_price_field": "open",
-  "target_definition": "sample SD of five future daily log opening-price ratios",
-  "baseline": "most recent completed five-trading-interval opening-price volatility",
+  "target_definition": "log(next weekly anchor open / current anchor open) minus eligible-cohort mean; holidays may change session count",
+  "baseline": "momentum: relative_move_60_skip_5; reversal: negative relative_move_5",
+  "output_weights": "Task 3: equal normalized weights in top predicted decile; zero elsewhere",
   "corpus_sources": [
     "prices",
     "gdelt",
