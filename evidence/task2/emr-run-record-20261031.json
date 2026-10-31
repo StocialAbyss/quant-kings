@@ -1,0 +1,495 @@
+{
+  "project": "Quant Kings INF2006",
+  "branch": "daryl",
+  "run_id": "full-20261031-v1",
+  "cluster_id": "j-06767562DFUMCYD14R9C",
+  "region": "ap-southeast-2",
+  "executed_core_commit": "bf8b08eb02b8003537d25611902b33b305060f89",
+  "configuration": {
+    "Name": "QuantKings-Task2-20261031",
+    "ReleaseLabel": "emr-7.10.0",
+    "Applications": [
+      {
+        "Name": "Hadoop"
+      },
+      {
+        "Name": "Hive"
+      },
+      {
+        "Name": "Tez"
+      },
+      {
+        "Name": "Spark"
+      },
+      {
+        "Name": "JupyterHub"
+      }
+    ],
+    "EbsRootVolumeSize": 30,
+    "Instances": {
+      "KeepJobFlowAliveWhenNoSteps": true,
+      "InstanceGroups": [
+        {
+          "Name": "Primary",
+          "InstanceRole": "MASTER",
+          "InstanceType": "m5.xlarge",
+          "InstanceCount": 1,
+          "Market": "ON_DEMAND"
+        },
+        {
+          "Name": "Core",
+          "InstanceRole": "CORE",
+          "InstanceType": "m5.xlarge",
+          "InstanceCount": 2,
+          "Market": "ON_DEMAND",
+          "EbsConfiguration": {
+            "EbsBlockDeviceConfigs": [
+              {
+                "VolumeSpecification": {
+                  "VolumeType": "gp3",
+                  "SizeInGB": 200,
+                  "Iops": 3000,
+                  "Throughput": 125
+                },
+                "VolumesPerInstance": 1
+              }
+            ]
+          }
+        }
+      ],
+      "Ec2SubnetId": "subnet-0c710209fa848d525"
+    },
+    "Configurations": [
+      {
+        "Classification": "hdfs-site",
+        "Properties": {
+          "dfs.replication": "2"
+        }
+      },
+      {
+        "Classification": "spark-defaults",
+        "Properties": {
+          "spark.dynamicAllocation.enabled": "false",
+          "spark.executor.instances": "2",
+          "spark.executor.cores": "2",
+          "spark.executor.memory": "6g"
+        }
+      },
+      {
+        "Classification": "hive-site",
+        "Properties": {
+          "hive.execution.engine": "tez"
+        }
+      }
+    ],
+    "ServiceRole": "EMR_DefaultRole_V2",
+    "JobFlowRole": "EMR_EC2_DefaultRole",
+    "LogUri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/logs/emr/",
+    "VisibleToAllUsers": true,
+    "Tags": [
+      {
+        "Key": "Project",
+        "Value": "QuantKings-INF2006"
+      },
+      {
+        "Key": "for-use-with-amazon-emr-managed-policies",
+        "Value": "true"
+      }
+    ],
+    "BootstrapActions": [
+      {
+        "Name": "Enable Session Manager and Python AWS SDK",
+        "ScriptBootstrapAction": {
+          "Path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/emr-bootstrap.sh"
+        }
+      }
+    ],
+    "AutoTerminationPolicy": {
+      "IdleTimeout": 1800
+    },
+    "StepConcurrencyLevel": 1,
+    "Steps": [
+      {
+        "Name": "Task2-Restore-Selected-Corpus-And-SHA256",
+        "ActionOnFailure": "CANCEL_AND_WAIT",
+        "HadoopJarStep": {
+          "Jar": "command-runner.jar",
+          "Args": [
+            "bash",
+            "-lc",
+            "set -euo pipefail; mkdir -p /home/hadoop/quant-kings-task2; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/task2/bf8b08eb02b8003537d25611902b33b305060f89/ /home/hadoop/quant-kings-task2/ --recursive; python3 /home/hadoop/quant-kings-task2/run_pipeline.py --run-id stage-20261031-v1 --stage-only"
+          ]
+        }
+      },
+      {
+        "Name": "Task2-Development-42-Archives-All-Engines",
+        "ActionOnFailure": "CANCEL_AND_WAIT",
+        "HadoopJarStep": {
+          "Jar": "command-runner.jar",
+          "Args": [
+            "bash",
+            "-lc",
+            "set -euo pipefail; python3 /home/hadoop/quant-kings-task2/run_pipeline.py --run-id dev-20261031-v1 --archive-limit 42"
+          ]
+        }
+      }
+    ]
+  },
+  "actual_resources": {
+    "instances": [
+      {
+        "id": "i-0bad443042adbc35e",
+        "type": "m5.xlarge",
+        "root": "/dev/xvda",
+        "volumes": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "AttachTime": "2026-10-31T08:15:17+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-00ba88507ca1236bc",
+              "EbsCardIndex": 0
+            }
+          },
+          {
+            "DeviceName": "/dev/sdb",
+            "Ebs": {
+              "AttachTime": "2026-10-31T08:15:16.546000+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-0931753b46f832b37",
+              "EbsCardIndex": 0
+            }
+          },
+          {
+            "DeviceName": "/dev/sdc",
+            "Ebs": {
+              "AttachTime": "2026-10-31T08:15:16.546000+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-0865308c79c20f9ff",
+              "EbsCardIndex": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "i-067aa8b31beb49aad",
+        "type": "m5.xlarge",
+        "root": "/dev/xvda",
+        "volumes": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "AttachTime": "2026-10-31T08:15:17+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-029e50db6ee36be76",
+              "EbsCardIndex": 0
+            }
+          },
+          {
+            "DeviceName": "/dev/sdb",
+            "Ebs": {
+              "AttachTime": "2026-10-31T08:15:16.480000+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-03e3c5a21b9851030",
+              "EbsCardIndex": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "i-00929df958d9ebb8f",
+        "type": "m5.xlarge",
+        "root": "/dev/xvda",
+        "volumes": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "AttachTime": "2026-10-31T08:15:17+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-08409c4d010afe866",
+              "EbsCardIndex": 0
+            }
+          },
+          {
+            "DeviceName": "/dev/sdb",
+            "Ebs": {
+              "AttachTime": "2026-10-31T08:15:16.480000+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-0987f7f49347eee37",
+              "EbsCardIndex": 0
+            }
+          }
+        ]
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol-0987f7f49347eee37",
+        "size_gib": 200,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-08409c4d010afe866",
+        "size_gib": 30,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-0931753b46f832b37",
+        "size_gib": 32,
+        "type": "gp2",
+        "iops": 100
+      },
+      {
+        "id": "vol-00ba88507ca1236bc",
+        "size_gib": 30,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-029e50db6ee36be76",
+        "size_gib": 30,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-03e3c5a21b9851030",
+        "size_gib": 200,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-0865308c79c20f9ff",
+        "size_gib": 32,
+        "type": "gp2",
+        "iops": 100
+      }
+    ],
+    "command_id": "ed2b3508-58de-4cd5-9aee-6bfae32b24c6"
+  },
+  "steps": [
+    {
+      "id": "s-02885793GIUQCURVG6AH",
+      "name": "Task2-Verify-S3-Roundtrip-And-Collect-Evidence",
+      "status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-10-31T09:00:42.381000+00:00",
+          "StartDateTime": "2026-10-31T09:09:32.989000+00:00",
+          "EndDateTime": "2026-10-31T09:10:11.042000+00:00"
+        }
+      }
+    },
+    {
+      "id": "s-03476403NYD3DKF5XF3D",
+      "name": "Task2-Full-731-Archives-All-Engines",
+      "status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-10-31T08:39:27.662000+00:00",
+          "StartDateTime": "2026-10-31T08:39:31.838000+00:00",
+          "EndDateTime": "2026-10-31T09:09:27.983000+00:00"
+        }
+      }
+    },
+    {
+      "id": "s-08727573AUS6YHLYCCBT",
+      "name": "Task2-Development-42-Archives-All-Engines",
+      "status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-10-31T08:15:10.530000+00:00",
+          "StartDateTime": "2026-10-31T08:29:49.700000+00:00",
+          "EndDateTime": "2026-10-31T08:38:21.820000+00:00"
+        }
+      }
+    },
+    {
+      "id": "s-07555231NL1Y4KK4QFN2",
+      "name": "Task2-Restore-Selected-Corpus-And-SHA256",
+      "status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-10-31T08:15:10.530000+00:00",
+          "StartDateTime": "2026-10-31T08:23:36.442000+00:00",
+          "EndDateTime": "2026-10-31T08:29:44.692000+00:00"
+        }
+      }
+    }
+  ],
+  "cluster_status": {
+    "State": "TERMINATED",
+    "StateChangeReason": {
+      "Code": "USER_REQUEST",
+      "Message": "Terminated by user request"
+    },
+    "Timeline": {
+      "CreationDateTime": "2026-10-31T08:15:10.477000+00:00",
+      "ReadyDateTime": "2026-10-31T08:23:30.714000+00:00",
+      "EndDateTime": "2026-10-31T09:18:06.277000+00:00"
+    }
+  },
+  "shutdown": {
+    "cluster_id": "j-06767562DFUMCYD14R9C",
+    "termination_requested_utc": "2026-10-31T09:16:52.558184+00:00",
+    "reason": "Task 2 data and validation completed; outputs, source assets, job evidence and memory samples persisted in S3 before compute shutdown."
+  },
+  "restoration": {
+    "files": 1045,
+    "bytes": 13080675994,
+    "manifest_version_id": "QEctofNQDVmWmhTEGhpDvKtnq9n.0Chf",
+    "staging_seconds": 238.092025488,
+    "names_and_sizes_match": true,
+    "excluded_from_processing_time": true,
+    "integrity": {
+      "files": 1045,
+      "failed_files": 0,
+      "receipt_hashes": 1044,
+      "application_id": "application_1793434956365_0005",
+      "price_csv": {
+        "relative_path": "prices/all_stocks_5yr.csv",
+        "bytes": 29580549,
+        "source_key": "raw/raw/all_stocks_5yr.csv",
+        "actual_bytes": 29580549,
+        "actual_sha256": "6aea253cd19de60b568143991aaf1fa482456565c389205658d236e595e716cf"
+      },
+      "evidence_key": "evidence/task2/stage-20261031-v1/integrity-summary.json"
+    }
+  },
+  "runs": [
+    {
+      "run_id": "dev-20261031-v1",
+      "started_utc": "2026-10-31T08:29:50.727440+00:00",
+      "completed_utc": "2026-10-31T08:38:20.306131+00:00",
+      "processing_seconds": 194.405576719,
+      "runner_wall_seconds": 509.579,
+      "stages": [
+        {
+          "name": "hadoop-streaming",
+          "seconds": 86.684473776,
+          "exit_code": 0
+        },
+        {
+          "name": "hive-tez",
+          "seconds": 27.512965553000072,
+          "exit_code": 0
+        },
+        {
+          "name": "pyspark-features",
+          "seconds": 79.87105280799994,
+          "exit_code": 0
+        },
+        {
+          "name": "resource-application_1793434956365_0007",
+          "seconds": 1.5207260429999678,
+          "exit_code": 0
+        },
+        {
+          "name": "resource-application_1793434956365_0008",
+          "seconds": 1.5085839480000232,
+          "exit_code": 0
+        }
+      ],
+      "status": "completed",
+      "hdfs_root": "/user/hadoop/quant-kings/task2/dev-20261031-v1",
+      "hive_database": "qk_t2_dev_20261031_v1"
+    },
+    {
+      "run_id": "full-20261031-v1",
+      "started_utc": "2026-10-31T08:39:33.356393+00:00",
+      "completed_utc": "2026-10-31T09:09:25.908991+00:00",
+      "processing_seconds": 1472.888957946,
+      "runner_wall_seconds": 1792.552,
+      "stages": [
+        {
+          "name": "hadoop-streaming",
+          "seconds": 1356.390483645,
+          "exit_code": 0
+        },
+        {
+          "name": "hive-tez",
+          "seconds": 27.729795847999867,
+          "exit_code": 0
+        },
+        {
+          "name": "pyspark-features",
+          "seconds": 88.41304057399975,
+          "exit_code": 0
+        },
+        {
+          "name": "resource-application_1793434956365_0010",
+          "seconds": 1.5221426590001101,
+          "exit_code": 0
+        },
+        {
+          "name": "resource-application_1793434956365_0011",
+          "seconds": 1.5015110030003598,
+          "exit_code": 0
+        }
+      ],
+      "status": "completed",
+      "hdfs_root": "/user/hadoop/quant-kings/task2/full-20261031-v1",
+      "hive_database": "qk_t2_full_20261031_v1"
+    }
+  ],
+  "applications": {
+    "restore_distcp": [
+      "application_1793434956365_0001",
+      "application_1793434956365_0002",
+      "application_1793434956365_0003",
+      "application_1793434956365_0004"
+    ],
+    "restore_sha256": "application_1793434956365_0005",
+    "development": {
+      "streaming": "application_1793434956365_0006",
+      "hive_tez": "application_1793434956365_0007",
+      "spark_features": "application_1793434956365_0008"
+    },
+    "full": {
+      "streaming": "application_1793434956365_0009",
+      "hive_tez": "application_1793434956365_0010",
+      "spark_features": "application_1793434956365_0011"
+    },
+    "roundtrip": "application_1793434956365_0012"
+  },
+  "output": {
+    "s3_prefix": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task2/full-20261031-v1/",
+    "files": 136,
+    "bytes": 39458730,
+    "hdfs_to_s3_names_and_sizes_match": true,
+    "prepared_full_row_fingerprints_match": true
+  },
+  "ci": {
+    "source_commit": "77a8097f081a656f25d2c3b69228760e5b8c9e6c",
+    "workflow_run_id": 41186525441,
+    "job_id": 124494460632,
+    "tests": 23,
+    "conclusion": "success"
+  },
+  "caveats": [
+    "Task 2 preparation only; models and final research weights not generated.",
+    "Single development and full runs; no median-of-three or full Tasks 2-4 benchmark.",
+    "Notebook is an unexecuted rerun template; final executed notebook export remains pending.",
+    "Original status job-ID capture incomplete because Hadoop logged IDs in EMR step syslog; execution-evidence and YARN CLI reports supplement it.",
+    "Optional localhost YARN/history REST probes refused connection; logs and CLI successfully captured all 12 completed applications.",
+    "roundtrip-check completed_utc is recorded at check start; use verification step timeline for completion.",
+    "All four corpus sources restored and hash-checked; price/GDELT used for current features, SEC/Wikinews retained as optional corpus sources."
+  ]
+}

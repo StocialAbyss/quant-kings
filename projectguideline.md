@@ -2,7 +2,7 @@
 
 INF2006 group project.
 
-**Status:** Task 2 implementation authorized on daryl, 31 October 2026. See [the executable pipeline specification](docs/task2-pipeline.md) and config/project.json for the chosen weekly target, timing, features and eligibility rules.
+**Status:** Task 2 preparation completed and validated on daryl, 31 October 2026. See [the execution report](docs/task2-execution-20261031.md), [pipeline specification](docs/task2-pipeline.md) and config/project.json. Study A has 117,333 rows; Study B has 48,482. All four corpus sources were restored and hash-checked; current features use prices and GDELT. The EMR cluster is terminated.
 **Authority:** The revised guidance here incorporates the subsequent feedback discussion. Where it differs from the [initial proposal](docs/project-direction-proposal-20261031.md), use this updated guideline for discussion. Final implementation choices still require team agreement.
 
 ## Business problem and research questions
@@ -50,7 +50,7 @@ Eligibility must use information available at the prediction cutoff. Define the 
 
 Subtracting the same basket value from all realized outcomes in a week preserves their ordering, so realized target ranks do not depend on that common subtraction. However, redefining training targets can change the fitted model; this does not guarantee identical rankings from separately trained models. The benchmark also affects error magnitudes and interpretation.
 
-A Friday-before-open forecast with an opening-price outcome is a brief-compatible proposal. The team must confirm the price field, exact endpoint, prediction cutoff, holiday rules and missing-session policy. Friday-to-Friday outcomes and exactly five trading-session outcomes are not automatically interchangeable. Features must be available before prediction; no future filling of prices or labels.
+The implemented forecast cutoff is 00:00 UTC on the first observed panel session in each Friday-through-Thursday bucket. The outcome uses that session's open to the next bucket's anchor open; features use the preceding completed session. Holiday anchors can shift and the interval is not a fixed five-session horizon. Require 60 consecutive valid prior sessions; no future filling. Basket outcomes require at least 95% coverage of the history-eligible cohort and 100 stocks. The calendar derives from observed panel dates. See the pipeline specification for the exact implemented rules.
 
 ## Make the GDELT mechanism explicit
 
@@ -103,7 +103,7 @@ Write and freeze the evaluation plan before modelling and before inspecting test
 - Compare Study B using paired weekly metric differences on exactly matching observations.
 - Report unique weeks as well as stock rows. Hundreds of stocks sharing the same context are not hundreds of independent news histories.
 - Assess uncertainty at the time/week level, accounting for temporal dependence, for example with a justified week-block bootstrap. Few weeks also limit the reliability of uncertainty estimates.
-- The full 2017 sample offers roughly a year of weekly outcomes; Study B has only part of 2015 for training and roughly half of 2017 for testing. These are approximate calendar bounds, not measured eligible counts.
+- Measured eligible weeks: Study A has 137 train / 52 validation / 51 test weeks; Study B has only 20 train / 52 validation / 26 test weeks. Shared market context and temporal dependence limit statistical power.
 - Do not assume a universal expected rank correlation such as 0.01-0.03 or an uncertainty level based only on the number of weeks. Estimate uncertainty from actual results and explain the limited power.
 - An estimate not distinguishable from zero is a valid, potentially inconclusive result; it does not prove the absence of an effect.
 - Fit preprocessing on training data only. Select features/settings on validation, freeze, then evaluate the test set once for the declared comparisons.
@@ -114,7 +114,7 @@ Treat top/bottom predicted-group source-price differences as descriptive diagnos
 
 ## Price quality, corporate actions and limitations
 
-**Extreme moves:** In Task 2, propose flagging absolute overnight simple moves greater than 40%, measured as open(t) / close(t-1) - 1 across consecutive observed market sessions. This is a review trigger, not automatic evidence of a split or an instruction to delete/adjust a row. Also inspect large close-to-close moves, source gaps and the actual target interval. Smaller splits and genuine market moves require separate judgement.
+**Extreme moves:** Task 2 flags absolute overnight simple moves greater than 40%, measured as open(t) / close(t-1) - 1 across consecutive observed market sessions. This is a review trigger, not automatic evidence of a split or an instruction to delete/adjust a row. Also inspect large close-to-close moves, source gaps and the actual target interval. Smaller splits and genuine market moves require separate judgement.
 
 **Apple spot check, 31 October 2026:** A bounded read-only inspection of the existing S3 CSV found:
 
@@ -133,12 +133,12 @@ The official [Apple split announcement](https://www.apple.com/sg/newsroom/2014/0
 
 ## Team decisions and implementation status
 
-Before Task 2 resumes, agree on:
-- Adoption of the revised question and the scope of Studies A/B.
-- Forecast cutoff, price field, weekly endpoint, holiday/session rules and basket/missing-outcome definitions.
-- Exact 5/20/60-session features, limited interactions and event-availability lag.
-- Baselines, primary metric, tuning budget and uncertainty method.
-- Output-weight rule, member responsibilities and integration plan.
+Before Task 3 training, review and freeze:
+- The implemented Studies A/B, timing assumptions, feature whitelist and source-price limitations.
+- Baselines, primary metric, tuning budget, uncertainty method and a declared sensitivity plan for corporate-action flags.
+- The proposed top-decile normalized research-weight rule, member responsibilities and integration plan.
+
+Task 2's executable choices are recorded in config/project.json and the pipeline specification. Any team revision must be versioned and the affected preparation rerun before modelling; do not silently change existing outputs.
 
 The [initial proposal](docs/project-direction-proposal-20261031.md) remains a dated record. The user authorized Task 2 on daryl; [the pipeline specification](docs/task2-pipeline.md) and `config/project.json` now record the executable target, timing, eligibility and feature definitions. Actual execution evidence is retained separately. No model training or performance result is claimed here.
 
@@ -160,7 +160,7 @@ HDFS SHA-256 matched 1,044 acquisition receipts. The price CSV hash is a measure
 - [Verified summaries, manifest and job records](evidence/task1/)
 - [Professor reference configuration](config/emr-task1-reference.json)
 
-The cluster auto-terminated after 1,800 idle seconds. HDFS was ephemeral; S3 inputs and evidence persist. **Task 2 is in progress on daryl.** Actual execution outcomes are recorded in the Task 2 evidence; no trained models or assessed full processing benchmark are claimed.
+The cluster auto-terminated after 1,800 idle seconds. HDFS was ephemeral; S3 inputs and evidence persist. **Task 2 preparation is completed on daryl.** Actual execution outcomes are recorded in [the Task 2 report](docs/task2-execution-20261031.md) and evidence/task2/. Task 2 compute terminated at 09:18:06 UTC on 31 October 2026. No trained models or assessed full processing benchmark are claimed.
 
 ## Structure
 | Path | Purpose |

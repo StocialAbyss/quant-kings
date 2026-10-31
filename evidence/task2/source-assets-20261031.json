@@ -1,0 +1,54 @@
+{
+  "repository": "StocialAbyss/quant-kings",
+  "branch": "daryl",
+  "executed_core_commit": "bf8b08eb02b8003537d25611902b33b305060f89",
+  "instrumentation_commit": "77a8097f081a656f25d2c3b69228760e5b8c9e6c",
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "core_assets": [
+    {
+      "key": "scripts/task2/bf8b08eb02b8003537d25611902b33b305060f89/run_pipeline.py",
+      "version_id": "f7pkLT_MbRQWrH49YrslBiLd3vvtZsfq",
+      "etag": "\"8d8e0ee81d871e90ff5a1013aceefbd3\""
+    },
+    {
+      "key": "scripts/task2/bf8b08eb02b8003537d25611902b33b305060f89/gdelt_stream.py",
+      "version_id": "WF9GjBU8zVJcm0P.8Rbxfvw8NUx71RN4",
+      "etag": "\"c87e59f5d3774bb5051e5325cc592521\""
+    },
+    {
+      "key": "scripts/task2/bf8b08eb02b8003537d25611902b33b305060f89/prepare_features.py",
+      "version_id": "eIEiT9umLMmcNYr7wYcXl3R_wfUDa78H",
+      "etag": "\"b3fe5e451c192de76734071cd6f9dd78\""
+    },
+    {
+      "key": "scripts/task2/bf8b08eb02b8003537d25611902b33b305060f89/verify_staged.py",
+      "version_id": "zmCYyOV0tGv3iC4uBiJMIPdzhWparhHU",
+      "etag": "\"7aa7649f8a89c0966bc13f5a2d6a8269\""
+    },
+    {
+      "key": "scripts/task2/bf8b08eb02b8003537d25611902b33b305060f89/project.json",
+      "version_id": "1wo5MAt6VsG3A4BeBm.5tbd7yhiR2u24",
+      "etag": "\"d27eda8173613508ce1dfe8bc09cd5b9\""
+    },
+    {
+      "key": "scripts/task2/bf8b08eb02b8003537d25611902b33b305060f89/02_task2_events.sql",
+      "version_id": "JmwOn.wOXQX6WMoxhWlcGb43YDjR_K8C",
+      "etag": "\"f4c52f5b18bfbb8f50156aeae077f7e8\""
+    }
+  ],
+  "instrumentation_assets": [
+    {
+      "key": "scripts/task2/instrumentation-20261031/sample_memory.py",
+      "version_id": "BtRHD6fO5d4t1oWLPDgCxqDM8OvwoP2x"
+    },
+    {
+      "key": "scripts/task2/instrumentation-20261031/collect_runtime.py",
+      "version_id": "ndt3QNr6R9U7ClvkWZ8vICMC34SwX7.e"
+    },
+    {
+      "key": "scripts/task2/instrumentation-20261031/verify_outputs.py",
+      "version_id": "syoOSf5j.8lx9UkqR8yEkMCNBUu._f6L"
+    }
+  ],
+  "raw_manifest_version_id": "QEctofNQDVmWmhTEGhpDvKtnq9n.0Chf"
+}

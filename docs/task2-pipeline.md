@@ -70,3 +70,13 @@ Synthetic tests cover ZIP rejection byte preservation, reducer rollups, session 
 Stage commands use `/usr/bin/time -v`; driver/subprocess maximum RSS must not be mislabeled as distributed worker peak memory. Retain YARN application resource reports and declared allocations. Staging/startup/downloads are separate from processing. Processing time covers Streaming, Hive and features here; model training/final outputs must be included when the later assessed end-to-end benchmark is run. One development/full preparation run is not the required median-of-three assessment or proof that all Tasks 2-4 meet 60 minutes.
 
 Final notebook export, learned preprocessing, models, research weights and fresh-session saved-model reproduction belong to the subsequent Task 3/submission work.
+
+## Executed run and additional evidence
+
+The [31 October 2026 execution report](task2-execution-20261031.md) records the successful development/full runs, retained output paths, exact split sizes, seven review flags and shutdown. Core source was pinned to bf8b08eb02b8003537d25611902b33b305060f89; S3 asset versions are in evidence/task2/source-assets-20261031.json.
+
+`collect_runtime.py` supplements subprocess logs with EMR step logs, actual Hive query IDs, YARN CLI state and fsck. Client logging put some Hadoop IDs in step syslog rather than the original captured stdout; an empty original status ID array must not be interpreted as missing distributed execution. Optional localhost REST probes failed; step logs and CLI supplied the evidence, including all 12 application reports in S3.
+
+`sample_memory.py` samples host memory every five seconds, including services and monitoring; sampled peaks are lower bounds and Java RSS sums can double-count shared pages. `verify_outputs.py` launches a fresh Spark application to compare S3 and HDFS table schemas, row counts and full-row xxhash64 sums. These fingerprints are diagnostics, not cryptographic proof of identical Parquet bytes. Its completed_utc field is set at check start; use the EMR step end time for completion.
+
+For Task 3, read the persisted Parquet directories under outputs/task2/full-20261031-v1/prepared/study_a and study_b from S3. Keep only config/project.json feature whitelists as predictors; stock/date IDs, labels, future-price fields, basket diagnostics and extreme-history flags are audit columns. The notebook in notebooks/ is an unexecuted rerun template; preserve the genuinely executed combined notebook export for the final submission.

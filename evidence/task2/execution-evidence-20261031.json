@@ -1,0 +1,106 @@
+{
+  "completed_utc": "2026-10-31T09:10:03.292328+00:00",
+  "runs": {
+    "stage-20261031-v1": {
+      "step_id": "s-07555231NL1Y4KK4QFN2",
+      "mapreduce_job_ids": [
+        "job_1793434956365_0001",
+        "job_1793434956365_0002",
+        "job_1793434956365_0003",
+        "job_1793434956365_0004"
+      ],
+      "application_ids": [
+        "application_1793434956365_0001",
+        "application_1793434956365_0002",
+        "application_1793434956365_0003",
+        "application_1793434956365_0004"
+      ],
+      "hive_query_ids": []
+    },
+    "dev-20261031-v1": {
+      "step_id": "s-08727573AUS6YHLYCCBT",
+      "mapreduce_job_ids": [
+        "job_1793434956365_0006"
+      ],
+      "application_ids": [
+        "application_1793434956365_0006",
+        "application_1793434956365_0007",
+        "application_1793434956365_0008"
+      ],
+      "hive_query_ids": [
+        "hadoop_20261031083135_de8e6834-4587-4ec9-9e3a-a97ed4485501",
+        "hadoop_20261031083146_afdc0948-a1aa-4b62-9e42-668827c97b6f",
+        "hadoop_20261031083147_f32b8bd8-cd7a-42d2-8e73-a239b1777f3d",
+        "hadoop_20261031083148_c1695eeb-82e8-4f9f-8925-1d59f52e954a",
+        "hadoop_20261031083149_e39c895d-e868-4f27-830d-e35f0e5c0b0e",
+        "hadoop_20261031083150_55c29b5a-5258-427b-8f99-0c83bca9d3fa",
+        "hadoop_20261031083150_de7f5501-6143-4e0f-bb65-3ffabc4abbd6",
+        "hadoop_20261031083150_e1761876-95cd-40ff-bbb3-6ff79d15bf81"
+      ]
+    },
+    "full-20261031-v1": {
+      "step_id": "s-03476403NYD3DKF5XF3D",
+      "mapreduce_job_ids": [
+        "job_1793434956365_0009"
+      ],
+      "application_ids": [
+        "application_1793434956365_0010",
+        "application_1793434956365_0011"
+      ],
+      "hive_query_ids": [
+        "hadoop_20261031090227_ebb9cb3f-f37b-4521-b681-78e280930bd1",
+        "hadoop_20261031090238_86046eb6-8920-4faa-8c12-8b982a991a1e",
+        "hadoop_20261031090239_9c7eb9b2-48c9-4259-8375-849a4125c87a",
+        "hadoop_20261031090240_52340417-a174-4992-a70e-140dc8fbe493",
+        "hadoop_20261031090242_96753ba5-a1a4-42e9-847f-e49b1fe3d4b7",
+        "hadoop_20261031090242_e57cd5e6-07ea-4ab9-9080-366a2f0a5c38",
+        "hadoop_20261031090243_3f636aea-0f16-4a7f-9569-37b0bedc3eaf",
+        "hadoop_20261031090243_95b86c44-2a0c-483c-b2cc-df5d8fda55ff"
+      ]
+    }
+  },
+  "settings": {
+    "dfs.replication": "2",
+    "mapreduce.framework.name": "yarn",
+    "yarn.nodemanager.resource.cpu-vcores": "4",
+    "yarn.scheduler.maximum-allocation-mb": "12288",
+    "yarn.nodemanager.resource.memory-mb": "12288",
+    "hive.execution.engine": "tez",
+    "hive.metastore.uris": "thrift://ip-172-31-9-46.ap-southeast-2.compute.internal:9083"
+  },
+  "yarn": {
+    "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  "mapreduce_history": {
+    "error": "<urlopen error [Errno 111] Connection refused>"
+  },
+  "yarn_applications": {
+    "argv": [
+      "yarn",
+      "application",
+      "-list",
+      "-appStates",
+      "ALL"
+    ],
+    "exit_code": 0,
+    "output": "Total number of applications (application-types: [], states: [NEW, NEW_SAVING, SUBMITTED, ACCEPTED, RUNNING, FINISHED, FAILED, KILLED] and tags: []):12\n                Application-Id\t    Application-Name\t    Application-Type\t      User\t     Queue\t             State\t       Final-State\t       Progress\t                       Tracking-URL\tTags\napplication_1793434956365_0012\tQuantKings-Task2-S3-Roundtrip\t               SPARK\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\tip-172-31-9-46.ap-southeast-2.compute.internal:18080/history/application_1793434956365_0012/1\t[s-02885793giuqcurvg6ah]\napplication_1793434956365_0011\tQuantKings-Task2-Features\t               SPARK\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\tip-172-31-9-46.ap-southeast-2.compute.internal:18080/history/application_1793434956365_0011/1\t[s-03476403nyd3dkf5xf3d]\napplication_1793434956365_0008\tQuantKings-Task2-Features\t               SPARK\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\tip-172-31-9-46.ap-southeast-2.compute.internal:18080/history/application_1793434956365_0008/1\t[s-08727573aus6yhlyccbt]\napplication_1793434956365_0007\tHIVE-7ca1bf80-99e9-4c23-9065-a10be9e1cd70\t                 TEZ\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\thttp://ip-172-31-9-46.ap-southeast-2.compute.internal:8080/tez-ui/#/tez-app/application_1793434956365_0007\t[]\napplication_1793434956365_0010\tHIVE-277fcbf2-9b65-42f1-b5e0-ae5c8e8a0197\t                 TEZ\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\thttp://ip-172-31-9-46.ap-southeast-2.compute.internal:8080/tez-ui/#/tez-app/application_1793434956365_0010\t[]\napplication_1793434956365_0009\tQuantKings-Task2-full-20261031-v1\t           MAPREDUCE\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\thttp://ip-172-31-9-46.ap-southeast-2.compute.internal:19888/jobhistory/job/job_1793434956365_0009\t[]\napplication_1793434956365_0004\t              distcp\t           MAPREDUCE\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\thttp://ip-172-31-9-46.ap-southeast-2.compute.internal:19888/jobhistory/job/job_1793434956365_0004\t[]\napplication_1793434956365_0003\t              distcp\t           MAPREDUCE\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\thttp://ip-172-31-9-46.ap-southeast-2.compute.internal:19888/jobhistory/job/job_1793434956365_0003\t[]\napplication_1793434956365_0006\tQuantKings-Task2-dev-20261031-v1\t           MAPREDUCE\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\thttp://ip-172-31-9-46.ap-southeast-2.compute.internal:19888/jobhistory/job/job_1793434956365_0006\t[]\napplication_1793434956365_0005\tQuantKings-Task2-Restore-Integrity\t               SPARK\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\tip-172-31-9-46.ap-southeast-2.compute.internal:18080/history/application_1793434956365_0005/1\t[s-07555231nl1y4kk4qfn2]\napplication_1793434956365_0002\t              distcp\t           MAPREDUCE\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\thttp://ip-172-31-9-46.ap-southeast-2.compute.internal:19888/jobhistory/job/job_1793434956365_0002\t[]\napplication_1793434956365_0001\t              distcp\t           MAPREDUCE\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\thttp://ip-172-31-9-46.ap-southeast-2.compute.internal:19888/jobhistory/job/job_1793434956365_0001\t[]\n"
+  },
+  "raw_fsck": {
+    "argv": [
+      "hdfs",
+      "fsck",
+      "/user/hadoop/quant-kings/raw"
+    ],
+    "exit_code": 0,
+    "output": "Connecting to namenode via http://ip-172-31-9-46.ap-southeast-2.compute.internal:9870/fsck?ugi=hadoop&path=%2Fuser%2Fhadoop%2Fquant-kings%2Fraw\nFSCK started by hadoop (auth:SIMPLE) from /172.31.9.46 for path /user/hadoop/quant-kings/raw at Sat Oct 31 09:10:06 UTC 2026\n\n.........\n.\nStatus: HEALTHY\n Number of data-nodes:\t2\n Number of racks:\t\t1\n Total dirs:\t\t\t7\n Total symlinks:\t\t0\n\nReplicated Blocks:\n Total size:\t13080675994 B\n Total files:\t1045\n Total blocks (validated):\t1049 (avg. block size 12469662 B)\n Minimally replicated blocks:\t1049 (100.0 %)\n Over-replicated blocks:\t0 (0.0 %)\n Under-replicated blocks:\t0 (0.0 %)\n Mis-replicated blocks:\t\t0 (0.0 %)\n Default replication factor:\t2\n Average block replication:\t2.0\n Missing blocks:\t\t0\n Corrupt blocks:\t\t0\n Missing replicas:\t\t0 (0.0 %)\n Blocks queued for replication:\t0\n\nErasure Coded Block Groups:\n Total size:\t0 B\n Total files:\t0\n Total block groups (validated):\t0\n Minimally erasure-coded block groups:\t0\n Over-erasure-coded block groups:\t0\n Under-erasure-coded block groups:\t0\n Unsatisfactory placement block groups:\t0\n Average block group size:\t0.0\n Missing block groups:\t\t0\n Corrupt block groups:\t\t0\n Missing internal blocks:\t0\n Blocks queued for replication:\t0\nFSCK ended at Sat Oct 31 09:10:06 UTC 2026 in 41 milliseconds\n\n\nThe filesystem under path '/user/hadoop/quant-kings/raw' is HEALTHY\n"
+  },
+  "prepared_fsck": {
+    "argv": [
+      "hdfs",
+      "fsck",
+      "/user/hadoop/quant-kings/task2/full-20261031-v1"
+    ],
+    "exit_code": 0,
+    "output": "Connecting to namenode via http://ip-172-31-9-46.ap-southeast-2.compute.internal:9870/fsck?ugi=hadoop&path=%2Fuser%2Fhadoop%2Fquant-kings%2Ftask2%2Ffull-20261031-v1\nFSCK started by hadoop (auth:SIMPLE) from /172.31.9.46 for path /user/hadoop/quant-kings/task2/full-20261031-v1 at Sat Oct 31 09:10:08 UTC 2026\n\n.\nStatus: HEALTHY\n Number of data-nodes:\t2\n Number of racks:\t\t1\n Total dirs:\t\t\t25\n Total symlinks:\t\t0\n\nReplicated Blocks:\n Total size:\t39458730 B\n Total files:\t136\n Total blocks (validated):\t128 (avg. block size 308271 B)\n Minimally replicated blocks:\t128 (100.0 %)\n Over-replicated blocks:\t0 (0.0 %)\n Under-replicated blocks:\t0 (0.0 %)\n Mis-replicated blocks:\t\t0 (0.0 %)\n Default replication factor:\t2\n Average block replication:\t2.0\n Missing blocks:\t\t0\n Corrupt blocks:\t\t0\n Missing replicas:\t\t0 (0.0 %)\n Blocks queued for replication:\t0\n\nErasure Coded Block Groups:\n Total size:\t0 B\n Total files:\t0\n Total block groups (validated):\t0\n Minimally erasure-coded block groups:\t0\n Over-erasure-coded block groups:\t0\n Under-erasure-coded block groups:\t0\n Unsatisfactory placement block groups:\t0\n Average block group size:\t0.0\n Missing block groups:\t\t0\n Corrupt block groups:\t\t0\n Missing internal blocks:\t0\n Blocks queued for replication:\t0\nFSCK ended at Sat Oct 31 09:10:08 UTC 2026 in 7 milliseconds\n\n\nThe filesystem under path '/user/hadoop/quant-kings/task2/full-20261031-v1' is HEALTHY\n"
+  }
+}
