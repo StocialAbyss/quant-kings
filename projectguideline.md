@@ -1,9 +1,22 @@
-# Market Risk Analytics: Five-Day Stock Volatility Forecasting
+# Quant Kings: When Do Stock Trends Continue or Reverse?
 
 INF2006 group project.
 
-## Research question
-Can historical price and trading-volume features predict stock volatility over the next five trading days, and does adding GDELT event information improve those predictions?
+**Status: proposal for team discussion, 31 October 2026. Task 2 remains paused.**
+
+## Proposed problem and research question
+
+A team reviewing roughly 500 supplied stock series needs a systematic way to prioritise weekly research. Recent price moves can persist or reverse; we will investigate whether price, volume and event conditions help distinguish the outcomes.
+
+**Can recent price movements, unusual trading volume and lagged event information predict a stock's performance relative to the supplied stock basket over the following week?**
+
+The proposed output is a weekly relative-performance prediction, stock ranking and predefined research weights. We would compare momentum/reversal baselines with a small Spark ML model, then test GDELT's incremental contribution on matching observations.
+
+Read the [full proposal and team decision checklist](docs/project-direction-proposal-20261031.md) before implementing. It covers hypotheses, dataset roles, proposed metrics, leakage controls, resource constraints and unresolved target/basket/weighting definitions.
+
+The Simons-inspired element is disciplined discovery and validation of small statistical signals. This is a research proposal, not a claim to reproduce proprietary trading methods or establish profitability.
+
+The completed Task 1 work below remains valid. The old volatility configuration is retained as historical context until the team agrees on a replacement. No model target or pipeline has been changed by this documentation update.
 
 ## Task 1 completed: four-source corpus
 

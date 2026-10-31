@@ -1,4 +1,14 @@
-# Scope and evaluation
+# Scope status: new direction proposed for team discussion
+
+**31 October 2026:** A replacement direction is proposed: conditional momentum/reversal and next-week stock performance relative to an internal basket. See [the full proposal](project-direction-proposal-20261031.md) and [project guideline](../projectguideline.md).
+
+Team agreement is pending. Task 2 remains paused. Confirm the target, basket, prediction cutoff, horizon, metrics and output-weight rule before implementation. `config/project.json` still records the earlier volatility design; it does not define the proposed new target.
+
+The earlier scope below is retained for history and must not be treated as an approved implementation plan while the team is deciding.
+
+---
+
+# Previous scope: volatility forecasting
 
 ## Corpus versus modelling scope
 Task 1 includes all four supplied sources: prices, GDELT Events, SEC EDGAR and Wikinews. See docs/task1-corpus.md. Later modelling uses selected stock/GDELT features.
