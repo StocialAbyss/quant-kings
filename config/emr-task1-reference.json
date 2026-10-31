@@ -1,0 +1,109 @@
+{
+  "source": "Professor Q&A, 30 October 2026",
+  "region": "ap-southeast-2",
+  "recorded_cluster_id": "j-028318938WIFHSHRLDUG",
+  "configuration": {
+    "Name": "QuantKings-Task1",
+    "ReleaseLabel": "emr-7.10.0",
+    "Applications": [
+      {
+        "Name": "Hadoop"
+      },
+      {
+        "Name": "Hive"
+      },
+      {
+        "Name": "Tez"
+      },
+      {
+        "Name": "Spark"
+      },
+      {
+        "Name": "JupyterHub"
+      }
+    ],
+    "EbsRootVolumeSize": 30,
+    "Instances": {
+      "KeepJobFlowAliveWhenNoSteps": true,
+      "InstanceGroups": [
+        {
+          "Name": "Primary",
+          "InstanceRole": "MASTER",
+          "InstanceType": "m5.xlarge",
+          "InstanceCount": 1,
+          "Market": "ON_DEMAND"
+        },
+        {
+          "Name": "Core",
+          "InstanceRole": "CORE",
+          "InstanceType": "m5.xlarge",
+          "InstanceCount": 2,
+          "Market": "ON_DEMAND",
+          "EbsConfiguration": {
+            "EbsBlockDeviceConfigs": [
+              {
+                "VolumeSpecification": {
+                  "VolumeType": "gp3",
+                  "SizeInGB": 200,
+                  "Iops": 3000,
+                  "Throughput": 125
+                },
+                "VolumesPerInstance": 1
+              }
+            ]
+          }
+        }
+      ],
+      "Ec2SubnetId": "subnet-0c710209fa848d525"
+    },
+    "Configurations": [
+      {
+        "Classification": "hdfs-site",
+        "Properties": {
+          "dfs.replication": "2"
+        }
+      },
+      {
+        "Classification": "spark-defaults",
+        "Properties": {
+          "spark.dynamicAllocation.enabled": "false",
+          "spark.executor.instances": "2",
+          "spark.executor.cores": "2",
+          "spark.executor.memory": "6g"
+        }
+      },
+      {
+        "Classification": "hive-site",
+        "Properties": {
+          "hive.execution.engine": "tez"
+        }
+      }
+    ],
+    "ServiceRole": "EMR_DefaultRole_V2",
+    "JobFlowRole": "EMR_EC2_DefaultRole",
+    "LogUri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/logs/emr/",
+    "VisibleToAllUsers": true,
+    "Tags": [
+      {
+        "Key": "Project",
+        "Value": "QuantKings-INF2006"
+      },
+      {
+        "Key": "for-use-with-amazon-emr-managed-policies",
+        "Value": "true"
+      }
+    ],
+    "BootstrapActions": [
+      {
+        "Name": "Enable Session Manager and Python AWS SDK",
+        "ScriptBootstrapAction": {
+          "Path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/emr-bootstrap.sh"
+        }
+      }
+    ],
+    "AutoTerminationPolicy": {
+      "IdleTimeout": 1800
+    }
+  },
+  "note": "Recorded launch configuration; update account-specific subnet, roles and bucket before reuse. EMR also added primary scratch EBS; see audit report."
+}

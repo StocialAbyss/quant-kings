@@ -1,0 +1,256 @@
+{
+  "base_code_commit": "19851d4cccf6c57fe5375f940a9a15c5e1510ba5",
+  "audit_scripts_versioned_after_execution": true,
+  "cluster_id": "j-028318938WIFHSHRLDUG",
+  "status_checked_20261031": {
+    "State": "TERMINATED",
+    "StateChangeReason": {
+      "Code": "USER_REQUEST",
+      "Message": "Terminated according to the attached auto-termination policy after 1800 idle seconds"
+    },
+    "Timeline": {
+      "CreationDateTime": "2026-10-30T07:55:13.645000+00:00",
+      "ReadyDateTime": "2026-10-30T08:04:04.082000+00:00",
+      "EndDateTime": "2026-10-30T09:22:23.639000+00:00"
+    }
+  },
+  "steps": [
+    {
+      "Id": "s-017700820RCJ9ZVO4T3A",
+      "Name": "Task1-Raw-Quality-gdelt_duplicates",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/qa_followup.py /home/hadoop/qa_followup.py; spark-submit --master yarn --deploy-mode client /home/hadoop/qa_followup.py --phase gdelt_duplicates"
+        ]
+      },
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-10-30T08:46:15.853000+00:00",
+          "StartDateTime": "2026-10-30T08:48:26.954000+00:00",
+          "EndDateTime": "2026-10-30T08:49:09.036000+00:00"
+        }
+      }
+    },
+    {
+      "Id": "s-03880563PFWJQZVZZSN2",
+      "Name": "Task1-Raw-Quality-wikinews_resume",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/qa_followup.py /home/hadoop/qa_followup.py; spark-submit --master yarn --deploy-mode client /home/hadoop/qa_followup.py --phase wikinews_resume"
+        ]
+      },
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-10-30T08:46:15.853000+00:00",
+          "StartDateTime": "2026-10-30T08:47:35.895000+00:00",
+          "EndDateTime": "2026-10-30T08:48:21.949000+00:00"
+        }
+      }
+    },
+    {
+      "Id": "s-00451613OKCUMRDKJEIE",
+      "Name": "Task1-Raw-Quality-prices_detail-v2",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/raw_quality_audit_v2.py /home/hadoop/raw_quality_audit_v2.py; spark-submit --master yarn --deploy-mode client /home/hadoop/raw_quality_audit_v2.py --phase prices_detail --run-id full-20261030-v2"
+        ]
+      },
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-10-30T08:26:42.879000+00:00",
+          "StartDateTime": "2026-10-30T08:46:58.802000+00:00",
+          "EndDateTime": "2026-10-30T08:47:30.889000+00:00"
+        }
+      }
+    },
+    {
+      "Id": "s-0622011KKF64M41D0RO",
+      "Name": "Task1-Raw-Quality-sec-v2",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/raw_quality_audit_v2.py /home/hadoop/raw_quality_audit_v2.py; spark-submit --master yarn --deploy-mode client /home/hadoop/raw_quality_audit_v2.py --phase sec --run-id full-20261030-v2"
+        ]
+      },
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-10-30T08:26:42.879000+00:00",
+          "StartDateTime": "2026-10-30T08:45:59.725000+00:00",
+          "EndDateTime": "2026-10-30T08:46:53.796000+00:00"
+        }
+      }
+    },
+    {
+      "Id": "s-00726922IZQ7NOZTB73T",
+      "Name": "Task1-Raw-Quality-wikinews",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/raw_quality_audit.py /home/hadoop/raw_quality_audit.py; spark-submit --master yarn --deploy-mode client /home/hadoop/raw_quality_audit.py --phase wikinews --run-id full-20261030-v1"
+        ]
+      },
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "Status": {
+        "State": "CANCELLED",
+        "StateChangeReason": {
+          "Message": "Cancelled by user"
+        },
+        "Timeline": {
+          "CreationDateTime": "2026-10-30T08:22:06.357000+00:00",
+          "StartDateTime": "2026-10-30T08:33:02.476000+00:00",
+          "EndDateTime": "2026-10-30T08:45:54.719000+00:00"
+        }
+      }
+    },
+    {
+      "Id": "s-061833920PMHAWKO55OQ",
+      "Name": "Task1-Raw-Quality-gdelt",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/raw_quality_audit.py /home/hadoop/raw_quality_audit.py; spark-submit --master yarn --deploy-mode client /home/hadoop/raw_quality_audit.py --phase gdelt --run-id full-20261030-v1"
+        ]
+      },
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-10-30T08:22:06.357000+00:00",
+          "StartDateTime": "2026-10-30T08:23:51.360000+00:00",
+          "EndDateTime": "2026-10-30T08:32:57.470000+00:00"
+        }
+      }
+    },
+    {
+      "Id": "s-04868531PCJDTX5U9SJK",
+      "Name": "Task1-Raw-Quality-sec",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/raw_quality_audit.py /home/hadoop/raw_quality_audit.py; spark-submit --master yarn --deploy-mode client /home/hadoop/raw_quality_audit.py --phase sec --run-id full-20261030-v1"
+        ]
+      },
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-10-30T08:22:06.357000+00:00",
+          "StartDateTime": "2026-10-30T08:23:04.270000+00:00",
+          "EndDateTime": "2026-10-30T08:23:46.354000+00:00"
+        }
+      }
+    },
+    {
+      "Id": "s-08859741PZ1FS4WRKHZ8",
+      "Name": "Task1-Raw-Quality-prices",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/raw_quality_audit.py /home/hadoop/raw_quality_audit.py; spark-submit --master yarn --deploy-mode client /home/hadoop/raw_quality_audit.py --phase prices --run-id full-20261030-v1"
+        ]
+      },
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-10-30T08:22:06.357000+00:00",
+          "StartDateTime": "2026-10-30T08:22:13.095000+00:00",
+          "EndDateTime": "2026-10-30T08:22:59.264000+00:00"
+        }
+      }
+    },
+    {
+      "Id": "s-009403736MEI5ZGTC2CR",
+      "Name": "Task1-Distributed-SHA256-Verification",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/audit_hdfs_sha256.py /home/hadoop/audit_hdfs_sha256.py; spark-submit --master yarn --deploy-mode client /home/hadoop/audit_hdfs_sha256.py"
+        ]
+      },
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-10-30T07:58:10.739000+00:00",
+          "StartDateTime": "2026-10-30T08:09:06.857000+00:00",
+          "EndDateTime": "2026-10-30T08:10:22.947000+00:00"
+        }
+      }
+    },
+    {
+      "Id": "s-060167836TIEI8402JZ8",
+      "Name": "Task1-Stage-Official-Corpus",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/stage_official_hdfs.py /home/hadoop/stage_official_hdfs.py; python3 /home/hadoop/stage_official_hdfs.py"
+        ]
+      },
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-10-30T07:58:10.739000+00:00",
+          "StartDateTime": "2026-10-30T08:04:05.650000+00:00",
+          "EndDateTime": "2026-10-30T08:09:01.849000+00:00"
+        }
+      }
+    }
+  ],
+  "interpretation": {
+    "cancelled_wikinews": "Full XML parse and HDFS metadata completed; cancelled before old S3 DistCp export; follow-up finished checks and direct export.",
+    "sec_v1": "Superseded by multi-issuer-aware v2.",
+    "timing": "Development/audit history, not the assessed end-to-end 60-minute benchmark."
+  }
+}

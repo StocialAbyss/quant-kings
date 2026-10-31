@@ -218,3 +218,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project raw/processed datasets and bulk generated outputs
+/data/raw/
+/data/processed/
+/artifacts/
+/models/
+/audit-output/
+/spark-warehouse/
+/metastore_db/
+derby.log
+*.pem
+*.ppk
+.env.*
+!.env.example
+/config/local.*

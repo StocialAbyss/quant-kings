@@ -1,0 +1,43 @@
+Connecting to namenode via http://ip-172-31-9-24.ap-southeast-2.compute.internal:9870/fsck?ugi=hadoop&path=%2Fuser%2Fhadoop%2Fquant-kings%2Fraw
+FSCK started by hadoop (auth:SIMPLE) from /172.31.9.24 for path /user/hadoop/quant-kings/raw at Fri Oct 30 08:10:16 UTC 2026
+
+.........
+.
+Status: HEALTHY
+ Number of data-nodes:	2
+ Number of racks:		1
+ Total dirs:			7
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	13080675994 B
+ Total files:	1045
+ Total blocks (validated):	1049 (avg. block size 12469662 B)
+ Minimally replicated blocks:	1049 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	2
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Fri Oct 30 08:10:16 UTC 2026 in 71 milliseconds
+
+
+The filesystem under path '/user/hadoop/quant-kings/raw' is HEALTHY

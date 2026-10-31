@@ -1,0 +1,54 @@
+{
+  "created_at_utc": "2026-10-29T04:19:35.369576+00:00",
+  "sources": {
+    "prices": {
+      "selection_confirmed": true,
+      "catalogued_files": 1,
+      "present_files": 1,
+      "missing_files": 0,
+      "invalid_files": 0,
+      "measured_bytes": 29580549,
+      "local_files_complete": true
+    },
+    "gdelt": {
+      "selection_confirmed": true,
+      "catalogued_files": 731,
+      "present_files": 0,
+      "missing_files": 731,
+      "invalid_files": 0,
+      "measured_bytes": 0,
+      "local_files_complete": false
+    },
+    "sec": {
+      "selection_confirmed": false,
+      "catalogued_files": 0,
+      "present_files": 0,
+      "missing_files": 0,
+      "invalid_files": 0,
+      "measured_bytes": 0,
+      "local_files_complete": false
+    },
+    "wikinews": {
+      "selection_confirmed": false,
+      "catalogued_files": 2,
+      "present_files": 0,
+      "missing_files": 2,
+      "invalid_files": 0,
+      "measured_bytes": 0,
+      "local_files_complete": false
+    }
+  },
+  "task1_complete": false,
+  "note": "Local inventory only. HDFS staging, full raw-quality checks and evidence are still required; file presence alone never completes Task 1.",
+  "verified_present_files": [
+    {
+      "source": "prices",
+      "path": "data/raw/all_stocks_5yr.csv",
+      "url": "https://raw.githubusercontent.com/plotly/datasets/master/all_stocks_5yr.csv",
+      "status": "present",
+      "bytes": 29580549,
+      "sha256": "6aea253cd19de60b568143991aaf1fa482456565c389205658d236e595e716cf"
+    }
+  ],
+  "verification_method": "Read-only local file inspection by the assistant; no downloads, row parsing or HDFS operations executed."
+}

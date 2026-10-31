@@ -1,0 +1,19 @@
+{
+  "rule_version": 2,
+  "method": "Use professor-issued fixed inventory without resampling.",
+  "authoritative_inventory": "data/SEC_Filing_Inventory.csv",
+  "selected_unique_submissions": 311,
+  "selected_inventory_issuers": 303,
+  "forms": {
+    "10-K": 156,
+    "10-Q": 155
+  },
+  "raw_filing_downloads_verified": true,
+  "acquisition_completed_utc": "2026-10-30T07:44:53.828292+00:00",
+  "s3_acquisition_status": "metadata/sec/official-20261030/acquisition-status.json",
+  "multi_issuer_filings": 12,
+  "issuer_check": "Inventory CIK must occur among all SEC-HEADER issuers.",
+  "ticker_mapping_verified": false,
+  "supersedes": "Seeded 300-submission sample; retained as historical metadata.",
+  "inventory_sha256": "a12761a5d95561413ef9a0371e1b3559c774dfd8133bd58eeb9ccd773976a736"
+}
