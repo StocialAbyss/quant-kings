@@ -55,6 +55,10 @@ def restore(client, log_command):
         manifest = [json.loads(line) for line in stream.read().decode().splitlines() if line.strip()]
     if len(manifest) != 1045:
         raise ValueError("Unexpected selected corpus manifest")
+    hdfs("-mkdir", "-p", "/user/hadoop/quant-kings/provenance")
+    with tempfile.NamedTemporaryFile(mode="w") as handle:
+        handle.write("\n".join(json.dumps(r) for r in manifest)+"\n"); handle.flush()
+        hdfs("-put", "-f", handle.name, "/user/hadoop/quant-kings/provenance/raw-manifest.jsonl")
     groups = defaultdict(list)
     for row in manifest:
         groups[row["relative_path"].rsplit("/", 1)[0]].append(row)
@@ -120,6 +124,10 @@ def main():
         save()
         if args.stage_only:
             state["staging"] = restore(client, command)
+            integrity = logs / "integrity-summary.json"
+            command("restore-sha256", ["spark-submit", "--master", "yarn", "--deploy-mode", "client",
+                str(home / "verify_staged.py"), "--summary", str(integrity)])
+            client.upload_file(str(integrity), BUCKET, prefix + "integrity-summary.json")
         else:
             hdfs("-mkdir", "-p", root)
             listing = sorted(p.split()[-1] for p in hdfs("-ls", RAW_ROOT + "/gdelt/archives/*.zip").splitlines() if p.startswith("-"))

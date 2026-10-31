@@ -151,6 +151,7 @@ def main():
               "event_availability": b.where("available_date > anchor_date OR datediff(anchor_date,last_archive_date) < 2").count() == 0,
               "basket_targets_centered": a.groupBy("anchor_date").agg(F.abs(F.avg("target")).alias("error")).where("error > 1e-10").count() == 0,
               "study_b_no_null_features": b.where(" OR ".join(c + " IS NULL" for c in columns)).count() == 0}
+    checks["full_study_b_has_all_splits"] = args.expected_archives != 731 or {r.split for r in b.select("split").distinct().collect()} == {"train", "validation", "test"}
     if not all(checks.values()):
         raise ValueError("Preparation invariant failed: " + str(checks))
     def sizes(frame):

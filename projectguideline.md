@@ -140,7 +140,7 @@ Before Task 2 resumes, agree on:
 - Baselines, primary metric, tuning budget and uncertainty method.
 - Output-weight rule, member responsibilities and integration plan.
 
-The [initial proposal](docs/project-direction-proposal-20261031.md) remains a dated record; this guideline incorporates the subsequent feedback and corpus-only clarification. The earlier scope and `config/project.json` still contain historical volatility definitions. They must be updated together with implementation after the team confirms the new design. This documentation update does not create features, labels, models or new measured results.
+The [initial proposal](docs/project-direction-proposal-20261031.md) remains a dated record. The user authorized Task 2 on daryl; [the pipeline specification](docs/task2-pipeline.md) and `config/project.json` now record the executable target, timing, eligibility and feature definitions. Actual execution evidence is retained separately. No model training or performance result is claimed here.
 
 ## Task 1 completed: four-source corpus
 

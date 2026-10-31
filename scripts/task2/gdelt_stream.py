@@ -97,6 +97,8 @@ def mapper(lines, output):
         path = line.strip()
         if not path:
             continue
+        if "\t" in path and path.split("\t", 1)[0].isdigit():
+            path = path.split("\t", 1)[1]
         if not path.startswith("/user/hadoop/quant-kings/raw/gdelt/archives/") or not path.endswith(".zip"):
             raise ValueError("Unexpected archive path: " + path)
         env = dict(os.environ, HADOOP_HEAPSIZE="256", HADOOP_CLIENT_OPTS="-Xmx256m")
