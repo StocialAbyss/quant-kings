@@ -1,3 +1,9 @@
+# Completed follow-up: 30 October 2026
+
+The earlier initial-acquisition record below is historical. The CSV is now staged and fully audited: 619,040 bars, 505 identifiers, source dates 2013-02-08 to 2018-02-07; 605,910 in-scope rows, 23 quality flags and 605,887 candidate usable bars. Zero duplicate stock/date keys. The HDFS hash matches the earlier local measurement; an original acquisition receipt/publisher-authenticated hash remains unavailable. See [the final audit](task1-quality-audit-20261030.md). Its completed checks supersede the pending checklist below.
+
+---
+
 # Stock snapshot: initial acquisition record
 
 ## Evidence supplied by Daryl

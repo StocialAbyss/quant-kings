@@ -1,0 +1,20 @@
+{
+  "completed_utc": "2026-10-30T08:09:01.185435+00:00",
+  "files": 1045,
+  "bytes": 13080675994,
+  "staging_seconds": 287.7059020759999,
+  "expected_counts": {
+    "prices": 1,
+    "gdelt/archives": 731,
+    "sec/filings": 311,
+    "wikinews": 2
+  },
+  "hdfs_names_and_sizes_match": true,
+  "full_hash_validation": "completed",
+  "hdfs_root": "/user/hadoop/quant-kings",
+  "matched_acquisition_hashes": 1044,
+  "baseline_hashes_without_prior_receipt": 1,
+  "integrity_audit_evidence": "evidence/task1/hdfs-sha256-audit.json",
+  "integrity_verified_utc": "2026-10-30T08:10:20.414402+00:00",
+  "record_quality_audit": "pending; file integrity does not validate all source rows or fields"
+}

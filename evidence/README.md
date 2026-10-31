@@ -1,5 +1,7 @@
 # Evidence
 
-Commit small verified summaries only. Record run timestamp, Git commit, exact command, dataset hash, input/output locations, application/job/query IDs, settings, expected checks, actual results and limitations.
+`task1/` contains verified summaries, selected-file provenance, final fsck, a runtime snapshot, execution records and exact script SHA-256s from the 30 October EMR work. See [the audit report](../docs/task1-quality-audit-20261030.md).
 
-Store full datasets, row-level audits and model checkpoints outside Git; retain required checkpoints for submission. Synthetic checks do not establish real-data or assessed EMR execution. This starter contains no such evidence.
+The 29 October inventory/status files remain historical local checkpoints; their SEC selection predates the official inventory. Use the later Task 1 manifest and summaries for the selected corpus.
+
+Full per-file SHA audit, archive/file details, raw data, revision metadata and logs remain in S3. The runtime snapshot was captured during staging at 08:06 UTC and includes transient under-replication; the later final fsck confirms healthy replication. Staging-summary's pending quality field is historical; the combined quality summary provides completion. All timings are development/audit evidence, not an assessed end-to-end processing benchmark.

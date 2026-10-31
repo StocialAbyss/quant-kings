@@ -1,3 +1,9 @@
+# Completed follow-up: 30 October 2026
+
+The access-check record below predates acquisition. Both selected dumps are now staged and fully parsed: 265,900 pages, 1,954,230 revisions and 90,053 namespace-0 revisions dated 2013-2017. Acquisition SHA-256 receipts matched HDFS bytes; XML/revision checks completed. Mirrored checksum metadata is still not independent publisher authentication. See [the final audit](task1-quality-audit-20261030.md). The earlier pending statements apply only to the initial access check.
+
+---
+
 # Wikinews October 2026 acquisition source
 
 Source-access check date: 29 October 2026. No full archive download is claimed by this record.

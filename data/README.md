@@ -1,15 +1,11 @@
-# Four-source corpus
-Task 1 requires all four supplied datasets. See docs/task1-corpus.md for the acquisition, inventory, HDFS staging and raw-quality checklist.
+# Four-source corpus metadata
 
-| Source | Local raw location |
-|---|---|
-| Prices | data/raw/all_stocks_5yr.csv |
-| GDELT Events | data/raw/gdelt/archives/ |
-| SEC EDGAR | data/raw/sec/ |
-| Wikinews history | data/raw/wikinews/ |
+Bulk raw data is in S3, outside Git. See [Task 1 status](../docs/task1-corpus.md) and [recovery instructions](../docs/task1-runbook.md).
 
-config/corpus-sources.json describes the selection and unresolved dependencies. scripts/sec_catalog.py acquires quarterly SEC indexes and builds data/sec-candidates.csv. data/sec-filings.csv now contains 300 selected original submissions, balanced by filing year/form. data/sec-filing-registrants.csv preserves their joint-filer associations. config/sec-selection.json and scripts/select_sec_filings.py document and reproduce the metadata-only selection. This project sample differs from the brief's reference workload; historical ticker links have not been established.
+- `SEC_Filing_Inventory.csv`: unchanged lecturer-issued official 311-filing list.
+- `sec-filings.csv`: downloader-compatible projection, including acquisition SHA-256 values.
+- `sec-filings-superseded-300.csv`: earlier seeded sample, retained for history only.
+- `sec-filing-registrants.csv`: associations for that superseded sample; not the official corpus's issuer map.
+- `../evidence/task1/raw-manifest.jsonl`: 1,045 selected S3/HDFS mappings, bytes and acquisition hashes.
 
-Use original issued snapshots, record acquisition details and checksums, and keep all raw files out of Git. data/raw/ and data/processed/ are ignored. Preserve original archives alongside separately prepared data; never clean originals in place.
-
-The later prediction model can use a subset of the corpus. No outside macroeconomic data or replacement news sources are assumed.
+The official inventory covers 303 issuers. Twelve submissions contain multiple issuers; validate inventory CIK membership across all header issuers. No verified mapping to every stock is claimed. The local corpus inventory helper does not query remote S3/HDFS status.

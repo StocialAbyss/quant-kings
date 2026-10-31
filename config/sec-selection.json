@@ -1,40 +1,19 @@
 {
-  "rule_version": 1,
-  "seed": "2006",
-  "per_year_form": 30,
-  "years": [
-    2013,
-    2014,
-    2015,
-    2016,
-    2017
-  ],
-  "forms": [
-    "10-K",
-    "10-Q"
-  ],
-  "method": "Within each filing-year/form bucket, take the smallest SHA-256(seed|accession) ranks.",
-  "joint_filings": "One submission per accession; lowest numeric CIK supplies its acquisition URL. Retain all indexed registrant associations separately.",
-  "scope": "Document-processing sample from the SEC source; no historical ticker linkage or market representativeness is established.",
-  "source_catalogue_sha256": "24ee540fbbfa91fba7028a9ff998355c13385b44412d6b0d2166fee127d68498",
-  "raw_filing_downloads_verified": false,
-  "reference_workload_note": "This project sample is not the brief's reference 311-filings/303-issuers collection.",
-  "candidate_registrant_entries": 147722,
-  "candidate_unique_submissions": 143537,
-  "selected_unique_submissions": 300,
-  "selected_primary_ciks": 295,
-  "selected_associated_ciks": 308,
-  "selected_registrant_associations": 313,
-  "selected_by_year_form": {
-    "2013/10-K": 30,
-    "2013/10-Q": 30,
-    "2014/10-K": 30,
-    "2014/10-Q": 30,
-    "2015/10-K": 30,
-    "2015/10-Q": 30,
-    "2016/10-K": 30,
-    "2016/10-Q": 30,
-    "2017/10-K": 30,
-    "2017/10-Q": 30
-  }
+  "rule_version": 2,
+  "method": "Use professor-issued fixed inventory without resampling.",
+  "authoritative_inventory": "data/SEC_Filing_Inventory.csv",
+  "selected_unique_submissions": 311,
+  "selected_inventory_issuers": 303,
+  "forms": {
+    "10-K": 156,
+    "10-Q": 155
+  },
+  "raw_filing_downloads_verified": true,
+  "acquisition_completed_utc": "2026-10-30T07:44:53.828292+00:00",
+  "s3_acquisition_status": "metadata/sec/official-20261030/acquisition-status.json",
+  "multi_issuer_filings": 12,
+  "issuer_check": "Inventory CIK must occur among all SEC-HEADER issuers.",
+  "ticker_mapping_verified": false,
+  "supersedes": "Seeded 300-submission sample; retained as historical metadata.",
+  "inventory_sha256": "a12761a5d95561413ef9a0371e1b3559c774dfd8133bd58eeb9ccd773976a736"
 }

@@ -1,0 +1,59 @@
+{
+  "run_id": "full-20261030-v1",
+  "step_ids": [
+    "s-08859741PZ1FS4WRKHZ8",
+    "s-04868531PCJDTX5U9SJK",
+    "s-061833920PMHAWKO55OQ",
+    "s-00726922IZQ7NOZTB73T"
+  ],
+  "steps": [
+    {
+      "Name": "Task1-Raw-Quality-prices",
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "HadoopJarStep": {
+        "Jar": "command-runner.jar",
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/raw_quality_audit.py /home/hadoop/raw_quality_audit.py; spark-submit --master yarn --deploy-mode client /home/hadoop/raw_quality_audit.py --phase prices --run-id full-20261030-v1"
+        ]
+      }
+    },
+    {
+      "Name": "Task1-Raw-Quality-sec",
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "HadoopJarStep": {
+        "Jar": "command-runner.jar",
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/raw_quality_audit.py /home/hadoop/raw_quality_audit.py; spark-submit --master yarn --deploy-mode client /home/hadoop/raw_quality_audit.py --phase sec --run-id full-20261030-v1"
+        ]
+      }
+    },
+    {
+      "Name": "Task1-Raw-Quality-gdelt",
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "HadoopJarStep": {
+        "Jar": "command-runner.jar",
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/raw_quality_audit.py /home/hadoop/raw_quality_audit.py; spark-submit --master yarn --deploy-mode client /home/hadoop/raw_quality_audit.py --phase gdelt --run-id full-20261030-v1"
+        ]
+      }
+    },
+    {
+      "Name": "Task1-Raw-Quality-wikinews",
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "HadoopJarStep": {
+        "Jar": "command-runner.jar",
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/raw_quality_audit.py /home/hadoop/raw_quality_audit.py; spark-submit --master yarn --deploy-mode client /home/hadoop/raw_quality_audit.py --phase wikinews --run-id full-20261030-v1"
+        ]
+      }
+    }
+  ]
+}

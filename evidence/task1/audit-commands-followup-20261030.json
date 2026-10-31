@@ -1,0 +1,43 @@
+{
+  "prior_states": {
+    "Task1-Raw-Quality-prices_detail-v2": "PENDING",
+    "Task1-Raw-Quality-sec-v2": "RUNNING",
+    "Task1-Raw-Quality-wikinews": "CANCELLED",
+    "Task1-Raw-Quality-gdelt": "COMPLETED",
+    "Task1-Raw-Quality-sec": "COMPLETED",
+    "Task1-Raw-Quality-prices": "COMPLETED",
+    "Task1-Distributed-SHA256-Verification": "COMPLETED",
+    "Task1-Stage-Official-Corpus": "COMPLETED"
+  },
+  "steps": [
+    {
+      "Name": "Task1-Raw-Quality-wikinews_resume",
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "HadoopJarStep": {
+        "Jar": "command-runner.jar",
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/qa_followup.py /home/hadoop/qa_followup.py; spark-submit --master yarn --deploy-mode client /home/hadoop/qa_followup.py --phase wikinews_resume"
+        ]
+      }
+    },
+    {
+      "Name": "Task1-Raw-Quality-gdelt_duplicates",
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "HadoopJarStep": {
+        "Jar": "command-runner.jar",
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/qa_followup.py /home/hadoop/qa_followup.py; spark-submit --master yarn --deploy-mode client /home/hadoop/qa_followup.py --phase gdelt_duplicates"
+        ]
+      }
+    }
+  ],
+  "step_ids": [
+    "s-03880563PFWJQZVZZSN2",
+    "s-017700820RCJ9ZVO4T3A"
+  ],
+  "reason": "Safe direct export of completed Wikinews parse; exact GDELT duplicates; issuer and price reconciliation."
+}

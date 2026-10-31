@@ -1,0 +1,322 @@
+{
+  "prices": {
+    "min_source_date": "2013-02-08",
+    "max_source_date": "2018-02-07",
+    "stocks": 505,
+    "invalid_dates": 0,
+    "missing_stock": 0,
+    "invalid_numeric_rows": 11,
+    "nonpositive_price_rows": 0,
+    "inconsistent_ohlc_rows": 12,
+    "negative_volume_rows": 0,
+    "zero_volume_rows": 4,
+    "noninteger_volume_rows": 0,
+    "outside_project_date_scope": 13130,
+    "missing_by_field": {
+      "date": 0,
+      "open": 11,
+      "high": 8,
+      "low": 8,
+      "close": 0,
+      "volume": 0,
+      "Name": 0
+    },
+    "duplicate_stock_date_keys": {
+      "duplicate_keys": 0,
+      "extra_rows_on_duplicate_keys": 0,
+      "conflicting_keys": 0
+    },
+    "missing_stock_dates_within_observed_panel_calendar": 51,
+    "gap_definition": "Dates observed anywhere in the source panel, between each stock's first/last record; not an independently verified exchange calendar.",
+    "gap_examples": [
+      {
+        "Name": "BMY",
+        "date": "2013-04-26"
+      },
+      {
+        "Name": "BMY",
+        "date": "2013-06-07"
+      },
+      {
+        "Name": "DHR",
+        "date": "2013-04-26"
+      },
+      {
+        "Name": "DHR",
+        "date": "2013-09-09"
+      },
+      {
+        "Name": "DHR",
+        "date": "2013-09-10"
+      },
+      {
+        "Name": "DHR",
+        "date": "2013-09-11"
+      },
+      {
+        "Name": "DHR",
+        "date": "2014-06-10"
+      },
+      {
+        "Name": "DHR",
+        "date": "2015-03-09"
+      },
+      {
+        "Name": "DHR",
+        "date": "2015-03-10"
+      },
+      {
+        "Name": "DHR",
+        "date": "2015-03-11"
+      },
+      {
+        "Name": "DHR",
+        "date": "2015-03-12"
+      },
+      {
+        "Name": "DHR",
+        "date": "2015-03-13"
+      },
+      {
+        "Name": "DHR",
+        "date": "2015-03-16"
+      },
+      {
+        "Name": "DHR",
+        "date": "2015-03-17"
+      },
+      {
+        "Name": "DHR",
+        "date": "2015-03-18"
+      },
+      {
+        "Name": "DHR",
+        "date": "2015-03-19"
+      },
+      {
+        "Name": "DHR",
+        "date": "2015-03-20"
+      },
+      {
+        "Name": "DHR",
+        "date": "2016-04-04"
+      },
+      {
+        "Name": "ES",
+        "date": "2015-03-09"
+      },
+      {
+        "Name": "ES",
+        "date": "2015-03-10"
+      }
+    ],
+    "rows_in_project_date_scope": 605910,
+    "csv_field_counts_including_header": {
+      "7": 619041
+    },
+    "raw_rows": 619040,
+    "phase": "prices",
+    "run_id": "full-20261030-v1",
+    "completed_utc": "2026-10-30T08:22:55.778013+00:00",
+    "elapsed_seconds": 37.8237351140001,
+    "spark_version": "3.5.5-amzn-1",
+    "raw_inputs_modified": false,
+    "audit_scope": "Full staged source inputs; only aggregates and compact audit metadata collected on driver."
+  },
+  "sec": {
+    "filings": 311,
+    "unique_issuers": 303,
+    "unique_primary_header_issuers": 302,
+    "multi_issuer_filings": 12,
+    "forms": {
+      "10-K": 156,
+      "10-Q": 155
+    },
+    "failed_files": [],
+    "missing_acceptance_datetime": 0,
+    "invalid_report_period": 0,
+    "total_embedded_documents": 21497,
+    "min_filing_date": "20130114",
+    "max_filing_date": "20171220",
+    "phase": "sec",
+    "run_id": "full-20261030-v2",
+    "completed_utc": "2026-10-30T08:46:50.520877+00:00",
+    "elapsed_seconds": 45.646724451999944,
+    "spark_version": "3.5.5-amzn-1",
+    "raw_inputs_modified": false,
+    "audit_scope": "Full staged source inputs; only aggregates and compact audit metadata collected on driver."
+  },
+  "prices_reconciliation": {
+    "raw_rows": 619040,
+    "project_scope_rows": 605910,
+    "project_scope_quality_flag_rows_union": 23,
+    "candidate_usable_rows": 605887,
+    "candidate_usable_zero_volume_rows": 0,
+    "mutually_exclusive_flag_breakdown": [
+      {
+        "in_project_scope": true,
+        "bad_numeric": false,
+        "bad_ohlc": true,
+        "bad_nonpositive": false,
+        "bad_volume": false,
+        "bad_key": false,
+        "count": 12
+      },
+      {
+        "in_project_scope": true,
+        "bad_numeric": false,
+        "bad_ohlc": false,
+        "bad_nonpositive": false,
+        "bad_volume": false,
+        "bad_key": false,
+        "count": 605887
+      },
+      {
+        "in_project_scope": true,
+        "bad_numeric": true,
+        "bad_ohlc": false,
+        "bad_nonpositive": false,
+        "bad_volume": false,
+        "bad_key": false,
+        "count": 11
+      },
+      {
+        "in_project_scope": false,
+        "bad_numeric": false,
+        "bad_ohlc": false,
+        "bad_nonpositive": false,
+        "bad_volume": false,
+        "bad_key": false,
+        "count": 13130
+      }
+    ],
+    "interpretation": "Candidate exclusion reconciliation only. Raw source unchanged; zero volumes retained and flagged for later investigation.",
+    "phase": "prices_detail",
+    "run_id": "full-20261030-v2",
+    "completed_utc": "2026-10-30T08:47:29.558866+00:00",
+    "elapsed_seconds": 26.222279402999902,
+    "spark_version": "3.5.5-amzn-1",
+    "raw_inputs_modified": false,
+    "audit_scope": "Full staged source inputs; only aggregates and compact audit metadata collected on driver.",
+    "flagged_examples_count": 23
+  },
+  "gdelt": {
+    "archives": 731,
+    "expanded_bytes": 54706262609,
+    "counters": {
+      "rows": 144207180,
+      "historical_event_backfills": 4586308,
+      "blank_actor1_country": 63144310,
+      "blank_actor2_name": 38493824,
+      "blank_actor2_country": 79295890,
+      "core_field_valid_rows": 144206491,
+      "blank_actor1_name": 13163921,
+      "invalid_goldstein": 689,
+      "flagged_rows": 689,
+      "invalid_event_code": 112
+    },
+    "field_count_distribution": {
+      "58": 144207180
+    },
+    "event_date_min": "20050703",
+    "event_date_max": "20170630",
+    "dateadded_min": "20150701",
+    "dateadded_max": "20170630",
+    "archives_with_overlapping_event_id_ranges": [
+      "20160901.export.CSV.zip",
+      "20160927.export.CSV.zip"
+    ],
+    "global_duplicate_check": "Inconclusive across archives; exact duplicate shuffle required before claiming global uniqueness",
+    "phase": "gdelt",
+    "run_id": "full-20261030-v1",
+    "completed_utc": "2026-10-30T08:32:55.010295+00:00",
+    "elapsed_seconds": 539.03439753,
+    "spark_version": "3.5.5-amzn-1",
+    "raw_inputs_modified": false,
+    "audit_scope": "Full staged source inputs; only aggregates and compact audit metadata collected on driver."
+  },
+  "gdelt_duplicates": {
+    "overlap_groups": [
+      [
+        "20160831.export.CSV.zip",
+        "20160901.export.CSV.zip"
+      ],
+      [
+        "20160926.export.CSV.zip",
+        "20160927.export.CSV.zip"
+      ]
+    ],
+    "archives_read_for_exact_check": 4,
+    "all_other_archive_id_ranges_disjoint": true,
+    "duplicate_ids": 0,
+    "extra_rows": 0,
+    "conflicting_duplicate_ids": 0,
+    "duplicate_examples": [],
+    "scope": "Exact ID and row-hash grouping in every connected overlapping ID-range component; disjoint ranges plus per-archive checks cover all other files.",
+    "completed_utc": "2026-10-30T08:49:06.018570+00:00",
+    "elapsed_seconds": 34.438917004999894,
+    "spark_version": "3.5.5-amzn-1",
+    "raw_inputs_modified": false,
+    "script_sha256": "51687522a718fd42dc4537db3a60c4b15bbf8c8141a7a1e7b3857a097b9caf93"
+  },
+  "wikinews": {
+    "dumps": 2,
+    "counters": {
+      "revisions": 1954230,
+      "article_revisions_2013_2017": 90053,
+      "invalid_revision_id": 0,
+      "invalid_timestamp": 0,
+      "empty_or_missing_text": 7922,
+      "deleted_text": 2531,
+      "missing_sha1": 2531,
+      "eligible_empty_text": 21,
+      "pages": 265900,
+      "blank_page_title": 0
+    },
+    "page_namespace_counts": {
+      "0": 43916,
+      "1": 24497,
+      "2": 14300,
+      "3": 112319,
+      "4": 13821,
+      "5": 758,
+      "6": 4681,
+      "7": 199,
+      "8": 485,
+      "9": 118,
+      "10": 4681,
+      "11": 491,
+      "12": 82,
+      "13": 9,
+      "14": 13226,
+      "15": 515,
+      "90": 9536,
+      "92": 21,
+      "100": 4223,
+      "101": 114,
+      "102": 13049,
+      "828": 49,
+      "829": 3,
+      "2600": 4807
+    },
+    "timestamp_min": "2004-11-08T08:11:42Z",
+    "timestamp_max": "2026-09-30T13:50:02Z",
+    "revision_id_duplicates": {
+      "duplicate_revision_ids": 0,
+      "extra_revision_rows": 0,
+      "ids_shared_by_different_pages": 0
+    },
+    "page_ids_shared_across_dumps": 0,
+    "page_ids_represented_in_revisions": 265900,
+    "page_identity_check_scope": "Distinct page identities represented by revision records; pages without any revisions are not represented.",
+    "scope_rule": "Namespace 0 article revisions dated 2013-01-01 through 2017-12-31 UTC. Originals unchanged.",
+    "raw_parse_repeated": false,
+    "reused_hdfs_revision_metadata": "/user/hadoop/quant-kings/audit/full-20261030-v1/wikinews_revision_metadata",
+    "metadata_files_uploaded_to_s3": 3,
+    "completed_utc": "2026-10-30T08:48:19.913164+00:00",
+    "elapsed_seconds": 39.3767513480002,
+    "spark_version": "3.5.5-amzn-1",
+    "raw_inputs_modified": false,
+    "script_sha256": "51687522a718fd42dc4537db3a60c4b15bbf8c8141a7a1e7b3857a097b9caf93"
+  }
+}

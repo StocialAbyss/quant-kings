@@ -1,0 +1,10 @@
+{
+  "acquire_official_sec.py": "79676c86a11c22e3cba6de76c764e1f7f8e3fa89d4cc034a1bb33630777cec68",
+  "stage_official_hdfs.py": "df7908a8e9d0cc0634b834b766575906af66607ccd1f9b13cffaf369acefe7f2",
+  "audit_hdfs_sha256.py": "1fb92aab63c34d0e5e715e46a60f79e4c0c1d17582235db3df30721f0abe6a9d",
+  "raw_quality_audit_v2.py": "c288238dac3d9a639039d4537f7be52bd54cd95c43e1fd2d5b67f26698cd55f3",
+  "qa_followup.py": "51687522a718fd42dc4537db3a60c4b15bbf8c8141a7a1e7b3857a097b9caf93",
+  "raw_quality_audit.py": "6c50ee53fdd7e63ffe03fa39da5e50708d7a89457f9a618aa9809a002f044ab1",
+  "raw_quality_audit_wiki_safe.py": "683fdcc9f72e8fdd04343951d0066a914e6f2df48274e2376adc911c83b06fe7",
+  "emr-bootstrap.sh": "ef598e76f5a502218eb39f726b10337310c26d59d1ce6c8f086bed9479fcd5a7"
+}

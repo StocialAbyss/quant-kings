@@ -1,0 +1,33 @@
+{
+  "cluster_id": "j-028318938WIFHSHRLDUG",
+  "steps": [
+    {
+      "Name": "Task1-Stage-Official-Corpus",
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "HadoopJarStep": {
+        "Jar": "command-runner.jar",
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/stage_official_hdfs.py /home/hadoop/stage_official_hdfs.py; python3 /home/hadoop/stage_official_hdfs.py"
+        ]
+      }
+    },
+    {
+      "Name": "Task1-Distributed-SHA256-Verification",
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "HadoopJarStep": {
+        "Jar": "command-runner.jar",
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/audit_hdfs_sha256.py /home/hadoop/audit_hdfs_sha256.py; spark-submit --master yarn --deploy-mode client /home/hadoop/audit_hdfs_sha256.py"
+        ]
+      }
+    }
+  ],
+  "step_ids": [
+    "s-060167836TIEI8402JZ8",
+    "s-009403736MEI5ZGTC2CR"
+  ]
+}

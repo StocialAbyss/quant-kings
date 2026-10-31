@@ -1,7 +1,7 @@
 {
   "prices": {
     "selection_confirmed": true,
-    "status": "Reference snapshot acquired locally; measured hash recorded separately.",
+    "status": "Staged and fully audited; 619040 raw rows / 505 identifiers. Original acquisition receipt unavailable.",
     "file": {
       "url": "https://raw.githubusercontent.com/plotly/datasets/master/all_stocks_5yr.csv",
       "path": "data/raw/all_stocks_5yr.csv",
@@ -11,24 +11,26 @@
   },
   "gdelt": {
     "selection_confirmed": true,
-    "status": "731 planned daily URLs; archive availability/actual bytes still need verification.",
+    "status": "731 archives staged and fully read; 144207180 rows, 58 fields; 689 core-field flags; zero duplicate event IDs after exact follow-up.",
     "start": "2015-07-01",
     "end": "2017-06-30",
     "base_url": "https://data.gdeltproject.org/events/"
   },
   "sec": {
     "selection_confirmed": true,
-    "status": "Selected 300 unique submissions by filing year/form; original filing downloads still pending.",
+    "status": "Official 311 submissions from 303 inventory issuers staged and verified.",
     "filing_manifest": "data/sec-filings.csv",
     "reference_filings": 311,
     "reference_issuers": 303,
     "access_guide": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
     "selection_record": "config/sec-selection.json",
-    "registrant_associations": "data/sec-filing-registrants.csv"
+    "registrant_associations": null,
+    "authoritative_inventory": "data/SEC_Filing_Inventory.csv",
+    "legacy_registrant_associations": "data/sec-filing-registrants.csv"
   },
   "wikinews": {
     "selection_confirmed": true,
-    "status": "Same October 2026 history parts served through Wikimedia-listed C3SL mirror during official unavailability. Sizes and MD5 values recorded from mirrored dump metadata; local downloads remain pending.",
+    "status": "Both October 2026 history dumps staged and fully parsed; 265900 pages / 1954230 revisions.",
     "mirror_listing": "https://meta.wikimedia.org/wiki/Mirroring_Wikimedia_project_XML_dumps",
     "files": [
       {
@@ -38,7 +40,7 @@
         "md5": "ca4d73dd09999ca7d6ed0b1bda4cb50c",
         "checksums_url": "https://openbsd.c3sl.ufpr.br/wikipedia/enwikinews/20261001/enwikinews-20261001-md5sums.txt",
         "path": "data/raw/wikinews/enwikinews-20261001-pages-meta-history1.xml-p1p481753.bz2",
-        "selection_note": "Same selected October history part. Expected size/hash from mirrored publisher metadata; actual archive bytes not yet verified."
+        "selection_note": "Original history part acquired and audited; acquisition SHA-256 matched HDFS. See audit report and S3 receipts."
       },
       {
         "url": "https://wikipedia.c3sl.ufpr.br/enwikinews/20261001/enwikinews-20261001-pages-meta-history1.xml-p481754p3096188.bz2",
@@ -47,8 +49,16 @@
         "md5": "e5f379f253734a6a118d17e807bf93ca",
         "checksums_url": "https://openbsd.c3sl.ufpr.br/wikipedia/enwikinews/20261001/enwikinews-20261001-md5sums.txt",
         "path": "data/raw/wikinews/enwikinews-20261001-pages-meta-history1.xml-p481754p3096188.bz2",
-        "selection_note": "Same selected October history part. Expected size/hash from mirrored publisher metadata; actual archive bytes not yet verified."
+        "selection_note": "Original history part acquired and audited; acquisition SHA-256 matched HDFS. See audit report and S3 receipts."
       }
     ]
+  },
+  "evidence": {
+    "audit_date": "2026-10-30",
+    "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+    "s3_raw_prefix": "raw/raw/",
+    "hdfs_root": "/user/hadoop/quant-kings",
+    "manifest": "evidence/task1/raw-manifest.jsonl",
+    "summary": "evidence/task1/quality-summary-20261030.json"
   }
 }

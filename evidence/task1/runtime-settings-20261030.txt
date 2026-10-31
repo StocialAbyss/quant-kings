@@ -1,0 +1,83 @@
+Fri Oct 30 08:06:22 UTC 2026
+2
+Configured Capacity: 417478967296 (388.81 GB)
+Present Capacity: 414436218574 (385.97 GB)
+DFS Remaining: 410149415786 (381.98 GB)
+DFS Used: 4286802788 (3.99 GB)
+DFS Used%: 1.03%
+Replicated Blocks:
+	Under replicated blocks: 2
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (2):
+
+Name: 172.31.0.101:9866 (ip-172-31-0-101.ap-southeast-2.compute.internal)
+Hostname: ip-172-31-0-101.ap-southeast-2.compute.internal
+Decommission Status : Normal
+Configured Capacity: 208739483648 (194.40 GB)
+DFS Used: 2081155907 (1.94 GB)
+Non DFS Used: 1387353277 (1.29 GB)
+DFS Remaining: 205136770485 (191.05 GB)
+DFS Used%: 1.00%
+DFS Remaining%: 98.27%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 3
+Last contact: Fri Oct 30 08:06:23 UTC 2026
+Last Block Report: Fri Oct 30 08:01:24 UTC 2026
+Num of Blocks: 185
+
+
+Name: 172.31.12.138:9866 (ip-172-31-12-138.ap-southeast-2.compute.internal)
+Hostname: ip-172-31-12-138.ap-southeast-2.compute.internal
+Decommission Status : Normal
+Configured Capacity: 208739483648 (194.40 GB)
+DFS Used: 2205646881 (2.05 GB)
+Non DFS Used: 1386987487 (1.29 GB)
+DFS Remaining: 205012645301 (190.93 GB)
+DFS Used%: 1.06%
+DFS Remaining%: 98.21%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 3
+Last contact: Fri Oct 30 08:06:24 UTC 2026
+Last Block Report: Fri Oct 30 08:01:24 UTC 2026
+Num of Blocks: 185
+
+
+2026-10-30 08:06:27,207 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ip-172-31-9-24.ap-southeast-2.compute.internal/172.31.9.24:8032
+2026-10-30 08:06:27,347 INFO client.AHSProxy: Connecting to Application History server at ip-172-31-9-24.ap-southeast-2.compute.internal/172.31.9.24:10200
+Total Nodes:2
+         Node-Id	     Node-State	Node-Http-Address	Number-of-Running-Containers
+ip-172-31-0-101.ap-southeast-2.compute.internal:8041	        RUNNING	ip-172-31-0-101.ap-southeast-2.compute.internal:8042	                           1
+ip-172-31-12-138.ap-southeast-2.compute.internal:8041	        RUNNING	ip-172-31-12-138.ap-southeast-2.compute.internal:8042	                           2
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 3.5.5-amzn-1
+      /_/
+                        
+Using Scala version 2.12.18, OpenJDK 64-Bit Server VM, 17.0.20.1
+Branch branch-3.5.5-amzn-1
+Compiled by user release on 2026-09-25T18:54:43Z
+Revision 8e5143145723d56e6c6dee343824d28117821611
+Url https://git-codecommit.us-west-2.amazonaws.com/v1/repos/Aws157Spark
+Type --help for more information.
