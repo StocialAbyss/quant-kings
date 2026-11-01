@@ -5,6 +5,31 @@ INF2006 group project.
 **Status:** Tasks 1-4 implementation has been executed on daryl. Task 4's three business analyses, 14 result tables and executed notebook completed on 1 November 2026; see [the Task 4 findings](docs/task4-execution-20261101.md). Models/weights stayed fixed and all Task 2/3 output objects were unchanged. Compute is terminated. The combined submission rerun, repeated full-project benchmark, final report and team ZIP remain pending.
 **Authority:** The revised guidance here incorporates the subsequent feedback discussion. Where it differs from the [initial proposal](docs/project-direction-proposal-20261031.md), use this updated guideline for discussion. Final implementation choices still require team agreement.
 
+## Completion and remaining project requirements
+
+The individual task runs are complete on `daryl`. The project-level verification and submission work below remains open.
+
+| Task | Completed work | Evidence |
+|---|---|---|
+| Task 1 — corpus | All four sources acquired, inventoried and audited; originals retained in S3 | [Corpus and quality audit](docs/task1-corpus.md) |
+| Task 2 — pipeline | Hadoop Streaming, actual Hive on Tez and PySpark preparation; chronological splits and leakage checks | [Task 2 execution](docs/task2-execution-20261031.md) |
+| Task 3 — models | Twelve candidates, six complete saved pipelines, frozen test evaluation, normalized research weights and exact fresh-session prediction reproduction | [Task 3 execution](docs/task3-execution-20261101.md) |
+| Task 4 — analytics | Three business questions, 14 result tables, four figures and a genuinely executed notebook; models and weights unchanged | [Task 4 execution](docs/task4-execution-20261101.md) |
+
+All **36 tests and final CI checks passed** for the Task 4 update. The EMR cluster was terminated and its attached volumes removed after evidence was saved. `main` and its README remain unchanged.
+
+Remaining project-level work:
+
+- [ ] Assemble one combined pipeline/training/analytics notebook with the required helper files and saved-model locations.
+- [ ] Rerun the combined notebook in a fresh EMR session and retain dated evidence of saved-model prediction reproduction without retraining.
+- [ ] Complete the development/full workload and resource comparison using genuine input growth, matching inputs/output checks within each configuration comparison, and the **median of three repetitions**. Record stage and end-to-end time, actual rows/bytes, memory, configuration and trade-offs.
+- [ ] Write the final report using the required headings and appendices, within the **3,000-word main-text limit**, including limitations, AI assistance and agreed team contributions.
+- [ ] Build and inspect the team ZIP containing `report.pdf`, the actual exported `.ipynb`, complete model checkpoints and all referenced helpers/assets. Verify relative paths and have a teammate follow the rerun guide.
+
+For the assessed **60-minute run**, time staged raw inputs through MapReduce, Hive, features, training and final outputs. Exclude downloading, cluster startup and S3-to-HDFS staging; record staging separately. The separately measured task runs do not establish the combined runtime or the required repeated benchmark.
+
+Use the professor's reference configuration and justify any comparison: EMR 7.10.0; one primary and two core m5.xlarge nodes; no task nodes/autoscaling; 30 GiB roots; one 200 GiB gp3 data volume per core at 3,000 IOPS/125 MiB/s; HDFS replication 2; two executors with two cores/6 GiB each. Preserve outputs before terminating compute.
+
 ## Business problem and research questions
 
 A financial research team reviewing roughly 500 supplied stock series needs a systematic way to prioritise weekly research. Recent winners may continue outperforming or reverse, while recent losers may recover or keep falling. We will investigate which combinations of historical price movements and unusual volume help distinguish these outcomes, and whether lagged event context changes the usefulness of those signals.
@@ -134,13 +159,14 @@ The official [Apple split announcement](https://www.apple.com/sg/newsroom/2014/0
 ## Team decisions and implementation status
 
 The Task 3 design was frozen before test evaluation in [the evaluation plan](docs/task3-evaluation-plan.md). It was executed without test-based model changes. Before final submission, review:
+
 - The implemented Studies A/B, timing assumptions, feature whitelist and source-price limitations.
 - The frozen comparisons and their limitations: GDELT augmentation reduced held-out ranking quality; the chosen forests did not beat simple ranking baselines. Do not retune on the consumed 2017 test set.
 - The generated top-decile normalized research weights, member responsibilities, Task 4 questions and final integration plan.
 
 Task 2's executable choices are recorded in config/project.json and the pipeline specification. Any team revision must be versioned and the affected preparation rerun before modelling; do not silently change existing outputs.
 
-The [initial proposal](docs/project-direction-proposal-20261031.md) remains a dated record. The user authorized Task 2 on daryl; [the pipeline specification](docs/task2-pipeline.md) and `config/project.json` now record the executable target, timing, eligibility and feature definitions. Actual execution evidence is retained separately. No model training or performance result is claimed here.
+The [initial proposal](docs/project-direction-proposal-20261031.md) remains a dated record. The user authorized Task 2 on daryl; [the pipeline specification](docs/task2-pipeline.md) and `config/project.json` now record the executable target, timing, eligibility and feature definitions. Actual execution evidence is retained separately. The subsequent Task 3/4 sections record the completed model training, held-out results and analytics; the dated proposal remains historical.
 
 ## Task 3 completed: models and held-out results
 
@@ -182,7 +208,7 @@ HDFS SHA-256 matched 1,044 acquisition receipts. The price CSV hash is a measure
 - [Verified summaries, manifest and job records](evidence/task1/)
 - [Professor reference configuration](config/emr-task1-reference.json)
 
-The cluster auto-terminated after 1,800 idle seconds. HDFS was ephemeral; S3 inputs and evidence persist. **Task 2 preparation is completed on daryl.** Actual execution outcomes are recorded in [the Task 2 report](docs/task2-execution-20261031.md) and evidence/task2/. Task 2 compute terminated at 09:18:06 UTC on 31 October 2026. No trained models or assessed full processing benchmark are claimed.
+The cluster auto-terminated after 1,800 idle seconds. HDFS was ephemeral; S3 inputs and evidence persist. **Task 2 preparation is completed on daryl.** Actual execution outcomes are recorded in [the Task 2 report](docs/task2-execution-20261031.md) and evidence/task2/. Task 2 compute terminated at 09:18:06 UTC on 31 October 2026. Task 2 prepared the inputs; model training and saved-model reproduction were completed subsequently in Task 3. The assessed full processing benchmark remains pending.
 
 ## Structure
 | Path | Purpose |
@@ -230,7 +256,7 @@ Branches organise work; they do not restrict who can push. Teammates must separa
 Agree on schemas and keys before dividing tasks. Avoid simultaneous edits to one notebook; keep reusable processing in scripts. Record actual contributions and AI assistance as work progresses.
 
 ## Architecture and runtime
-HDFS stores raw/prepared data; Hadoop Streaming will parse/audit event archives; Hive performs SQL processing; PySpark builds features and labels; Spark ML trains complete pipelines. The stock inspector alone does not fulfil every engine requirement.
+The executed pipeline used HDFS for raw/prepared data, Hadoop Streaming for event parsing/audits, actual Hive on Tez for SQL transformations, PySpark for features and analytics, and Spark ML for complete model pipelines. Task 4 used PySpark/Spark SQL on the frozen outputs. The full combined rerun and benchmark remain pending.
 
 Use the lecturer-issued EMR settings and bundled Spark installation. Record actual EMR/Python/Spark versions. Local checks do not replace assessed EMR execution. The synthetic CI job uses Spark 3.5.6, Python 3.11 and Java 17 on Linux.
 
