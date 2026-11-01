@@ -6,7 +6,7 @@ from pyspark.ml.regression import LinearRegression, RandomForestRegressor
 from pyspark.sql import functions as F
 from common import (arguments, baseline, evidence_key, export_tree, hdfs_root, load_split,
                     model_details, output_key, put_json, s3_client, s3_uri, selection_key,
-                    start_spark, summarize_weeks, utc_now, weekly_metrics)
+                    start_spark, summarize_weeks, utc_now, weekly_metrics, verify_input_inventory)
 
 
 def estimator(plan, features, spec):
@@ -25,6 +25,7 @@ def main():
     args, plan = arguments(__doc__)
     start = time.monotonic()
     client = s3_client(plan)
+    verify_input_inventory(client, plan)
     spark = start_spark('QuantKings-Task3-Train-Validation', plan)
     spark.sparkContext.setLogLevel('WARN')
     root = hdfs_root(args.run_id) + '/training'

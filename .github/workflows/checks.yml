@@ -1,4 +1,4 @@
-name: Stock inspection checks
+name: Quant Kings pipeline checks
 on:
   pull_request:
   push:
@@ -18,7 +18,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - run: python -m pip install pyspark==3.5.6
+      - run: python -m pip install pyspark==3.5.6 numpy==1.26.4
       - run: python scripts/verify_task1_checkpoint.py
       - run: python -m compileall -q scripts
       - run: python -m unittest discover -s tests -v

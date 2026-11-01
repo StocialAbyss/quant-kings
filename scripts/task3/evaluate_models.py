@@ -5,13 +5,14 @@ from pyspark.ml import PipelineModel
 from pyspark.sql import functions as F
 from common import (arguments, baseline, circular_block_interval, evidence_key, export_tree,
                     get_json, hdfs_root, load_split, output_key, put_json, research_weights,
-                    s3_client, s3_uri, start_spark, summarize_weeks, utc_now, weekly_metrics)
+                    s3_client, s3_uri, start_spark, summarize_weeks, utc_now, weekly_metrics, verify_input_inventory)
 
 
 def main():
     args, plan = arguments(__doc__)
     start = time.monotonic()
     client = s3_client(plan)
+    verify_input_inventory(client, plan)
     frozen = get_json(client, plan, evidence_key(args.run_id) + '/selection.json')
     if frozen['status'] != 'frozen_before_test' or frozen['test_read']:
         raise ValueError('Missing compatible pre-test selection record')

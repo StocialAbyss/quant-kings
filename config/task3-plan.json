@@ -7,23 +7,95 @@
   "region": "ap-southeast-2",
   "seed": 1234,
   "arms": {
-    "a_price": {"table": "study_a", "features": ["relative_move_5", "relative_move_20", "relative_move_60", "relative_move_60_skip_5", "log_relative_volume_20", "daily_range"]},
-    "b_price": {"table": "study_b", "features": ["relative_move_5", "relative_move_20", "relative_move_60", "relative_move_60_skip_5", "log_relative_volume_20", "daily_range"]},
-    "b_context": {"table": "study_b", "features": ["relative_move_5", "relative_move_20", "relative_move_60", "relative_move_60_skip_5", "log_relative_volume_20", "daily_range", "tone_7", "event_intensity", "conflict_share_7", "move5_x_tone", "move60_x_intensity", "volume_x_tone"]}
+    "a_price": {
+      "table": "study_a",
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range"
+      ]
+    },
+    "b_price": {
+      "table": "study_b",
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range"
+      ]
+    },
+    "b_context": {
+      "table": "study_b",
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range",
+        "tone_7",
+        "event_intensity",
+        "conflict_share_7",
+        "move5_x_tone",
+        "move60_x_intensity",
+        "volume_x_tone"
+      ]
+    }
   },
   "expected_rows": {
-    "study_a": {"train": 66082, "validation": 25720, "test": 25531},
-    "study_b": {"train": 9782, "validation": 25720, "test": 12980}
+    "study_a": {
+      "train": 66082,
+      "validation": 25720,
+      "test": 25531
+    },
+    "study_b": {
+      "train": 9782,
+      "validation": 25720,
+      "test": 12980
+    }
   },
   "candidates": [
-    {"id": "ridge_001", "family": "linear", "regParam": 0.01},
-    {"id": "ridge_010", "family": "linear", "regParam": 0.1},
-    {"id": "forest_d3", "family": "forest", "maxDepth": 3, "numTrees": 40},
-    {"id": "forest_d5", "family": "forest", "maxDepth": 5, "numTrees": 40}
+    {
+      "id": "ridge_001",
+      "family": "linear",
+      "regParam": 0.01
+    },
+    {
+      "id": "ridge_010",
+      "family": "linear",
+      "regParam": 0.1
+    },
+    {
+      "id": "forest_d3",
+      "family": "forest",
+      "maxDepth": 3,
+      "numTrees": 40
+    },
+    {
+      "id": "forest_d5",
+      "family": "forest",
+      "maxDepth": 5,
+      "numTrees": 40
+    }
   ],
   "preprocessing": "VectorAssembler then StandardScaler(withMean=true,withStd=true), fitted on training only; reject unexpected nonfinite/missing features",
-  "linear": {"elasticNetParam": 0.0, "maxIter": 100, "tol": 1e-8, "standardization": false},
-  "forest": {"minInstancesPerNode": 50, "featureSubsetStrategy": "sqrt", "subsamplingRate": 0.8, "maxBins": 32},
+  "linear": {
+    "elasticNetParam": 0.0,
+    "maxIter": 100,
+    "tol": 1E-08,
+    "standardization": false
+  },
+  "forest": {
+    "minInstancesPerNode": 50,
+    "featureSubsetStrategy": "sqrt",
+    "subsamplingRate": 0.8,
+    "maxBins": 32
+  },
   "selection": "Highest validation mean weekly Spearman; tie: lower weekly mean MAE, then lexical candidate ID. Save each family winner and declare overall winner per arm before test reading. No train+validation refit.",
   "baseline_definitions": {
     "zero": "prediction=0; Spearman undefined for a constant score",
@@ -31,13 +103,80 @@
     "reversal": "prediction=-relative_move_5; heuristic source-price score"
   },
   "primary_metric": "Equal-weighted mean of within-week Spearman correlations using average ranks for ties; report valid/undefined weeks",
-  "supporting_metrics": ["pooled MAE", "pooled RMSE", "mean weekly MAE", "mean weekly RMSE"],
-  "uncertainty": {"primary_comparison": "b_context linear versus b_price linear", "secondary_comparison": "b_context forest versus b_price forest", "method": "Paired weekly Spearman differences, circular moving-block percentile bootstrap", "block_weeks": 4, "replicates": 2000, "confidence": 0.95, "interpretation": "Exploratory uncertainty; few weeks and model selection limit inference"},
+  "supporting_metrics": [
+    "pooled MAE",
+    "pooled RMSE",
+    "mean weekly MAE",
+    "mean weekly RMSE"
+  ],
+  "uncertainty": {
+    "primary_comparison": "b_context linear versus b_price linear",
+    "secondary_comparison": "b_context forest versus b_price forest",
+    "method": "Paired weekly Spearman differences, circular moving-block percentile bootstrap",
+    "block_weeks": 4,
+    "replicates": 2000,
+    "confidence": 0.95,
+    "interpretation": "Exploratory uncertainty; few weeks and model selection limit inference"
+  },
   "sensitivity": "Descriptive metrics excluding entire outcome weeks spanning any of the seven Task 2 extreme-overnight flags; no model refit or selection from this diagnostic. All rows retained for primary results.",
-  "weights": {"fraction": 0.1, "rule": "For each arm overall winner, equal positive weights on ceil(0.1*N) highest test predictions; zero elsewhere; ties resolved by Name ascending; sum=1 per week", "interpretation": "Research prioritisation weights, not demonstrated investment returns"},
-  "reload_tolerance": {"absolute": 1e-10, "relative": 1e-8},
-  "spark": {"executors": 2, "cores_per_executor": 2, "heap_per_executor": "6g", "shuffle_partitions": 8},
+  "weights": {
+    "fraction": 0.1,
+    "rule": "For each arm overall winner, equal positive weights on ceil(0.1*N) highest test predictions; zero elsewhere; ties resolved by Name ascending; sum=1 per week",
+    "interpretation": "Research prioritisation weights, not demonstrated investment returns"
+  },
+  "reload_tolerance": {
+    "absolute": 1E-10,
+    "relative": 1E-08
+  },
+  "spark": {
+    "executors": 2,
+    "cores_per_executor": 2,
+    "heap_per_executor": "6g",
+    "shuffle_partitions": 8
+  },
   "test_policy": "A separate Spark application reads test partitions only after selection.json and all complete PipelineModel checkpoints have been persisted. No test-based tuning. Fresh-session verification loads models without calling fit.",
   "corpus_only": true,
-  "formal_full_project_benchmark": false
+  "formal_full_project_benchmark": false,
+  "input_objects": [
+    {
+      "key": "outputs/task2/full-20261031-v1/prepared/study_a/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/task2/full-20261031-v1/prepared/study_a/split=test/part-00004-cbcbb9ab-ae2d-4844-b469-aea3c3d77448.c000.snappy.parquet",
+      "bytes": 1676654,
+      "etag": "\"f53f65d66822dc374a2474c7bf4f3fce\""
+    },
+    {
+      "key": "outputs/task2/full-20261031-v1/prepared/study_a/split=train/part-00001-cbcbb9ab-ae2d-4844-b469-aea3c3d77448.c000.snappy.parquet",
+      "bytes": 4326298,
+      "etag": "\"d4b5061e937170b2a931c41c474b4caa\""
+    },
+    {
+      "key": "outputs/task2/full-20261031-v1/prepared/study_a/split=validation/part-00000-cbcbb9ab-ae2d-4844-b469-aea3c3d77448.c000.snappy.parquet",
+      "bytes": 1688979,
+      "etag": "\"f0e7927bfd7061aa87bda3fa492f34b8\""
+    },
+    {
+      "key": "outputs/task2/full-20261031-v1/prepared/study_b/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/task2/full-20261031-v1/prepared/study_b/split=test/part-00004-3f56fcf4-4fa6-4733-a0e5-f4884daf7216.c000.snappy.parquet",
+      "bytes": 1172635,
+      "etag": "\"c9275ca3ef2c1381e96d3210bad60fd3\""
+    },
+    {
+      "key": "outputs/task2/full-20261031-v1/prepared/study_b/split=train/part-00001-3f56fcf4-4fa6-4733-a0e5-f4884daf7216.c000.snappy.parquet",
+      "bytes": 886977,
+      "etag": "\"7bc8a0c197ed24d7b269594f5349baeb\""
+    },
+    {
+      "key": "outputs/task2/full-20261031-v1/prepared/study_b/split=validation/part-00000-3f56fcf4-4fa6-4733-a0e5-f4884daf7216.c000.snappy.parquet",
+      "bytes": 2313366,
+      "etag": "\"ee4f3e4e780a52c38a982edb3db2bb88\""
+    }
+  ]
 }

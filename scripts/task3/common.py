@@ -42,6 +42,17 @@ def get_json(client, plan, key):
         return json.loads(body.read())
 
 
+def verify_input_inventory(client, plan):
+    actual = []
+    for page in client.get_paginator('list_objects_v2').paginate(
+            Bucket=plan['bucket'], Prefix=plan['input_prefix'] + '/prepared/'):
+        actual += [{'key': x['Key'], 'bytes': x['Size'], 'etag': x['ETag']}
+                   for x in page.get('Contents', [])]
+    if sorted(actual, key=lambda x: x['key']) != sorted(plan['input_objects'], key=lambda x: x['key']):
+        raise ValueError('Prepared input object inventory changed since plan freeze')
+    return actual
+
+
 def output_key(run_id):
     return 'outputs/task3/' + run_id
 

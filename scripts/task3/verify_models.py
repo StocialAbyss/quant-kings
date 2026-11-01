@@ -3,7 +3,7 @@ import time
 from pyspark.ml import PipelineModel
 from pyspark.sql import functions as F
 from common import (arguments, evidence_key, get_json, load_split, output_key, put_json,
-                    s3_client, s3_uri, start_spark, utc_now)
+                    s3_client, s3_uri, start_spark, utc_now, verify_input_inventory)
 
 
 def compare_predictions(expected, actual, absolute, relative):
@@ -24,6 +24,7 @@ def main():
     args, plan = arguments(__doc__)
     start = time.monotonic()
     client = s3_client(plan)
+    verify_input_inventory(client, plan)
     frozen = get_json(client, plan, evidence_key(args.run_id) + '/selection.json')
     evaluation = get_json(client, plan, evidence_key(args.run_id) + '/evaluation.json')
     spark = start_spark('QuantKings-Task3-Fresh-Model-Reload', plan)
