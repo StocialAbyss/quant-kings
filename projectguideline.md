@@ -30,6 +30,14 @@ For the assessed **60-minute run**, time staged raw inputs through MapReduce, Hi
 
 Use the professor's reference configuration and justify any comparison: EMR 7.10.0; one primary and two core m5.xlarge nodes; no task nodes/autoscaling; 30 GiB roots; one 200 GiB gp3 data volume per core at 3,000 IOPS/125 MiB/s; HDFS replication 2; two executors with two cores/6 GiB each. Preserve outputs before terminating compute.
 
+## Continuation/reversal follow-up completed: model evaluation
+
+The user's price continuation/reversal objective was retained. A fixed nine-variant classifier/rank-regression comparison was executed on three forward folds (27 fits), with six baseline rules. [evaluations.md](evaluations.md) records every candidate's classification accuracy, balanced accuracy, AUC, F1, Brier, weekly Spearman and shortlist diagnostics, alongside the original Task 3 results.
+
+The strongest 2016 baseline, 20-session reversal, beat every learned candidate on validation ranking quality. The validation-selected boosted classifier scored 50.21% accuracy, 50.12% balanced accuracy and 0.01000 weekly Spearman on a **reused-period exploratory 2017 re-test**. Momentum's point scores were higher in that period. Individual alternative models' attractive 2017 figures were not used to change the frozen selection. No stable advantage or better portfolio returns has been established.
+
+All nine complete pipelines reproduced 2016 reference forecasts exactly in a fresh Spark application. The reference EMR configuration was used; both applications succeeded; the successful cluster and its seven volumes were verified gone at 13:32:21 Singapore time on 1 November 2026. The repaired model source passed 44 CI tests. Earlier dependency-bootstrap failures are recorded honestly. Original Task 2 audit and Task 3/4 outputs were unchanged. This follow-up preserves the original fixed-experiment findings and does not replace the remaining full-project submission/benchmark work. See the [executed notebook](notebooks/Continuation_Models_Executed.ipynb) and [rerun guide](docs/continuation-review-runbook.md).
+
 ## Business problem and research questions
 
 A financial research team reviewing roughly 500 supplied stock series needs a systematic way to prioritise weekly research. Recent winners may continue outperforming or reverse, while recent losers may recover or keep falling. We will investigate which combinations of historical price movements and unusual volume help distinguish these outcomes, and whether lagged event context changes the usefulness of those signals.

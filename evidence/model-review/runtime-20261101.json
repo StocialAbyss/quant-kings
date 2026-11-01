@@ -1,0 +1,103 @@
+{
+  "completed_utc": "2026-11-01T05:29:00.120630+00:00",
+  "source_commit": "12212eea3daf355ce331aa863e08fcdf32d33997",
+  "application_id": "application_1793510464196_0002",
+  "application_report": {
+    "argv": [
+      "yarn",
+      "application",
+      "-status",
+      "application_1793510464196_0002"
+    ],
+    "exit_code": 0,
+    "output": "Application Report : \n\tApplication-Id : application_1793510464196_0002\n\tApplication-Name : QuantKings-Continuation-Review-retest\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793510816367\n\tFinish-Time : 1793510933119\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-8-5.ap-southeast-2.compute.internal:18080/history/application_1793510464196_0002/1\n\tRPC Port : -1\n\tAM Host : 172.31.12.239\n\tAggregate Resource Allocation : 1737275 MB-seconds, 339 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n"
+  },
+  "hdfs_fsck": {
+    "argv": [
+      "hdfs",
+      "fsck",
+      "/user/hadoop/quant-kings/model-review/continuation-review-20261101-v3"
+    ],
+    "exit_code": 0,
+    "output": "Connecting to namenode via http://ip-172-31-8-5.ap-southeast-2.compute.internal:9870/fsck?ugi=hadoop&path=%2Fuser%2Fhadoop%2Fquant-kings%2Fmodel-review%2Fcontinuation-review-20261101-v3\nFSCK started by hadoop (auth:SIMPLE) from /172.31.8.5 for path /user/hadoop/quant-kings/model-review/continuation-review-20261101-v3 at Sun Nov 01 05:28:59 UTC 2026\n\n..\nStatus: HEALTHY\n Number of data-nodes:\t2\n Number of racks:\t\t1\n Total dirs:\t\t\t129\n Total symlinks:\t\t0\n\nReplicated Blocks:\n Total size:\t8243546 B\n Total files:\t210\n Total blocks (validated):\t132 (avg. block size 62451 B)\n Minimally replicated blocks:\t132 (100.0 %)\n Over-replicated blocks:\t0 (0.0 %)\n Under-replicated blocks:\t0 (0.0 %)\n Mis-replicated blocks:\t\t0 (0.0 %)\n Default replication factor:\t2\n Average block replication:\t2.0\n Missing blocks:\t\t0\n Corrupt blocks:\t\t0\n Missing replicas:\t\t0 (0.0 %)\n Blocks queued for replication:\t0\n\nErasure Coded Block Groups:\n Total size:\t0 B\n Total files:\t0\n Total block groups (validated):\t0\n Minimally erasure-coded block groups:\t0\n Over-erasure-coded block groups:\t0\n Under-erasure-coded block groups:\t0\n Unsatisfactory placement block groups:\t0\n Average block group size:\t0.0\n Missing block groups:\t\t0\n Corrupt block groups:\t\t0\n Missing internal blocks:\t0\n Blocks queued for replication:\t0\nFSCK ended at Sun Nov 01 05:28:59 UTC 2026 in 45 milliseconds\n\n\nThe filesystem under path '/user/hadoop/quant-kings/model-review/continuation-review-20261101-v3' is HEALTHY\n"
+  },
+  "hdfs_usage": {
+    "argv": [
+      "hdfs",
+      "dfs",
+      "-du",
+      "-s",
+      "/user/hadoop/quant-kings/model-review/continuation-review-20261101-v3"
+    ],
+    "exit_code": 0,
+    "output": "8243546  16487092  /user/hadoop/quant-kings/model-review/continuation-review-20261101-v3\n"
+  },
+  "replication": {
+    "argv": [
+      "hdfs",
+      "getconf",
+      "-confKey",
+      "dfs.replication"
+    ],
+    "exit_code": 0,
+    "output": "2\n"
+  },
+  "python_version": "3.9.25",
+  "numpy_version": "1.26.4",
+  "nbformat_version": "5.10.4",
+  "nbclient_version": "0.10.2",
+  "development_application_report": {
+    "argv": [
+      "yarn",
+      "application",
+      "-status",
+      "application_1793510464196_0001"
+    ],
+    "exit_code": 0,
+    "output": "Application Report : \n\tApplication-Id : application_1793510464196_0001\n\tApplication-Name : QuantKings-Continuation-Review-develop\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793510573629\n\tFinish-Time : 1793510804027\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-8-5.ap-southeast-2.compute.internal:18080/history/application_1793510464196_0001/1\n\tRPC Port : -1\n\tAM Host : 172.31.12.239\n\tAggregate Resource Allocation : 3468651 MB-seconds, 676 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n"
+  },
+  "checks": [
+    {
+      "id": "logistic_000",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "logistic_001",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "class_forest_d3",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "class_forest_d5",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "class_boost_d2",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "class_boost_d3",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "rank_ridge",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "rank_forest",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "rank_boost",
+      "max_absolute_difference": 0
+    }
+  ],
+  "selection": {
+    "ranking_model": "class_boost_d3",
+    "classifier": "class_boost_d3",
+    "strongest_ranking_baseline": "reversal20",
+    "baseline_is_overall_winner": true
+  }
+}

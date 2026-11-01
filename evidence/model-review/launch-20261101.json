@@ -1,0 +1,823 @@
+{
+  "run_id": "continuation-review-20261101-v3",
+  "cluster_id": "j-0778479C29RK19PRNTD",
+  "source_commit": "12212eea3daf355ce331aa863e08fcdf32d33997",
+  "configuration": {
+    "Name": "QuantKings-Continuation-Review-20261101",
+    "ReleaseLabel": "emr-7.10.0",
+    "Applications": [
+      {
+        "Name": "Hadoop"
+      },
+      {
+        "Name": "Hive"
+      },
+      {
+        "Name": "Tez"
+      },
+      {
+        "Name": "Spark"
+      },
+      {
+        "Name": "JupyterHub"
+      }
+    ],
+    "EbsRootVolumeSize": 30,
+    "Instances": {
+      "KeepJobFlowAliveWhenNoSteps": true,
+      "InstanceGroups": [
+        {
+          "Name": "Primary",
+          "InstanceRole": "MASTER",
+          "InstanceType": "m5.xlarge",
+          "InstanceCount": 1,
+          "Market": "ON_DEMAND"
+        },
+        {
+          "Name": "Core",
+          "InstanceRole": "CORE",
+          "InstanceType": "m5.xlarge",
+          "InstanceCount": 2,
+          "Market": "ON_DEMAND",
+          "EbsConfiguration": {
+            "EbsBlockDeviceConfigs": [
+              {
+                "VolumeSpecification": {
+                  "VolumeType": "gp3",
+                  "SizeInGB": 200,
+                  "Iops": 3000,
+                  "Throughput": 125
+                },
+                "VolumesPerInstance": 1
+              }
+            ]
+          }
+        }
+      ],
+      "Ec2SubnetId": "subnet-0c710209fa848d525"
+    },
+    "Configurations": [
+      {
+        "Classification": "hdfs-site",
+        "Properties": {
+          "dfs.replication": "2"
+        }
+      },
+      {
+        "Classification": "spark-defaults",
+        "Properties": {
+          "spark.dynamicAllocation.enabled": "false",
+          "spark.executor.instances": "2",
+          "spark.executor.cores": "2",
+          "spark.executor.memory": "6g"
+        }
+      },
+      {
+        "Classification": "hive-site",
+        "Properties": {
+          "hive.execution.engine": "tez"
+        }
+      }
+    ],
+    "ServiceRole": "EMR_DefaultRole_V2",
+    "JobFlowRole": "EMR_EC2_DefaultRole",
+    "LogUri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/logs/emr/",
+    "VisibleToAllUsers": true,
+    "Tags": [
+      {
+        "Key": "Project",
+        "Value": "QuantKings-INF2006"
+      },
+      {
+        "Key": "for-use-with-amazon-emr-managed-policies",
+        "Value": "true"
+      }
+    ],
+    "BootstrapActions": [
+      {
+        "Name": "System NumPy and Session Manager",
+        "ScriptBootstrapAction": {
+          "Path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/12212eea3daf355ce331aa863e08fcdf32d33997/bootstrap.sh"
+        }
+      }
+    ],
+    "AutoTerminationPolicy": {
+      "IdleTimeout": 1800
+    },
+    "StepConcurrencyLevel": 1,
+    "Steps": [
+      {
+        "Name": "Continuation-Development-Freeze-FreshReload-ExploratoryRetest",
+        "ActionOnFailure": "CANCEL_AND_WAIT",
+        "HadoopJarStep": {
+          "Jar": "command-runner.jar",
+          "Args": [
+            "bash",
+            "-lc",
+            "set -euo pipefail; mkdir -p /home/hadoop/quant-kings-review; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/12212eea3daf355ce331aa863e08fcdf32d33997/ /home/hadoop/quant-kings-review/ --recursive; python3 -m pip install --user --quiet nbformat==5.10.4 nbclient==0.10.2 ipykernel==6.29.5 python-dateutil==2.8.2; python3 -m ipykernel install --user --name python3; python3 /home/hadoop/quant-kings-review/execute_notebook.py --plan /home/hadoop/quant-kings-review/recovery-plan.json --run-id continuation-review-20261101-v3 --source-commit 12212eea3daf355ce331aa863e08fcdf32d33997; python3 /home/hadoop/quant-kings-review/collect_runtime.py --plan /home/hadoop/quant-kings-review/recovery-plan.json --run-id continuation-review-20261101-v3 --source-commit 12212eea3daf355ce331aa863e08fcdf32d33997"
+          ]
+        }
+      }
+    ]
+  },
+  "launch": {
+    "launch": {
+      "JobFlowId": "j-0778479C29RK19PRNTD",
+      "ClusterArn": "arn:aws:elasticmapreduce:ap-southeast-2:043472819396:cluster/j-0778479C29RK19PRNTD"
+    },
+    "record_version_id": "Hd7tuwUPb2O8aGp0p2VA0e8beHLFAah6"
+  },
+  "assets": [
+    {
+      "key": "scripts/model-review/12212eea3daf355ce331aa863e08fcdf32d33997/execute_notebook.py",
+      "version_id": "taf9ZiAjWhHKLAyg6yqkE8Rvm_zC8PJu",
+      "etag": "\"8d0b6e0a1c4c03b4aca3e21d506b1c56\""
+    },
+    {
+      "key": "scripts/model-review/12212eea3daf355ce331aa863e08fcdf32d33997/sample_memory.py",
+      "version_id": "7sJHVfKPK5swmegUZX.Oz9lpCDAOG4Ls",
+      "etag": "\"2a59afccc06fa4a06ad61abacb592d8d\""
+    },
+    {
+      "key": "scripts/model-review/12212eea3daf355ce331aa863e08fcdf32d33997/collect_runtime.py",
+      "version_id": "JR4H4xv0boNYSg8UBoyXCy7raIfFGVWf",
+      "etag": "\"a851c0d4572f9d7d03dc2e585a0aa89b\""
+    },
+    {
+      "key": "scripts/model-review/12212eea3daf355ce331aa863e08fcdf32d33997/features.py",
+      "version_id": "pD_H3g85.c1qQ7u4eXjIrGm0jnORVKh2",
+      "etag": "\"4a6d33bd66b8b4da45b300374cbd8954\""
+    },
+    {
+      "key": "scripts/model-review/12212eea3daf355ce331aa863e08fcdf32d33997/metrics.py",
+      "version_id": "Hd9kGuhVnkIoKDWdm.zvktIgmiFFGOVQ",
+      "etag": "\"d33d63ec9c931dd45ebef125ac1e03a1\""
+    },
+    {
+      "key": "scripts/model-review/12212eea3daf355ce331aa863e08fcdf32d33997/review_io.py",
+      "version_id": "5oaCihCBSRrsnkflkbG0qN64UMHwycbz",
+      "etag": "\"888e76fccbe3b1b29b936a8ef49b3ac1\""
+    },
+    {
+      "key": "scripts/model-review/12212eea3daf355ce331aa863e08fcdf32d33997/recovery-plan.json",
+      "version_id": ".EsHQWkZ5u6tp7djSjyfkasRAEL4e8JS",
+      "etag": "\"5261a9893d0af29d61b7c45f0ebd4c5f\""
+    },
+    {
+      "key": "scripts/model-review/12212eea3daf355ce331aa863e08fcdf32d33997/bootstrap.sh",
+      "version_id": "IlKYG6DMNkpjWJJ57KJDj8t79owggWVM",
+      "etag": "\"32bc72ab05ed495759de1cee0155efec\""
+    },
+    {
+      "key": "scripts/model-review/12212eea3daf355ce331aa863e08fcdf32d33997/review_models.py",
+      "version_id": "e0wmY.BHbexZGnHRRe2WY_k0gbDNyH2b",
+      "etag": "\"f367a58a94af3acbf35c96ebcb1cc68b\""
+    }
+  ],
+  "ci": {
+    "run_id": 41276038032,
+    "job_id": 124758286948,
+    "tests": 44,
+    "conclusion": "success"
+  },
+  "actual_resources": {
+    "instances": [
+      {
+        "id": "i-0509193af165f2c81",
+        "type": "m5.xlarge",
+        "state": {
+          "Code": 16,
+          "Name": "running"
+        },
+        "private_dns": "ip-172-31-3-244.ap-southeast-2.compute.internal",
+        "volumes": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "AttachTime": "2026-11-01T05:15:12+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-008bd2a034846f829",
+              "EbsCardIndex": 0
+            }
+          },
+          {
+            "DeviceName": "/dev/sdb",
+            "Ebs": {
+              "AttachTime": "2026-11-01T05:15:11.406000+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-094d3a3e66c1b6fae",
+              "EbsCardIndex": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "i-074a0b3fb8130a5e7",
+        "type": "m5.xlarge",
+        "state": {
+          "Code": 16,
+          "Name": "running"
+        },
+        "private_dns": "ip-172-31-12-239.ap-southeast-2.compute.internal",
+        "volumes": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "AttachTime": "2026-11-01T05:15:12+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-057658e1c52a87e06",
+              "EbsCardIndex": 0
+            }
+          },
+          {
+            "DeviceName": "/dev/sdb",
+            "Ebs": {
+              "AttachTime": "2026-11-01T05:15:11.406000+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-05680941643f29d48",
+              "EbsCardIndex": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "i-00a95f2c75d471d01",
+        "type": "m5.xlarge",
+        "state": {
+          "Code": 16,
+          "Name": "running"
+        },
+        "private_dns": "ip-172-31-8-5.ap-southeast-2.compute.internal",
+        "volumes": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "AttachTime": "2026-11-01T05:15:12+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-029fa0ccee03d5c5c",
+              "EbsCardIndex": 0
+            }
+          },
+          {
+            "DeviceName": "/dev/sdb",
+            "Ebs": {
+              "AttachTime": "2026-11-01T05:15:11.376000+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-0b0de2b24a78f7eca",
+              "EbsCardIndex": 0
+            }
+          },
+          {
+            "DeviceName": "/dev/sdc",
+            "Ebs": {
+              "AttachTime": "2026-11-01T05:15:11.376000+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-0524246d647474b63",
+              "EbsCardIndex": 0
+            }
+          }
+        ]
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol-094d3a3e66c1b6fae",
+        "gib": 200,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-0524246d647474b63",
+        "gib": 32,
+        "type": "gp2",
+        "iops": 100
+      },
+      {
+        "id": "vol-029fa0ccee03d5c5c",
+        "gib": 30,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-057658e1c52a87e06",
+        "gib": 30,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-05680941643f29d48",
+        "gib": 200,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-008bd2a034846f829",
+        "gib": 30,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-0b0de2b24a78f7eca",
+        "gib": 32,
+        "type": "gp2",
+        "iops": 100
+      }
+    ]
+  },
+  "failed_attempts": [
+    {
+      "run_id": "continuation-review-20261101-v1",
+      "cluster_id": "j-077848017J5CC2OLWOON",
+      "source_commit": "65430c99048590d300f3630fe29094aed8335dbb",
+      "configuration": {
+        "Name": "QuantKings-Continuation-Review-20261101",
+        "ReleaseLabel": "emr-7.10.0",
+        "Applications": [
+          {
+            "Name": "Hadoop"
+          },
+          {
+            "Name": "Hive"
+          },
+          {
+            "Name": "Tez"
+          },
+          {
+            "Name": "Spark"
+          },
+          {
+            "Name": "JupyterHub"
+          }
+        ],
+        "EbsRootVolumeSize": 30,
+        "Instances": {
+          "KeepJobFlowAliveWhenNoSteps": true,
+          "InstanceGroups": [
+            {
+              "Name": "Primary",
+              "InstanceRole": "MASTER",
+              "InstanceType": "m5.xlarge",
+              "InstanceCount": 1,
+              "Market": "ON_DEMAND"
+            },
+            {
+              "Name": "Core",
+              "InstanceRole": "CORE",
+              "InstanceType": "m5.xlarge",
+              "InstanceCount": 2,
+              "Market": "ON_DEMAND",
+              "EbsConfiguration": {
+                "EbsBlockDeviceConfigs": [
+                  {
+                    "VolumeSpecification": {
+                      "VolumeType": "gp3",
+                      "SizeInGB": 200,
+                      "Iops": 3000,
+                      "Throughput": 125
+                    },
+                    "VolumesPerInstance": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "Ec2SubnetId": "subnet-0c710209fa848d525"
+        },
+        "Configurations": [
+          {
+            "Classification": "hdfs-site",
+            "Properties": {
+              "dfs.replication": "2"
+            }
+          },
+          {
+            "Classification": "spark-defaults",
+            "Properties": {
+              "spark.dynamicAllocation.enabled": "false",
+              "spark.executor.instances": "2",
+              "spark.executor.cores": "2",
+              "spark.executor.memory": "6g"
+            }
+          },
+          {
+            "Classification": "hive-site",
+            "Properties": {
+              "hive.execution.engine": "tez"
+            }
+          }
+        ],
+        "ServiceRole": "EMR_DefaultRole_V2",
+        "JobFlowRole": "EMR_EC2_DefaultRole",
+        "LogUri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/logs/emr/",
+        "VisibleToAllUsers": true,
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "QuantKings-INF2006"
+          },
+          {
+            "Key": "for-use-with-amazon-emr-managed-policies",
+            "Value": "true"
+          }
+        ],
+        "BootstrapActions": [
+          {
+            "Name": "System NumPy and Session Manager",
+            "ScriptBootstrapAction": {
+              "Path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/65430c99048590d300f3630fe29094aed8335dbb/bootstrap.sh"
+            }
+          },
+          {
+            "Name": "Bounded host memory evidence",
+            "ScriptBootstrapAction": {
+              "Path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/65430c99048590d300f3630fe29094aed8335dbb/monitor-bootstrap.sh"
+            }
+          }
+        ],
+        "AutoTerminationPolicy": {
+          "IdleTimeout": 1800
+        },
+        "StepConcurrencyLevel": 1,
+        "Steps": [
+          {
+            "Name": "Continuation-Development-Freeze-FreshReload-ExploratoryRetest",
+            "ActionOnFailure": "CANCEL_AND_WAIT",
+            "HadoopJarStep": {
+              "Jar": "command-runner.jar",
+              "Args": [
+                "bash",
+                "-lc",
+                "set -euo pipefail; mkdir -p /home/hadoop/quant-kings-review; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/65430c99048590d300f3630fe29094aed8335dbb/ /home/hadoop/quant-kings-review/ --recursive; python3 -m pip install --user --quiet nbformat==5.10.4 nbclient==0.10.2 ipykernel==6.29.5; python3 -m ipykernel install --user --name python3; python3 /home/hadoop/quant-kings-review/execute_notebook.py --plan /home/hadoop/quant-kings-review/recovery-plan.json --run-id continuation-review-20261101-v1 --source-commit 65430c99048590d300f3630fe29094aed8335dbb; python3 /home/hadoop/quant-kings-review/collect_runtime.py --plan /home/hadoop/quant-kings-review/recovery-plan.json --run-id continuation-review-20261101-v1 --source-commit 65430c99048590d300f3630fe29094aed8335dbb"
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "State": "TERMINATED_WITH_ERRORS",
+        "StateChangeReason": {
+          "Code": "BOOTSTRAP_FAILURE",
+          "Message": "On the master instance (i-06af87913063bebab), bootstrap action 2 returned a non-zero return code"
+        },
+        "Timeline": {
+          "CreationDateTime": "2026-11-01T04:57:12.729000+00:00",
+          "EndDateTime": "2026-11-01T05:01:23.646000+00:00"
+        },
+        "ErrorDetails": [
+          {
+            "ErrorCode": "BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE",
+            "ErrorData": [
+              {
+                "amazon-s3-path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/65430c99048590d300f3630fe29094aed8335dbb/monitor-bootstrap.sh",
+                "bootstrap-action": "2",
+                "primary-instance-id": "i-06af87913063bebab",
+                "public-doc": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE.html",
+                "return-code": "1"
+              }
+            ],
+            "ErrorMessage": "Your cluster has terminated because a bootstrap action failed on the primary instance. Revise the bootstrap script and launch a new cluster. Learn more at https://docs.aws.amazon.com/emr/latest/ManagementGuide/BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE.html"
+          }
+        ]
+      },
+      "actual_resources": {
+        "instances": [
+          {
+            "id": "i-06af87913063bebab",
+            "type": "m5.xlarge",
+            "state": {
+              "Code": 16,
+              "Name": "running"
+            },
+            "private_dns": "ip-172-31-0-126.ap-southeast-2.compute.internal",
+            "volumes": [
+              {
+                "DeviceName": "/dev/xvda",
+                "Ebs": {
+                  "AttachTime": "2026-11-01T04:57:21+00:00",
+                  "DeleteOnTermination": true,
+                  "Status": "attached",
+                  "VolumeId": "vol-0f356cf435d541a6d",
+                  "EbsCardIndex": 0
+                }
+              },
+              {
+                "DeviceName": "/dev/sdb",
+                "Ebs": {
+                  "AttachTime": "2026-11-01T04:57:20.945000+00:00",
+                  "DeleteOnTermination": true,
+                  "Status": "attached",
+                  "VolumeId": "vol-021f601e4ad61d1cf",
+                  "EbsCardIndex": 0
+                }
+              },
+              {
+                "DeviceName": "/dev/sdc",
+                "Ebs": {
+                  "AttachTime": "2026-11-01T04:57:20.945000+00:00",
+                  "DeleteOnTermination": true,
+                  "Status": "attached",
+                  "VolumeId": "vol-0fe5aa638e554a1a4",
+                  "EbsCardIndex": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "i-005d2bbad8286bc9a",
+            "type": "m5.xlarge",
+            "state": {
+              "Code": 16,
+              "Name": "running"
+            },
+            "private_dns": "ip-172-31-13-232.ap-southeast-2.compute.internal",
+            "volumes": [
+              {
+                "DeviceName": "/dev/xvda",
+                "Ebs": {
+                  "AttachTime": "2026-11-01T04:57:21+00:00",
+                  "DeleteOnTermination": true,
+                  "Status": "attached",
+                  "VolumeId": "vol-0431ca3f406975293",
+                  "EbsCardIndex": 0
+                }
+              },
+              {
+                "DeviceName": "/dev/sdb",
+                "Ebs": {
+                  "AttachTime": "2026-11-01T04:57:20.884000+00:00",
+                  "DeleteOnTermination": true,
+                  "Status": "attached",
+                  "VolumeId": "vol-063c869642fbfc0d0",
+                  "EbsCardIndex": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "i-0425bc1322b712e88",
+            "type": "m5.xlarge",
+            "state": {
+              "Code": 16,
+              "Name": "running"
+            },
+            "private_dns": "ip-172-31-8-204.ap-southeast-2.compute.internal",
+            "volumes": [
+              {
+                "DeviceName": "/dev/xvda",
+                "Ebs": {
+                  "AttachTime": "2026-11-01T04:57:21+00:00",
+                  "DeleteOnTermination": true,
+                  "Status": "attached",
+                  "VolumeId": "vol-09ca9185909197f44",
+                  "EbsCardIndex": 0
+                }
+              },
+              {
+                "DeviceName": "/dev/sdb",
+                "Ebs": {
+                  "AttachTime": "2026-11-01T04:57:20.884000+00:00",
+                  "DeleteOnTermination": true,
+                  "Status": "attached",
+                  "VolumeId": "vol-0ca3baa211efd3a35",
+                  "EbsCardIndex": 0
+                }
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "id": "vol-063c869642fbfc0d0",
+            "gib": 200,
+            "type": "gp3",
+            "iops": 3000,
+            "throughput": 125
+          },
+          {
+            "id": "vol-0f356cf435d541a6d",
+            "gib": 30,
+            "type": "gp3",
+            "iops": 3000,
+            "throughput": 125
+          },
+          {
+            "id": "vol-0fe5aa638e554a1a4",
+            "gib": 32,
+            "type": "gp2",
+            "iops": 100
+          },
+          {
+            "id": "vol-0ca3baa211efd3a35",
+            "gib": 200,
+            "type": "gp3",
+            "iops": 3000,
+            "throughput": 125
+          },
+          {
+            "id": "vol-09ca9185909197f44",
+            "gib": 30,
+            "type": "gp3",
+            "iops": 3000,
+            "throughput": 125
+          },
+          {
+            "id": "vol-0431ca3f406975293",
+            "gib": 30,
+            "type": "gp3",
+            "iops": 3000,
+            "throughput": 125
+          },
+          {
+            "id": "vol-021f601e4ad61d1cf",
+            "gib": 32,
+            "type": "gp2",
+            "iops": 100
+          }
+        ]
+      },
+      "remaining_volumes": [],
+      "all_instances_terminated": true,
+      "model_fitting_started": false,
+      "cause": "AWS CLI failed importing dateutil after pandas' dependency installation. Original Task3/4 outputs were not written."
+    },
+    {
+      "run_id": "continuation-review-20261101-v2",
+      "cluster_id": "j-069969410YPRC0GZE7VK",
+      "source_commit": "53ff7ed0be978d285ad3b8d2a26ce050e03a9d9f",
+      "configuration": {
+        "Name": "QuantKings-Continuation-Review-20261101",
+        "ReleaseLabel": "emr-7.10.0",
+        "Applications": [
+          {
+            "Name": "Hadoop"
+          },
+          {
+            "Name": "Hive"
+          },
+          {
+            "Name": "Tez"
+          },
+          {
+            "Name": "Spark"
+          },
+          {
+            "Name": "JupyterHub"
+          }
+        ],
+        "EbsRootVolumeSize": 30,
+        "Instances": {
+          "KeepJobFlowAliveWhenNoSteps": true,
+          "InstanceGroups": [
+            {
+              "Name": "Primary",
+              "InstanceRole": "MASTER",
+              "InstanceType": "m5.xlarge",
+              "InstanceCount": 1,
+              "Market": "ON_DEMAND"
+            },
+            {
+              "Name": "Core",
+              "InstanceRole": "CORE",
+              "InstanceType": "m5.xlarge",
+              "InstanceCount": 2,
+              "Market": "ON_DEMAND",
+              "EbsConfiguration": {
+                "EbsBlockDeviceConfigs": [
+                  {
+                    "VolumeSpecification": {
+                      "VolumeType": "gp3",
+                      "SizeInGB": 200,
+                      "Iops": 3000,
+                      "Throughput": 125
+                    },
+                    "VolumesPerInstance": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "Ec2SubnetId": "subnet-0c710209fa848d525"
+        },
+        "Configurations": [
+          {
+            "Classification": "hdfs-site",
+            "Properties": {
+              "dfs.replication": "2"
+            }
+          },
+          {
+            "Classification": "spark-defaults",
+            "Properties": {
+              "spark.dynamicAllocation.enabled": "false",
+              "spark.executor.instances": "2",
+              "spark.executor.cores": "2",
+              "spark.executor.memory": "6g"
+            }
+          },
+          {
+            "Classification": "hive-site",
+            "Properties": {
+              "hive.execution.engine": "tez"
+            }
+          }
+        ],
+        "ServiceRole": "EMR_DefaultRole_V2",
+        "JobFlowRole": "EMR_EC2_DefaultRole",
+        "LogUri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/logs/emr/",
+        "VisibleToAllUsers": true,
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "QuantKings-INF2006"
+          },
+          {
+            "Key": "for-use-with-amazon-emr-managed-policies",
+            "Value": "true"
+          }
+        ],
+        "BootstrapActions": [
+          {
+            "Name": "System NumPy and Session Manager",
+            "ScriptBootstrapAction": {
+              "Path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/53ff7ed0be978d285ad3b8d2a26ce050e03a9d9f/bootstrap.sh"
+            }
+          }
+        ],
+        "AutoTerminationPolicy": {
+          "IdleTimeout": 1800
+        },
+        "StepConcurrencyLevel": 1,
+        "Steps": [
+          {
+            "Name": "Continuation-Development-Freeze-FreshReload-ExploratoryRetest",
+            "ActionOnFailure": "CANCEL_AND_WAIT",
+            "HadoopJarStep": {
+              "Jar": "command-runner.jar",
+              "Args": [
+                "bash",
+                "-lc",
+                "set -euo pipefail; mkdir -p /home/hadoop/quant-kings-review; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/53ff7ed0be978d285ad3b8d2a26ce050e03a9d9f/ /home/hadoop/quant-kings-review/ --recursive; python3 -m pip install --user --quiet nbformat==5.10.4 nbclient==0.10.2 ipykernel==6.29.5; python3 -m ipykernel install --user --name python3; python3 /home/hadoop/quant-kings-review/execute_notebook.py --plan /home/hadoop/quant-kings-review/recovery-plan.json --run-id continuation-review-20261101-v2 --source-commit 53ff7ed0be978d285ad3b8d2a26ce050e03a9d9f; python3 /home/hadoop/quant-kings-review/collect_runtime.py --plan /home/hadoop/quant-kings-review/recovery-plan.json --run-id continuation-review-20261101-v2 --source-commit 53ff7ed0be978d285ad3b8d2a26ce050e03a9d9f"
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "State": "TERMINATED_WITH_ERRORS",
+        "StateChangeReason": {
+          "Code": "BOOTSTRAP_FAILURE",
+          "Message": "On the master instance (i-0b42c5938aa5f4ab3), bootstrap action 1 returned a non-zero return code"
+        },
+        "Timeline": {
+          "CreationDateTime": "2026-11-01T05:06:12.253000+00:00",
+          "EndDateTime": "2026-11-01T05:10:19.030000+00:00"
+        },
+        "ErrorDetails": [
+          {
+            "ErrorCode": "BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE",
+            "ErrorData": [
+              {
+                "amazon-s3-path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/53ff7ed0be978d285ad3b8d2a26ce050e03a9d9f/bootstrap.sh",
+                "bootstrap-action": "1",
+                "primary-instance-id": "i-0b42c5938aa5f4ab3",
+                "public-doc": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE.html",
+                "return-code": "1"
+              }
+            ],
+            "ErrorMessage": "Your cluster has terminated because a bootstrap action failed on the primary instance. Revise the bootstrap script and launch a new cluster. Learn more at https://docs.aws.amazon.com/emr/latest/ManagementGuide/BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE.html"
+          }
+        ]
+      },
+      "instances": [
+        {
+          "id": "i-0b42c5938aa5f4ab3",
+          "state": "terminated"
+        },
+        {
+          "id": "i-0838f96bd40c59373",
+          "state": "terminated"
+        },
+        {
+          "id": "i-033e6174ac85badad",
+          "state": "terminated"
+        }
+      ],
+      "remaining_volumes": [],
+      "model_fitting_started": false,
+      "cause": "Explicit pip repair made Python imports work but the AWS CLI still failed importing dateutil. Removed pandas dependency from model scoring for the next attempt."
+    }
+  ],
+  "host_memory_monitor": "Omitted on retry; application/YARN evidence retained"
+}
