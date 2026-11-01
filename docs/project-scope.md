@@ -1,6 +1,6 @@
-# Active implementation: Tasks 2 and 3 executed
+# Active implementation: Tasks 2-4 executed
 
-Task 2 preparation and Task 3 training/evaluation have completed on daryl. Use [the pipeline specification](task2-pipeline.md), [frozen model plan](task3-evaluation-plan.md), [Task 3 results](task3-execution-20261101.md), config/project.json and config/task3-plan.json as the active definitions/evidence. The GDELT augmentation reduced held-out ranking quality in this fixed experiment; no test-based retuning was performed. Task 4 and the final combined benchmark/submission remain pending. The discussions below are historical proposals and do not override the active specification.
+Task 2 preparation and Task 3 training/evaluation have completed on daryl. Use [the pipeline specification](task2-pipeline.md), [frozen model plan](task3-evaluation-plan.md), [Task 3 results](task3-execution-20261101.md), config/project.json and config/task3-plan.json as the active definitions/evidence. The GDELT augmentation reduced held-out ranking quality in this fixed experiment; no test-based retuning was performed. [Task 4 analytics](task4-execution-20261101.md) are now completed without retraining or model selection. The final combined benchmark/submission remain pending. The discussions below are historical proposals and do not override the active specification.
 
 ---
 

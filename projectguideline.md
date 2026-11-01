@@ -2,7 +2,7 @@
 
 INF2006 group project.
 
-**Status:** Task 3 training/evaluation and fresh-session model reproduction completed on daryl, 1 November 2026. See [the Task 3 results](docs/task3-execution-20261101.md), [frozen evaluation plan](docs/task3-evaluation-plan.md) and [Task 2 report](docs/task2-execution-20261031.md). Six complete checkpoints and an executed Task 3 notebook are saved. The cluster is terminated. Task 4 and the final combined benchmark/submission remain pending.
+**Status:** Tasks 1-4 implementation has been executed on daryl. Task 4's three business analyses, 14 result tables and executed notebook completed on 1 November 2026; see [the Task 4 findings](docs/task4-execution-20261101.md). Models/weights stayed fixed and all Task 2/3 output objects were unchanged. Compute is terminated. The combined submission rerun, repeated full-project benchmark, final report and team ZIP remain pending.
 **Authority:** The revised guidance here incorporates the subsequent feedback discussion. Where it differs from the [initial proposal](docs/project-direction-proposal-20261031.md), use this updated guideline for discussion. Final implementation choices still require team agreement.
 
 ## Business problem and research questions
@@ -133,7 +133,7 @@ The official [Apple split announcement](https://www.apple.com/sg/newsroom/2014/0
 
 ## Team decisions and implementation status
 
-The Task 3 design was frozen before test evaluation in [the evaluation plan](docs/task3-evaluation-plan.md). It was executed without test-based model changes. Before Task 4 and final submission, review:
+The Task 3 design was frozen before test evaluation in [the evaluation plan](docs/task3-evaluation-plan.md). It was executed without test-based model changes. Before final submission, review:
 - The implemented Studies A/B, timing assumptions, feature whitelist and source-price limitations.
 - The frozen comparisons and their limitations: GDELT augmentation reduced held-out ranking quality; the chosen forests did not beat simple ranking baselines. Do not retune on the consumed 2017 test set.
 - The generated top-decile normalized research weights, member responsibilities, Task 4 questions and final integration plan.
@@ -150,7 +150,19 @@ The primary matched linear comparison decreased mean weekly Spearman from **0.05
 
 [Task 3 execution report](docs/task3-execution-20261101.md) | [Saved artifacts](evidence/task3/artifact-manifest-20261101.json) | [Rerun guide](docs/task3-runbook.md) | [Executed notebook](notebooks/Task3_Models_Executed.ipynb)
 
-Task 4 business analytics, the final combined notebook/fresh-session submission rerun, repeated full-project benchmark, final report and team ZIP are still pending. The first Task 3 attempt failed on missing NumPy before any fitting/test read; the successful rerun and repair are recorded honestly. Compute terminated at **09:51:35 Singapore time, 1 November 2026**.
+[Task 4 business analytics](docs/task4-execution-20261101.md) are now completed. The final combined notebook/fresh-session submission rerun, repeated full-project benchmark, final report and team ZIP are still pending. The first Task 3 attempt failed on missing NumPy before any fitting/test read; the successful rerun and repair are recorded honestly. Compute terminated at **09:51:35 Singapore time, 1 November 2026**.
+
+## Task 4 completed: business analytics
+
+Three fixed-model questions were analysed with PySpark and five named Spark SQL queries, producing 14 aggregate tables and four figures. No model was retrained, reselected or replaced. Overall Task 3 metrics were reproduced within 1e-10, the saved augmented linear score reconstructed within 1.73e-18, and all original prepared/model-output objects retained their names/sizes/ETags.
+
+- In Study A, momentum's mean weekly Spearman was 0.04953 in low relative volume and 0.00009 in high relative volume. The grouping uses training tertiles of each stock's own historical volume ratio, not raw-volume comparisons.
+- In Study B, the linear news comparison was positive in the medium-intensity subgroup (+0.01846 over eight weeks), but negative overall and in the other intensity groups. Tone groups had only 2/2/22 weeks. These are descriptive hypotheses, not a new news-gating or model-selection rule.
+- Study A forest MAE was 0.02550 in high lagged range versus 0.01621 in low range, with small/mixed improvements over zero. The selected context forest remained worse than zero in both covered quarters and every range group.
+
+Figures and conclusions retain sample sizes, weighting sensitivity, limited news histories and source-price limitations. They do not establish causality or investment profitability. [Task 4 report](docs/task4-execution-20261101.md) | [Query evidence](evidence/task4/analysis-20261101.json) | [Executed notebook](notebooks/Task4_Analytics_Executed.ipynb) | [Rerun guide](docs/task4-runbook.md).
+
+Task 4 took 112.78 seconds for the analytics script and 126.09 seconds for the executed notebook. The cluster was verified terminated at 11:47:16 Singapore time on 1 November 2026. The final combined notebook, required median-of-three end-to-end/resource comparison, final report and team ZIP remain unfinished project-level requirements.
 
 ## Task 1 completed: four-source corpus
 

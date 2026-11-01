@@ -75,7 +75,7 @@ def main():
         ax.set_title(title,loc='left')
         ax.set_xticks(x,[g.title() for g in categories]);ax.set_xlabel('Training-week tertile')
         ax.set_ylabel('Context minus price-only weekly Spearman')
-        ax.legend(frameon=False,fontsize=9);tidy(ax)
+        ax.legend(frameon=False,fontsize=9);tidy(ax);ax.margins(y=.18)
     fig.suptitle('Study B: did context help in particular news conditions?',x=.02,ha='left',fontsize=15,fontweight='bold')
     fig.text(.02,.015,'Below zero means worse ranking with context. Labels show weeks, not independent stock observations. Descriptive subgroups.',fontsize=8,color='#4f5963')
     fig.tight_layout(rect=[0,.05,1,.92],w_pad=3)
@@ -93,7 +93,8 @@ def main():
             for group in groups:
                 model,zero=lookup.get((winners[arm],group)),lookup.get(('zero',group))
                 changes.append((model['mae']/zero['mae']-1)*100 if model and zero else np.nan)
-            ax.bar(positions+(offset-1)*barwidth,changes,barwidth,color=colors[offset],label=arm.replace('_',' '))
+            label={'a_price':'Study A price','b_price':'Study B price','b_context':'Study B + context'}[arm]
+            ax.bar(positions+(offset-1)*barwidth,changes,barwidth,color=colors[offset],label=label)
         ax.set_xticks(positions,[g.replace('2017-','') if field=='quarter' else g.title() for g in groups])
         ax.set_title(title,loc='left');ax.set_ylabel('MAE change versus zero baseline (%)')
         ax.legend(frameon=False,fontsize=8);tidy(ax)
@@ -111,11 +112,12 @@ def main():
     dates=[datetime.fromisoformat(r['anchor_date']) for r in rows]
     axes[1].plot(dates,[r['interaction_to_price_sd_ratio'] for r in rows],color=colors[0],marker='o',markersize=3,linewidth=1.2)
     axes[1].axhline(1,color=colors[1],linewidth=.9,linestyle='--',label='Equal component SD')
-    axes[0].set_title('Paired event effect by week',loc='left');axes[0].set_ylabel('Context minus price-only Spearman')
+    axes[0].set_title('Paired ranking difference by week',loc='left');axes[0].set_ylabel('Context minus price-only Spearman')
     axes[1].set_title('Linear interactions actually change stock scores',loc='left');axes[1].set_ylabel('Interaction SD / price-main-effect SD')
     for ax in axes:
         tidy(ax);ax.xaxis.set_major_formatter(mdates.DateFormatter('%b'))
-        ax.xaxis.set_major_locator(mdates.MonthLocator());ax.legend(frameon=False,fontsize=8)
+        ax.xaxis.set_major_locator(mdates.MonthLocator(bymonthday=15));ax.legend(frameon=False,fontsize=8)
+        ax.set_xlim(dates[0],dates[-1])
         ax.set_xlabel('2017 prediction week')
     fig.suptitle('Event context: consistency and the interaction mechanism',x=.02,ha='left',fontsize=15,fontweight='bold')
     fig.text(.02,.015,'SD ratios are component amplitudes, not explained-variance shares or causal effects. Shared additive context has zero within-week SD.',fontsize=8,color='#4f5963')
@@ -125,3 +127,4 @@ def main():
 
 if __name__=='__main__':
     main()
+

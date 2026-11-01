@@ -1,0 +1,25 @@
+{
+  "source": "EMR-generated aggregate tables only; no financial table processing performed locally",
+  "source_analysis": {
+    "key": "evidence/task4/task4-20261101-v1/analysis.json",
+    "version_id": "mUgvl9Nvpw.F34Ygq2fk0G5K84fACWdB",
+    "etag": "\"719bfaf7755fb14c87083155f7b5434a\"",
+    "bytes": 346136
+  },
+  "selection_metadata_source": {
+    "key": "evidence/task3/task3-20261101-v2/selection.json",
+    "version_id": "CEgLLT14Lu3P9M_Y_dFkYg0Uo5xoJtJm",
+    "etag": "\"b57bd7fa58f84ef0e14dd8b248ba1dc3\""
+  },
+  "python_version": "3.13.5",
+  "matplotlib_version": "3.10.0",
+  "numpy_version": "2.1.3",
+  "helper": "scripts/task4/plot_analytics.py",
+  "figures": [
+    "docs/figures/task4-volume-signals.svg",
+    "docs/figures/task4-news-conditions.svg",
+    "docs/figures/task4-error-groups.svg",
+    "docs/figures/task4-weekly-interactions.svg"
+  ],
+  "inspection": "Four SVGs parsed successfully as XML; PNG previews visually inspected. Week labels and absent coverage retained."
+}

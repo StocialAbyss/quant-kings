@@ -24,3 +24,4 @@ This produces four labelled SVG figures. Quarter/error plots compare each arm's 
 8. Preserve notebook, logs, aggregates, figures and evidence in S3/Git as appropriate. Stop samplers and wait for final samples, terminate the cluster, and verify all temporary instances/attached volumes are removed. The original prepared tables and model outputs remain private S3 assets.
 
 This Task 4 notebook is not the final combined end-to-end submission notebook. The full raw-to-final-output, median-of-three development/full resource comparison, final report/team ZIP and required combined rerun remain separate project work.
+

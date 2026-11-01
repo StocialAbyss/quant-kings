@@ -1,0 +1,256 @@
+{
+  "run_id": "task4-20261101-v1",
+  "source_commit": "7774bcbb37e233c19b1c860a9876eb497fac48a8",
+  "branch": "daryl",
+  "cluster_id": "j-06699711BBLDJPPUCT14",
+  "cluster_status": {
+    "State": "TERMINATED",
+    "StateChangeReason": {
+      "Code": "USER_REQUEST",
+      "Message": "Terminated by user request"
+    },
+    "Timeline": {
+      "CreationDateTime": "2026-11-01T03:33:11.488000+00:00",
+      "ReadyDateTime": "2026-11-01T03:40:02.495000+00:00",
+      "EndDateTime": "2026-11-01T03:47:16.031000+00:00"
+    }
+  },
+  "instances": [
+    {
+      "id": "i-08da4416d389534ff",
+      "state": "terminated"
+    },
+    {
+      "id": "i-01037bd9b80e9aec2",
+      "state": "terminated"
+    },
+    {
+      "id": "i-0f3fe83d706298717",
+      "state": "terminated"
+    }
+  ],
+  "remaining_volumes": [],
+  "shutdown": {
+    "shutdown": {
+      "cluster_id": "j-06699711BBLDJPPUCT14",
+      "run_id": "task4-20261101-v1",
+      "termination_requested_utc": "2026-11-01T03:46:02.524781+00:00",
+      "reason": "Task 4 analytical tables, executed notebook, runtime evidence and final memory saved; Task 2 and all Task 3 output objects unchanged; no retraining."
+    },
+    "version_id": "j4YpcXkVEOJ74KE9vT7bAkpbkhkXubpp"
+  },
+  "step": [
+    {
+      "id": "s-00087203KMI95QYIO56M",
+      "name": "Task4-Frozen-Prediction-Analytics-SQL-Notebook",
+      "status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-11-01T03:33:11.536000+00:00",
+          "StartDateTime": "2026-11-01T03:40:04.601000+00:00",
+          "EndDateTime": "2026-11-01T03:42:24.783000+00:00"
+        }
+      }
+    }
+  ],
+  "application": {
+    "id": "application_1793504334749_0001",
+    "start_utc": "2026-11-01T03:40:32.701Z",
+    "finish_utc": "2026-11-01T03:42:13.818Z",
+    "state": "FINISHED",
+    "final_state": "SUCCEEDED",
+    "resource_allocation": "1473679 MB-seconds, 289 vcore-seconds"
+  },
+  "notebook": {
+    "started_utc": "2026-11-01T03:40:17.140994+00:00",
+    "run_id": "task4-20261101-v1",
+    "source_commit": "7774bcbb37e233c19b1c860a9876eb497fac48a8",
+    "status": "completed",
+    "completed_utc": "2026-11-01T03:42:23.226340+00:00",
+    "executed_code_cells": 3
+  },
+  "checks": {
+    "a_price__ridge_001_keys_labels_rows": true,
+    "a_price__forest_d5_keys_labels_rows": true,
+    "b_price__ridge_010_keys_labels_rows": true,
+    "b_price__forest_d3_keys_labels_rows": true,
+    "b_context__ridge_010_keys_labels_rows": true,
+    "b_context__forest_d5_keys_labels_rows": true,
+    "task3_metrics_reproduced": true,
+    "all_three_questions_executed": true,
+    "paired_event_weeks": true,
+    "linear_components_reproduce_saved_prediction": true,
+    "shared_additive_context_constant": true
+  },
+  "linear_component_checks": {
+    "model_id": "b_context__ridge_010",
+    "max_reconstruction_difference": 1.734723475976807e-18,
+    "maximum_shared_context_sd": 1.8832147561543057e-20,
+    "raw_coefficients": {
+      "relative_move_5": -0.008774922973678859,
+      "relative_move_20": -0.0025867562509418788,
+      "relative_move_60": 0.000597453151951246,
+      "relative_move_60_skip_5": 0.0014216864103391562,
+      "log_relative_volume_20": 0.00031826613081210506,
+      "daily_range": 0.002262550787740093,
+      "tone_7": -0.00007182126364798942,
+      "event_intensity": 0.00022503185877035362,
+      "conflict_share_7": 0.0002760275546611467,
+      "move5_x_tone": 0.003803757536873814,
+      "move60_x_intensity": 0.07211932151507405,
+      "volume_x_tone": -0.00014033237179863548
+    },
+    "raw_intercept": -0.0002475955028099374
+  },
+  "source_output_memory_checks": {
+    "run_id": "task4-20261101-v1",
+    "notebook_started_utc": "2026-11-01T03:40:17.140994+00:00",
+    "notebook_completed_utc": "2026-11-01T03:42:23.226340+00:00",
+    "nodes": [
+      {
+        "node": "ip-172-31-8-103.ap-southeast-2.compute.internal",
+        "total_samples": 113,
+        "execution_samples": 25,
+        "last_sample": "2026-11-01T03:44:10.886244+00:00",
+        "execution_peak_used_gib": 6.184085845947266,
+        "whole_peak_used_gib": 6.184085845947266
+      },
+      {
+        "node": "ip-172-31-5-255.ap-southeast-2.compute.internal",
+        "total_samples": 113,
+        "execution_samples": 25,
+        "last_sample": "2026-11-01T03:44:10.410601+00:00",
+        "execution_peak_used_gib": 5.693584442138672,
+        "whole_peak_used_gib": 5.693584442138672
+      },
+      {
+        "node": "ip-172-31-15-1.ap-southeast-2.compute.internal",
+        "total_samples": 113,
+        "execution_samples": 25,
+        "last_sample": "2026-11-01T03:44:10.669380+00:00",
+        "execution_peak_used_gib": 8.649486541748047,
+        "whole_peak_used_gib": 8.649486541748047
+      }
+    ],
+    "scope": "Five-second host MemTotal-minus-MemAvailable; includes OS/services/monitoring; peaks are lower bounds, not executor heaps.",
+    "sampler_stop": [
+      {
+        "id": "i-0f3fe83d706298717",
+        "status": "Success"
+      },
+      {
+        "id": "i-08da4416d389534ff",
+        "status": "Success"
+      },
+      {
+        "id": "i-01037bd9b80e9aec2",
+        "status": "Success"
+      }
+    ],
+    "outputs_match": true,
+    "output_files": 115,
+    "output_bytes": 282035,
+    "task2_prepared_unchanged": true,
+    "all_task3_outputs_unchanged": true
+  },
+  "scored_rows": 257455,
+  "aggregate_rows": 1042,
+  "aggregate_tables": {
+    "overall_metrics": 15,
+    "weekly_metrics": 515,
+    "q1_direction_weekly": 306,
+    "q1_volume_rank": 6,
+    "q1_volume_distribution": 3,
+    "q2_paired_weekly": 52,
+    "q2_linear_components": 26,
+    "q2_context_coverage": 3,
+    "q3_quarter_rank": 40,
+    "q1_volume_direction": 6,
+    "q2_tone": 6,
+    "q2_intensity": 6,
+    "q3_quarter_error": 40,
+    "q3_range_error": 18
+  },
+  "source_assets": [
+    {
+      "key": "scripts/task4/7774bcbb37e233c19b1c860a9876eb497fac48a8/task4-plan.json",
+      "version_id": "EVk5F6eKafrEc2uz1znFzFeDk8cNG8F3",
+      "etag": "\"0f1c74cb0e1515fae0c121af866c20d0\""
+    },
+    {
+      "key": "scripts/task4/7774bcbb37e233c19b1c860a9876eb497fac48a8/analytics_io.py",
+      "version_id": "PjRwV8QPAW2kEtC4tJkwOCUsS2tf.QVb",
+      "etag": "\"41caa8e1ca6b9600ba71550da88f9cf9\""
+    },
+    {
+      "key": "scripts/task4/7774bcbb37e233c19b1c860a9876eb497fac48a8/analytics.py",
+      "version_id": "aJ673kVVK9Jq6XB75dh0GotVANmyAMjr",
+      "etag": "\"79523272864738dc8b604907d5cb1b13\""
+    },
+    {
+      "key": "scripts/task4/7774bcbb37e233c19b1c860a9876eb497fac48a8/bootstrap.sh",
+      "version_id": "LDWR3EopLC0jXYh8frO7h4moR2lz4f37",
+      "etag": "\"b0bf3770a996895d6f64a4fa275081da\""
+    },
+    {
+      "key": "scripts/task4/7774bcbb37e233c19b1c860a9876eb497fac48a8/collect_runtime.py",
+      "version_id": "6_SWFDpVZn.kb0JK_bcdZT0gUMEwNECk",
+      "etag": "\"eaab82db8ff3de63c599ef5d8fd39faa\""
+    },
+    {
+      "key": "scripts/task4/7774bcbb37e233c19b1c860a9876eb497fac48a8/execute_notebook.py",
+      "version_id": "b5YSshQdJmfBN7F2U8RTSAQPvR9jQufp",
+      "etag": "\"898e007cfb8fcc09a4c595e1b1d93617\""
+    },
+    {
+      "key": "scripts/task4/7774bcbb37e233c19b1c860a9876eb497fac48a8/run_analytics.py",
+      "version_id": "CYhx0RvScFaF6REXhNDDzBrb0uaK7Y2V",
+      "etag": "\"3bfa9bb29568639efdbcae9f717d76e1\""
+    },
+    {
+      "key": "scripts/task4/7774bcbb37e233c19b1c860a9876eb497fac48a8/sample_memory.py",
+      "version_id": "uB3x7qJFebzuqayKkAiGEUo4f7J86gze",
+      "etag": "\"3f643b3a77e46feabb64919819d804ba\""
+    },
+    {
+      "key": "scripts/task4/7774bcbb37e233c19b1c860a9876eb497fac48a8/03_task4_analytics.sql",
+      "version_id": "l_G9im3CAnitxw5bYEvJYQWkp_q7SSju",
+      "etag": "\"99aa3a7f8b0d1e49ce5ab346e2e903f7\""
+    }
+  ],
+  "ci": {
+    "core_commit": "7774bcbb37e233c19b1c860a9876eb497fac48a8",
+    "workflow_run_id": 41269460205,
+    "job_id": 124739037059,
+    "tests": 36,
+    "conclusion": "success"
+  },
+  "timings": {
+    "analytics_script_seconds": 112.77575717100001,
+    "notebook_wall_seconds": 126.086
+  },
+  "model_training_performed": false,
+  "model_selection_performed": false,
+  "subgroup_findings_descriptive": true,
+  "full_project_benchmark_completed": false,
+  "remaining_project_work": [
+    "Combined end-to-end notebook and required fresh-session submission rerun",
+    "Development/full workload and resource comparison, median of three repetitions",
+    "Final report and team ZIP including saved models and helper assets"
+  ],
+  "original_output_versions": [
+    {
+      "key": "evidence/task4/task4-20261101-v1/analysis.json",
+      "version_id": "mUgvl9Nvpw.F34Ygq2fk0G5K84fACWdB",
+      "etag": "\"719bfaf7755fb14c87083155f7b5434a\"",
+      "bytes": 346136
+    },
+    {
+      "key": "evidence/task4/task4-20261101-v1/Task4_Analytics_Executed.ipynb",
+      "version_id": "O8c.IvZjg1qhiF8X00TqvyBycQFbXGZM",
+      "etag": "\"5191919edb6c7944da8bfc0b8cdc2643\"",
+      "bytes": 11665
+    }
+  ]
+}

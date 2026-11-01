@@ -1,0 +1,719 @@
+{
+  "run_id": "task4-20261101-v1",
+  "source_commit": "7774bcbb37e233c19b1c860a9876eb497fac48a8",
+  "table_schemas": "See the column names in analysis-20261101.json tables and the source SQL/PySpark projections",
+  "files": [
+    {
+      "key": "outputs/task4/task4-20261101-v1/overall_metrics/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/overall_metrics/part-00000-ffab653a-0f98-4125-bdef-7eb06b546b43-c000.snappy.parquet",
+      "bytes": 2736
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/overall_metrics/part-00001-ffab653a-0f98-4125-bdef-7eb06b546b43-c000.snappy.parquet",
+      "bytes": 2715
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/overall_metrics/part-00002-ffab653a-0f98-4125-bdef-7eb06b546b43-c000.snappy.parquet",
+      "bytes": 2715
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/overall_metrics/part-00003-ffab653a-0f98-4125-bdef-7eb06b546b43-c000.snappy.parquet",
+      "bytes": 2973
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/overall_metrics/part-00004-ffab653a-0f98-4125-bdef-7eb06b546b43-c000.snappy.parquet",
+      "bytes": 2811
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/overall_metrics/part-00005-ffab653a-0f98-4125-bdef-7eb06b546b43-c000.snappy.parquet",
+      "bytes": 2974
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/overall_metrics/part-00006-ffab653a-0f98-4125-bdef-7eb06b546b43-c000.snappy.parquet",
+      "bytes": 2644
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_direction_weekly/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_direction_weekly/part-00000-bbab14df-5b69-497f-a9b1-af8afbb09f2d-c000.snappy.parquet",
+      "bytes": 2737
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_direction_weekly/part-00001-bbab14df-5b69-497f-a9b1-af8afbb09f2d-c000.snappy.parquet",
+      "bytes": 2954
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_direction_weekly/part-00002-bbab14df-5b69-497f-a9b1-af8afbb09f2d-c000.snappy.parquet",
+      "bytes": 3009
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_direction_weekly/part-00003-bbab14df-5b69-497f-a9b1-af8afbb09f2d-c000.snappy.parquet",
+      "bytes": 2721
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_direction_weekly/part-00004-bbab14df-5b69-497f-a9b1-af8afbb09f2d-c000.snappy.parquet",
+      "bytes": 2967
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_direction_weekly/part-00005-bbab14df-5b69-497f-a9b1-af8afbb09f2d-c000.snappy.parquet",
+      "bytes": 3016
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_direction_weekly/part-00006-bbab14df-5b69-497f-a9b1-af8afbb09f2d-c000.snappy.parquet",
+      "bytes": 2712
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_direction_weekly/part-00007-bbab14df-5b69-497f-a9b1-af8afbb09f2d-c000.snappy.parquet",
+      "bytes": 3200
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_direction/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_direction/part-00000-13862b3e-9cd2-46b6-b571-9cc11898d4ef-c000.snappy.parquet",
+      "bytes": 1929
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_direction/part-00001-13862b3e-9cd2-46b6-b571-9cc11898d4ef-c000.snappy.parquet",
+      "bytes": 1950
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_direction/part-00002-13862b3e-9cd2-46b6-b571-9cc11898d4ef-c000.snappy.parquet",
+      "bytes": 1921
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_direction/part-00003-13862b3e-9cd2-46b6-b571-9cc11898d4ef-c000.snappy.parquet",
+      "bytes": 1943
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_direction/part-00004-13862b3e-9cd2-46b6-b571-9cc11898d4ef-c000.snappy.parquet",
+      "bytes": 1942
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_direction/part-00005-13862b3e-9cd2-46b6-b571-9cc11898d4ef-c000.snappy.parquet",
+      "bytes": 1964
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_distribution/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_distribution/part-00000-fa43b630-b15c-4438-9079-9f0e49bd9fa4-c000.snappy.parquet",
+      "bytes": 778
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_distribution/part-00002-fa43b630-b15c-4438-9079-9f0e49bd9fa4-c000.snappy.parquet",
+      "bytes": 1830
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_distribution/part-00004-fa43b630-b15c-4438-9079-9f0e49bd9fa4-c000.snappy.parquet",
+      "bytes": 1836
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_distribution/part-00005-fa43b630-b15c-4438-9079-9f0e49bd9fa4-c000.snappy.parquet",
+      "bytes": 1851
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_rank/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_rank/part-00000-889e855b-ccc1-4f91-a2c1-f59e388c98b8-c000.snappy.parquet",
+      "bytes": 1051
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_rank/part-00001-889e855b-ccc1-4f91-a2c1-f59e388c98b8-c000.snappy.parquet",
+      "bytes": 2645
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_rank/part-00003-889e855b-ccc1-4f91-a2c1-f59e388c98b8-c000.snappy.parquet",
+      "bytes": 2940
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q1_volume_rank/part-00006-889e855b-ccc1-4f91-a2c1-f59e388c98b8-c000.snappy.parquet",
+      "bytes": 2666
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_context_coverage/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_context_coverage/part-00000-959a3c2c-6442-48b0-bf35-3fe448e573be-c000.snappy.parquet",
+      "bytes": 961
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_context_coverage/part-00001-959a3c2c-6442-48b0-bf35-3fe448e573be-c000.snappy.parquet",
+      "bytes": 2423
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_context_coverage/part-00002-959a3c2c-6442-48b0-bf35-3fe448e573be-c000.snappy.parquet",
+      "bytes": 2486
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_context_coverage/part-00003-959a3c2c-6442-48b0-bf35-3fe448e573be-c000.snappy.parquet",
+      "bytes": 2493
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_intensity/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_intensity/part-00000-1de4f057-5657-490a-930e-159e2753c2cd-c000.snappy.parquet",
+      "bytes": 2075
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_intensity/part-00001-1de4f057-5657-490a-930e-159e2753c2cd-c000.snappy.parquet",
+      "bytes": 2068
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_intensity/part-00002-1de4f057-5657-490a-930e-159e2753c2cd-c000.snappy.parquet",
+      "bytes": 2089
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_intensity/part-00003-1de4f057-5657-490a-930e-159e2753c2cd-c000.snappy.parquet",
+      "bytes": 2075
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_intensity/part-00004-1de4f057-5657-490a-930e-159e2753c2cd-c000.snappy.parquet",
+      "bytes": 2068
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_intensity/part-00005-1de4f057-5657-490a-930e-159e2753c2cd-c000.snappy.parquet",
+      "bytes": 2089
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_linear_components/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_linear_components/part-00000-40507840-10db-4188-9206-631d3b7a12b3-c000.snappy.parquet",
+      "bytes": 3476
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_linear_components/part-00001-40507840-10db-4188-9206-631d3b7a12b3-c000.snappy.parquet",
+      "bytes": 3661
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_linear_components/part-00002-40507840-10db-4188-9206-631d3b7a12b3-c000.snappy.parquet",
+      "bytes": 3852
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_linear_components/part-00003-40507840-10db-4188-9206-631d3b7a12b3-c000.snappy.parquet",
+      "bytes": 3933
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_linear_components/part-00004-40507840-10db-4188-9206-631d3b7a12b3-c000.snappy.parquet",
+      "bytes": 3661
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_linear_components/part-00005-40507840-10db-4188-9206-631d3b7a12b3-c000.snappy.parquet",
+      "bytes": 3586
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_linear_components/part-00006-40507840-10db-4188-9206-631d3b7a12b3-c000.snappy.parquet",
+      "bytes": 3584
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_linear_components/part-00007-40507840-10db-4188-9206-631d3b7a12b3-c000.snappy.parquet",
+      "bytes": 3749
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00000-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 3115
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00001-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 2956
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00002-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 3244
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00003-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 3072
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00004-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 3041
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00005-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 3070
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00006-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 2986
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00007-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 3066
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00008-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 3009
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00009-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 3070
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00010-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 3128
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00011-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 3182
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00012-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 3191
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00013-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 3003
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00014-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 2915
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_paired_weekly/part-00015-be4ea948-e0cc-43af-ac3d-e89a88084880-c000.snappy.parquet",
+      "bytes": 3033
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_tone/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_tone/part-00000-9cac2fa6-cfd8-4a9b-9996-9815dcd8a9bf-c000.snappy.parquet",
+      "bytes": 2059
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_tone/part-00001-9cac2fa6-cfd8-4a9b-9996-9815dcd8a9bf-c000.snappy.parquet",
+      "bytes": 2052
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_tone/part-00002-9cac2fa6-cfd8-4a9b-9996-9815dcd8a9bf-c000.snappy.parquet",
+      "bytes": 2073
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_tone/part-00003-9cac2fa6-cfd8-4a9b-9996-9815dcd8a9bf-c000.snappy.parquet",
+      "bytes": 2059
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_tone/part-00004-9cac2fa6-cfd8-4a9b-9996-9815dcd8a9bf-c000.snappy.parquet",
+      "bytes": 2050
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q2_tone/part-00005-9cac2fa6-cfd8-4a9b-9996-9815dcd8a9bf-c000.snappy.parquet",
+      "bytes": 2073
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_error/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_error/part-00000-76ffb3ab-f3e7-4608-bc00-6757906912e8-c000.snappy.parquet",
+      "bytes": 2316
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_error/part-00001-76ffb3ab-f3e7-4608-bc00-6757906912e8-c000.snappy.parquet",
+      "bytes": 2296
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_error/part-00002-76ffb3ab-f3e7-4608-bc00-6757906912e8-c000.snappy.parquet",
+      "bytes": 2268
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_error/part-00003-76ffb3ab-f3e7-4608-bc00-6757906912e8-c000.snappy.parquet",
+      "bytes": 2256
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_error/part-00004-76ffb3ab-f3e7-4608-bc00-6757906912e8-c000.snappy.parquet",
+      "bytes": 2301
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_error/part-00005-76ffb3ab-f3e7-4608-bc00-6757906912e8-c000.snappy.parquet",
+      "bytes": 2251
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_error/part-00006-76ffb3ab-f3e7-4608-bc00-6757906912e8-c000.snappy.parquet",
+      "bytes": 2280
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_error/part-00007-76ffb3ab-f3e7-4608-bc00-6757906912e8-c000.snappy.parquet",
+      "bytes": 2236
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_rank/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_rank/part-00000-5579a3ef-2a66-4f44-b675-755e2bdf9e8a-c000.snappy.parquet",
+      "bytes": 3330
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_rank/part-00001-5579a3ef-2a66-4f44-b675-755e2bdf9e8a-c000.snappy.parquet",
+      "bytes": 3467
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_rank/part-00002-5579a3ef-2a66-4f44-b675-755e2bdf9e8a-c000.snappy.parquet",
+      "bytes": 3245
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_rank/part-00003-5579a3ef-2a66-4f44-b675-755e2bdf9e8a-c000.snappy.parquet",
+      "bytes": 3153
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_rank/part-00004-5579a3ef-2a66-4f44-b675-755e2bdf9e8a-c000.snappy.parquet",
+      "bytes": 3327
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_rank/part-00005-5579a3ef-2a66-4f44-b675-755e2bdf9e8a-c000.snappy.parquet",
+      "bytes": 3235
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_rank/part-00006-5579a3ef-2a66-4f44-b675-755e2bdf9e8a-c000.snappy.parquet",
+      "bytes": 3439
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_quarter_rank/part-00007-5579a3ef-2a66-4f44-b675-755e2bdf9e8a-c000.snappy.parquet",
+      "bytes": 3336
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_range_error/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_range_error/part-00000-1c37654c-5261-4276-b99b-0a55d8c5561f-c000.snappy.parquet",
+      "bytes": 2210
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_range_error/part-00001-1c37654c-5261-4276-b99b-0a55d8c5561f-c000.snappy.parquet",
+      "bytes": 2072
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_range_error/part-00002-1c37654c-5261-4276-b99b-0a55d8c5561f-c000.snappy.parquet",
+      "bytes": 2033
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_range_error/part-00003-1c37654c-5261-4276-b99b-0a55d8c5561f-c000.snappy.parquet",
+      "bytes": 2208
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_range_error/part-00004-1c37654c-5261-4276-b99b-0a55d8c5561f-c000.snappy.parquet",
+      "bytes": 2126
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_range_error/part-00005-1c37654c-5261-4276-b99b-0a55d8c5561f-c000.snappy.parquet",
+      "bytes": 2172
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_range_error/part-00006-1c37654c-5261-4276-b99b-0a55d8c5561f-c000.snappy.parquet",
+      "bytes": 2085
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/q3_range_error/part-00007-1c37654c-5261-4276-b99b-0a55d8c5561f-c000.snappy.parquet",
+      "bytes": 2079
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/weekly_metrics/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/weekly_metrics/part-00000-4ee4d9a0-8d2e-420f-8678-0fd17f229755-c000.snappy.parquet",
+      "bytes": 4990
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/weekly_metrics/part-00001-4ee4d9a0-8d2e-420f-8678-0fd17f229755-c000.snappy.parquet",
+      "bytes": 4688
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/weekly_metrics/part-00002-4ee4d9a0-8d2e-420f-8678-0fd17f229755-c000.snappy.parquet",
+      "bytes": 4791
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/weekly_metrics/part-00003-4ee4d9a0-8d2e-420f-8678-0fd17f229755-c000.snappy.parquet",
+      "bytes": 4855
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/weekly_metrics/part-00004-4ee4d9a0-8d2e-420f-8678-0fd17f229755-c000.snappy.parquet",
+      "bytes": 4975
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/weekly_metrics/part-00005-4ee4d9a0-8d2e-420f-8678-0fd17f229755-c000.snappy.parquet",
+      "bytes": 4777
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/weekly_metrics/part-00006-4ee4d9a0-8d2e-420f-8678-0fd17f229755-c000.snappy.parquet",
+      "bytes": 4814
+    },
+    {
+      "key": "outputs/task4/task4-20261101-v1/weekly_metrics/part-00007-4ee4d9a0-8d2e-420f-8678-0fd17f229755-c000.snappy.parquet",
+      "bytes": 4518
+    }
+  ],
+  "job_groups": {
+    "overall_metrics": {
+      "group_id": "task4-20261101-v1:overall_metrics",
+      "job_ids": [
+        168,
+        167,
+        166,
+        165,
+        164,
+        163,
+        162,
+        161,
+        160,
+        159
+      ],
+      "rows": 15,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/overall_metrics"
+    },
+    "weekly_metrics": {
+      "group_id": "task4-20261101-v1:weekly_metrics",
+      "job_ids": [
+        174,
+        173,
+        172,
+        171,
+        170,
+        169
+      ],
+      "rows": 515,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/weekly_metrics"
+    },
+    "q1_direction_weekly": {
+      "group_id": "task4-20261101-v1:q1_direction_weekly",
+      "job_ids": [
+        182,
+        181,
+        180,
+        179,
+        178,
+        177,
+        176,
+        175
+      ],
+      "rows": 306,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q1_direction_weekly"
+    },
+    "q1_volume_rank": {
+      "group_id": "task4-20261101-v1:q1_volume_rank",
+      "job_ids": [
+        191,
+        190,
+        189,
+        188,
+        187,
+        186,
+        185,
+        184,
+        183
+      ],
+      "rows": 6,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q1_volume_rank"
+    },
+    "q1_volume_distribution": {
+      "group_id": "task4-20261101-v1:q1_volume_distribution",
+      "job_ids": [
+        200,
+        199,
+        198,
+        197,
+        196,
+        195,
+        194,
+        193,
+        192
+      ],
+      "rows": 3,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q1_volume_distribution"
+    },
+    "q2_paired_weekly": {
+      "group_id": "task4-20261101-v1:q2_paired_weekly",
+      "job_ids": [
+        228,
+        227,
+        226,
+        225,
+        224,
+        223,
+        222,
+        221,
+        220,
+        219,
+        218,
+        217,
+        216,
+        215,
+        214
+      ],
+      "rows": 52,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q2_paired_weekly"
+    },
+    "q2_linear_components": {
+      "group_id": "task4-20261101-v1:q2_linear_components",
+      "job_ids": [
+        238,
+        237,
+        236,
+        235,
+        234,
+        233,
+        232,
+        231
+      ],
+      "rows": 26,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q2_linear_components"
+    },
+    "q2_context_coverage": {
+      "group_id": "task4-20261101-v1:q2_context_coverage",
+      "job_ids": [
+        260,
+        259,
+        258,
+        257,
+        256,
+        255,
+        254
+      ],
+      "rows": 3,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q2_context_coverage"
+    },
+    "q3_quarter_rank": {
+      "group_id": "task4-20261101-v1:q3_quarter_rank",
+      "job_ids": [
+        271,
+        270,
+        269,
+        268,
+        267,
+        266,
+        265,
+        264,
+        263,
+        262,
+        261
+      ],
+      "rows": 40,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q3_quarter_rank"
+    },
+    "q1_volume_direction": {
+      "group_id": "task4-20261101-v1:q1_volume_direction",
+      "job_ids": [
+        280,
+        279,
+        278,
+        277,
+        276,
+        275,
+        274,
+        273,
+        272
+      ],
+      "rows": 6,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q1_volume_direction",
+      "sql": "SELECT volume_group, recent_direction, COUNT(*) AS weeks, SUM(rows) AS rows,\n       AVG(mean_target) AS mean_weekly_group_target,\n       SUM(target_sum)/SUM(rows) AS pooled_group_target\nFROM task4_direction_weekly\nGROUP BY volume_group, recent_direction\nORDER BY volume_group, recent_direction",
+      "sql_sha256": "4d3cd4459c8862cd250e4d22050f28f49734829fc6dd5ac0af0822718dad89e6"
+    },
+    "q2_tone": {
+      "group_id": "task4-20261101-v1:q2_tone",
+      "job_ids": [
+        296,
+        295,
+        294,
+        293,
+        292,
+        291,
+        290,
+        289,
+        288,
+        287,
+        286,
+        285,
+        284,
+        283,
+        282,
+        281
+      ],
+      "rows": 6,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q2_tone",
+      "sql": "SELECT family, tone_group, COUNT(*) AS weeks, SUM(rows) AS rows,\n       AVG(price_ic) AS price_ic, AVG(context_ic) AS context_ic,\n       AVG(context_ic-price_ic) AS mean_paired_difference\nFROM task4_paired_weekly\nGROUP BY family, tone_group\nORDER BY family, tone_group",
+      "sql_sha256": "da3575fcc5ad2dcb04437bda6340235e17294422572853d476112b5108486ae9"
+    },
+    "q2_intensity": {
+      "group_id": "task4-20261101-v1:q2_intensity",
+      "job_ids": [
+        312,
+        311,
+        310,
+        309,
+        308,
+        307,
+        306,
+        305,
+        304,
+        303,
+        302,
+        301,
+        300,
+        299,
+        298,
+        297
+      ],
+      "rows": 6,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q2_intensity",
+      "sql": "SELECT family, intensity_group, COUNT(*) AS weeks, SUM(rows) AS rows,\n       AVG(price_ic) AS price_ic, AVG(context_ic) AS context_ic,\n       AVG(context_ic-price_ic) AS mean_paired_difference\nFROM task4_paired_weekly\nGROUP BY family, intensity_group\nORDER BY family, intensity_group",
+      "sql_sha256": "cae2c04b20e44038ab2e04abcf061cf870cc91e5baab54064d5fb0a50ab30730"
+    },
+    "q3_quarter_error": {
+      "group_id": "task4-20261101-v1:q3_quarter_error",
+      "job_ids": [
+        321,
+        320,
+        319,
+        318,
+        317,
+        316,
+        315,
+        314,
+        313
+      ],
+      "rows": 40,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q3_quarter_error",
+      "sql": "SELECT arm, model_id, quarter, COUNT(*) AS rows, COUNT(DISTINCT anchor_date) AS weeks,\n       AVG(ABS(prediction-target)) AS mae,\n       SQRT(AVG(POWER(prediction-target,2))) AS rmse\nFROM task4_scored\nGROUP BY arm, model_id, quarter\nORDER BY arm, model_id, quarter",
+      "sql_sha256": "d77bf1aff4f68d52b9dfcce5b7075d02988b72c5894ae0c030b569a542dcd615"
+    },
+    "q3_range_error": {
+      "group_id": "task4-20261101-v1:q3_range_error",
+      "job_ids": [
+        330,
+        329,
+        328,
+        327,
+        326,
+        325,
+        324,
+        323,
+        322
+      ],
+      "rows": 18,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q3_range_error",
+      "sql": "SELECT arm, model_id, range_group, COUNT(*) AS rows, COUNT(DISTINCT anchor_date) AS weeks,\n       AVG(ABS(prediction-target)) AS mae,\n       SQRT(AVG(POWER(prediction-target,2))) AS rmse\nFROM task4_scored\nWHERE is_overall_selected OR model_id='zero'\nGROUP BY arm, model_id, range_group\nORDER BY arm, model_id, range_group",
+      "sql_sha256": "453e194f86ad25e2eee80429838a3ae5537d4a67710b043c12a7f41d4345e453"
+    }
+  }
+}
