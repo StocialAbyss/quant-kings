@@ -1,0 +1,86 @@
+{
+  "completed_utc": "2026-11-01T01:47:26.781764+00:00",
+  "source_commit": "df9385351b5a2e043da9c78dd0ead23ba5377d3d",
+  "application_reports": [
+    {
+      "argv": [
+        "yarn",
+        "application",
+        "-status",
+        "application_1793497047030_0001"
+      ],
+      "exit_code": 0,
+      "output": "Application Report : \n\tApplication-Id : application_1793497047030_0001\n\tApplication-Name : QuantKings-Task3-Train-Validation\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793497403906\n\tFinish-Time : 1793497479244\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-3-0.ap-southeast-2.compute.internal:18080/history/application_1793497047030_0001/1\n\tRPC Port : -1\n\tAM Host : 172.31.9.88\n\tAggregate Resource Allocation : 1061726 MB-seconds, 211 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n"
+    },
+    {
+      "argv": [
+        "yarn",
+        "application",
+        "-status",
+        "application_1793497047030_0002"
+      ],
+      "exit_code": 0,
+      "output": "Application Report : \n\tApplication-Id : application_1793497047030_0002\n\tApplication-Name : QuantKings-Task3-Frozen-Test\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793497488682\n\tFinish-Time : 1793497564950\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-3-0.ap-southeast-2.compute.internal:18080/history/application_1793497047030_0002/1\n\tRPC Port : -1\n\tAM Host : 172.31.4.42\n\tAggregate Resource Allocation : 1109978 MB-seconds, 218 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n"
+    },
+    {
+      "argv": [
+        "yarn",
+        "application",
+        "-status",
+        "application_1793497047030_0003"
+      ],
+      "exit_code": 0,
+      "output": "Application Report : \n\tApplication-Id : application_1793497047030_0003\n\tApplication-Name : QuantKings-Task3-Fresh-Model-Reload\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793497575439\n\tFinish-Time : 1793497632156\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-3-0.ap-southeast-2.compute.internal:18080/history/application_1793497047030_0003/1\n\tRPC Port : -1\n\tAM Host : 172.31.4.42\n\tAggregate Resource Allocation : 804091 MB-seconds, 159 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n"
+    }
+  ],
+  "yarn_list": {
+    "argv": [
+      "yarn",
+      "application",
+      "-list",
+      "-appStates",
+      "ALL"
+    ],
+    "exit_code": 0,
+    "output": "Total number of applications (application-types: [], states: [NEW, NEW_SAVING, SUBMITTED, ACCEPTED, RUNNING, FINISHED, FAILED, KILLED] and tags: []):3\n                Application-Id\t    Application-Name\t    Application-Type\t      User\t     Queue\t             State\t       Final-State\t       Progress\t                       Tracking-URL\tTags\napplication_1793497047030_0002\tQuantKings-Task3-Frozen-Test\t               SPARK\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\tip-172-31-3-0.ap-southeast-2.compute.internal:18080/history/application_1793497047030_0002/1\t[s-09001283os10t30zsli3]\napplication_1793497047030_0003\tQuantKings-Task3-Fresh-Model-Reload\t               SPARK\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\tip-172-31-3-0.ap-southeast-2.compute.internal:18080/history/application_1793497047030_0003/1\t[s-09001283os10t30zsli3]\napplication_1793497047030_0001\tQuantKings-Task3-Train-Validation\t               SPARK\t    hadoop\troot.default\t          FINISHED\t         SUCCEEDED\t           100%\tip-172-31-3-0.ap-southeast-2.compute.internal:18080/history/application_1793497047030_0001/1\t[s-09001283os10t30zsli3]\n"
+  },
+  "hdfs_fsck": {
+    "argv": [
+      "hdfs",
+      "fsck",
+      "/user/hadoop/quant-kings/task3/task3-20261101-v2"
+    ],
+    "exit_code": 0,
+    "output": "Connecting to namenode via http://ip-172-31-3-0.ap-southeast-2.compute.internal:9870/fsck?ugi=hadoop&path=%2Fuser%2Fhadoop%2Fquant-kings%2Ftask3%2Ftask3-20261101-v2\nFSCK started by hadoop (auth:SIMPLE) from /172.31.3.0 for path /user/hadoop/quant-kings/task3/task3-20261101-v2 at Sun Nov 01 01:47:30 UTC 2026\n\n.\nStatus: HEALTHY\n Number of data-nodes:\t2\n Number of racks:\t\t1\n Total dirs:\t\t\t91\n Total symlinks:\t\t0\n\nReplicated Blocks:\n Total size:\t5207175 B\n Total files:\t144\n Total blocks (validated):\t90 (avg. block size 57857 B)\n Minimally replicated blocks:\t90 (100.0 %)\n Over-replicated blocks:\t0 (0.0 %)\n Under-replicated blocks:\t0 (0.0 %)\n Mis-replicated blocks:\t\t0 (0.0 %)\n Default replication factor:\t2\n Average block replication:\t2.0\n Missing blocks:\t\t0\n Corrupt blocks:\t\t0\n Missing replicas:\t\t0 (0.0 %)\n Blocks queued for replication:\t0\n\nErasure Coded Block Groups:\n Total size:\t0 B\n Total files:\t0\n Total block groups (validated):\t0\n Minimally erasure-coded block groups:\t0\n Over-erasure-coded block groups:\t0\n Under-erasure-coded block groups:\t0\n Unsatisfactory placement block groups:\t0\n Average block group size:\t0.0\n Missing block groups:\t\t0\n Corrupt block groups:\t\t0\n Missing internal blocks:\t0\n Blocks queued for replication:\t0\nFSCK ended at Sun Nov 01 01:47:30 UTC 2026 in 30 milliseconds\n\n\nThe filesystem under path '/user/hadoop/quant-kings/task3/task3-20261101-v2' is HEALTHY\n"
+  },
+  "hdfs_usage": {
+    "argv": [
+      "hdfs",
+      "dfs",
+      "-du",
+      "-s",
+      "/user/hadoop/quant-kings/task3/task3-20261101-v2"
+    ],
+    "exit_code": 0,
+    "output": "5207175  10414350  /user/hadoop/quant-kings/task3/task3-20261101-v2\n"
+  },
+  "replication": {
+    "argv": [
+      "hdfs",
+      "getconf",
+      "-confKey",
+      "dfs.replication"
+    ],
+    "exit_code": 0,
+    "output": "2\n"
+  },
+  "python_version": "3.9.25",
+  "numpy_version": "1.26.4",
+  "nbclient_version": "0.10.2",
+  "nbformat_version": "5.10.4",
+  "checks": {
+    "fresh_reload_passed": true,
+    "notebook_completed": true,
+    "three_distinct_applications": true
+  }
+}

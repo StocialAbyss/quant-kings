@@ -28,11 +28,26 @@
     60
   ],
   "primary_metric": "mean weekly Spearman correlation",
-  "price_features": ["relative_move_5", "relative_move_20", "relative_move_60", "relative_move_60_skip_5", "log_relative_volume_20", "daily_range"],
-  "event_features": ["tone_7", "event_intensity", "conflict_share_7"],
-  "interaction_features": ["move5_x_tone", "move60_x_intensity", "volume_x_tone"],
+  "price_features": [
+    "relative_move_5",
+    "relative_move_20",
+    "relative_move_60",
+    "relative_move_60_skip_5",
+    "log_relative_volume_20",
+    "daily_range"
+  ],
+  "event_features": [
+    "tone_7",
+    "event_intensity",
+    "conflict_share_7"
+  ],
+  "interaction_features": [
+    "move5_x_tone",
+    "move60_x_intensity",
+    "volume_x_tone"
+  ],
   "seed": 1234,
-  "status": "Task 2 implementation on daryl; user authorized 31 October 2026",
+  "status": "Task 3 executed and verified on daryl, 1 November 2026; see docs/task3-execution-20261101.md",
   "prediction_time": "00:00 UTC on first panel session in each Friday-through-Thursday bucket; stock features through preceding session",
   "target_price_field": "open",
   "target_definition": "log(next weekly anchor open / current anchor open) minus eligible-cohort mean; holidays may change session count",

@@ -2,7 +2,7 @@
 
 INF2006 group project.
 
-**Status:** Task 2 preparation completed and validated on daryl, 31 October 2026. See [the execution report](docs/task2-execution-20261031.md), [pipeline specification](docs/task2-pipeline.md) and config/project.json. Study A has 117,333 rows; Study B has 48,482. All four corpus sources were restored and hash-checked; current features use prices and GDELT. The EMR cluster is terminated.
+**Status:** Task 3 training/evaluation and fresh-session model reproduction completed on daryl, 1 November 2026. See [the Task 3 results](docs/task3-execution-20261101.md), [frozen evaluation plan](docs/task3-evaluation-plan.md) and [Task 2 report](docs/task2-execution-20261031.md). Six complete checkpoints and an executed Task 3 notebook are saved. The cluster is terminated. Task 4 and the final combined benchmark/submission remain pending.
 **Authority:** The revised guidance here incorporates the subsequent feedback discussion. Where it differs from the [initial proposal](docs/project-direction-proposal-20261031.md), use this updated guideline for discussion. Final implementation choices still require team agreement.
 
 ## Business problem and research questions
@@ -133,14 +133,24 @@ The official [Apple split announcement](https://www.apple.com/sg/newsroom/2014/0
 
 ## Team decisions and implementation status
 
-Before Task 3 training, review and freeze:
+The Task 3 design was frozen before test evaluation in [the evaluation plan](docs/task3-evaluation-plan.md). It was executed without test-based model changes. Before Task 4 and final submission, review:
 - The implemented Studies A/B, timing assumptions, feature whitelist and source-price limitations.
-- Baselines, primary metric, tuning budget, uncertainty method and a declared sensitivity plan for corporate-action flags.
-- The proposed top-decile normalized research-weight rule, member responsibilities and integration plan.
+- The frozen comparisons and their limitations: GDELT augmentation reduced held-out ranking quality; the chosen forests did not beat simple ranking baselines. Do not retune on the consumed 2017 test set.
+- The generated top-decile normalized research weights, member responsibilities, Task 4 questions and final integration plan.
 
 Task 2's executable choices are recorded in config/project.json and the pipeline specification. Any team revision must be versioned and the affected preparation rerun before modelling; do not silently change existing outputs.
 
 The [initial proposal](docs/project-direction-proposal-20261031.md) remains a dated record. The user authorized Task 2 on daryl; [the pipeline specification](docs/task2-pipeline.md) and `config/project.json` now record the executable target, timing, eligibility and feature definitions. Actual execution evidence is retained separately. No model training or performance result is claimed here.
+
+## Task 3 completed: models and held-out results
+
+Twelve candidates were trained using 2013-2015 only, selected on 2016, and frozen before separate 2017 evaluation. The overall winners were forests: Study A depth 5, Study B price-only depth 3 and Study B context depth 5. Both linear/forest family winners were saved as six complete PipelineModels with training-only scalers. All six reloaded in a fresh Spark application with maximum prediction difference 0.0. All research-weight checks passed, and the actual Task 3 notebook contains four executed code cells without errors.
+
+The primary matched linear comparison decreased mean weekly Spearman from **0.05263 to 0.02428** after adding event context/interactions; the paired difference was **-0.02834**, with exploratory four-week block-bootstrap interval **[-0.04557, -0.00807]**. The forest event comparison also deteriorated. These are fixed-experiment results, not a claim that news is universally useless or evidence of investment profits. The overall forests did not beat the simple ranking baselines. Keep the preselected models; do not switch based on test scores.
+
+[Task 3 execution report](docs/task3-execution-20261101.md) | [Saved artifacts](evidence/task3/artifact-manifest-20261101.json) | [Rerun guide](docs/task3-runbook.md) | [Executed notebook](notebooks/Task3_Models_Executed.ipynb)
+
+Task 4 business analytics, the final combined notebook/fresh-session submission rerun, repeated full-project benchmark, final report and team ZIP are still pending. The first Task 3 attempt failed on missing NumPy before any fitting/test read; the successful rerun and repair are recorded honestly. Compute terminated at **09:51:35 Singapore time, 1 November 2026**.
 
 ## Task 1 completed: four-source corpus
 
