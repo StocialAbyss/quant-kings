@@ -7,7 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'/'recovery'))
 from pyspark.sql import SparkSession, functions as F
 from features import rank_data, fold_data
 from metrics import weekly, summary, block_interval
-from review_models import feature_names, score_baseline
+from review_models import feature_names, score_baseline, score_model
 
 
 class ContinuationChecks(unittest.TestCase):
@@ -75,6 +75,15 @@ class ContinuationChecks(unittest.TestCase):
     def test_block_interval_is_reproducible(self):
         result=block_interval([.1]*12,block=4,replicates=100,seed=1)
         self.assertAlmostEqual(result['lower'],.1);self.assertAlmostEqual(result['upper'],.1)
+
+    def test_classifier_vector_probability_and_direction(self):
+        from pyspark.ml.linalg import Vectors
+        frame=self.spark.createDataFrame([(1.,Vectors.dense([.1,.9])),(-1.,Vectors.dense([.1,.9]))],['past_direction','probability'])
+        class AlreadyScored:
+            def transform(self,frame):return frame
+        rows=score_model(AlreadyScored(),frame,'classifier').orderBy('past_direction').collect()
+        self.assertAlmostEqual(rows[0].score,.1);self.assertAlmostEqual(rows[1].score,.9)
+        self.assertAlmostEqual(rows[0].prob_cont,.9)
 
 
 if __name__=='__main__':

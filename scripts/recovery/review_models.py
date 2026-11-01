@@ -6,7 +6,6 @@ from pyspark.ml import Pipeline, PipelineModel
 from pyspark.ml.classification import LogisticRegression, RandomForestClassifier, GBTClassifier
 from pyspark.ml.regression import LinearRegression, RandomForestRegressor, GBTRegressor
 from pyspark.ml.feature import StandardScaler, VectorAssembler
-from pyspark.ml.functions import vector_to_array
 from pyspark.sql import SparkSession, functions as F
 from review_io import arguments, client, export_tree, now, put_json, uri, verify_inputs
 from features import rank_data, fold_data
@@ -41,7 +40,9 @@ def pipeline(plan,spec):
 def score_model(model, frame, kind):
     p=model.transform(frame)
     if kind=='classifier':
-        p=p.withColumn('prob_cont',vector_to_array('probability')[1])
+        # Scalar vector extraction avoids pandas/Arrow and keeps the EMR system CLI dependencies intact.
+        probability_one=F.udf(lambda value:float(value[1]),'double')
+        p=p.withColumn('prob_cont',probability_one('probability'))
         p=p.withColumn('class_score',F.col('prob_cont')).withColumn('decision',(F.col('prob_cont')>=.5).cast('double'))
         return p.withColumn('score',F.when(F.col('past_direction')>0,F.col('prob_cont')).otherwise(1-F.col('prob_cont')))
     return (p.withColumn('score',F.col('prediction')).withColumn('prob_cont',F.lit(None).cast('double'))
