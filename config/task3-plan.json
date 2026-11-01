@@ -1,0 +1,43 @@
+{
+  "plan_version": "20261101-v1",
+  "task": "Weekly relative source-price regression and ranking",
+  "input_prefix": "outputs/task2/full-20261031-v1",
+  "task2_commit": "2a10ec7b48055650d51f1998a3eadd9db4ecd7ee",
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "region": "ap-southeast-2",
+  "seed": 1234,
+  "arms": {
+    "a_price": {"table": "study_a", "features": ["relative_move_5", "relative_move_20", "relative_move_60", "relative_move_60_skip_5", "log_relative_volume_20", "daily_range"]},
+    "b_price": {"table": "study_b", "features": ["relative_move_5", "relative_move_20", "relative_move_60", "relative_move_60_skip_5", "log_relative_volume_20", "daily_range"]},
+    "b_context": {"table": "study_b", "features": ["relative_move_5", "relative_move_20", "relative_move_60", "relative_move_60_skip_5", "log_relative_volume_20", "daily_range", "tone_7", "event_intensity", "conflict_share_7", "move5_x_tone", "move60_x_intensity", "volume_x_tone"]}
+  },
+  "expected_rows": {
+    "study_a": {"train": 66082, "validation": 25720, "test": 25531},
+    "study_b": {"train": 9782, "validation": 25720, "test": 12980}
+  },
+  "candidates": [
+    {"id": "ridge_001", "family": "linear", "regParam": 0.01},
+    {"id": "ridge_010", "family": "linear", "regParam": 0.1},
+    {"id": "forest_d3", "family": "forest", "maxDepth": 3, "numTrees": 40},
+    {"id": "forest_d5", "family": "forest", "maxDepth": 5, "numTrees": 40}
+  ],
+  "preprocessing": "VectorAssembler then StandardScaler(withMean=true,withStd=true), fitted on training only; reject unexpected nonfinite/missing features",
+  "linear": {"elasticNetParam": 0.0, "maxIter": 100, "tol": 1e-8, "standardization": false},
+  "forest": {"minInstancesPerNode": 50, "featureSubsetStrategy": "sqrt", "subsamplingRate": 0.8, "maxBins": 32},
+  "selection": "Highest validation mean weekly Spearman; tie: lower weekly mean MAE, then lexical candidate ID. Save each family winner and declare overall winner per arm before test reading. No train+validation refit.",
+  "baseline_definitions": {
+    "zero": "prediction=0; Spearman undefined for a constant score",
+    "momentum": "prediction=relative_move_60_skip_5/11; fixed nominal five-session scaling of a 55-session signal, not a learned forecast calibration",
+    "reversal": "prediction=-relative_move_5; heuristic source-price score"
+  },
+  "primary_metric": "Equal-weighted mean of within-week Spearman correlations using average ranks for ties; report valid/undefined weeks",
+  "supporting_metrics": ["pooled MAE", "pooled RMSE", "mean weekly MAE", "mean weekly RMSE"],
+  "uncertainty": {"primary_comparison": "b_context linear versus b_price linear", "secondary_comparison": "b_context forest versus b_price forest", "method": "Paired weekly Spearman differences, circular moving-block percentile bootstrap", "block_weeks": 4, "replicates": 2000, "confidence": 0.95, "interpretation": "Exploratory uncertainty; few weeks and model selection limit inference"},
+  "sensitivity": "Descriptive metrics excluding entire outcome weeks spanning any of the seven Task 2 extreme-overnight flags; no model refit or selection from this diagnostic. All rows retained for primary results.",
+  "weights": {"fraction": 0.1, "rule": "For each arm overall winner, equal positive weights on ceil(0.1*N) highest test predictions; zero elsewhere; ties resolved by Name ascending; sum=1 per week", "interpretation": "Research prioritisation weights, not demonstrated investment returns"},
+  "reload_tolerance": {"absolute": 1e-10, "relative": 1e-8},
+  "spark": {"executors": 2, "cores_per_executor": 2, "heap_per_executor": "6g", "shuffle_partitions": 8},
+  "test_policy": "A separate Spark application reads test partitions only after selection.json and all complete PipelineModel checkpoints have been persisted. No test-based tuning. Fresh-session verification loads models without calling fit.",
+  "corpus_only": true,
+  "formal_full_project_benchmark": false
+}
