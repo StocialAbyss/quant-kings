@@ -1,0 +1,323 @@
+{
+  "version": "20261101-v1",
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "region": "ap-southeast-2",
+  "task2_prefix": "outputs/task2/full-20261031-v1",
+  "task3_prefix": "outputs/task3/task3-20261101-v2",
+  "task3_commit": "54ddd3fdc2e8c67938dd3f21501069e6c09e93e1",
+  "models_frozen": true,
+  "corpus_only": true,
+  "expected_rows": {
+    "study_a": {
+      "train": 66082,
+      "validation": 25720,
+      "test": 25531
+    },
+    "study_b": {
+      "train": 9782,
+      "validation": 25720,
+      "test": 12980
+    }
+  },
+  "arms": {
+    "a_price": {
+      "table": "study_a",
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range"
+      ]
+    },
+    "b_price": {
+      "table": "study_b",
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range"
+      ]
+    },
+    "b_context": {
+      "table": "study_b",
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range",
+        "tone_7",
+        "event_intensity",
+        "conflict_share_7",
+        "move5_x_tone",
+        "move60_x_intensity",
+        "volume_x_tone"
+      ]
+    }
+  },
+  "price_features": [
+    "relative_move_5",
+    "relative_move_20",
+    "relative_move_60",
+    "relative_move_60_skip_5",
+    "log_relative_volume_20",
+    "daily_range"
+  ],
+  "event_features": [
+    "tone_7",
+    "event_intensity",
+    "conflict_share_7"
+  ],
+  "interaction_features": [
+    "move5_x_tone",
+    "move60_x_intensity",
+    "volume_x_tone"
+  ],
+  "quantiles": [
+    0.3333333333333333,
+    0.6666666666666666
+  ],
+  "bin_rules": "Training-only tertiles; low <= q1, medium <= q2, high > q2. Stock-feature thresholds use Study A train; context thresholds use distinct Study B train weeks.",
+  "questions": [
+    "How do momentum/reversal and subsequent relative source-price movements vary across relative-volume groups?",
+    "Does the fixed GDELT comparison vary across news conditions, and what does the linear interaction component do?",
+    "Where are frozen models' held-out errors largest across quarters and lagged price-range groups?"
+  ],
+  "metadata_sources": [
+    {
+      "key": "evidence/task3/task3-20261101-v2/selection.json",
+      "version_id": "CEgLLT14Lu3P9M_Y_dFkYg0Uo5xoJtJm",
+      "etag": "\"b57bd7fa58f84ef0e14dd8b248ba1dc3\""
+    },
+    {
+      "key": "evidence/task3/task3-20261101-v2/evaluation.json",
+      "version_id": "tlbxqDgHPkvi2SoOhPbR8EIXHVEmE3La",
+      "etag": "\"eda47f600e6d31440802e65fe93253da\""
+    }
+  ],
+  "input_sets": [
+    {
+      "prefix": "outputs/task2/full-20261031-v1/prepared/",
+      "objects": [
+        {
+          "key": "outputs/task2/full-20261031-v1/prepared/study_a/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/prepared/study_a/split=test/part-00004-cbcbb9ab-ae2d-4844-b469-aea3c3d77448.c000.snappy.parquet",
+          "bytes": 1676654,
+          "etag": "\"f53f65d66822dc374a2474c7bf4f3fce\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/prepared/study_a/split=train/part-00001-cbcbb9ab-ae2d-4844-b469-aea3c3d77448.c000.snappy.parquet",
+          "bytes": 4326298,
+          "etag": "\"d4b5061e937170b2a931c41c474b4caa\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/prepared/study_a/split=validation/part-00000-cbcbb9ab-ae2d-4844-b469-aea3c3d77448.c000.snappy.parquet",
+          "bytes": 1688979,
+          "etag": "\"f0e7927bfd7061aa87bda3fa492f34b8\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/prepared/study_b/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/prepared/study_b/split=test/part-00004-3f56fcf4-4fa6-4733-a0e5-f4884daf7216.c000.snappy.parquet",
+          "bytes": 1172635,
+          "etag": "\"c9275ca3ef2c1381e96d3210bad60fd3\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/prepared/study_b/split=train/part-00001-3f56fcf4-4fa6-4733-a0e5-f4884daf7216.c000.snappy.parquet",
+          "bytes": 886977,
+          "etag": "\"7bc8a0c197ed24d7b269594f5349baeb\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/prepared/study_b/split=validation/part-00000-3f56fcf4-4fa6-4733-a0e5-f4884daf7216.c000.snappy.parquet",
+          "bytes": 2313366,
+          "etag": "\"ee4f3e4e780a52c38a982edb3db2bb88\""
+        }
+      ]
+    },
+    {
+      "prefix": "outputs/task3/task3-20261101-v2/evaluation/predictions/",
+      "objects": [
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__forest_d5/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__forest_d5/part-00000-2c693218-ade4-489f-b8fc-7f0de7b19faf-c000.snappy.parquet",
+          "bytes": 180472,
+          "etag": "\"1139447b86762b4ad0d6a7bab8a746ac\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__forest_d5/part-00001-2c693218-ade4-489f-b8fc-7f0de7b19faf-c000.snappy.parquet",
+          "bytes": 180508,
+          "etag": "\"7424a3c02c9ba29553e4b4457e82d578\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__forest_d5/part-00002-2c693218-ade4-489f-b8fc-7f0de7b19faf-c000.snappy.parquet",
+          "bytes": 180516,
+          "etag": "\"d741a518222618431d5e6be571923536\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__forest_d5/part-00003-2c693218-ade4-489f-b8fc-7f0de7b19faf-c000.snappy.parquet",
+          "bytes": 180508,
+          "etag": "\"844f3db3af7c3e310fc313eba7d3c48a\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__ridge_001/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__ridge_001/part-00000-0e1c0733-2871-456f-968a-fd605c338d34-c000.snappy.parquet",
+          "bytes": 180472,
+          "etag": "\"c43cab28b368d70aa377dba72300318a\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__ridge_001/part-00001-0e1c0733-2871-456f-968a-fd605c338d34-c000.snappy.parquet",
+          "bytes": 180508,
+          "etag": "\"137a0163f3e450267db53e58434b83ca\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__ridge_001/part-00002-0e1c0733-2871-456f-968a-fd605c338d34-c000.snappy.parquet",
+          "bytes": 180516,
+          "etag": "\"9d4179b1953409415bf182ece4bd0e5f\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__ridge_001/part-00003-0e1c0733-2871-456f-968a-fd605c338d34-c000.snappy.parquet",
+          "bytes": 180508,
+          "etag": "\"2917ca087d879b089c9afb93437e2e9b\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__forest_d5/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__forest_d5/part-00000-644efd98-3680-4ed7-a368-b1611cda52c5-c000.snappy.parquet",
+          "bytes": 93029,
+          "etag": "\"4e65f60877774701133eaecb9f382b69\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__forest_d5/part-00001-644efd98-3680-4ed7-a368-b1611cda52c5-c000.snappy.parquet",
+          "bytes": 93047,
+          "etag": "\"ae68b3ecf6b1e0bb2cf0a316af5f5320\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__forest_d5/part-00002-644efd98-3680-4ed7-a368-b1611cda52c5-c000.snappy.parquet",
+          "bytes": 93048,
+          "etag": "\"e9179bea7d992c6213b8830d13c8b556\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__forest_d5/part-00003-644efd98-3680-4ed7-a368-b1611cda52c5-c000.snappy.parquet",
+          "bytes": 93043,
+          "etag": "\"a75f0eb334372ae66cd07e44a883a0b7\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__ridge_010/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__ridge_010/part-00000-11534f9d-6840-4adb-8e50-9ad1ac4b4a33-c000.snappy.parquet",
+          "bytes": 93029,
+          "etag": "\"43007683f57410bbd2eb59d369c3f93c\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__ridge_010/part-00001-11534f9d-6840-4adb-8e50-9ad1ac4b4a33-c000.snappy.parquet",
+          "bytes": 93047,
+          "etag": "\"685b3cce6719c50a3c8beefbf6a5d3c3\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__ridge_010/part-00002-11534f9d-6840-4adb-8e50-9ad1ac4b4a33-c000.snappy.parquet",
+          "bytes": 93048,
+          "etag": "\"2a983f200fa105007567ccdd87da032a\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__ridge_010/part-00003-11534f9d-6840-4adb-8e50-9ad1ac4b4a33-c000.snappy.parquet",
+          "bytes": 93043,
+          "etag": "\"23971be81db0a1c78cf18f2816c55832\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__forest_d3/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__forest_d3/part-00000-39086265-4f7b-4f05-95cc-42de401a7e12-c000.snappy.parquet",
+          "bytes": 85827,
+          "etag": "\"b7501eaa0e774f330c68d4fe6494988a\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__forest_d3/part-00001-39086265-4f7b-4f05-95cc-42de401a7e12-c000.snappy.parquet",
+          "bytes": 85949,
+          "etag": "\"465ba4420d3429bad214584031e3e9f7\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__forest_d3/part-00002-39086265-4f7b-4f05-95cc-42de401a7e12-c000.snappy.parquet",
+          "bytes": 85974,
+          "etag": "\"e41474ffbffada22efc30831f502a50f\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__forest_d3/part-00003-39086265-4f7b-4f05-95cc-42de401a7e12-c000.snappy.parquet",
+          "bytes": 85809,
+          "etag": "\"3b8b4beefa4dd3e4bc2d9017373bf816\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__ridge_010/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__ridge_010/part-00000-152567a7-e814-4193-8724-6067dd635809-c000.snappy.parquet",
+          "bytes": 93029,
+          "etag": "\"96bfcce4560e9da37dc3f18a3a00ee4d\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__ridge_010/part-00001-152567a7-e814-4193-8724-6067dd635809-c000.snappy.parquet",
+          "bytes": 93047,
+          "etag": "\"60c52fa0ebae6a6fb5a8ad9a84872e95\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__ridge_010/part-00002-152567a7-e814-4193-8724-6067dd635809-c000.snappy.parquet",
+          "bytes": 93048,
+          "etag": "\"f58c86ba2b403cb02a97f6e4ea33fc64\""
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__ridge_010/part-00003-152567a7-e814-4193-8724-6067dd635809-c000.snappy.parquet",
+          "bytes": 93043,
+          "etag": "\"11effbf41b714fb17c66111b06e43e13\""
+        }
+      ]
+    }
+  ],
+  "primary_metric": "Equal-weighted mean within-week Spearman; average ranks for ties; null for constant scores",
+  "supporting_metrics": [
+    "pooled MAE",
+    "pooled RMSE",
+    "equal-weighted mean weekly group target",
+    "week and stock-row counts"
+  ],
+  "subgroups_descriptive_only": true,
+  "no_subgroup_p_values": true,
+  "model_selection_performed": false,
+  "spark": {
+    "executors": 2,
+    "cores_per_executor": 2,
+    "heap_per_executor": "6g",
+    "shuffle_partitions": 8
+  },
+  "reconstruction_absolute_tolerance": 1e-10,
+  "formal_benchmark": false
+}
