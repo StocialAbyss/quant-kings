@@ -340,3 +340,15 @@ s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/model-review/cont
 [Launch and resources](evidence/model-review/launch-20261101.json) | [Runtime evidence](evidence/model-review/runtime-20261101.json) | [Artifact manifest](evidence/model-review/artifact-manifest-20261101.json) | [Cleanup and original-object checks](evidence/model-review/cleanup-20261101.json) | [Rerun guide](docs/continuation-review-runbook.md).
 
 This model-only follow-up does not complete the required median-of-three full-project resource comparison, final combined fresh-session notebook rerun, report or team submission ZIP.
+
+
+## F001: one-feature-at-a-time experiment — 2 November 2026
+
+Tested `positive_day_fraction_20` as the sole addition to the existing 20 enhanced price features, with matched logistic and boosted-tree controls over 2014/2015/2016. Twelve fits completed. Registered 2 November 2026 at 15:41:21 Singapore; source commit `df6aa70aa526ce112608f391897413aec7ee872e`. **Tested, not retained:** slight earlier-fold accuracy gains did not carry into 2016.
+
+| 2016 model | Accuracy before | Accuracy after | Spearman before | Spearman after |
+|---|---:|---:|---:|---:|
+| logistic | 49.4207% | 49.3118% | -0.016091 | -0.016742 |
+| boost | 49.7201% | 49.6073% | -0.005989 | -0.004661 |
+
+These figures use the same 25,720 labelled rows and 52 weeks. Reference trees were refitted with stable hash partitioning and sorting; compare these matched controls, not the preceding experiment's stochastic tree numbers. Definitions, registration and per-fit timestamps, every fold, calibration, shortlist precision, paired intervals and the decision are recorded in [the feature experiment log](docs/feature-experiments.md). Both 2016 IC-difference intervals include zero. No 2017 evaluation or cost-adjusted portfolio test was performed for F001.

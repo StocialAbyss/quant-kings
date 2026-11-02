@@ -280,3 +280,8 @@ Keep raw data, row-level audits, PEM files and credentials out of Git. Preserve 
 
 ## Implementation reference
 https://spark.apache.org/docs/3.5.6/sql-data-sources-csv.html
+
+
+## Sequential feature engineering — F001
+
+Add one scalar predictor per experiment to a declared frozen reference set. Refit the reference and augmented model with identical cohorts, temporal folds, seed, ordering and hyperparameters; retain failed tests in the dated [feature experiment log](docs/feature-experiments.md). F001 (`positive_day_fraction_20`) is executed with 20 versus 21 inputs across logistic regression and boosted trees. Later features remain queued and are not stacked into F001. Use matched controls rather than historical model numbers. Save complete pipelines, reproduce their predictions and record compute cleanup. Repeated validation is exploratory development; 2017 is already consumed and is not re-evaluated. The final full-project benchmark and combined submission notebook remain outstanding.
