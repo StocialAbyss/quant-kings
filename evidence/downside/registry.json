@@ -1,0 +1,239 @@
+{
+  "registered_utc": "2026-11-02T15:01:11Z",
+  "source_commit": "8227f1e03b7ea5befe3e1461d1353122bec3fac7",
+  "run_id": "downside-20261102-v1",
+  "target": "At least one close <= .95 * entry-session open within 20 consecutive observed sessions, including entry session",
+  "selection_policy": "Mean 2014/2015 weekly AP, then pooled recall at 10% cutoff alert budget, then ID",
+  "alert_policy": "Top ceil(10% * cutoff names) per week, score descending then ticker; select before outcome filtering",
+  "selected_using_early_folds": {
+    "model": "D1_logistic8",
+    "heuristic": "historical_sigma"
+  },
+  "pilot_assessment": {
+    "beats_best_2016_heuristic_ap": false,
+    "matches_or_beats_heuristic_recall": false,
+    "brier_no_worse_than_global": false,
+    "positive_ap_interval": false,
+    "scope": "Conditional new-target development; no independent holdout or verified portfolio benefit",
+    "credible_advantage": false
+  },
+  "fits": [
+    {
+      "id": "D1_logistic8",
+      "year": 2014,
+      "family": "logistic",
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "train_rows": 14239,
+      "train_events": 3344,
+      "latest_training_label": "2013-12-27",
+      "started_utc": "2026-11-02T15:30:45.954690+00:00",
+      "completed_utc": "2026-11-02T15:30:59.337254+00:00",
+      "elapsed_seconds": 13.382571890999998
+    },
+    {
+      "id": "D1_logistic8",
+      "year": 2015,
+      "family": "logistic",
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "train_rows": 39247,
+      "train_events": 9613,
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-02T15:30:59.869484+00:00",
+      "completed_utc": "2026-11-02T15:31:06.926480+00:00",
+      "elapsed_seconds": 7.056996169000058
+    },
+    {
+      "id": "D2_boost8",
+      "year": 2014,
+      "family": "boost",
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "train_rows": 14239,
+      "train_events": 3344,
+      "latest_training_label": "2013-12-27",
+      "started_utc": "2026-11-02T15:31:07.327304+00:00",
+      "completed_utc": "2026-11-02T15:31:18.957782+00:00",
+      "elapsed_seconds": 11.63047307499994
+    },
+    {
+      "id": "D2_boost8",
+      "year": 2015,
+      "family": "boost",
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "train_rows": 39247,
+      "train_events": 9613,
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-02T15:31:19.358713+00:00",
+      "completed_utc": "2026-11-02T15:31:29.854364+00:00",
+      "elapsed_seconds": 10.495653826999956
+    },
+    {
+      "id": "D3_forest8",
+      "year": 2014,
+      "family": "forest",
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "train_rows": 14239,
+      "train_events": 3344,
+      "latest_training_label": "2013-12-27",
+      "started_utc": "2026-11-02T15:31:30.250264+00:00",
+      "completed_utc": "2026-11-02T15:31:36.254956+00:00",
+      "elapsed_seconds": 6.004691481999998
+    },
+    {
+      "id": "D3_forest8",
+      "year": 2015,
+      "family": "forest",
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "train_rows": 39247,
+      "train_events": 9613,
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-02T15:31:36.662212+00:00",
+      "completed_utc": "2026-11-02T15:31:43.671347+00:00",
+      "elapsed_seconds": 7.009133718999919
+    },
+    {
+      "id": "D4_boost14",
+      "year": 2014,
+      "family": "boost",
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60",
+        "raw_move_60",
+        "relative_move_5",
+        "relative_move_20",
+        "negative_day_fraction_20",
+        "intraday_log_move",
+        "overnight_gap"
+      ],
+      "train_rows": 14239,
+      "train_events": 3344,
+      "latest_training_label": "2013-12-27",
+      "started_utc": "2026-11-02T15:31:44.063794+00:00",
+      "completed_utc": "2026-11-02T15:31:54.330241+00:00",
+      "elapsed_seconds": 10.266462760999957
+    },
+    {
+      "id": "D4_boost14",
+      "year": 2015,
+      "family": "boost",
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60",
+        "raw_move_60",
+        "relative_move_5",
+        "relative_move_20",
+        "negative_day_fraction_20",
+        "intraday_log_move",
+        "overnight_gap"
+      ],
+      "train_rows": 39247,
+      "train_events": 9613,
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-02T15:31:54.699216+00:00",
+      "completed_utc": "2026-11-02T15:32:04.907376+00:00",
+      "elapsed_seconds": 10.20816069
+    },
+    {
+      "id": "D1_logistic8",
+      "year": 2016,
+      "family": "logistic",
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "train_rows": 64528,
+      "train_events": 18497,
+      "latest_training_label": "2015-12-24",
+      "started_utc": "2026-11-02T15:32:05.383152+00:00",
+      "completed_utc": "2026-11-02T15:32:13.273295+00:00",
+      "elapsed_seconds": 7.890147699999943
+    }
+  ],
+  "models": {
+    "D1_logistic8": {
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside/downside-20261102-v1/develop/models/D1_logistic8",
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ]
+    }
+  },
+  "old_direction_archive": "projectguideline-continuation-archive-20261102.md"
+}

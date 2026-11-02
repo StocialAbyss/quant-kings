@@ -1,0 +1,82 @@
+{
+  "run_id": "downside-20261102-v1",
+  "source_commit": "8227f1e03b7ea5befe3e1461d1353122bec3fac7",
+  "registered_utc": "2026-11-02T15:01:11Z",
+  "started_utc": "2026-11-02T15:32:38.941086+00:00",
+  "phase": "retest",
+  "application_id": "application_1793633238376_0002",
+  "results": [],
+  "weekly": [],
+  "fits": [],
+  "models": {},
+  "cohorts": [
+    {
+      "year": 2014,
+      "cutoff_forecasts": 25061,
+      "unavailable_horizon_or_split_boundary": 1978,
+      "rows": 23083,
+      "events": 5966
+    },
+    {
+      "year": 2015,
+      "cutoff_forecasts": 25342,
+      "unavailable_horizon_or_split_boundary": 2003,
+      "rows": 23339,
+      "events": 8152
+    },
+    {
+      "year": 2016,
+      "cutoff_forecasts": 26220,
+      "unavailable_horizon_or_split_boundary": 2008,
+      "rows": 24212,
+      "events": 7283
+    }
+  ],
+  "calibration": {},
+  "test_2017_evaluated": false,
+  "target": "At least one close <= .95 * entry-session open within 20 consecutive observed sessions, including entry session",
+  "primary_metric": "Mean weekly non-interpolated average precision; no-event weeks excluded and counted",
+  "selection_policy": "Mean 2014/2015 weekly AP, then pooled recall at 10% cutoff alert budget, then ID",
+  "alert_policy": "Top ceil(10% * cutoff names) per week, score descending then ticker; select before outcome filtering",
+  "feature_audit": {
+    "forecast_rows": 92803,
+    "features_small": [
+      "raw_move_5",
+      "raw_move_20",
+      "sigma_20",
+      "downside_deviation_20",
+      "drawdown_60",
+      "log_relative_volume_20",
+      "daily_range",
+      "history_event_frequency_60"
+    ],
+    "features_expanded": [
+      "raw_move_5",
+      "raw_move_20",
+      "sigma_20",
+      "downside_deviation_20",
+      "drawdown_60",
+      "log_relative_volume_20",
+      "daily_range",
+      "history_event_frequency_60",
+      "raw_move_60",
+      "relative_move_5",
+      "relative_move_20",
+      "negative_day_fraction_20",
+      "intraday_log_move",
+      "overnight_gap"
+    ],
+    "minimum_matured_event_count": 42,
+    "flat_past_rows_retained": 275
+  },
+  "reload_checks": [
+    {
+      "id": "D1_logistic8",
+      "max_absolute_error": 0,
+      "different_alerts": 0
+    }
+  ],
+  "status": "completed_fresh_downside_reload_no_2017",
+  "completed_utc": "2026-11-02T15:33:20.194270+00:00",
+  "elapsed_seconds": 53.13366686899997
+}

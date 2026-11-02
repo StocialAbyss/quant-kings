@@ -47,4 +47,21 @@ Use EMR 7.10.0, one primary and two core m5.xlarge, 30 GiB roots, 200 GiB gp3 pe
 
 Save the new labelled feature table, models, cutoff probability/alert references and historical research watchlist under a new S3/HDFS namespace. Preserve the executed notebook. In a fresh Spark application, reload complete pipelines and verify all probabilities and selected alerts. Verify immutable inputs and terminate compute after evidence collection.
 
-Status: implemented; execution pending. New-target final evaluation, risk-specific Task 4 analyses, combined notebook, repeated full-project benchmark and submission report remain pending.
+Status: executed on daryl; see current evaluations and evidence. New-target final evaluation, risk-specific Task 4 analyses, combined notebook, repeated full-project benchmark and submission report remain pending.
+
+## Executed pilot result
+
+Selected D1_logistic8 using 2014/2015. The 2016 weekly AP is 0.407838, versus 0.409380 for historical_sigma. Alert precision 44.75%, event recall 15.05%. Registered credible-advantage assessment: not established. See [all evaluations](../evaluations.md). Earlier work is preserved in [the prior guideline](../projectguideline-continuation-archive-20261102.md) and [prior evaluations](../evaluations-continuation-archive-20261102.md).
+
+## Execution and reproducibility closure
+
+- [69 checks passed](https://github.com/StocialAbyss/quant-kings/actions/runs/41470169357), including exact loss paths, incomplete horizons, session gaps, causal maturation, boundary purging, tie-aware AP/AUC, alert availability and early-fold-only selection.
+- Four candidates were fitted on the two early folds. Logistic regression with eight inputs was selected and fitted once for 2016: nine total fits, with no redundant reference fit. Selected model: `D1_logistic8`.
+- Development application `application_1793633238376_0001` succeeded in 219.48 seconds; fresh reload application `application_1793633238376_0002` succeeded in 53.13 seconds. The notebook has three executed code cells and no error output.
+- The complete selected PipelineModel reproduced every 2016 cutoff probability exactly in a fresh Spark application; no alert selections changed. Research-attention weights sum to one across each of 53 cutoff weeks, with maximum numerical error 6.67e-16.
+- HDFS was healthy with replication 2: 11,236,246 logical bytes and 22,472,492 replicated bytes across 65 exported output files. Prepared labels/features, the selected model, probability/alert references and the historical risk-watchlist are saved under the new downside output namespace.
+- Cluster `j-0297343OVNJOLJRUVQJ` terminated at 2026-11-02T15:34:55.223Z (23:34:55 Singapore). All three EC2 instances and all seven recorded EBS volumes were removed. The issued reference configuration and actual storage are recorded in [launch](../evidence/downside/launch.json), [resources](../evidence/downside/resources.json) and [cleanup](../evidence/downside/cleanup.json).
+- Input inventories remained unchanged in both applications. The original corpus, raw cleaning outputs, earlier experiments and main were preserved. This pilot runtime does not establish the required full-project benchmark.
+- [Active task specification](../config/downside-pilot.json), [source assets](../evidence/downside/source-assets.json), [verification](../evidence/downside/verification.json), [artifact manifest](../evidence/downside/artifact-manifest.json), [notebook status](../evidence/downside/notebook-status.json) and [executed notebook](../notebooks/Downside_Pilot_Executed.ipynb).
+- Reproduce with a fresh run ID and the immutable launch assets, `execute_downside.py`, then `collect_downside.py`. The inherited `improvement-plan.json` supplies input inventories and source locations; actual target, predictors, fixed models and metric rules are frozen in `downside_features.py`, `downside_metrics.py` and `run_downside.py`. Old candidate fields in that input plan are not executed by this pilot.
+- Metric reference: [non-interpolated average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html). Model API reference: [Spark classification](https://spark.apache.org/docs/3.5.6/ml-classification-regression.html). No external empirical dataset was added.

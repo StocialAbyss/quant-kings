@@ -1,0 +1,8 @@
+{
+  "started_utc": "2026-11-02T15:28:37.302870+00:00",
+  "run_id": "downside-20261102-v1",
+  "source_commit": "8227f1e03b7ea5befe3e1461d1353122bec3fac7",
+  "status": "completed",
+  "completed_utc": "2026-11-02T15:33:22.110674+00:00",
+  "executed_code_cells": 3
+}
