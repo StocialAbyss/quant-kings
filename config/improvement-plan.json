@@ -1,0 +1,1319 @@
+{
+  "version": "20261102-direct-enhanced-v1",
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "region": "ap-southeast-2",
+  "price_prefix": "outputs/task2/full-20261031-v1/prepared/study_a",
+  "input_sets": [
+    {
+      "prefix": "outputs/task2/full-20261031-v1/audit/weekly_candidates/",
+      "objects": [
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00000-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 407736,
+          "etag": "\"746f6a1ee85cf90ed41c23d21ab57233\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00001-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 268515,
+          "etag": "\"98377da54acb0acfad2a6618cc8e54b9\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00002-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 265709,
+          "etag": "\"3eb1b1fc73e4af5be6b2769b5865590b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00003-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 462118,
+          "etag": "\"35c031f6111cdb75e3b89052c17c7aa9\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00004-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 248014,
+          "etag": "\"b1f69b693cacc69c1e1982786d803736\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00005-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 265764,
+          "etag": "\"6e2b5c281aa225b93890cbc6765c8d28\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00006-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 234942,
+          "etag": "\"87755ba99bc4f9eeebeb843e9e5f5eb8\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00007-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 282681,
+          "etag": "\"a728c183a2fa377796d0f617dc39a251\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00008-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 203868,
+          "etag": "\"fa9a5a567b05a2fc2e7080b8e81cb49d\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00009-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 184708,
+          "etag": "\"8b37420a56ca2b966db3203e0482b31e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00010-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 184429,
+          "etag": "\"ca9ad637fbc787ffff553f455015203e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00011-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 202730,
+          "etag": "\"bb1967d3cd49e2fe605032d856ed3e4a\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00012-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 317066,
+          "etag": "\"c2de56624e18474dd68fd193afea09f8\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00013-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 183156,
+          "etag": "\"66c2932cc781ce96f91f88a5c1c864c1\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00014-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 86418,
+          "etag": "\"d91daaa4e99578278f35150c060c69a1\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00015-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 280748,
+          "etag": "\"3d33ce330d7a97e590b2fca05fc8e253\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00016-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 203590,
+          "etag": "\"8de8113fbccaee2d7ed714fea859d1d7\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00017-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 332927,
+          "etag": "\"8a59254db280d1ba0bb8d2be40137436\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00018-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 234891,
+          "etag": "\"aa5749a8c834ab1621c3fb80e4230aec\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00019-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 302000,
+          "etag": "\"a585601bb3fbc424b9b3875a29e9a6c0\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00020-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 248404,
+          "etag": "\"d707dd17b1335ff18cc0d1c6a548378a\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00021-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 108048,
+          "etag": "\"fe32caf10f7b6e3902126a8577b51e43\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00022-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 299219,
+          "etag": "\"5f4e138d221cc887052f6109b54a6669\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00023-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 236027,
+          "etag": "\"cf2b7707ab54911873d894cf7e0fba34\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00024-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 299451,
+          "etag": "\"0707a2990949e3896457e68db30d2505\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00025-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 332848,
+          "etag": "\"eae369235f5156ed025c7b4938946bce\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00026-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 334859,
+          "etag": "\"f1e6ac0497164d16f1c54842ba6dd35d\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00027-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 333966,
+          "etag": "\"420a8cedff7937d3573a723daef820c4\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00028-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 99696,
+          "etag": "\"5391de3ef2227b37734bd413cdc4fa06\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00029-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 202746,
+          "etag": "\"c913da11c4fb7ec0e4aad1a1586733f5\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00030-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 355796,
+          "etag": "\"85b72cb01a8a4dcf28de912526edf7cb\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00031-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 300181,
+          "etag": "\"84467870f49b13e86cdc1b98b79e75a4\""
+        }
+      ]
+    },
+    {
+      "prefix": "outputs/task2/full-20261031-v1/cleaned/prices/",
+      "objects": [
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00000-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 536624,
+          "etag": "\"e828461c05a19c9b2ab7cb56412f340b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00001-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 528948,
+          "etag": "\"e68bc9f48f5733f43dc30ad65de8ae92\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00002-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 531716,
+          "etag": "\"614a08873c7c18b4f61a7740272a56ab\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00003-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 531968,
+          "etag": "\"83d811d94bfe4615fe0bf3c9cfd30d00\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00004-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 535715,
+          "etag": "\"565016849e775e8328d2b69b595fa769\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00005-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 534405,
+          "etag": "\"74b1277dc15c8bdf4060a9b5c5c4ed3c\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00006-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 531573,
+          "etag": "\"3afb9fb4efa4e6b91b674b07d94dbdea\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00007-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 525863,
+          "etag": "\"ce5305503482e2f26cf8a6832a5df065\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00008-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 527550,
+          "etag": "\"c217e1541d96144b42fa1ec9f23c136e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00009-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 534849,
+          "etag": "\"ddd042b192d83a3acb0f690fefcf2c51\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00010-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530357,
+          "etag": "\"327622fc9cc2da3977376e1cc1332f4b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00011-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 533064,
+          "etag": "\"81ec835879d79c6e3524f7f077e0dc77\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00012-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 534530,
+          "etag": "\"f8c9aa266beaf5bf2dcdcf648f70507c\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00013-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 526742,
+          "etag": "\"8fe3fc2e17fba064c04a09b035f33b9f\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00014-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 529658,
+          "etag": "\"8179c2e64b84b5b321a998ec835c714b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00015-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530313,
+          "etag": "\"377e8faea8a8883589ee6ec84c5d09a5\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00016-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 529847,
+          "etag": "\"bbe8e8ed44b3fcd7e09b7cff2db710b4\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00017-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 535108,
+          "etag": "\"3cac1607cf9942d2cf4d0928713ea001\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00018-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 533339,
+          "etag": "\"175c1efd709b64bf56decc1236c4f443\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00019-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 533289,
+          "etag": "\"42ed61d65dffa73c75301a70e12c8290\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00020-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530202,
+          "etag": "\"2f7a0ffeda337074019e12858b300e27\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00021-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 532260,
+          "etag": "\"1eb78c5f20c8a9c1dca9924ab2f27a27\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00022-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 528607,
+          "etag": "\"b8b92fbeb3c2beee4f0cafb4218911f1\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00023-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 532354,
+          "etag": "\"0ed3a60c479db3c467d1f183bd17786b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00024-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 534140,
+          "etag": "\"48724e947c5915f5a665f7444f19c824\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00025-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530997,
+          "etag": "\"556bfe8c429ba4ad4b824fe4ef57a1b3\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00026-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 532202,
+          "etag": "\"4c1a1c027d125d1697df696ace8c504d\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00027-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 532231,
+          "etag": "\"f108ff3d2ba1dd9df9c001ff5cb05639\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00028-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 533434,
+          "etag": "\"46cf0a479de2a2063ef413cb10d1e0c0\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00029-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530204,
+          "etag": "\"b19a0dac56d50ad5104db81dbcd808b4\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00030-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 527297,
+          "etag": "\"a7ba9c528c523e5aa66a1c4d59bed93f\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00031-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530359,
+          "etag": "\"5454a1f1f6d48301c10dcaa108eb6f37\""
+        }
+      ]
+    },
+    {
+      "prefix": "outputs/model-review/continuation-review-20261101-v3/develop/",
+      "objects": [
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/metadata/part-00000",
+          "bytes": 275,
+          "etag": "\"db7ef1ae543f6e833940572bc30200d0\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/stages/0_VectorAssembler_8574f9626604/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/stages/0_VectorAssembler_8574f9626604/metadata/part-00000",
+          "bytes": 668,
+          "etag": "\"44c8523c71b6d35a14dd724940d0e588\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/stages/1_StandardScaler_b51cece2b7e9/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/stages/1_StandardScaler_b51cece2b7e9/data/part-00000-596c66f5-8c0c-4366-ba4f-af826888edb1-c000.snappy.parquet",
+          "bytes": 3038,
+          "etag": "\"aa524c6cba95c11564ef6461f2c34542\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/stages/1_StandardScaler_b51cece2b7e9/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/stages/1_StandardScaler_b51cece2b7e9/metadata/part-00000",
+          "bytes": 344,
+          "etag": "\"79e950177a358a5d93a7116d54bfbc07\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/stages/2_GBTClassifier_ea7771ec4c0a/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/stages/2_GBTClassifier_ea7771ec4c0a/data/part-00000-8499378f-c990-46b7-886d-c6ab64a348bc-c000.snappy.parquet",
+          "bytes": 15009,
+          "etag": "\"df136cb3711b328a6639af28475324d9\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/stages/2_GBTClassifier_ea7771ec4c0a/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/stages/2_GBTClassifier_ea7771ec4c0a/metadata/part-00000",
+          "bytes": 870,
+          "etag": "\"9950ae65aeaa812fd6fc377ef886afef\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/stages/2_GBTClassifier_ea7771ec4c0a/treesMetadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2/stages/2_GBTClassifier_ea7771ec4c0a/treesMetadata/part-00000-f30279ea-aef6-4064-b330-feb3f3ed3f7c-c000.snappy.parquet",
+          "bytes": 5463,
+          "etag": "\"bfd5af7cffdce78399fef283602c2136\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/metadata/part-00000",
+          "bytes": 275,
+          "etag": "\"508aa1b0553efaa171c6936e2f01be36\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/stages/0_VectorAssembler_481df844c2d6/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/stages/0_VectorAssembler_481df844c2d6/metadata/part-00000",
+          "bytes": 668,
+          "etag": "\"ac23ed06c165b78a0ee543e96c2948d8\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/stages/1_StandardScaler_2b49ef7ae6c3/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/stages/1_StandardScaler_2b49ef7ae6c3/data/part-00000-71e83447-0cbe-410a-8b3a-443c9ea048bb-c000.snappy.parquet",
+          "bytes": 3037,
+          "etag": "\"417ec229e5cf8dcd7e7df92a2357fba0\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/stages/1_StandardScaler_2b49ef7ae6c3/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/stages/1_StandardScaler_2b49ef7ae6c3/metadata/part-00000",
+          "bytes": 344,
+          "etag": "\"9decfa6819ad59964b113735e3ed82bf\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/stages/2_GBTClassifier_5115f21e1de6/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/stages/2_GBTClassifier_5115f21e1de6/data/part-00000-4555a5de-5782-43b2-afab-e45b776014a8-c000.snappy.parquet",
+          "bytes": 26603,
+          "etag": "\"8f6035fd7beb259b67a35495aea58f2d\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/stages/2_GBTClassifier_5115f21e1de6/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/stages/2_GBTClassifier_5115f21e1de6/metadata/part-00000",
+          "bytes": 870,
+          "etag": "\"3a977ef8c65c6f8a1cb9a0cbce4f8d2c\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/stages/2_GBTClassifier_5115f21e1de6/treesMetadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d3/stages/2_GBTClassifier_5115f21e1de6/treesMetadata/part-00000-084483bb-cfee-4eb4-9e55-76333b0b79a0-c000.snappy.parquet",
+          "bytes": 5518,
+          "etag": "\"558bdc810c250894ce879d096b226999\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/metadata/part-00000",
+          "bytes": 284,
+          "etag": "\"61d58fb9ed030138340549ae831398de\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/stages/0_VectorAssembler_e1d333577093/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/stages/0_VectorAssembler_e1d333577093/metadata/part-00000",
+          "bytes": 668,
+          "etag": "\"a03d11684a3fea07872b2497bb6d04fd\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/stages/1_StandardScaler_1777214e2757/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/stages/1_StandardScaler_1777214e2757/data/part-00000-f4e69bf9-5360-4ffa-9e2f-ec0c1c1983d8-c000.snappy.parquet",
+          "bytes": 3038,
+          "etag": "\"aa524c6cba95c11564ef6461f2c34542\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/stages/1_StandardScaler_1777214e2757/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/stages/1_StandardScaler_1777214e2757/metadata/part-00000",
+          "bytes": 344,
+          "etag": "\"9d474ae74bdb93ce78d9229866f02642\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/stages/2_RandomForestClassifier_505fa5261e9b/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/stages/2_RandomForestClassifier_505fa5261e9b/data/part-00000-2c87c9a2-5680-4d9f-904c-3e3bc7f2ed53-c000.snappy.parquet",
+          "bytes": 18520,
+          "etag": "\"16dc4767bce6aee0ce37db85f484ea04\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/stages/2_RandomForestClassifier_505fa5261e9b/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/stages/2_RandomForestClassifier_505fa5261e9b/metadata/part-00000",
+          "bytes": 878,
+          "etag": "\"cfffd9af703245b32ac6333fc2be6aa7\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/stages/2_RandomForestClassifier_505fa5261e9b/treesMetadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d3/stages/2_RandomForestClassifier_505fa5261e9b/treesMetadata/part-00000-074de5d0-c2f8-4cd7-8283-4ba1713b7dd4-c000.snappy.parquet",
+          "bytes": 6882,
+          "etag": "\"648cb4f3cea253b0f75335191da26e8d\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/metadata/part-00000",
+          "bytes": 284,
+          "etag": "\"9d1f12f529f4f80b20d1cca318cf1241\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/stages/0_VectorAssembler_701872a9f8c4/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/stages/0_VectorAssembler_701872a9f8c4/metadata/part-00000",
+          "bytes": 668,
+          "etag": "\"86093bdac0de9e84f028329b4d6acc73\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/stages/1_StandardScaler_0e2162b77fa1/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/stages/1_StandardScaler_0e2162b77fa1/data/part-00000-8057fd8e-6ac8-467f-a518-622f18c1270c-c000.snappy.parquet",
+          "bytes": 3037,
+          "etag": "\"c9585952c2a95b8305a827760f0b2d8d\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/stages/1_StandardScaler_0e2162b77fa1/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/stages/1_StandardScaler_0e2162b77fa1/metadata/part-00000",
+          "bytes": 344,
+          "etag": "\"ff7fc95647ddd1ccffc699147c0c3cad\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/stages/2_RandomForestClassifier_8776b716654a/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/stages/2_RandomForestClassifier_8776b716654a/data/part-00000-20fd0616-7faa-4a6b-9fcb-b617f1fae950-c000.snappy.parquet",
+          "bytes": 57308,
+          "etag": "\"206317e6c6c8c2718d94dba272bb8249\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/stages/2_RandomForestClassifier_8776b716654a/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/stages/2_RandomForestClassifier_8776b716654a/metadata/part-00000",
+          "bytes": 878,
+          "etag": "\"0ebe816b2de5f1530c538999a68acf77\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/stages/2_RandomForestClassifier_8776b716654a/treesMetadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/class_forest_d5/stages/2_RandomForestClassifier_8776b716654a/treesMetadata/part-00000-c1d79605-5378-4554-8e3b-b8c94c427b6c-c000.snappy.parquet",
+          "bytes": 6832,
+          "etag": "\"d264a7125fa7f5b70c7b3df05f15e91f\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_000/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_000/metadata/part-00000",
+          "bytes": 280,
+          "etag": "\"1fb2acda2c7310e025880462fb7543e5\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_000/stages/0_VectorAssembler_83385c1775e3/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_000/stages/0_VectorAssembler_83385c1775e3/metadata/part-00000",
+          "bytes": 668,
+          "etag": "\"d74c70cfa40c0c42350951d0e94aa744\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_000/stages/1_StandardScaler_f669f20e9e3d/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_000/stages/1_StandardScaler_f669f20e9e3d/data/part-00000-d998d7d1-df1b-447f-9290-8c2206b8b344-c000.snappy.parquet",
+          "bytes": 3038,
+          "etag": "\"ec93b34d74d9083b4c37eb32f5afdd2d\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_000/stages/1_StandardScaler_f669f20e9e3d/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_000/stages/1_StandardScaler_f669f20e9e3d/metadata/part-00000",
+          "bytes": 344,
+          "etag": "\"893b8aa907f2ba8a4785ef1514fb05b7\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_000/stages/2_LogisticRegression_81501e096d30/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_000/stages/2_LogisticRegression_81501e096d30/data/part-00000-353f2526-32b2-4531-a14c-17192bbd2f67-c000.snappy.parquet",
+          "bytes": 4652,
+          "etag": "\"648f557eaa96215ae22edab4878602ed\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_000/stages/2_LogisticRegression_81501e096d30/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_000/stages/2_LogisticRegression_81501e096d30/metadata/part-00000",
+          "bytes": 654,
+          "etag": "\"990ddf2b822aa1d7c0c3d3055c8298fd\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_001/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_001/metadata/part-00000",
+          "bytes": 280,
+          "etag": "\"c01881ba063aa174b0894311d2a1a926\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_001/stages/0_VectorAssembler_d8337099b6bc/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_001/stages/0_VectorAssembler_d8337099b6bc/metadata/part-00000",
+          "bytes": 668,
+          "etag": "\"30d1e07a9437549f44287a26609ffa0a\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_001/stages/1_StandardScaler_eb93923a3c97/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_001/stages/1_StandardScaler_eb93923a3c97/data/part-00000-d6fb1b24-d7f9-49bd-989c-d40ca5e10214-c000.snappy.parquet",
+          "bytes": 3037,
+          "etag": "\"417ec229e5cf8dcd7e7df92a2357fba0\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_001/stages/1_StandardScaler_eb93923a3c97/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_001/stages/1_StandardScaler_eb93923a3c97/metadata/part-00000",
+          "bytes": 344,
+          "etag": "\"bef6d8f1fc85cfe62ae25ef5633cd176\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_001/stages/2_LogisticRegression_b7315bd551c5/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_001/stages/2_LogisticRegression_b7315bd551c5/data/part-00000-1b6e528c-e77c-4725-9dc8-b0af2fed6fb2-c000.snappy.parquet",
+          "bytes": 4652,
+          "etag": "\"5b973bc5ec8f082abba2bc4c3abb24a2\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_001/stages/2_LogisticRegression_b7315bd551c5/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_001/stages/2_LogisticRegression_b7315bd551c5/metadata/part-00000",
+          "bytes": 655,
+          "etag": "\"ad4fafaa1e1e6d636016d4941b2414f5\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/metadata/part-00000",
+          "bytes": 274,
+          "etag": "\"580ab68c637290b23a2ab041633cf798\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/stages/0_VectorAssembler_634bdcfff273/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/stages/0_VectorAssembler_634bdcfff273/metadata/part-00000",
+          "bytes": 470,
+          "etag": "\"21cca980d5dde9d3d4c6223a4b38888f\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/stages/1_StandardScaler_cb34e4fe8687/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/stages/1_StandardScaler_cb34e4fe8687/data/part-00000-d9f6e23e-2751-4ac3-8771-1252d4928391-c000.snappy.parquet",
+          "bytes": 2919,
+          "etag": "\"61354d6719ff0c75049e859d57ebd771\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/stages/1_StandardScaler_cb34e4fe8687/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/stages/1_StandardScaler_cb34e4fe8687/metadata/part-00000",
+          "bytes": 344,
+          "etag": "\"c8f8edce6d93db9b6284d08a442bd952\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/stages/2_GBTRegressor_23c3f12013af/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/stages/2_GBTRegressor_23c3f12013af/data/part-00000-e97b57a8-b5a7-467c-9634-0e898a74cfd8-c000.snappy.parquet",
+          "bytes": 14916,
+          "etag": "\"c68f048a00f28655236f3374e394b021\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/stages/2_GBTRegressor_23c3f12013af/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/stages/2_GBTRegressor_23c3f12013af/metadata/part-00000",
+          "bytes": 799,
+          "etag": "\"9c4b4254a438d8ada2be96f36e8a9619\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/stages/2_GBTRegressor_23c3f12013af/treesMetadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_boost/stages/2_GBTRegressor_23c3f12013af/treesMetadata/part-00000-9d092b40-c6ec-4610-ad49-f095dcb55268-c000.snappy.parquet",
+          "bytes": 5651,
+          "etag": "\"9e3ab4cdc645e537118bf2224daeb183\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/metadata/part-00000",
+          "bytes": 283,
+          "etag": "\"e507920c9269e4629a93de7c0f7c1296\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/stages/0_VectorAssembler_d86a38bf2447/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/stages/0_VectorAssembler_d86a38bf2447/metadata/part-00000",
+          "bytes": 470,
+          "etag": "\"ce1e1e7716316daf3b5e20d7377cf991\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/stages/1_StandardScaler_adf11fb33bd8/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/stages/1_StandardScaler_adf11fb33bd8/data/part-00000-279241ea-4930-47ed-b51c-8ab3f5d927e9-c000.snappy.parquet",
+          "bytes": 2919,
+          "etag": "\"8d80ebe34e8f76393296d9f4e4714590\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/stages/1_StandardScaler_adf11fb33bd8/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/stages/1_StandardScaler_adf11fb33bd8/metadata/part-00000",
+          "bytes": 344,
+          "etag": "\"725bec2572ac2cdda9673eb56682e0e9\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/stages/2_RandomForestRegressor_7db406834abe/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/stages/2_RandomForestRegressor_7db406834abe/data/part-00000-e51a2591-6a47-4c10-9a98-8b4d504e40cc-c000.snappy.parquet",
+          "bytes": 33574,
+          "etag": "\"8cc2112b02b6d8f510a1d5e404c6fdd7\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/stages/2_RandomForestRegressor_7db406834abe/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/stages/2_RandomForestRegressor_7db406834abe/metadata/part-00000",
+          "bytes": 795,
+          "etag": "\"4ef1cad9623f895fe19b1f3957847c7f\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/stages/2_RandomForestRegressor_7db406834abe/treesMetadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_forest/stages/2_RandomForestRegressor_7db406834abe/treesMetadata/part-00000-cb1c08c9-f7c4-407f-aefc-b8c30f7be9a7-c000.snappy.parquet",
+          "bytes": 6497,
+          "etag": "\"dcf06e3d799b7460204d45f3cfeff553\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_ridge/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_ridge/metadata/part-00000",
+          "bytes": 278,
+          "etag": "\"ef0cd7a189f97e8c572f017b1443a079\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_ridge/stages/0_VectorAssembler_82e545516c8a/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_ridge/stages/0_VectorAssembler_82e545516c8a/metadata/part-00000",
+          "bytes": 470,
+          "etag": "\"b0ffc6ac992101f03564d36d7f52998e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_ridge/stages/1_StandardScaler_7ef34fc28d17/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_ridge/stages/1_StandardScaler_7ef34fc28d17/data/part-00000-63e484e9-37f5-447e-8f75-b8b2182a2296-c000.snappy.parquet",
+          "bytes": 2919,
+          "etag": "\"61354d6719ff0c75049e859d57ebd771\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_ridge/stages/1_StandardScaler_7ef34fc28d17/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_ridge/stages/1_StandardScaler_7ef34fc28d17/metadata/part-00000",
+          "bytes": 344,
+          "etag": "\"fe9ccd4afeaa30d5365f638b04abff81\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_ridge/stages/2_LinearRegression_993ba680ef9f/data/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_ridge/stages/2_LinearRegression_993ba680ef9f/data/part-00000-8f594eef-c4bd-41e4-bc99-130d17034f88-c000.snappy.parquet",
+          "bytes": 2136,
+          "etag": "\"9cb1f626acf78d828e564d7215ba28bb\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_ridge/stages/2_LinearRegression_993ba680ef9f/metadata/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/models/rank_ridge/stages/2_LinearRegression_993ba680ef9f/metadata/part-00000",
+          "bytes": 607,
+          "etag": "\"92b3f93be9db48ec7542c433cd50b147\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_boost_d2/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_boost_d2/part-00000-125e09e8-d857-472f-8227-00d1e89b853b-c000.snappy.parquet",
+          "bytes": 63364,
+          "etag": "\"37aaa3a88b6849851d3ec7eca375bc65\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_boost_d2/part-00001-125e09e8-d857-472f-8227-00d1e89b853b-c000.snappy.parquet",
+          "bytes": 65039,
+          "etag": "\"f005a7bbe4642f17df9e19f628c0eb4c\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_boost_d2/part-00002-125e09e8-d857-472f-8227-00d1e89b853b-c000.snappy.parquet",
+          "bytes": 63639,
+          "etag": "\"4b4f67f1770517a524b49e749b725afd\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_boost_d2/part-00003-125e09e8-d857-472f-8227-00d1e89b853b-c000.snappy.parquet",
+          "bytes": 64010,
+          "etag": "\"c51f0784d64682879748bd3ab4398f49\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_boost_d3/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_boost_d3/part-00000-99cdc42a-555c-494c-9589-145c517af3dd-c000.snappy.parquet",
+          "bytes": 66765,
+          "etag": "\"fbfbb4cf3615ca151043fc1cb90c3324\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_boost_d3/part-00001-99cdc42a-555c-494c-9589-145c517af3dd-c000.snappy.parquet",
+          "bytes": 68747,
+          "etag": "\"d1f43b78e32471e3b2d1bd0822da9c37\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_boost_d3/part-00002-99cdc42a-555c-494c-9589-145c517af3dd-c000.snappy.parquet",
+          "bytes": 66420,
+          "etag": "\"9aaaaff5f430623c3e8d9229ab1704eb\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_boost_d3/part-00003-99cdc42a-555c-494c-9589-145c517af3dd-c000.snappy.parquet",
+          "bytes": 67304,
+          "etag": "\"79ab172b1672417b417119253ded4fea\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_forest_d3/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_forest_d3/part-00000-3a1bc67b-9ae6-4291-9dcf-c8607e4e8024-c000.snappy.parquet",
+          "bytes": 66765,
+          "etag": "\"8f1c004d7c61122be7ef610d7b8d756e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_forest_d3/part-00001-3a1bc67b-9ae6-4291-9dcf-c8607e4e8024-c000.snappy.parquet",
+          "bytes": 68751,
+          "etag": "\"5904a521bca596f038bd6fbf4260f201\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_forest_d3/part-00002-3a1bc67b-9ae6-4291-9dcf-c8607e4e8024-c000.snappy.parquet",
+          "bytes": 66420,
+          "etag": "\"876280ba61f25beea2104fddc293dc05\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_forest_d3/part-00003-3a1bc67b-9ae6-4291-9dcf-c8607e4e8024-c000.snappy.parquet",
+          "bytes": 67303,
+          "etag": "\"4d5edefea9067d96943171e2c65bcaf3\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_forest_d5/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_forest_d5/part-00000-42856ee0-23f8-44aa-a709-b62d01e65d5e-c000.snappy.parquet",
+          "bytes": 66765,
+          "etag": "\"5357166dade30a7fb1f9c0e1a5d4e7cd\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_forest_d5/part-00001-42856ee0-23f8-44aa-a709-b62d01e65d5e-c000.snappy.parquet",
+          "bytes": 68747,
+          "etag": "\"31816983ac62098e5ac5fe29ba5bd7f4\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_forest_d5/part-00002-42856ee0-23f8-44aa-a709-b62d01e65d5e-c000.snappy.parquet",
+          "bytes": 66420,
+          "etag": "\"f0f3c29cb6e437c5661b962f234d68ed\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/class_forest_d5/part-00003-42856ee0-23f8-44aa-a709-b62d01e65d5e-c000.snappy.parquet",
+          "bytes": 67304,
+          "etag": "\"a0330247e5ba60e1a938b8de76a5c119\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/logistic_000/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/logistic_000/part-00000-830a3732-6094-4765-9d4f-8e3f13061317-c000.snappy.parquet",
+          "bytes": 66765,
+          "etag": "\"c3231ae211b275612242695163298f7c\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/logistic_000/part-00001-830a3732-6094-4765-9d4f-8e3f13061317-c000.snappy.parquet",
+          "bytes": 68746,
+          "etag": "\"791ecdebb22ed2ce63f685bc6acab40a\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/logistic_000/part-00002-830a3732-6094-4765-9d4f-8e3f13061317-c000.snappy.parquet",
+          "bytes": 66420,
+          "etag": "\"04528075c4e271b030a3c095d9268061\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/logistic_000/part-00003-830a3732-6094-4765-9d4f-8e3f13061317-c000.snappy.parquet",
+          "bytes": 67304,
+          "etag": "\"3fb556d6b38dcdd41fe6d31efb23cac8\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/logistic_001/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/logistic_001/part-00000-4543ffcd-ec55-4edd-8ca8-f3f732057adc-c000.snappy.parquet",
+          "bytes": 66765,
+          "etag": "\"691fb10b1857a32946a9cdab88c7a025\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/logistic_001/part-00001-4543ffcd-ec55-4edd-8ca8-f3f732057adc-c000.snappy.parquet",
+          "bytes": 68747,
+          "etag": "\"6db3ddf7232a57eb0662a852ef151cc2\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/logistic_001/part-00002-4543ffcd-ec55-4edd-8ca8-f3f732057adc-c000.snappy.parquet",
+          "bytes": 66420,
+          "etag": "\"a1214b1adcc15eb9aa0ce985855f5b7d\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/logistic_001/part-00003-4543ffcd-ec55-4edd-8ca8-f3f732057adc-c000.snappy.parquet",
+          "bytes": 67304,
+          "etag": "\"736c4558618e4e833c66878c23d00261\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_boost/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_boost/part-00000-3a6b9516-c817-49cf-ac70-944f5e487a5e-c000.snappy.parquet",
+          "bytes": 48465,
+          "etag": "\"c09e843233ff6ce342b455c8c2f84a6d\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_boost/part-00001-3a6b9516-c817-49cf-ac70-944f5e487a5e-c000.snappy.parquet",
+          "bytes": 49412,
+          "etag": "\"0b386ac9e13042423fe2643306119790\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_boost/part-00002-3a6b9516-c817-49cf-ac70-944f5e487a5e-c000.snappy.parquet",
+          "bytes": 48296,
+          "etag": "\"50393c7d59ee3c00162254b8c88c25cd\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_boost/part-00003-3a6b9516-c817-49cf-ac70-944f5e487a5e-c000.snappy.parquet",
+          "bytes": 48912,
+          "etag": "\"91b269a84c55d6db2653ea428cebab8e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_forest/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_forest/part-00000-21b923e2-61ff-41bc-b6c1-b8dbaf51eaac-c000.snappy.parquet",
+          "bytes": 66769,
+          "etag": "\"ff4623f76f3364fdc6bef80c9b2680b6\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_forest/part-00001-21b923e2-61ff-41bc-b6c1-b8dbaf51eaac-c000.snappy.parquet",
+          "bytes": 68296,
+          "etag": "\"b09b8cb89cb6b25726daa68f6e5b965e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_forest/part-00002-21b923e2-61ff-41bc-b6c1-b8dbaf51eaac-c000.snappy.parquet",
+          "bytes": 66425,
+          "etag": "\"abbda2d6d4aa379dbcfe1f45b6a50878\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_forest/part-00003-21b923e2-61ff-41bc-b6c1-b8dbaf51eaac-c000.snappy.parquet",
+          "bytes": 67256,
+          "etag": "\"6b1727bf4b6f29e89418ce895904e772\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_ridge/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_ridge/part-00000-3245ffb0-9293-4fca-bded-7956b36859d6-c000.snappy.parquet",
+          "bytes": 66770,
+          "etag": "\"40733a03f190ec339a68b491714702da\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_ridge/part-00001-3245ffb0-9293-4fca-bded-7956b36859d6-c000.snappy.parquet",
+          "bytes": 68752,
+          "etag": "\"87282d74977e0f74ddd92eba524d22c9\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_ridge/part-00002-3245ffb0-9293-4fca-bded-7956b36859d6-c000.snappy.parquet",
+          "bytes": 66425,
+          "etag": "\"06beb0d0e4ede2505470e805e92e2daf\""
+        },
+        {
+          "key": "outputs/model-review/continuation-review-20261101-v3/develop/reference/rank_ridge/part-00003-3245ffb0-9293-4fca-bded-7956b36859d6-c000.snappy.parquet",
+          "bytes": 67309,
+          "etag": "\"15f9b3ac20cff9c5b19d3024c7ff3d14\""
+        }
+      ]
+    }
+  ],
+  "folds": [
+    {
+      "train_end": 2013,
+      "validation_year": 2014
+    },
+    {
+      "train_end": 2014,
+      "validation_year": 2015
+    },
+    {
+      "train_end": 2015,
+      "validation_year": 2016
+    }
+  ],
+  "price_features": [
+    "relative_move_5",
+    "relative_move_20",
+    "relative_move_60",
+    "relative_move_60_skip_5",
+    "log_relative_volume_20",
+    "daily_range"
+  ],
+  "candidates": [
+    {
+      "id": "N1_logistic_direct",
+      "family": "linear",
+      "enhanced": false
+    },
+    {
+      "id": "N2_boost_direct",
+      "family": "boost",
+      "enhanced": false
+    },
+    {
+      "id": "N3_logistic_enhanced",
+      "family": "linear",
+      "enhanced": true
+    },
+    {
+      "id": "N4_boost_enhanced",
+      "family": "boost",
+      "enhanced": true
+    }
+  ],
+  "price_baselines": [
+    "momentum55",
+    "reversal5",
+    "reversal20"
+  ],
+  "selection": "Highest 2016 full-coverage mean weekly Spearman, then top-decile precision and ID. Compare with strongest baseline. Selective metrics are secondary; include coverage and unavailable-outcome counts.",
+  "bootstrap": {
+    "block_weeks": 4,
+    "replicates": 2000,
+    "seed": 1234
+  },
+  "seed": 1234,
+  "test_policy": "2017 remains consumed; this run does not evaluate it. No extra candidates or post-result hyperparameter search.",
+  "spark": {
+    "executors": 2,
+    "cores_per_executor": 2,
+    "heap_per_executor": "6g",
+    "shuffle_partitions": 8
+  },
+  "corpus_only": true,
+  "preserve_original_experiments": true,
+  "automatic_project_overwrite": false,
+  "price_audit_prefix": "outputs/task2/full-20261031-v1/audit/weekly_candidates",
+  "no_pivot": true,
+  "business_goal": "Compare forecasts of continuation/reversal of recent stock-relative price movement and evaluate their usefulness for analysts' stock shortlists. No claim of verified economic portfolio returns.",
+  "classification_target": "Learners predict target>0 directly; report continuation probabilities and labels after the documented past-direction mapping.",
+  "baselines": [
+    "always_continue",
+    "always_reverse",
+    "training_majority",
+    "momentum55",
+    "reversal5",
+    "reversal20"
+  ],
+  "primary_metric": "Mean within-week Spearman for the stock-prioritisation question",
+  "classification_metrics": [
+    "accuracy",
+    "balanced accuracy",
+    "macro F1",
+    "mean weekly ROC-AUC",
+    "Brier score where probability forecasts exist"
+  ],
+  "business_diagnostics": [
+    "top-decile precision for relative outperformance",
+    "top-decile mean relative log source-price target",
+    "gross arithmetic source-price-ratio excess versus same observed trend cohort; not total returns or executable P&L"
+  ],
+  "source_action_dates": [
+    "2013-04-19",
+    "2014-06-24",
+    "2014-08-07",
+    "2015-07-01",
+    "2015-07-02",
+    "2015-07-20"
+  ],
+  "shortlist_fraction": 0.1,
+  "cleaned_prices_prefix": "outputs/task2/full-20261031-v1/cleaned/prices",
+  "controls": [
+    {
+      "id": "C1_logistic_cont",
+      "original_id": "logistic_001",
+      "old_spec": {
+        "id": "logistic_001",
+        "kind": "classifier",
+        "family": "linear",
+        "regParam": 0.01
+      },
+      "saved_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/model-review/continuation-review-20261101-v3/develop/models/logistic_001",
+      "reference_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/model-review/continuation-review-20261101-v3/develop/reference/logistic_001"
+    },
+    {
+      "id": "C2_boost_cont",
+      "original_id": "class_boost_d2",
+      "old_spec": {
+        "id": "class_boost_d2",
+        "kind": "classifier",
+        "family": "boost",
+        "maxDepth": 2,
+        "maxIter": 30
+      },
+      "saved_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/model-review/continuation-review-20261101-v3/develop/models/class_boost_d2",
+      "reference_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/model-review/continuation-review-20261101-v3/develop/reference/class_boost_d2"
+    }
+  ],
+  "expected_train_rows": {
+    "2014": 15698,
+    "2015": 40755,
+    "2016": 66082
+  },
+  "expected_validation_rows": {
+    "2014": 24575,
+    "2015": 24841,
+    "2016": 25720
+  },
+  "selective_fraction": 0.2,
+  "execution_scope": "Development folds only (2014/2015/2016); separate fresh Spark reload of four new saved 2016 pipelines. No 2017 evaluation.",
+  "fit_budget": "12 new fits; 4 earlier-fold control refits; two final-fold controls loaded from saved original pipelines."
+}
