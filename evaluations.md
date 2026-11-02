@@ -352,3 +352,20 @@ Tested `positive_day_fraction_20` as the sole addition to the existing 20 enhanc
 | boost | 49.7201% | 49.6073% | -0.005989 | -0.004661 |
 
 These figures use the same 25,720 labelled rows and 52 weeks. Reference trees were refitted with stable hash partitioning and sorting; compare these matched controls, not the preceding experiment's stochastic tree numbers. Definitions, registration and per-fit timestamps, every fold, calibration, shortlist precision, paired intervals and the decision are recorded in [the feature experiment log](docs/feature-experiments.md). Both 2016 IC-difference intervals include zero. No 2017 evaluation or cost-adjusted portfolio test was performed for F001.
+
+
+## F002-F006: independent feature tests - 2 November 2026
+
+Tested five more corpus-only scalar predictors separately against the same 20-feature reference. Both fixed model families were evaluated over 2014/2015/2016: 36 fits including six reference refits. Registration and per-fit timestamps, every fold, calibration, ranking, shortlist precision, paired intervals and gate decisions are retained in [the feature log](docs/feature-experiments.md).
+
+| Added feature | Logistic 2016 accuracy | Boosted-tree 2016 accuracy | Logistic 2016 IC | Boosted-tree 2016 IC | Tuning gate |
+|---|---:|---:|---:|---:|---|
+| F002: path_efficiency_20 | 49.2379% | 49.5918% | -0.016032 | -0.003028 | failed |
+| F003: overnight_log_move_20 | 49.5529% | 49.4557% | -0.012617 | -0.010078 | failed |
+| F004: intraday_log_move_20 | 49.6190% | 49.6345% | -0.014485 | -0.001643 | failed |
+| F005: range_position_60 | 49.5995% | 49.1874% | -0.017483 | -0.009996 | failed |
+| F006: log_volume_persistence_5_20 | 49.2885% | 49.6734% | -0.014244 | 0.000346 | failed |
+
+The reversal20 reference achieved 51.0342% ordinary accuracy, 50.9729% mean weekly balanced accuracy and 0.035934 mean weekly Spearman on the same 25,720 rows and 52 weeks. No 2017 evaluation or new cost-adjusted portfolio test was performed. The gate was declared before results; it requires stronger 2016 classification and ranking than reversal20 plus matched balanced-accuracy improvement in at least two folds.
+
+**No candidate passed the tuning gate.** Default features remain unchanged and this bounded batch stopped without hyperparameter tuning. Small improvements against matched models do not yet establish a baseline-beating forecast.

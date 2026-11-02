@@ -1,0 +1,30 @@
+{
+  "experiment": "F002-F006",
+  "exactly_one_scalar_added_per_candidate": true,
+  "fits": 36,
+  "metric_records": 45,
+  "paired_comparisons": 30,
+  "forecast_rows": 92803,
+  "unchanged_cohorts": true,
+  "saved_models_reproduced": 12,
+  "notebook_executed_cells": 3,
+  "notebook_errors": 0,
+  "yarn_applications_succeeded": 2,
+  "hdfs_healthy": true,
+  "replication": 2,
+  "artifact_files": 216,
+  "artifact_bytes": 2688309,
+  "tests_passed": 59,
+  "ci_run": 41445787086,
+  "ci_job": 125278398515,
+  "tuning_gate_passes": 0,
+  "test_2017_evaluated": false,
+  "cluster_terminated": true,
+  "checked_data_scratch_volumes_deleted": [
+    "vol-027b5cb4b999a38c4",
+    "vol-0447cc6e6f95cd325",
+    "vol-010efb3015c757ef9",
+    "vol-075b154c268f85061"
+  ],
+  "root_volume_ids_not_available_in_post_termination_mappings": true
+}

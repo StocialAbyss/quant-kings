@@ -285,3 +285,13 @@ https://spark.apache.org/docs/3.5.6/sql-data-sources-csv.html
 ## Sequential feature engineering — F001
 
 Add one scalar predictor per experiment to a declared frozen reference set. Refit the reference and augmented model with identical cohorts, temporal folds, seed, ordering and hyperparameters; retain failed tests in the dated [feature experiment log](docs/feature-experiments.md). F001 (`positive_day_fraction_20`) is executed with 20 versus 21 inputs across logistic regression and boosted trees. Later features remain queued and are not stacked into F001. Use matched controls rather than historical model numbers. Save complete pipelines, reproduce their predictions and record compute cleanup. Repeated validation is exploratory development; 2017 is already consumed and is not re-evaluated. The final full-project benchmark and combined submission notebook remain outstanding.
+
+
+## Independent feature batch — F002-F006
+
+Five additional features were tested one at a time (20 reference inputs versus 21 candidate inputs), using two fixed model families and three chronological folds. The dated [feature log](docs/feature-experiments.md) and [evaluation results](evaluations.md) retain all successes and failures. Tuning requires stronger 2016 balanced accuracy and ranking than reversal20 plus balanced-accuracy improvement against the matched control in at least two folds. Repeated validation is exploratory; 2017 is not evaluated again. Default features are not silently changed. Full-project benchmarking and the final combined notebook remain separate outstanding deliverables.
+
+
+## Independent feature batch - F002-F006
+
+Five additional features were tested one at a time (20 reference inputs versus 21 candidate inputs), using two fixed model families and three chronological folds. The dated [feature log](docs/feature-experiments.md) and [evaluation results](evaluations.md) retain all successes and failures. Tuning requires stronger 2016 balanced accuracy and ranking than reversal20 plus balanced-accuracy improvement against the matched control in at least two folds. Repeated validation is exploratory; 2017 is not evaluated again. Default features are not silently changed. No candidate passed the declared gate in this batch; no hyperparameter tuning was run and the default feature set stays unchanged. Full-project benchmarking and the final combined notebook remain separate outstanding deliverables.

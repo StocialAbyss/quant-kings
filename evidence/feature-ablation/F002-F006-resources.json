@@ -1,0 +1,84 @@
+{
+  "remaining_tagged_volumes": [],
+  "instance_groups": [
+    {
+      "Id": "ig-02816131AS979AEVHBWN",
+      "Name": "Primary",
+      "Market": "ON_DEMAND",
+      "InstanceGroupType": "MASTER",
+      "InstanceType": "m5.xlarge",
+      "RequestedInstanceCount": 1,
+      "RunningInstanceCount": 0,
+      "Status": {
+        "State": "TERMINATED",
+        "StateChangeReason": {
+          "Code": "CLUSTER_TERMINATED",
+          "Message": "Job flow terminated"
+        },
+        "Timeline": {
+          "CreationDateTime": "2026-11-02T12:37:54.360000+00:00",
+          "ReadyDateTime": "2026-11-02T12:45:05.943000+00:00",
+          "EndDateTime": "2026-11-02T12:56:16.454000+00:00"
+        }
+      },
+      "Configurations": [],
+      "ConfigurationsVersion": 0,
+      "LastSuccessfullyAppliedConfigurations": [],
+      "LastSuccessfullyAppliedConfigurationsVersion": 0,
+      "EbsBlockDevices": [
+        {
+          "VolumeSpecification": {
+            "VolumeType": "gp2",
+            "SizeInGB": 32
+          },
+          "Device": "/dev/sdb"
+        },
+        {
+          "VolumeSpecification": {
+            "VolumeType": "gp2",
+            "SizeInGB": 32
+          },
+          "Device": "/dev/sdc"
+        }
+      ],
+      "ShrinkPolicy": {}
+    },
+    {
+      "Id": "ig-0282381WRK56YUYCKRX",
+      "Name": "Core",
+      "Market": "ON_DEMAND",
+      "InstanceGroupType": "CORE",
+      "InstanceType": "m5.xlarge",
+      "RequestedInstanceCount": 2,
+      "RunningInstanceCount": 0,
+      "Status": {
+        "State": "TERMINATED",
+        "StateChangeReason": {
+          "Code": "CLUSTER_TERMINATED",
+          "Message": "Job flow terminated"
+        },
+        "Timeline": {
+          "CreationDateTime": "2026-11-02T12:37:54.360000+00:00",
+          "ReadyDateTime": "2026-11-02T12:46:12.865000+00:00",
+          "EndDateTime": "2026-11-02T12:56:16.454000+00:00"
+        }
+      },
+      "Configurations": [],
+      "ConfigurationsVersion": 0,
+      "LastSuccessfullyAppliedConfigurations": [],
+      "LastSuccessfullyAppliedConfigurationsVersion": 0,
+      "EbsBlockDevices": [
+        {
+          "VolumeSpecification": {
+            "VolumeType": "gp3",
+            "Iops": 3000,
+            "SizeInGB": 200,
+            "Throughput": 125
+          },
+          "Device": "/dev/sdb"
+        }
+      ],
+      "ShrinkPolicy": {}
+    }
+  ]
+}

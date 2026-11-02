@@ -95,7 +95,7 @@ Machine-readable evidence: [development](../evidence/feature-ablation/F001-devel
 
 ## F002-F006: registered independent additions
 
-Registered 2 November 2026 at 12:30:48 UTC (20:30:48 Singapore), before execution or results. Status: implementation prepared; execution pending.
+Registered 2 November 2026 at 12:30:48 UTC (20:30:48 Singapore), before execution or results. Status: completed; see executed results below.
 
 | ID | Added scalar | Definition | Why test it? |
 |---|---|---|---|
@@ -112,3 +112,117 @@ All feature histories end at `history_date < anchor_date`; gaps invalidate windo
 **Predeclared tuning gate:** a candidate must exceed the 2016 reversal20 baseline on both mean weekly balanced accuracy and mean weekly Spearman, and improve balanced accuracy over its matched reference in at least two of the three folds. Passing this gate warrants bounded tuning as exploratory development; it does not demonstrate generalisation or profitable investment performance. Report ordinary accuracy, balanced accuracy, AUC, Brier, shortlist precision and paired four-week block intervals for every feature and fold. Do not choose a new metric or threshold after seeing results. If no candidate passes, preserve the evidence and stop this batch rather than run an open-ended paid search.
 
 The reused 2016 validation and already-consumed 2017 test prevent a new independent confirmation claim. Do not evaluate 2017 again. This is a targeted development run; it does not replace the required full-project benchmark. Use the same issued EMR resources and automatic termination on completion/failure.
+
+## F002-F006 executed results
+
+- Source commit: `0124f5cdd2f88d8075a516f6ba1c70eb0dfcfbfe`; run `feature-F002-F006-20261102-v1`.
+- Development started 2026-11-02T12:46:57.346181+00:00; completed 2026-11-02T12:52:46.926849+00:00.
+- 36 fits completed. Each addition is evaluated independently; the default inputs remain unchanged. No 2017 evaluation.
+
+### Matched reference models and simple baseline
+
+| Year | Model | Accuracy | Balanced accuracy | Spearman | AUC | Brier | Top-decile precision |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2014 | logistic_base20 | 0.496195 | 0.495034 | -0.008232 | 0.493065 | 0.250959 | 0.503235 |
+| 2014 | boost_base20 | 0.499125 | 0.497992 | 0.002569 | 0.500799 | 0.251422 | 0.508428 |
+| 2014 | reversal20 | 0.508525 | 0.507726 | 0.011307 | 0.507495 | n/a | 0.495948 |
+| 2015 | logistic_base20 | 0.487742 | 0.487315 | -0.021147 | 0.483785 | 0.250518 | 0.491469 |
+| 2015 | boost_base20 | 0.499255 | 0.499488 | 0.000471 | 0.496796 | 0.250626 | 0.489724 |
+| 2015 | reversal20 | 0.495914 | 0.493343 | -0.001333 | 0.495280 | n/a | 0.491477 |
+| 2016 | logistic_base20 | 0.494207 | 0.494502 | -0.016091 | 0.491293 | 0.250292 | 0.492308 |
+| 2016 | boost_base20 | 0.497201 | 0.496605 | -0.005989 | 0.495694 | 0.250532 | 0.505385 |
+| 2016 | reversal20 | 0.510342 | 0.509729 | 0.035934 | 0.515688 | n/a | 0.528077 |
+
+### F002 - `path_efficiency_20`
+
+- Registered 2026-11-02T12:30:48Z; first fit 2026-11-02T12:47:53.361307+00:00; last evaluation 2026-11-02T12:51:52.554601+00:00.
+- Definition: Sum of 20 daily close log changes divided by sum of their absolute values; zero for a flat path.
+- Decision: **tested; not retained in default set; tuning gate failed**.
+
+| Year | Model | Accuracy | Change (percentage points) | Balanced accuracy | Spearman | IC change [conditional 95% interval] | AUC | Brier | Top-decile precision |
+|---|---|---:|---:|---:|---:|---|---:|---:|---:|
+| 2014 | logistic | 0.496968 | +0.0773 | 0.495820 | -0.008524 | -0.000292 [-0.002092, +0.001442] | 0.493049 | 0.250927 | 0.502026 |
+| 2014 | boost | 0.504903 | +0.5778 | 0.503459 | 0.002653 | +0.000083 [-0.009908, +0.009976] | 0.501431 | 0.251408 | 0.506403 |
+| 2015 | logistic | 0.487984 | +0.0242 | 0.488048 | -0.020121 | +0.001026 [-0.002003, +0.003687] | 0.486215 | 0.250552 | 0.490236 |
+| 2015 | boost | 0.498531 | -0.0725 | 0.498608 | -0.001366 | -0.001837 [-0.008490, +0.005033] | 0.495352 | 0.250698 | 0.505082 |
+| 2016 | logistic | 0.492379 | -0.1827 | 0.492406 | -0.016032 | +0.000060 [-0.002857, +0.002763] | 0.490333 | 0.250301 | 0.494615 |
+| 2016 | boost | 0.495918 | -0.1283 | 0.495564 | -0.003028 | +0.002961 [-0.001149, +0.007404] | 0.497237 | 0.250510 | 0.507692 |
+
+### F003 - `overnight_log_move_20`
+
+- Registered 2026-11-02T12:30:48Z; first fit 2026-11-02T12:48:00.830710+00:00; last evaluation 2026-11-02T12:52:03.801253+00:00.
+- Definition: Sum of log(open / previous close) over 20 consecutive completed sessions.
+- Decision: **tested; not retained in default set; tuning gate failed**.
+
+| Year | Model | Accuracy | Change (percentage points) | Balanced accuracy | Spearman | IC change [conditional 95% interval] | AUC | Brier | Top-decile precision |
+|---|---|---:|---:|---:|---:|---|---:|---:|---:|
+| 2014 | logistic | 0.496643 | +0.0448 | 0.495218 | -0.006697 | +0.001535 [-0.001076, +0.004131] | 0.493242 | 0.250929 | 0.505602 |
+| 2014 | boost | 0.501974 | +0.2848 | 0.500460 | 0.002372 | -0.000197 [-0.005442, +0.005028] | 0.500866 | 0.251383 | 0.499917 |
+| 2015 | logistic | 0.488990 | +0.1248 | 0.489160 | -0.017964 | +0.003183 [-0.003334, +0.010003] | 0.487358 | 0.250499 | 0.491829 |
+| 2015 | boost | 0.496759 | -0.2496 | 0.497274 | -0.001834 | -0.002305 [-0.012982, +0.008590] | 0.499190 | 0.250567 | 0.510364 |
+| 2016 | logistic | 0.495529 | +0.1322 | 0.494998 | -0.012617 | +0.003474 [-0.010605, +0.016774] | 0.492525 | 0.250328 | 0.486923 |
+| 2016 | boost | 0.494557 | -0.2644 | 0.494773 | -0.010078 | -0.004089 [-0.015316, +0.006809] | 0.496245 | 0.250563 | 0.500000 |
+
+### F004 - `intraday_log_move_20`
+
+- Registered 2026-11-02T12:30:48Z; first fit 2026-11-02T12:48:07.214690+00:00; last evaluation 2026-11-02T12:52:14.545193+00:00.
+- Definition: Sum of log(close / open) over 20 consecutive completed sessions.
+- Decision: **tested; not retained in default set; tuning gate failed**.
+
+| Year | Model | Accuracy | Change (percentage points) | Balanced accuracy | Spearman | IC change [conditional 95% interval] | AUC | Brier | Top-decile precision |
+|---|---|---:|---:|---:|---:|---|---:|---:|---:|
+| 2014 | logistic | 0.496806 | +0.0610 | 0.495633 | -0.006621 | +0.001610 [-0.000756, +0.004046] | 0.493467 | 0.250991 | 0.504427 |
+| 2014 | boost | 0.503845 | +0.4720 | 0.502895 | 0.003667 | +0.001097 [-0.006158, +0.008436] | 0.501823 | 0.251401 | 0.506369 |
+| 2015 | logistic | 0.488225 | +0.0483 | 0.488025 | -0.020257 | +0.000890 [-0.001751, +0.003805] | 0.484208 | 0.250502 | 0.485842 |
+| 2015 | boost | 0.497685 | -0.1570 | 0.497796 | -0.000675 | -0.001146 [-0.008058, +0.005427] | 0.496829 | 0.250616 | 0.505690 |
+| 2016 | logistic | 0.496190 | +0.1983 | 0.496756 | -0.014485 | +0.001607 [-0.007496, +0.010323] | 0.494905 | 0.250303 | 0.491538 |
+| 2016 | boost | 0.496345 | -0.0855 | 0.496555 | -0.001643 | +0.004346 [-0.011536, +0.021326] | 0.499094 | 0.250523 | 0.497692 |
+
+### F005 - `range_position_60`
+
+- Registered 2026-11-02T12:30:48Z; first fit 2026-11-02T12:48:13.377821+00:00; last evaluation 2026-11-02T12:52:24.549226+00:00.
+- Definition: (Latest close - minimum low over 60 sessions) / (maximum high - minimum low); .5 for zero range.
+- Decision: **tested; not retained in default set; tuning gate failed**.
+
+| Year | Model | Accuracy | Change (percentage points) | Balanced accuracy | Spearman | IC change [conditional 95% interval] | AUC | Brier | Top-decile precision |
+|---|---|---:|---:|---:|---:|---|---:|---:|---:|
+| 2014 | logistic | 0.498230 | +0.2035 | 0.497909 | -0.006354 | +0.001878 [-0.003175, +0.006879] | 0.496703 | 0.251044 | 0.503968 |
+| 2014 | boost | 0.503642 | +0.4517 | 0.502395 | 0.011561 | +0.008992 [-0.001104, +0.018068] | 0.504926 | 0.251257 | 0.520183 |
+| 2015 | logistic | 0.490157 | +0.2415 | 0.489180 | -0.015945 | +0.005202 [-0.001107, +0.012544] | 0.485391 | 0.250497 | 0.484658 |
+| 2015 | boost | 0.501469 | +0.2214 | 0.500848 | 0.007258 | +0.006788 [-0.004724, +0.017561] | 0.502654 | 0.250539 | 0.520168 |
+| 2016 | logistic | 0.495995 | +0.1788 | 0.496495 | -0.017483 | -0.001392 [-0.008384, +0.005820] | 0.492058 | 0.250368 | 0.496154 |
+| 2016 | boost | 0.491874 | -0.5327 | 0.493023 | -0.009996 | -0.004008 [-0.014326, +0.006411] | 0.495503 | 0.250672 | 0.501538 |
+
+### F006 - `log_volume_persistence_5_20`
+
+- Registered 2026-11-02T12:30:48Z; first fit 2026-11-02T12:48:19.014325+00:00; last evaluation 2026-11-02T12:52:34.674380+00:00.
+- Definition: Log(mean volume over 5 completed sessions / mean volume over 20 completed sessions).
+- Decision: **tested; not retained in default set; tuning gate failed**.
+
+| Year | Model | Accuracy | Change (percentage points) | Balanced accuracy | Spearman | IC change [conditional 95% interval] | AUC | Brier | Top-decile precision |
+|---|---|---:|---:|---:|---:|---|---:|---:|---:|
+| 2014 | logistic | 0.495422 | -0.0773 | 0.494289 | -0.008222 | +0.000009 [-0.000277, +0.000281] | 0.492963 | 0.250965 | 0.502876 |
+| 2014 | boost | 0.498922 | -0.0203 | 0.497418 | -0.004382 | -0.006952 [-0.014540, -0.000494] | 0.497077 | 0.251607 | 0.496757 |
+| 2015 | logistic | 0.490801 | +0.3059 | 0.490944 | -0.014474 | +0.006673 [+0.001189, +0.012710] | 0.488148 | 0.250468 | 0.496663 |
+| 2015 | boost | 0.499416 | +0.0161 | 0.499680 | 0.005395 | +0.004924 [-0.002544, +0.013176] | 0.499317 | 0.250510 | 0.504490 |
+| 2016 | logistic | 0.492885 | -0.1322 | 0.493945 | -0.014244 | +0.001848 [-0.007291, +0.009829] | 0.492112 | 0.250363 | 0.498462 |
+| 2016 | boost | 0.496734 | -0.0467 | 0.497220 | 0.000346 | +0.006335 [-0.004577, +0.017501] | 0.498207 | 0.250434 | 0.507308 |
+
+### Interpretation and evidence
+
+Ordinary accuracy pools classification counts; balanced accuracy, AUC, IC and shortlist precision average weekly values. Every model uses the same realised rows and weeks. Block intervals condition on this experiment and do not correct for prior feature searches or test exposure. Small positive changes against a weak model are not sufficient to justify tuning: consult the predeclared baseline gate. Repeated development scores are not new independent confirmation. Price-only diagnostics are not verified investment returns.
+
+The 20-feature reference models were refitted with identical ordering, seeds and hyperparameters. Earlier stochastic model values from a different run should not be used as the control. Feature inputs are whitelisted; unused new columns are not predictors. None of these candidates includes F001 or another addition.
+
+[Development aggregates](../evidence/feature-ablation/F002-F006-development.json), [reload](../evidence/feature-ablation/F002-F006-reload.json), [runtime](../evidence/feature-ablation/F002-F006-runtime.json), [verification](../evidence/feature-ablation/F002-F006-verification.json), [cleanup](../evidence/feature-ablation/F002-F006-cleanup.json), and [executed notebook](../notebooks/F002_F006_Executed.ipynb). Complete weekly results and pipeline artifacts remain at the recorded S3 run prefix.
+
+### F002-F006 execution closure
+
+- [59 checks passed](https://github.com/StocialAbyss/quant-kings/actions/runs/41445787086), including known numerical paths, day/night decomposition, gap handling and future-price mutation checks for the new additions.
+- All 36 fits completed. Both YARN applications succeeded: `application_1793623473340_0001` (372.59 seconds) and `application_1793623473340_0002` (111.03 seconds). All twelve complete 2016 pipelines reloaded in the second application with maximum score error 2.23e-16. The executed notebook has three successful code cells and no error output.
+- HDFS was healthy with replication 2: 2,688,309 logical bytes, 5,376,618 replicated bytes, 216 exported output files. This development runtime does not substitute for the full-project raw-to-output benchmark.
+- EMR reference resources were retained: emr-7.10.0, one primary and two core m5.xlarge nodes, 30 GiB roots, 200 GiB gp3 per core (3,000 IOPS, 125 MiB/s), two executors with two cores and 6 GiB heap, no task nodes or autoscaling. EMR also provisioned two 32 GiB gp2 primary scratch volumes.
+- Cluster `j-0703511XZM996O6WJMF` terminated at 2026-11-02T12:56:16.479Z (20:56:16 Singapore). All three EC2 instances are terminated. All four EMR-recorded data/scratch volume IDs are absent, and no EBS volumes remain with this cluster's job-flow tag. Root volume IDs were no longer available in the post-termination instance mappings; the evidence reports that scope explicitly.
+- [Launch](../evidence/feature-ablation/F002-F006-launch.json), [source assets](../evidence/feature-ablation/F002-F006-source-assets.json), [resources](../evidence/feature-ablation/F002-F006-resources.json), [artifact manifest](../evidence/feature-ablation/F002-F006-artifact-manifest.json), and the combined [feature registry](../evidence/feature-ablation/feature-registry.json).
+- Reproduce using a new run ID, the immutable launch assets, `execute_feature_batch.py` and `collect_single_feature.py`, with the inherited `improvement-plan.json` input inventory. Actual F002-F006 variants, 36-fit budget and gate are declared in `run_feature_batch.py`; historical candidate fields in the inherited plan are not executed.
+- Result: zero of ten new feature/model combinations passed the declared tuning gate. F003, F004 and F005 improved logistic balanced accuracy against its matched control in all three folds, but each still underperformed reversal20 on the 2016 gate. No feature was promoted and no hyperparameter tuning was performed.

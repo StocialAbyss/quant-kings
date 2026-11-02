@@ -1,0 +1,151 @@
+{
+  "checked_utc": "2026-11-02T13:43:11.203624+00:00",
+  "cluster_id": "j-0703511XZM996O6WJMF",
+  "cluster_status": {
+    "State": "TERMINATED",
+    "StateChangeReason": {
+      "Code": "ALL_STEPS_COMPLETED",
+      "Message": "Steps completed"
+    },
+    "Timeline": {
+      "CreationDateTime": "2026-11-02T12:37:54.344000+00:00",
+      "ReadyDateTime": "2026-11-02T12:46:12.865000+00:00",
+      "EndDateTime": "2026-11-02T12:56:16.479000+00:00"
+    }
+  },
+  "steps": [
+    {
+      "id": "s-03860402Y8PTK6308EH6",
+      "status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-11-02T12:37:54.374000+00:00",
+          "StartDateTime": "2026-11-02T12:46:14.081000+00:00",
+          "EndDateTime": "2026-11-02T12:54:58.308000+00:00"
+        }
+      }
+    }
+  ],
+  "instances": [
+    {
+      "id": "i-05177cce67c1082c8",
+      "state": "terminated",
+      "type": "m5.xlarge",
+      "block_devices": []
+    },
+    {
+      "id": "i-09dc073e3262f70f1",
+      "state": "terminated",
+      "type": "m5.xlarge",
+      "block_devices": []
+    },
+    {
+      "id": "i-095ff72812427acc0",
+      "state": "terminated",
+      "type": "m5.xlarge",
+      "block_devices": []
+    }
+  ],
+  "emr_instances": [
+    {
+      "Id": "ci-02100771DFHYAK2NAMF1",
+      "Ec2InstanceId": "i-09dc073e3262f70f1",
+      "PublicDnsName": "ec2-3-107-192-187.ap-southeast-2.compute.amazonaws.com",
+      "PublicIpAddress": "3.107.192.187",
+      "PrivateDnsName": "ip-172-31-2-101.ap-southeast-2.compute.internal",
+      "PrivateIpAddress": "172.31.2.101",
+      "Status": {
+        "State": "TERMINATED",
+        "StateChangeReason": {
+          "Code": "INSTANCE_FAILURE",
+          "Message": "Instance was terminated."
+        },
+        "Timeline": {
+          "CreationDateTime": "2026-11-02T12:38:01.739000+00:00",
+          "ReadyDateTime": "2026-11-02T12:45:39.849000+00:00",
+          "EndDateTime": "2026-11-02T12:56:16.433000+00:00"
+        }
+      },
+      "InstanceGroupId": "ig-0282381WRK56YUYCKRX",
+      "Market": "ON_DEMAND",
+      "InstanceType": "m5.xlarge",
+      "EbsVolumes": [
+        {
+          "Device": "/dev/sdb",
+          "VolumeId": "vol-0447cc6e6f95cd325"
+        }
+      ]
+    },
+    {
+      "Id": "ci-07796171WVJ0JM9IEB44",
+      "Ec2InstanceId": "i-05177cce67c1082c8",
+      "PublicDnsName": "ec2-13-211-132-221.ap-southeast-2.compute.amazonaws.com",
+      "PublicIpAddress": "13.211.132.221",
+      "PrivateDnsName": "ip-172-31-9-172.ap-southeast-2.compute.internal",
+      "PrivateIpAddress": "172.31.9.172",
+      "Status": {
+        "State": "TERMINATED",
+        "StateChangeReason": {
+          "Code": "INSTANCE_FAILURE",
+          "Message": "Instance was terminated."
+        },
+        "Timeline": {
+          "CreationDateTime": "2026-11-02T12:38:01.760000+00:00",
+          "ReadyDateTime": "2026-11-02T12:45:12.641000+00:00",
+          "EndDateTime": "2026-11-02T12:56:16.433000+00:00"
+        }
+      },
+      "InstanceGroupId": "ig-0282381WRK56YUYCKRX",
+      "Market": "ON_DEMAND",
+      "InstanceType": "m5.xlarge",
+      "EbsVolumes": [
+        {
+          "Device": "/dev/sdb",
+          "VolumeId": "vol-075b154c268f85061"
+        }
+      ]
+    },
+    {
+      "Id": "ci-0477554REXMBFJ1WTQI",
+      "Ec2InstanceId": "i-095ff72812427acc0",
+      "PublicDnsName": "ec2-54-252-148-18.ap-southeast-2.compute.amazonaws.com",
+      "PublicIpAddress": "54.252.148.18",
+      "PrivateDnsName": "ip-172-31-13-21.ap-southeast-2.compute.internal",
+      "PrivateIpAddress": "172.31.13.21",
+      "Status": {
+        "State": "TERMINATED",
+        "StateChangeReason": {
+          "Code": "INSTANCE_FAILURE",
+          "Message": "Instance was terminated."
+        },
+        "Timeline": {
+          "CreationDateTime": "2026-11-02T12:38:01.764000+00:00",
+          "ReadyDateTime": "2026-11-02T12:45:05.943000+00:00",
+          "EndDateTime": "2026-11-02T12:56:16.433000+00:00"
+        }
+      },
+      "InstanceGroupId": "ig-02816131AS979AEVHBWN",
+      "Market": "ON_DEMAND",
+      "InstanceType": "m5.xlarge",
+      "EbsVolumes": [
+        {
+          "Device": "/dev/sdb",
+          "VolumeId": "vol-027b5cb4b999a38c4"
+        },
+        {
+          "Device": "/dev/sdc",
+          "VolumeId": "vol-010efb3015c757ef9"
+        }
+      ]
+    }
+  ],
+  "checked_volume_ids": [
+    "vol-027b5cb4b999a38c4",
+    "vol-0447cc6e6f95cd325",
+    "vol-010efb3015c757ef9",
+    "vol-075b154c268f85061"
+  ],
+  "remaining_volume_ids": [],
+  "volume_check_scope": "EMR-recorded and retained EC2 mappings; cluster tag filter if no retained volume IDs"
+}

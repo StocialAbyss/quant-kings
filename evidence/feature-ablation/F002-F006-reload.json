@@ -1,0 +1,184 @@
+{
+  "experiment": "F002-F006",
+  "run_id": "feature-F002-F006-20261102-v1",
+  "source_commit": "0124f5cdd2f88d8075a516f6ba1c70eb0dfcfbfe",
+  "started_utc": "2026-11-02T12:53:04.279859+00:00",
+  "features_registered_utc": "2026-11-02T12:30:48Z",
+  "feature_registry": [
+    {
+      "id": "F002",
+      "feature": "path_efficiency_20",
+      "definition": "Sum of 20 daily close log changes divided by sum of their absolute values; zero for a flat path.",
+      "hypothesis": "Steady trends and choppy paths may have different continuation behaviour."
+    },
+    {
+      "id": "F003",
+      "feature": "overnight_log_move_20",
+      "definition": "Sum of log(open / previous close) over 20 consecutive completed sessions.",
+      "hypothesis": "Overnight and daytime components may have different persistence."
+    },
+    {
+      "id": "F004",
+      "feature": "intraday_log_move_20",
+      "definition": "Sum of log(close / open) over 20 consecutive completed sessions.",
+      "hypothesis": "Persistent daytime movement may differ from the latest session alone."
+    },
+    {
+      "id": "F005",
+      "feature": "range_position_60",
+      "definition": "(Latest close - minimum low over 60 sessions) / (maximum high - minimum low); .5 for zero range.",
+      "hypothesis": "The position within a historical range may distinguish trends from stretched moves."
+    },
+    {
+      "id": "F006",
+      "feature": "log_volume_persistence_5_20",
+      "definition": "Log(mean volume over 5 completed sessions / mean volume over 20 completed sessions).",
+      "hypothesis": "Sustained participation may differ from a one-session volume spike."
+    }
+  ],
+  "phase": "retest",
+  "application_id": "application_1793623473340_0002",
+  "test_2017_evaluated": false,
+  "feature_audit": {
+    "forecast_rows": 92803,
+    "base_features": [
+      "rank_relative_move_5",
+      "rank_relative_move_20",
+      "rank_relative_move_60",
+      "rank_relative_move_60_skip_5",
+      "rank_log_relative_volume_20",
+      "rank_daily_range",
+      "relative_move_5",
+      "relative_move_20",
+      "relative_move_60",
+      "relative_move_60_skip_5",
+      "log_relative_volume_20",
+      "daily_range",
+      "relative_move_1",
+      "relative_move_10",
+      "sigma_20",
+      "scaled_move_5",
+      "scaled_move_20",
+      "intraday_log_move",
+      "close_location",
+      "move5_volume"
+    ],
+    "independent_additions": [
+      {
+        "id": "F002",
+        "feature": "path_efficiency_20",
+        "definition": "Sum of 20 daily close log changes divided by sum of their absolute values; zero for a flat path.",
+        "hypothesis": "Steady trends and choppy paths may have different continuation behaviour."
+      },
+      {
+        "id": "F003",
+        "feature": "overnight_log_move_20",
+        "definition": "Sum of log(open / previous close) over 20 consecutive completed sessions.",
+        "hypothesis": "Overnight and daytime components may have different persistence."
+      },
+      {
+        "id": "F004",
+        "feature": "intraday_log_move_20",
+        "definition": "Sum of log(close / open) over 20 consecutive completed sessions.",
+        "hypothesis": "Persistent daytime movement may differ from the latest session alone."
+      },
+      {
+        "id": "F005",
+        "feature": "range_position_60",
+        "definition": "(Latest close - minimum low over 60 sessions) / (maximum high - minimum low); .5 for zero range.",
+        "hypothesis": "The position within a historical range may distinguish trends from stretched moves."
+      },
+      {
+        "id": "F006",
+        "feature": "log_volume_persistence_5_20",
+        "definition": "Log(mean volume over 5 completed sessions / mean volume over 20 completed sessions).",
+        "hypothesis": "Sustained participation may differ from a one-session volume spike."
+      }
+    ],
+    "summary": {
+      "path_efficiency_20": {
+        "min": -0.9711907660155253,
+        "max": 0.9743744755593641,
+        "mean": 0.05373038747781449
+      },
+      "overnight_log_move_20": {
+        "min": -0.9925838607445558,
+        "max": 0.6003633874016214,
+        "mean": 0.0018881070799866967
+      },
+      "intraday_log_move_20": {
+        "min": -0.7974726291247725,
+        "max": 0.5412396184217255,
+        "mean": 0.006315645893884674
+      },
+      "range_position_60": {
+        "min": 0,
+        "max": 1,
+        "mean": 0.5944425358464988
+      },
+      "log_volume_persistence_5_20": {
+        "min": -1.6954456496620658,
+        "max": 1.1583366863208724,
+        "mean": -0.035048463650834305
+      }
+    }
+  },
+  "reload_checks": [
+    {
+      "id": "logistic_base20",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "logistic_plus_F002",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "logistic_plus_F003",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "logistic_plus_F004",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "logistic_plus_F005",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "logistic_plus_F006",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "boost_base20",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "boost_plus_F002",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "boost_plus_F003",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "boost_plus_F004",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "boost_plus_F005",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "boost_plus_F006",
+      "max_absolute_difference": 0
+    }
+  ],
+  "status": "completed_fresh_reload_no_2017",
+  "completed_utc": "2026-11-02T12:54:44.165070+00:00",
+  "elapsed_seconds": 111.02527522799994,
+  "full_evidence": {
+    "key": "evidence/feature-ablation/feature-F002-F006-20261102-v1/retest.json",
+    "version_id": "hgj.z6gKHEA.99NCRbB9KLRJHVxEkLJo",
+    "etag": "\"82d48dc784d183d2989bd0289349a5b0\""
+  }
+}
