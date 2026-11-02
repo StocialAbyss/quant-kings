@@ -369,3 +369,19 @@ Tested five more corpus-only scalar predictors separately against the same 20-fe
 The reversal20 reference achieved 51.0342% ordinary accuracy, 50.9729% mean weekly balanced accuracy and 0.035934 mean weekly Spearman on the same 25,720 rows and 52 weeks. No 2017 evaluation or new cost-adjusted portfolio test was performed. The gate was declared before results; it requires stronger 2016 classification and ranking than reversal20 plus matched balanced-accuracy improvement in at least two folds.
 
 **No candidate passed the tuning gate.** Default features remain unchanged and this bounded batch stopped without hyperparameter tuning. Small improvements against matched models do not yet establish a baseline-beating forecast.
+
+
+## Five sequential improvement approaches - 2 November 2026
+
+Executed the predeclared sequence of smaller feature sets, fit diagnostics, rolling windows, independent interactions and a reversal-baseline rank blend. Candidate selection used only 2014/2015 scores. 34 pipelines were fitted within the 37-fit cap; all five approaches completed.
+
+| Stage | Selected version | 2016 accuracy | Balanced accuracy | Spearman | Gate |
+|---|---|---:|---:|---:|---|
+| A1 | A1_rank6_boost | 49.4401% | 49.4189% | -0.007720 | failed |
+| A3 | A3_rolling24 | 49.7784% | 49.8659% | -0.010004 | failed |
+| A4 | A4_trend55_intraday20 | 49.4207% | 49.4771% | -0.009242 | failed |
+| A5 | A5_weight75 | 49.6462% | 49.6487% | 0.000732 | failed |
+
+Raw reversal20 on the same 25,720 rows/52 weeks: 51.0342% accuracy, 50.9729% weekly balanced accuracy, 0.035934 IC. See [the complete sequence](docs/sequential-approaches.md) for candidate tables, training curves, intervals, rank-only blend controls, timestamps, prediction reproduction and cleanup. No 2017 evaluation or new cost-adjusted portfolio test was performed. No fine-tuning was started by this protocol.
+
+**No candidate qualified for fine-tuning under the registered rule.** Preserve the default model and report this result.

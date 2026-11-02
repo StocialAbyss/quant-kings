@@ -1,0 +1,52 @@
+{
+  "run_id": "approaches-20261102-v1",
+  "source_commit": "81f798e214b083412a4401061ab09ce08f48005a",
+  "registered_utc": "2026-11-02T13:56:52Z",
+  "started_utc": "2026-11-02T14:26:58.497277+00:00",
+  "phase": "retest",
+  "application_id": "application_1793628897174_0002",
+  "results": [],
+  "weekly": [],
+  "fits": [],
+  "models": {},
+  "approaches": [],
+  "reload_checks": [
+    {
+      "id": "A1_rank6_boost",
+      "max_absolute_error": 0,
+      "different_decisions": 0
+    },
+    {
+      "id": "A1_reference20_boost",
+      "max_absolute_error": 0,
+      "different_decisions": 0
+    },
+    {
+      "id": "A1_reference20_logistic",
+      "max_absolute_error": 2.220446049250313e-16,
+      "different_decisions": 0
+    },
+    {
+      "id": "A3_rolling24",
+      "max_absolute_error": 0,
+      "different_decisions": 0
+    },
+    {
+      "id": "A4_trend55_intraday20",
+      "max_absolute_error": 0,
+      "different_decisions": 0
+    },
+    {
+      "id": "A5_weight75",
+      "max_absolute_error": 0,
+      "different_decisions": 0
+    }
+  ],
+  "test_2017_evaluated": false,
+  "selection_policy": "Mean 2014/2015 weekly balanced accuracy, then IC, then ID; never select using 2016",
+  "gate_policy": "2016 balanced accuracy and IC beat reversal20; balanced accuracy beats reversal20 in >=2 folds; paired 2016 weekly balanced-accuracy interval lower >0; blends also beat rank-only reversal control",
+  "forecast_rows": 92803,
+  "status": "completed_fresh_reload_no_2017",
+  "completed_utc": "2026-11-02T14:28:22.180344+00:00",
+  "elapsed_seconds": 94.41920464199984
+}

@@ -295,3 +295,8 @@ Five additional features were tested one at a time (20 reference inputs versus 2
 ## Independent feature batch - F002-F006
 
 Five additional features were tested one at a time (20 reference inputs versus 21 candidate inputs), using two fixed model families and three chronological folds. The dated [feature log](docs/feature-experiments.md) and [evaluation results](evaluations.md) retain all successes and failures. Tuning requires stronger 2016 balanced accuracy and ranking than reversal20 plus balanced-accuracy improvement against the matched control in at least two folds. Repeated validation is exploratory; 2017 is not evaluated again. Default features are not silently changed. No candidate passed the declared gate in this batch; no hyperparameter tuning was run and the default feature set stays unchanged. Full-project benchmarking and the final combined notebook remain separate outstanding deliverables.
+
+
+## Five sequential model approaches
+
+The registered [five-approach protocol](docs/sequential-approaches.md) is executed, including explicit stopping decisions and training diagnostics. Selection uses 2014/2015; the already-exposed 2016 period supplies conditional comparisons and 2017 is not re-evaluated. Financial processing remains distributed Spark. A5 uses a frozen PipelineModel plus cross-sectional rank-blend rule; it is not a calibrated probability forecast. Earlier experiments and default model choices remain preserved. See [evaluations](evaluations.md) for the result. The final combined notebook, full-project benchmark and submission report remain separate outstanding tasks.

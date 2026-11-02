@@ -1,0 +1,19 @@
+{
+  "alpha": 0.75,
+  "underlying_model": "A4_trend55_intraday20",
+  "model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2016/A4_trend55_intraday20",
+  "ranks": "Average-tie percentiles over all cutoff-eligible names, centered at .5; no future-outcome filtering",
+  "classification": "sign(past_direction * blended score); not calibrated probabilities",
+  "feature_spec": {
+    "features": [
+      "rank_relative_move_5",
+      "rank_relative_move_20",
+      "rank_relative_move_60",
+      "rank_relative_move_60_skip_5",
+      "rank_log_relative_volume_20",
+      "rank_daily_range",
+      "trend55_intraday20"
+    ],
+    "family": "boost"
+  }
+}
