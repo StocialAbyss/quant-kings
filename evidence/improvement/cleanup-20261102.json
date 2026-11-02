@@ -1,0 +1,60 @@
+{
+  "run_id": "improvement-20261102-v1",
+  "cluster_id": "j-0305777MEI2M8GUIA3X",
+  "status": {
+    "State": "TERMINATED",
+    "StateChangeReason": {
+      "Code": "USER_REQUEST",
+      "Message": "Terminated by user request"
+    },
+    "Timeline": {
+      "CreationDateTime": "2026-11-02T06:42:41.205000+00:00",
+      "ReadyDateTime": "2026-11-02T06:50:31.609000+00:00",
+      "EndDateTime": "2026-11-02T07:08:51.841000+00:00"
+    }
+  },
+  "instances": [
+    {
+      "id": "i-0ec58615067926ca3",
+      "state": "terminated"
+    },
+    {
+      "id": "i-0b495701e19115bf9",
+      "state": "terminated"
+    },
+    {
+      "id": "i-0ebe210f8d3fa1c71",
+      "state": "terminated"
+    }
+  ],
+  "checked_volumes": [
+    "vol-0297807cb189c403f",
+    "vol-01a0abb07c4e6740f",
+    "vol-01aadaef5ac99da57",
+    "vol-0adeb83d50830538f",
+    "vol-0560e0be258644d3d",
+    "vol-087edc3eacc806cf9",
+    "vol-0a8cad784af108633"
+  ],
+  "remaining_volumes": [],
+  "input_checks": [
+    {
+      "prefix": "outputs/task2/full-20261031-v1/audit/weekly_candidates/",
+      "objects": 33,
+      "bytes": 8303251,
+      "unchanged": true
+    },
+    {
+      "prefix": "outputs/task2/full-20261031-v1/cleaned/prices/",
+      "objects": 33,
+      "bytes": 17009745,
+      "unchanged": true
+    },
+    {
+      "prefix": "outputs/model-review/continuation-review-20261101-v3/develop/",
+      "objects": 165,
+      "bytes": 2594549,
+      "unchanged": true
+    }
+  ]
+}

@@ -8,6 +8,129 @@ A continuation label is 1 when the sign of the past five-session basket-relative
 
 The frozen learned choice, `class_boost_d3`, achieved **50.21% accuracy / 50.12% balanced accuracy** on the exploratory 2017 re-test. Its weekly Spearman was **0.01000**, compared with **0.02377** for simple momentum in that period. All figures below are genuine execution results, not planned or illustrative scores.
 
+## 2 November 2026: direct targets, richer features and selective forecasts
+
+**Executed result: this bounded improvement round did not find an advantage over the 20-session reversal baseline.** Four new variants were trained on three development folds (twelve new fits), with four earlier-fold control refits and two saved final-fold control reloads. The experiment added the planned 20-feature block, predicted relative outperformance directly and evaluated a fixed 20% selective policy. **No new 2017 evaluation was performed.**
+
+The highest 2016 ranking score among the four new models was `N2_boost_direct`: **49.46% accuracy, 49.46% balanced accuracy and -0.00434 weekly Spearman**. The 20-session reversal rule scored **51.03%, 50.97% and 0.03593** respectively on the same 25,720 labelled stock/weeks and 52 weeks. This is a validation comparison; it does not establish future investment performance.
+
+### What changed and how the comparison was controlled
+
+- C1: existing continuation logistic model, regularisation 0.01. C2: existing continuation GBT, depth 2 and 30 iterations.
+- N1/N2: logistic/GBT learning relative outperformance directly from the six existing ranked inputs.
+- N3/N4: the same direct-target learners with six raw original values, six ranks and eight additional historical features: one-/ten-session relative moves, 20-session historical variability, five-/twenty-session moves scaled by that variability, last-session intraday movement, closing range location and a price-volume interaction.
+- Historical variability remains a predictor; the project target has not changed to volatility forecasting. All features end before prediction. No new empirical data was acquired.
+- Continuation probability is derived from the direct outperformance probability and past direction, so classification metrics below use the same continuation labels as the controls. All models' ranking scores represent relative-outperformance ordering.
+- C1/C2 versus N1/N2 compares complete target/input formulations: the continuation controls have 13 direction/rank inputs, while the direct learners have six ranks. This is not a pure label-only causal ablation. N3 versus N1 and N4 versus N2 compare the enhanced feature block at the same direct target; the block bundles raw magnitudes and eight new features.
+- Earlier-fold controls were refitted because their old checkpoints were not retained; those stochastic refits need not reproduce the old aggregate scores exactly. Both saved 2016 controls reproduced the original reference scores **exactly**, including identical observed keys.
+
+### Full-coverage 2016 validation
+
+| Model/rule | Accuracy | Balanced accuracy | Weekly AUC | Brier | Weekly Spearman | Top-decile precision |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| always_continue | 50.21% | 50.00% | 0.5000 | 0.4979 | -0.00345 | 48.88% |
+| always_reverse | 49.79% | 50.00% | 0.5000 | 0.5021 | 0.00345 | 51.23% |
+| training_majority | 49.79% | 50.00% | 0.5000 | 0.2500 | 0.00345 | 51.23% |
+| momentum55 | 48.04% | 48.13% | 0.4836 | N/A | -0.04122 | 50.19% |
+| reversal5 | 49.79% | 50.00% | 0.5057 | N/A | 0.00799 | 51.12% |
+| reversal20 | 51.03% | 50.97% | 0.5157 | N/A | 0.03593 | 52.81% |
+| C1_logistic_cont | 49.19% | 49.33% | 0.4952 | 0.2501 | -0.01282 | 50.62% |
+| C2_boost_cont | 49.67% | 49.67% | 0.4963 | 0.2503 | -0.00706 | 50.15% |
+| N1_logistic_direct | 49.07% | 49.24% | 0.4899 | 0.2501 | -0.02282 | 49.73% |
+| N2_boost_direct | 49.46% | 49.46% | 0.4950 | 0.2504 | -0.00434 | 48.62% |
+| N3_logistic_enhanced | 49.42% | 49.45% | 0.4913 | 0.2503 | -0.01609 | 49.23% |
+| N4_boost_enhanced | 49.10% | 49.19% | 0.4921 | 0.2505 | -0.01127 | 50.15% |
+
+Every model/rule has 25,720 labelled observations and 52 defined weekly IC values. Full forecast generation also includes known cutoffs whose outcomes are unavailable or cross the allowed year boundary: 26,220 forecasts were produced, with 500 not included in the labelled metrics. These 500 are **not all missing prices**. No unknown outcome was filled.
+
+### Selective continuation/reversal decisions
+
+The policy selects ceil(20% of each week's cutoff-eligible universe) by model conviction before future labels are inspected, with deterministic ticker ties. Price-rule baselines use absolute past signal strength; coarse probability rules have tied conviction and alphabetical tie-breaking. There were 5,267 cutoff-selected forecasts per rule, with 100-102 unevaluated outcomes, including boundary exclusions. Consequently realised coverage is close to 20% and labelled counts can differ slightly.
+
+| Model/rule | Evaluated decisions | Accuracy | Balanced accuracy | Weekly AUC |
+| --- | ---: | ---: | ---: | ---: |
+| always_continue | 5,167 | 49.00% | 50.00% | 0.5000 |
+| always_reverse | 5,167 | 51.00% | 50.00% | 0.5000 |
+| training_majority | 5,167 | 51.00% | 50.00% | 0.5000 |
+| momentum55 | 5,166 | 49.63% | 49.33% | 0.4940 |
+| reversal5 | 5,166 | 50.43% | 50.00% | 0.5021 |
+| reversal20 | 5,166 | 51.20% | 51.06% | 0.5154 |
+| C1_logistic_cont | 5,167 | 50.42% | 50.67% | 0.5139 |
+| C2_boost_cont | 5,167 | 49.55% | 49.26% | 0.4931 |
+| N1_logistic_direct | 5,167 | 49.51% | 49.91% | 0.5167 |
+| N2_boost_direct | 5,167 | 48.58% | 48.65% | 0.4816 |
+| N3_logistic_enhanced | 5,165 | 49.08% | 49.26% | 0.4968 |
+| N4_boost_enhanced | 5,166 | 49.86% | 50.23% | 0.5072 |
+
+The new enhanced GBT's selective balanced accuracy rises to 50.23%, but the reversal20 selective baseline scores 51.06%. Neither this point estimate nor the larger percentage from a smaller sample establishes a reliable advantage. Selective accuracy has a different denominator from full accuracy. Its ranking/top-decile results concern the selected observed subset; they must not be presented as a full-universe top-10% shortlist of the same size. A higher selective AUC or precision alone does not establish a better portfolio.
+
+### Forward-fold stability
+
+| Model/rule | 2014 IC | 2015 IC | 2016 IC |
+| --- | ---: | ---: | ---: |
+| C1_logistic_cont | -0.01224 | -0.00489 | -0.01282 |
+| C2_boost_cont | -0.00690 | 0.00538 | -0.00706 |
+| N1_logistic_direct | -0.00748 | -0.00428 | -0.02282 |
+| N2_boost_direct | 0.00198 | -0.00033 | -0.00434 |
+| N3_logistic_enhanced | -0.00823 | -0.02115 | -0.01609 |
+| N4_boost_enhanced | 0.00910 | -0.00538 | -0.01127 |
+| reversal20 | 0.01131 | -0.00133 | 0.03593 |
+| reversal5 | 0.00479 | 0.00400 | 0.00799 |
+| momentum55 | -0.01345 | 0.03119 | -0.04122 |
+
+The enriched GBT improved its 2014 point estimate, then deteriorated in 2015 and 2016. The richer logistic block improved the 2016 IC relative to the direct logistic's six ranks, but worsened the earlier folds. The fixed batch therefore did not establish a consistent feature benefit or baseline advantage.
+
+For the selected new model N2 minus reversal20, the 2016 paired weekly IC difference was **-0.04028**, with conditional four-week block-bootstrap interval **[-0.08799, 0.01073]** (52 weeks, 2,000 replicates, seed 1234). The interval includes zero and does not account for model-search uncertainty. No further candidates, thresholds or regimes were selected from these results.
+
+### Source-price and assumed-cost diagnostics
+
+A separate Spark application selected an equal-weight long-only top decile from the cutoff-eligible forecast universe, then evaluated source-price changes. Prior holdings were allowed to drift before rebalancing, the initial entry was counted, and assumed one-way costs were charged on gross absolute stock notional bought plus sold. The comparison basket used the same cutoff-eligible universe and its own rebalancing costs.
+
+The table reports **mean source-price excess over that basket in basis points per week after first-order assumed fees**. One basis point is 0.01 percentage point. Costs are hypothetical inputs, not measured commissions, spreads or market impact. Gross traded notional 1.0 means stock trades totalling 100% of pretrade capital, counting both buy and sell legs.
+
+| Model/rule | Gross traded stock notional/week | 0 bp cost | 5 bp cost | 10 bp cost | 25 bp cost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| C1_logistic_cont | 1.375 | 4.66 | -2.00 | -8.66 | -28.63 |
+| C2_boost_cont | 1.573 | -0.57 | -8.21 | -15.86 | -38.79 |
+| N1_logistic_direct | 1.248 | 6.73 | 0.71 | -5.31 | -23.37 |
+| N2_boost_direct | 1.381 | -2.72 | -9.40 | -16.09 | -36.14 |
+| N3_logistic_enhanced | 1.259 | -3.81 | -9.89 | -15.96 | -34.20 |
+| N4_boost_enhanced | 1.551 | 0.21 | -7.32 | -14.86 | -37.46 |
+| always_continue | 1.115 | -12.53 | -17.88 | -23.24 | -39.31 |
+| always_reverse | 1.120 | 20.08 | 14.70 | 9.32 | -6.81 |
+| momentum55 | 0.573 | 8.04 | 5.39 | 2.75 | -5.18 |
+| reversal20 | 0.950 | 30.33 | 25.80 | 21.27 | 7.68 |
+| reversal5 | 1.717 | 20.37 | 12.00 | 3.64 | -21.46 |
+| training_majority | 1.120 | 20.08 | 14.70 | 9.32 | -6.81 |
+
+These figures need not match the older 52-week accepted-cohort gross diagnostic: this decile is selected before future-label filtering and the price comparison uses the strict common priced-week set.
+
+All comparisons use **49 common fully priced weeks**, excluding 6, 13 and 20 May 2016 where at least one required price or preceding drift calculation was unknown. No missing holding/basket outcome was assigned a zero gain or silently removed from the selection universe. These are conditional priced-week diagnostics, not an all-calendar wealth path.
+
+Reversal20 retains **7.68 bp/week** excess under the 25 bp one-way assumption. N1 retains only **0.71 bp/week** at the 5 bp assumption and turns negative at 10 bp; the selected N2 is already negative before assumed costs. All four new models are negative relative to the basket at the 10 and 25 bp assumptions. The results also show why forecast accuracy alone is insufficient and why higher turnover can erase a small gross margin.
+
+**These are not verified investment profits.** Dividends, complete corporate-action adjustments, point-in-time investability, actual execution and costs remain unverified. The fee deduction is first-order, not a fully self-financing execution simulation. Wealth was not compounded and a trading Sharpe ratio was not calculated. The earlier 2017 reversal20 result was weak, so this conditional 2016 diagnostic does not establish a durable profitable rule. Neither the selective policy nor a favourable individual cell was promoted after viewing results.
+
+![Development and source-price comparison](docs/figures/improvement-comparison-20261102.svg)
+
+### Execution, reproduction and status
+
+- Run `improvement-20261102-v1`; model source `d75686f7b70921560279cb8b5fc8f1b73a1bbd7c`; price-diagnostic source `ccbe04fe6e19d68a8e71d73d37d87ec37ce21c7d`.
+- All three Spark/YARN applications **SUCCEEDED**. Development took **399.85 seconds**, fresh reload **73.40 seconds** and the separate price diagnostic **70.24 seconds**. Notebook time was **486.29 seconds** excluding startup/setup; it contains three executed code cells without errors.
+- Four new complete PipelineModels were saved. Maximum fresh-reload score difference was **2.220446049250313e-16**, below the 1e-10 tolerance; selective choices were identical. Both original 2016 controls had maximum difference **0.0**.
+- The enhanced block had 20 finite predictors on the full past-eligible universe; no neutral-range/neutral-scale handling was required in this dataset. Training/validation cohort counts matched the old folds exactly.
+- HDFS was HEALTHY with replication 2: **3,960,819 logical bytes / 7,921,638 replicated bytes**, across 160 exported model/reference objects.
+- The reference EMR configuration was retained: one primary/two core m5.xlarge, required 30/200 GiB storage, two two-core/6 GiB executors, no task nodes/autoscaling. The primary's default two 32 GiB scratch disks were recorded. YARN resource reports are retained; host peak memory was not measured in this follow-up.
+- **51 CI tests passed**, including past-only feature checks, probability mapping, selection before label filtering, price drift/initial-entry calculations and missing-price propagation.
+- The 33 audit objects, 33 cleaned-price objects and 165 original review development objects retained their names, sizes and ETags. Earlier experiment results remain preserved.
+- Cluster `j-0305777MEI2M8GUIA3X` was verified **TERMINATED at 15:08:51 Singapore time on 2 November 2026**. All three instances terminated and all seven attached volumes disappeared.
+
+[Development metrics](evidence/improvement/development-20261102.json) | [Source-price diagnostics](evidence/improvement/price-diagnostics-20261102.json) | [Reload checks](evidence/improvement/reload-20261102.json) | [Runtime](evidence/improvement/runtime-20261102.json) | [Launch/configuration](evidence/improvement/launch-20261102.json) | [Artifact manifest](evidence/improvement/artifact-manifest-20261102.json) | [Cleanup](evidence/improvement/cleanup-20261102.json) | [Executed notebook](notebooks/Improvement_Development_Executed.ipynb) | [Runbook](docs/improvement-runbook.md).
+
+The fixed batch is complete. The primary Task 3 experiment remains the original frozen study; this follow-up is development research after earlier results were known. It did not create an untouched final test or prove better portfolio returns. The full-project benchmark, combined fresh-session submission notebook, report and ZIP remain pending.
+
+---
+
 ## How models are scored
 
 | Metric | Interpretation | Preferred direction |
@@ -192,7 +315,7 @@ Classification accuracy answers whether continuation/reversal labels were predic
 
 Shortlists select ceil(10% of the observed eligible cohort) per week; ticker order resolves score ties. Gross price-ratio excess is the equally weighted mean arithmetic source-price change of this shortlist minus the same observed cohort's mean. One basis point is 0.01 percentage point. These figures exclude dividends, trading costs and execution effects; they are not verified total returns, an executable backtest or an annualised investment result. Future-label availability, snapshot-selection/survivorship, unverified corporate-action adjustment and the observed-session calendar limit interpretation.
 
-The prespecified sensitivity excluding outcome weeks with the six Task 2 flagged overnight-move dates leaves 2016/2017 unchanged because those dates fall in 2013–2015. It does not verify every corporate action. Original GDELT findings remain the separate Tasks 3/4 record; this price-only follow-up does not establish a news advantage. SEC and Wikinews remain in the corpus without invented company mappings.
+The prespecified sensitivity excluding outcome weeks with the six Task 2 flagged overnight-move dates leaves 2016/2017 unchanged because those dates fall in 2013-2015. It does not verify every corporate action. Original GDELT findings remain the separate Tasks 3/4 record; this price-only follow-up does not establish a news advantage. SEC and Wikinews remain in the corpus without invented company mappings.
 
 ## Execution and reproduction
 

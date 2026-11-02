@@ -1,0 +1,44 @@
+{
+  "run_id": "improvement-20261102-v1",
+  "source_commit": "d75686f7b70921560279cb8b5fc8f1b73a1bbd7c",
+  "started_utc": "2026-11-02T06:57:40.113834+00:00",
+  "phase": "retest",
+  "application_id": "application_1793602162821_0002",
+  "spark_version": "3.5.5-amzn-1",
+  "results": [],
+  "weekly": [],
+  "checkpoints": {},
+  "fit_count": 0,
+  "status": "completed_fresh_reload_no_2017",
+  "test_2017_evaluated": false,
+  "feature_audit": {
+    "forecast_rows": 92803,
+    "neutral_range": 0,
+    "neutral_scale": 0,
+    "enhanced_feature_count": 20
+  },
+  "reload_checks": [
+    {
+      "id": "N1_logistic_direct",
+      "max_absolute_difference": 0,
+      "different_selections": 0
+    },
+    {
+      "id": "N2_boost_direct",
+      "max_absolute_difference": 0,
+      "different_selections": 0
+    },
+    {
+      "id": "N3_logistic_enhanced",
+      "max_absolute_difference": 2.220446049250313e-16,
+      "different_selections": 0
+    },
+    {
+      "id": "N4_boost_enhanced",
+      "max_absolute_difference": 0,
+      "different_selections": 0
+    }
+  ],
+  "completed_utc": "2026-11-02T06:58:53.513292+00:00",
+  "elapsed_seconds": 73.39947380000001
+}

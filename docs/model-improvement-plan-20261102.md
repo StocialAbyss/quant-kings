@@ -1,6 +1,8 @@
 # Improving continuation/reversal forecasts: research and bounded next experiment
 
-**2 November 2026. Status: code/results review and research completed; the experiments below have not been implemented or run.** No new AWS compute was launched for this review. Preserve the original results in evaluations.md. The objective remains useful price continuation/reversal forecasts and analyst stock shortlists using only the existing corpus.
+**Execution update, 2 November 2026:** The four proposed variants have now been implemented and executed. They did not establish improvement over the reversal20 baseline. See [evaluations.md](../evaluations.md), the [executed notebook](../notebooks/Improvement_Development_Executed.ipynb) and [runbook](improvement-runbook.md). Twelve new fits, four earlier-fold control refits and two saved 2016 control reloads were recorded; a separate source-price/assumed-cost application also completed. No new 2017 evaluation was performed.
+
+**Protocol record:** The design below was written before the experiment. No new AWS compute was launched during the research review itself; subsequent execution is recorded separately. Preserve the original results in evaluations.md. The objective remains useful price continuation/reversal forecasts and analyst stock shortlists using only the existing corpus.
 
 ## Findings from the actual implementation
 
@@ -54,7 +56,7 @@ Keep the same future price interval, eligible cohort, basket and data partitions
 | N3 | Relative outperformance | Enhanced 20-feature block | Logistic, regularisation 0.01 |
 | N4 | Relative outperformance | Enhanced 20-feature block | GBT, depth 2, 30 iterations |
 
-C1/C2 are already-recorded controls, not new performance claims. N1/N2 isolate the direct-target formulation; N3/N4 isolate adding the enhanced block within that formulation. N3/N4 versus C1/C2 change both target and inputs, so do not attribute that contrast to features alone. Reuse recorded controls where cohort/metrics match; otherwise rerun explicitly on the common cohort. Retain the existing selected depth-3 boosted model and all six simple baselines as references. Do not add further depth/seed grids.
+C1/C2 are already-recorded controls, not new performance claims. N1/N2 compare the direct-target formulation and its six ranked inputs with the controls' 13 direction/rank inputs; this is not a pure label-only ablation. N3/N4 isolate adding the enhanced block within the direct-target formulation. N3/N4 versus C1/C2 change both target and inputs, so do not attribute that contrast to features alone. Reuse recorded controls where cohort/metrics match; otherwise rerun explicitly on the common cohort. Retain the existing selected depth-3 boosted model and all six simple baselines as references. Do not add further depth/seed grids.
 
 Use the three existing forward-year development folds, keeping outcomes within their permitted boundaries. This means twelve new planned fits, with no new 2017 access during development. Final fitting uses only 2013-2015 and validation uses 2016, matching the brief. Do not silently train on 2016/2017 outcomes under a rolling strategy and compare that with the fixed original experiment.
 
@@ -88,7 +90,7 @@ Record every attempted variant and failures. Compare primary weekly IC, same-siz
 
 Reuse the existing cleaned daily prices and weekly-candidate audit from S3; do not reacquire or reparse the full GDELT corpus for this price-only experiment. Keep financial-table processing in Spark on the reference EMR configuration: emr-7.10.0, one primary/two core m5.xlarge, 30 GiB roots, 200 GiB gp3 per core, replication 2, two two-core/6 GiB executors, no task nodes/autoscaling. Generate only small aggregate tables for local reporting. Pin source versions, save each complete pipeline and reference scores, reproduce after reload, and terminate compute after persistence. This follow-up does not replace the required full-project benchmark.
 
-No model/accuracy improvement has yet been measured for N1-N4. This document specifies the next bounded experiment; existing evaluations.md scores remain unchanged.
+The fixed N1-N4 experiment has now completed without establishing a baseline advantage. The earlier evaluation records remain preserved; the 2 November section in evaluations.md adds the new results. Proposed later options below were not run.
 
 ## Primary references used for the research
 

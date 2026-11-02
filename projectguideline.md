@@ -11,10 +11,10 @@ The individual task runs are complete on `daryl`. The project-level verification
 
 | Task | Completed work | Evidence |
 |---|---|---|
-| Task 1 — corpus | All four sources acquired, inventoried and audited; originals retained in S3 | [Corpus and quality audit](docs/task1-corpus.md) |
-| Task 2 — pipeline | Hadoop Streaming, actual Hive on Tez and PySpark preparation; chronological splits and leakage checks | [Task 2 execution](docs/task2-execution-20261031.md) |
-| Task 3 — models | Twelve candidates, six complete saved pipelines, frozen test evaluation, normalized research weights and exact fresh-session prediction reproduction | [Task 3 execution](docs/task3-execution-20261101.md) |
-| Task 4 — analytics | Three business questions, 14 result tables, four figures and a genuinely executed notebook; models and weights unchanged | [Task 4 execution](docs/task4-execution-20261101.md) |
+| Task 1 - corpus | All four sources acquired, inventoried and audited; originals retained in S3 | [Corpus and quality audit](docs/task1-corpus.md) |
+| Task 2 - pipeline | Hadoop Streaming, actual Hive on Tez and PySpark preparation; chronological splits and leakage checks | [Task 2 execution](docs/task2-execution-20261031.md) |
+| Task 3 - models | Twelve candidates, six complete saved pipelines, frozen test evaluation, normalized research weights and exact fresh-session prediction reproduction | [Task 3 execution](docs/task3-execution-20261101.md) |
+| Task 4 - analytics | Three business questions, 14 result tables, four figures and a genuinely executed notebook; models and weights unchanged | [Task 4 execution](docs/task4-execution-20261101.md) |
 
 All **36 tests and final CI checks passed** for the Task 4 update. The EMR cluster was terminated and its attached volumes removed after evidence was saved. `main` and its README remain unchanged.
 
@@ -37,6 +37,14 @@ The user's price continuation/reversal objective was retained. A fixed nine-vari
 The strongest 2016 baseline, 20-session reversal, beat every learned candidate on validation ranking quality. The validation-selected boosted classifier scored 50.21% accuracy, 50.12% balanced accuracy and 0.01000 weekly Spearman on a **reused-period exploratory 2017 re-test**. Momentum's point scores were higher in that period. Individual alternative models' attractive 2017 figures were not used to change the frozen selection. No stable advantage or better portfolio returns has been established.
 
 All nine complete pipelines reproduced 2016 reference forecasts exactly in a fresh Spark application. The reference EMR configuration was used; both applications succeeded; the successful cluster and its seven volumes were verified gone at 13:32:21 Singapore time on 1 November 2026. The repaired model source passed 44 CI tests. Earlier dependency-bootstrap failures are recorded honestly. Original Task 2 audit and Task 3/4 outputs were unchanged. This follow-up preserves the original fixed-experiment findings and does not replace the remaining full-project submission/benchmark work. See the [executed notebook](notebooks/Continuation_Models_Executed.ipynb) and [rerun guide](docs/continuation-review-runbook.md).
+
+## 2 November: direct-target and enhanced-feature experiment completed
+
+The [bounded improvement plan](docs/model-improvement-plan-20261102.md) was executed on daryl: twelve new fits, four earlier-fold control refits, two saved 2016 control reloads, and six baseline comparisons. New classifiers predicted relative outperformance directly, with a controlled enhanced 20-feature block and full/20%-selective evaluation. **No new 2017 evaluation was performed.**
+
+The best new 2016 ranking candidate, N2_boost_direct, scored 49.46% accuracy and -0.00434 weekly Spearman, versus reversal20 at 51.03% and 0.03593 on the same 25,720 labelled observations. No consistent improvement over the baseline was established. A separate cutoff-selected source-price/drift/fee diagnostic used 49 common priced weeks: reversal20 retained +7.68 bp/week excess at the assumed 25 bp one-way cost; all four new models were negative relative to the basket at the 10/25 bp assumptions. These are conditional source-price/first-order fee diagnostics, not verified economic profits or a complete investment backtest.
+
+All four new pipelines reloaded within 2.23e-16 with identical selective choices; the two saved controls reproduced exactly. All three Spark applications succeeded and 51 tests passed. The cluster and seven attached volumes were verified gone at 15:08:51 Singapore time on 2 November 2026. [evaluations.md](evaluations.md) contains the full results, caveats and original studies. See the [executed notebook](notebooks/Improvement_Development_Executed.ipynb), [runbook](docs/improvement-runbook.md) and [evidence](evidence/improvement/). The original frozen Task 3 experiment and remaining project submission/benchmark obligations remain unchanged.
 
 ## Business problem and research questions
 
