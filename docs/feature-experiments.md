@@ -20,7 +20,7 @@ Each experiment adds exactly one scalar predictor to a declared frozen reference
 
 ## Queue â€” not added or tested
 
-Path efficiency, overnight movement history, intraday movement history, historical range position and volume persistence. These remain separate future experiments. They are not included in F001.
+Path efficiency, overnight movement history, intraday movement history, historical range position and volume persistence. These were not included in F001. F002-F006 below now register their independent tests.
 
 ## F001 executed results
 
@@ -92,3 +92,23 @@ Machine-readable evidence: [development](../evidence/feature-ablation/F001-devel
 - Cluster `j-0270213CJ2XSM38PGE6` terminated at 2026-11-02T07:59:04.709Z (15:59:04 Singapore). All three instances were terminated and all seven attached EBS volumes were gone at the cleanup check. Source inputs and old experiments were preserved.
 - Reproduction: use a new run ID, stage the immutable scripts recorded in [launch evidence](../evidence/feature-ablation/F001-launch.json), and run `execute_single_feature.py` followed by `collect_single_feature.py` with the same `--plan`, `--run-id` and `--source-commit`. The inherited `improvement-plan.json` supplies immutable input inventories and existing fold/feature definitions; the actual F001 model variants and fit budget are declared by `run_single_feature.py` and this log. Historical candidate/control fields in that inherited plan are not executed by F001.
 - [Feature registry](../evidence/feature-ablation/feature-registry.json), [verification](../evidence/feature-ablation/F001-verification.json), [artifact manifest](../evidence/feature-ablation/F001-artifact-manifest.json) and [cleanup](../evidence/feature-ablation/F001-cleanup.json).
+
+## F002-F006: registered independent additions
+
+Registered 2 November 2026 at 12:30:48 UTC (20:30:48 Singapore), before execution or results. Status: implementation prepared; execution pending.
+
+| ID | Added scalar | Definition | Why test it? |
+|---|---|---|---|
+| F002 | `path_efficiency_20` | Net 20-session close log move / sum of absolute daily close log moves; zero for a flat path | Separate steady from choppy paths |
+| F003 | `overnight_log_move_20` | Sum of 20 completed-session log(open / previous close) | Isolate overnight movement history |
+| F004 | `intraday_log_move_20` | Sum of 20 completed-session log(close / open) | Isolate sustained daytime movement |
+| F005 | `range_position_60` | Position of latest close between the minimum low and maximum high over 60 sessions; .5 for zero range | Describe the stock's historical range position |
+| F006 | `log_volume_persistence_5_20` | Log(mean volume over 5 sessions / mean volume over 20 sessions) | Separate persistent volume from a one-day spike |
+
+Each test is reference 20 inputs versus reference plus exactly one scalar (21 inputs). F001 is excluded. Features are not stacked. Reference fits are shared within each year and model family; all models have identical cohorts, stable hash partitioning and sorting, seed 1234 and the existing fixed hyperparameters. Two model families, three chronological folds, six reference fits and thirty candidate fits: **36 fits**, with twelve saved 2016 pipelines and a fresh Spark reload. The five columns may be materialised together for efficiency, but the assembler whitelist admits only one new scalar per candidate.
+
+All feature histories end at `history_date < anchor_date`; gaps invalidate windows. Twenty-session additions use a common guard requiring twenty consecutive close changes (21 closes); F005 requires 60 consecutive completed sessions. No new source data, external sector labels or verified adjustment assumptions are introduced. The overnight/daytime decomposition uses the source OHLC values, whose adjustment limitations remain documented.
+
+**Predeclared tuning gate:** a candidate must exceed the 2016 reversal20 baseline on both mean weekly balanced accuracy and mean weekly Spearman, and improve balanced accuracy over its matched reference in at least two of the three folds. Passing this gate warrants bounded tuning as exploratory development; it does not demonstrate generalisation or profitable investment performance. Report ordinary accuracy, balanced accuracy, AUC, Brier, shortlist precision and paired four-week block intervals for every feature and fold. Do not choose a new metric or threshold after seeing results. If no candidate passes, preserve the evidence and stop this batch rather than run an open-ended paid search.
+
+The reused 2016 validation and already-consumed 2017 test prevent a new independent confirmation claim. Do not evaluate 2017 again. This is a targeted development run; it does not replace the required full-project benchmark. Use the same issued EMR resources and automatic termination on completion/failure.
