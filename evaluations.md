@@ -232,3 +232,8 @@ Although the operating-point gate passed, AP remained unchanged. A separately re
 | G_d1_s10_n60 | 0.391408 | 0.435458 | 0.146368 | 0.212429 |
 
 All source checks and independent aggregate checks passed; saved models reproduce after fresh reload. All study EC2/EBS resources were removed. Exposed-year development evidence, no new 2017 evaluation, default promotion or portfolio rerun. Main unchanged.
+
+
+## Agreed project benchmark and review policy - 3 November 2026
+
+Adopted risk-only logistic regression (`log_sigma_20`) as the project benchmark, retaining the 10% alert budget for model comparisons. A 15% watchlist is an optional operating point when greater analyst review capacity is available. This records the current project choice; it does not rewrite earlier experiment selections or claim a production deployment. The 15% option improves recall at lower precision and accuracy; AP remains 0.409380 in the 2016 development assessment. No consistent predictive advantage over historical-risk ranking or improved investment returns has been established. See [the short guideline](projectguideline.md) and [the complete pipeline](projectpipeline.md).
