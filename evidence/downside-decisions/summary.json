@@ -1,0 +1,845 @@
+{
+  "run_id": "decisions-20261103-v2",
+  "source_commit": "7ccadab2da739eb3b26318638bd342b425768188",
+  "status": "completed_sequential_policy_and_tree_study_no_2017",
+  "policy_selection": {
+    "selected": "P15",
+    "fraction": 0.15,
+    "checks": [
+      {
+        "candidate": "P05",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": 0,
+            "precision_at_alert_budget": 0.012512880587463249,
+            "recall_at_alert_budget": -0.07425410660408985,
+            "brier": 0
+          },
+          "2015": {
+            "mean_weekly_ap": 0,
+            "precision_at_alert_budget": 0.004024585243541545,
+            "recall_at_alert_budget": -0.0731108930323847,
+            "brier": 0
+          }
+        },
+        "checks": {
+          "mean_recall_gain_at_least_02": false,
+          "no_year_recall_loss": false,
+          "no_year_precision_loss_over_02": true
+        },
+        "accepted": false
+      },
+      {
+        "candidate": "P15",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": 0,
+            "precision_at_alert_budget": -0.018434621435043486,
+            "recall_at_alert_budget": 0.06604089842440497,
+            "brier": 0
+          },
+          "2015": {
+            "mean_weekly_ap": 0,
+            "precision_at_alert_budget": -0.018182278911749283,
+            "recall_at_alert_budget": 0.06636408243375858,
+            "brier": 0
+          }
+        },
+        "checks": {
+          "mean_recall_gain_at_least_02": true,
+          "no_year_recall_loss": true,
+          "no_year_precision_loss_over_02": true
+        },
+        "accepted": true
+      },
+      {
+        "candidate": "P20",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": 0,
+            "precision_at_alert_budget": -0.0358605171109746,
+            "recall_at_alert_budget": 0.1258799865906805,
+            "brier": 0
+          },
+          "2015": {
+            "mean_weekly_ap": 0,
+            "precision_at_alert_budget": -0.03158143534196445,
+            "recall_at_alert_budget": 0.13064278704612362,
+            "brier": 0
+          }
+        },
+        "checks": {
+          "mean_recall_gain_at_least_02": true,
+          "no_year_recall_loss": true,
+          "no_year_precision_loss_over_02": false
+        },
+        "accepted": false
+      }
+    ],
+    "frozen_utc": "2026-11-03T10:42:42.070426+00:00",
+    "scope": "Guardrails are research assumptions, not verified analyst costs or investment utility"
+  },
+  "policy_assessment": {
+    "confirmation": {
+      "candidate": "P15",
+      "baseline": "P10",
+      "years": [
+        2016
+      ],
+      "differences": {
+        "2016": {
+          "mean_weekly_ap": 0,
+          "precision_at_alert_budget": -0.019330268105052062,
+          "recall_at_alert_budget": 0.06453384594260606,
+          "brier": 0
+        }
+      },
+      "checks": {
+        "mean_recall_gain_at_least_02": true,
+        "no_year_recall_loss": true,
+        "no_year_precision_loss_over_02": true
+      },
+      "accepted": true
+    },
+    "passed": true,
+    "ranking_score_improved": false,
+    "decision_utc": "2026-11-03T10:42:53.522538+00:00"
+  },
+  "threshold_curves": [
+    {
+      "year": 2014,
+      "id": "P05",
+      "fraction": 0.05,
+      "cutoff_alerts": 1285,
+      "unavailable_alert_outcomes": 100,
+      "mean_weekly_ap": 0.3556417318323229,
+      "precision_at_alert_budget": 0.4109704641350211,
+      "recall_at_alert_budget": 0.08162923231645994,
+      "accuracy": 0.7324004678767925,
+      "f2": 0.0972094694398978,
+      "fp": 698,
+      "fn": 5479,
+      "brier": 0.19318547956919588
+    },
+    {
+      "year": 2014,
+      "id": "P10",
+      "fraction": 0.1,
+      "cutoff_alerts": 2533,
+      "unavailable_alert_outcomes": 199,
+      "mean_weekly_ap": 0.3556417318323229,
+      "precision_at_alert_budget": 0.39845758354755784,
+      "recall_at_alert_budget": 0.15588333892054979,
+      "accuracy": 0.7210068015422605,
+      "f2": 0.17749446522635315,
+      "fp": 1404,
+      "fn": 5036,
+      "brier": 0.19318547956919588
+    },
+    {
+      "year": 2014,
+      "id": "P15",
+      "fraction": 0.15,
+      "cutoff_alerts": 3781,
+      "unavailable_alert_outcomes": 297,
+      "mean_weekly_ap": 0.3556417318323229,
+      "precision_at_alert_budget": 0.38002296211251435,
+      "recall_at_alert_budget": 0.22192423734495476,
+      "accuracy": 0.7053242646103193,
+      "f2": 0.24206523328945445,
+      "fp": 2160,
+      "fn": 4642,
+      "brier": 0.19318547956919588
+    },
+    {
+      "year": 2014,
+      "id": "P20",
+      "fraction": 0.2,
+      "cutoff_alerts": 5032,
+      "unavailable_alert_outcomes": 396,
+      "mean_weekly_ap": 0.3556417318323229,
+      "precision_at_alert_budget": 0.36259706643658324,
+      "recall_at_alert_budget": 0.2817633255112303,
+      "accuracy": 0.6863492613611749,
+      "f2": 0.2949122807017544,
+      "fp": 2955,
+      "fn": 4285,
+      "brier": 0.19318547956919588
+    },
+    {
+      "year": 2015,
+      "id": "P05",
+      "fraction": 0.05,
+      "cutoff_alerts": 1300,
+      "unavailable_alert_outcomes": 101,
+      "mean_weekly_ap": 0.4598095882873768,
+      "precision_at_alert_budget": 0.5237698081734778,
+      "recall_at_alert_budget": 0.07703631010794897,
+      "accuracy": 0.6531556621963237,
+      "f2": 0.09288017274528944,
+      "fp": 571,
+      "fn": 7524,
+      "brier": 0.2338932725158862
+    },
+    {
+      "year": 2015,
+      "id": "P10",
+      "fraction": 0.1,
+      "cutoff_alerts": 2559,
+      "unavailable_alert_outcomes": 204,
+      "mean_weekly_ap": 0.4598095882873768,
+      "precision_at_alert_budget": 0.5197452229299363,
+      "recall_at_alert_budget": 0.15014720314033367,
+      "accuracy": 0.6546981447362783,
+      "f2": 0.1750421874553099,
+      "fp": 1131,
+      "fn": 6928,
+      "brier": 0.2338932725158862
+    },
+    {
+      "year": 2015,
+      "id": "P15",
+      "fraction": 0.15,
+      "cutoff_alerts": 3820,
+      "unavailable_alert_outcomes": 301,
+      "mean_weekly_ap": 0.4598095882873768,
+      "precision_at_alert_budget": 0.501562944018187,
+      "recall_at_alert_budget": 0.21651128557409224,
+      "accuracy": 0.6511847122841595,
+      "f2": 0.24427713344589919,
+      "fp": 1754,
+      "fn": 6387,
+      "brier": 0.2338932725158862
+    },
+    {
+      "year": 2015,
+      "id": "P20",
+      "fraction": 0.2,
+      "cutoff_alerts": 5093,
+      "unavailable_alert_outcomes": 404,
+      "mean_weekly_ap": 0.4598095882873768,
+      "precision_at_alert_budget": 0.48816378758797185,
+      "recall_at_alert_budget": 0.2807899901864573,
+      "accuracy": 0.6459574103432024,
+      "f2": 0.30686114164678124,
+      "fp": 2400,
+      "fn": 5863,
+      "brier": 0.2338932725158862
+    },
+    {
+      "year": 2016,
+      "id": "P05",
+      "fraction": 0.05,
+      "cutoff_alerts": 1325,
+      "unavailable_alert_outcomes": 100,
+      "mean_weekly_ap": 0.4093800036313903,
+      "precision_at_alert_budget": 0.4555102040816327,
+      "recall_at_alert_budget": 0.07661677879994508,
+      "accuracy": 0.6946968445398976,
+      "f2": 0.09190631485324637,
+      "fp": 667,
+      "fn": 6725,
+      "brier": 0.20828103644819254
+    },
+    {
+      "year": 2016,
+      "id": "P10",
+      "fraction": 0.1,
+      "cutoff_alerts": 2650,
+      "unavailable_alert_outcomes": 200,
+      "mean_weekly_ap": 0.4093800036313903,
+      "precision_at_alert_budget": 0.4493877551020408,
+      "recall_at_alert_budget": 0.15117396677193465,
+      "accuracy": 0.6889558896415001,
+      "f2": 0.17430815021214616,
+      "fp": 1349,
+      "fn": 6182,
+      "brier": 0.20828103644819254
+    },
+    {
+      "year": 2016,
+      "id": "P15",
+      "fraction": 0.15,
+      "cutoff_alerts": 3954,
+      "unavailable_alert_outcomes": 301,
+      "mean_weekly_ap": 0.4093800036313903,
+      "precision_at_alert_budget": 0.43005748699698876,
+      "recall_at_alert_budget": 0.2157078127145407,
+      "accuracy": 0.6780935073517265,
+      "f2": 0.23959127649839865,
+      "fp": 2082,
+      "fn": 5712,
+      "brier": 0.20828103644819254
+    },
+    {
+      "year": 2016,
+      "id": "P20",
+      "fraction": 0.2,
+      "cutoff_alerts": 5267,
+      "unavailable_alert_outcomes": 403,
+      "mean_weekly_ap": 0.4093800036313903,
+      "precision_at_alert_budget": 0.4140625,
+      "recall_at_alert_budget": 0.2765343951668269,
+      "accuracy": 0.6646704113662647,
+      "f2": 0.2962113189787034,
+      "fp": 2850,
+      "fn": 5269,
+      "brier": 0.20828103644819254
+    }
+  ],
+  "tree_triggered": true,
+  "tree_selection": {
+    "selected": "G_d1_s10_n60",
+    "spec": {
+      "id": "G_d1_s10_n60",
+      "max_depth": 1,
+      "step_size": 0.1,
+      "max_iter": 60,
+      "features": [
+        "log_sigma_20",
+        "history_event_frequency_60"
+      ]
+    },
+    "checks": [
+      {
+        "candidate": "G_d1_s03_n30",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": -0.02276407635261324,
+            "precision_at_alert_budget": -0.020565552699228773,
+            "recall_at_alert_budget": -0.008045591686221931,
+            "brier": -0.0016168526970098684
+          },
+          "2015": {
+            "mean_weekly_ap": -0.020886028195266193,
+            "precision_at_alert_budget": 0.01146496815286624,
+            "recall_at_alert_budget": 0.0033120706575073544,
+            "brier": -0.0040081491681721315
+          }
+        },
+        "checks": {
+          "mean_ap_gain_at_least_002": false,
+          "no_year_ap_loss": false,
+          "mean_recall_loss_at_most_002": false,
+          "mean_brier_no_worse": true
+        },
+        "accepted": false
+      },
+      {
+        "candidate": "G_d1_s03_n60",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": -0.020112882751687433,
+            "precision_at_alert_budget": -0.008997429305912574,
+            "recall_at_alert_budget": -0.0035199463627220984,
+            "brier": -0.0011783413737657122
+          },
+          "2015": {
+            "mean_weekly_ap": -0.009615577561351007,
+            "precision_at_alert_budget": 0.017213145804133356,
+            "recall_at_alert_budget": 0.00490677134445533,
+            "brier": -0.004583825806753233
+          }
+        },
+        "checks": {
+          "mean_ap_gain_at_least_002": false,
+          "no_year_ap_loss": false,
+          "mean_recall_loss_at_most_002": true,
+          "mean_brier_no_worse": true
+        },
+        "accepted": false
+      },
+      {
+        "candidate": "G_d1_s10_n30",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": -0.016542802166471582,
+            "precision_at_alert_budget": -0.006855184233076239,
+            "recall_at_alert_budget": -0.0026818638954073104,
+            "brier": -0.0008001909463931922
+          },
+          "2015": {
+            "mean_weekly_ap": -0.009269107489657369,
+            "precision_at_alert_budget": 0.01273885350318471,
+            "recall_at_alert_budget": 0.003680078508341511,
+            "brier": -0.00478013275890668
+          }
+        },
+        "checks": {
+          "mean_ap_gain_at_least_002": false,
+          "no_year_ap_loss": false,
+          "mean_recall_loss_at_most_002": true,
+          "mean_brier_no_worse": true
+        },
+        "accepted": false
+      },
+      {
+        "candidate": "G_d1_s10_n60",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": -0.011791823128625645,
+            "precision_at_alert_budget": -0.007283633247643528,
+            "recall_at_alert_budget": -0.002849480388870257,
+            "brier": -0.00033626896358412983
+          },
+          "2015": {
+            "mean_weekly_ap": -0.004171566165207086,
+            "precision_at_alert_budget": 0.013588110403397025,
+            "recall_at_alert_budget": 0.003925417075564264,
+            "brier": -0.005025136454652718
+          }
+        },
+        "checks": {
+          "mean_ap_gain_at_least_002": false,
+          "no_year_ap_loss": false,
+          "mean_recall_loss_at_most_002": true,
+          "mean_brier_no_worse": true
+        },
+        "accepted": false
+      },
+      {
+        "candidate": "G_d2_s03_n30",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": -0.014814197100891768,
+            "precision_at_alert_budget": -0.021155656352697005,
+            "recall_at_alert_budget": -0.008213208179684878,
+            "brier": -0.0010382753354997165
+          },
+          "2015": {
+            "mean_weekly_ap": -0.0062915900848424244,
+            "precision_at_alert_budget": 0.017409766454352438,
+            "recall_at_alert_budget": 0.005029440628066734,
+            "brier": -0.006492068444684529
+          }
+        },
+        "checks": {
+          "mean_ap_gain_at_least_002": false,
+          "no_year_ap_loss": false,
+          "mean_recall_loss_at_most_002": true,
+          "mean_brier_no_worse": true
+        },
+        "accepted": false
+      },
+      {
+        "candidate": "G_d2_s03_n60",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": -0.013436991955988964,
+            "precision_at_alert_budget": -0.026135389888603255,
+            "recall_at_alert_budget": -0.010224606101240374,
+            "brier": -0.000566793046997055
+          },
+          "2015": {
+            "mean_weekly_ap": -0.0025780994740020047,
+            "precision_at_alert_budget": 0.012115439771847925,
+            "recall_at_alert_budget": 0.0034347399411187307,
+            "brier": -0.006279520750796047
+          }
+        },
+        "checks": {
+          "mean_ap_gain_at_least_002": false,
+          "no_year_ap_loss": false,
+          "mean_recall_loss_at_most_002": false,
+          "mean_brier_no_worse": true
+        },
+        "accepted": false
+      },
+      {
+        "candidate": "G_d2_s10_n30",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": -0.016390092773034548,
+            "precision_at_alert_budget": -0.027579639222076013,
+            "recall_at_alert_budget": -0.010727455581629242,
+            "brier": -0.00029540565180180556
+          },
+          "2015": {
+            "mean_weekly_ap": -0.002673144468881672,
+            "precision_at_alert_budget": 0.00849256900212314,
+            "recall_at_alert_budget": 0.002453385672227665,
+            "brier": -0.006077671390839173
+          }
+        },
+        "checks": {
+          "mean_ap_gain_at_least_002": false,
+          "no_year_ap_loss": false,
+          "mean_recall_loss_at_most_002": false,
+          "mean_brier_no_worse": true
+        },
+        "accepted": false
+      },
+      {
+        "candidate": "G_d2_s10_n60",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": -0.017595996565104022,
+            "precision_at_alert_budget": -0.03213367609254497,
+            "recall_at_alert_budget": -0.012571237009721764,
+            "brier": -0.000029682251448420738
+          },
+          "2015": {
+            "mean_weekly_ap": -0.0028795845045186397,
+            "precision_at_alert_budget": 0.008892876348807865,
+            "recall_at_alert_budget": 0.002698724239450445,
+            "brier": -0.00634548717614028
+          }
+        },
+        "checks": {
+          "mean_ap_gain_at_least_002": false,
+          "no_year_ap_loss": false,
+          "mean_recall_loss_at_most_002": false,
+          "mean_brier_no_worse": true
+        },
+        "accepted": false
+      }
+    ],
+    "early_eligible": false,
+    "frozen_utc": "2026-11-03T10:45:31.715887+00:00",
+    "scope": "If none passes, assess best early configuration once in 2016 as diagnostic; no promotion"
+  },
+  "tree_confirmation": {
+    "candidate": "G_d1_s10_n60",
+    "baseline": "P10",
+    "years": [
+      2016
+    ],
+    "differences": {
+      "2016": {
+        "mean_weekly_ap": -0.017972071493379482,
+        "precision_at_alert_budget": -0.013930238762171532,
+        "recall_at_alert_budget": -0.004805711931896189,
+        "brier": 0.004148106513579719
+      }
+    },
+    "checks": {
+      "mean_ap_gain_at_least_002": false,
+      "no_year_ap_loss": false,
+      "mean_recall_loss_at_most_002": false,
+      "mean_brier_no_worse": false
+    },
+    "accepted": false
+  },
+  "tree_assessment": {
+    "passed": false,
+    "scope": "Exposed-year development evidence; no independent confirmation or portfolio-profit claim"
+  },
+  "tree_grid": [
+    {
+      "id": "G_d1_s03_n30",
+      "spec": {
+        "id": "G_d1_s03_n30",
+        "max_depth": 1,
+        "step_size": 0.03,
+        "max_iter": 30,
+        "features": [
+          "log_sigma_20",
+          "history_event_frequency_60"
+        ]
+      },
+      "ap_2014": 0.33287765547970966,
+      "ap_2015": 0.4389235600921106,
+      "brier_2014": 0.191568626872186,
+      "brier_2015": 0.22988512334771408,
+      "early_accepted": false
+    },
+    {
+      "id": "G_d1_s03_n60",
+      "spec": {
+        "id": "G_d1_s03_n60",
+        "max_depth": 1,
+        "step_size": 0.03,
+        "max_iter": 60,
+        "features": [
+          "log_sigma_20",
+          "history_event_frequency_60"
+        ]
+      },
+      "ap_2014": 0.33552884908063546,
+      "ap_2015": 0.4501940107260258,
+      "brier_2014": 0.19200713819543017,
+      "brier_2015": 0.22930944670913297,
+      "early_accepted": false
+    },
+    {
+      "id": "G_d1_s10_n30",
+      "spec": {
+        "id": "G_d1_s10_n30",
+        "max_depth": 1,
+        "step_size": 0.1,
+        "max_iter": 30,
+        "features": [
+          "log_sigma_20",
+          "history_event_frequency_60"
+        ]
+      },
+      "ap_2014": 0.3390989296658513,
+      "ap_2015": 0.4505404807977194,
+      "brier_2014": 0.19238528862280269,
+      "brier_2015": 0.22911313975697953,
+      "early_accepted": false
+    },
+    {
+      "id": "G_d1_s10_n60",
+      "spec": {
+        "id": "G_d1_s10_n60",
+        "max_depth": 1,
+        "step_size": 0.1,
+        "max_iter": 60,
+        "features": [
+          "log_sigma_20",
+          "history_event_frequency_60"
+        ]
+      },
+      "ap_2014": 0.34384990870369725,
+      "ap_2015": 0.4556380221221697,
+      "brier_2014": 0.19284921060561175,
+      "brier_2015": 0.2288681360612335,
+      "early_accepted": false
+    },
+    {
+      "id": "G_d2_s03_n30",
+      "spec": {
+        "id": "G_d2_s03_n30",
+        "max_depth": 2,
+        "step_size": 0.03,
+        "max_iter": 30,
+        "features": [
+          "log_sigma_20",
+          "history_event_frequency_60"
+        ]
+      },
+      "ap_2014": 0.3408275347314311,
+      "ap_2015": 0.45351799820253436,
+      "brier_2014": 0.19214720423369616,
+      "brier_2015": 0.22740120407120168,
+      "early_accepted": false
+    },
+    {
+      "id": "G_d2_s03_n60",
+      "spec": {
+        "id": "G_d2_s03_n60",
+        "max_depth": 2,
+        "step_size": 0.03,
+        "max_iter": 60,
+        "features": [
+          "log_sigma_20",
+          "history_event_frequency_60"
+        ]
+      },
+      "ap_2014": 0.34220473987633393,
+      "ap_2015": 0.4572314888133748,
+      "brier_2014": 0.19261868652219882,
+      "brier_2015": 0.22761375176509016,
+      "early_accepted": false
+    },
+    {
+      "id": "G_d2_s10_n30",
+      "spec": {
+        "id": "G_d2_s10_n30",
+        "max_depth": 2,
+        "step_size": 0.1,
+        "max_iter": 30,
+        "features": [
+          "log_sigma_20",
+          "history_event_frequency_60"
+        ]
+      },
+      "ap_2014": 0.33925163905928835,
+      "ap_2015": 0.4571364438184951,
+      "brier_2014": 0.19289007391739407,
+      "brier_2015": 0.22781560112504703,
+      "early_accepted": false
+    },
+    {
+      "id": "G_d2_s10_n60",
+      "spec": {
+        "id": "G_d2_s10_n60",
+        "max_depth": 2,
+        "step_size": 0.1,
+        "max_iter": 60,
+        "features": [
+          "log_sigma_20",
+          "history_event_frequency_60"
+        ]
+      },
+      "ap_2014": 0.33804573526721887,
+      "ap_2015": 0.45693000378285814,
+      "brier_2014": 0.19315579731774746,
+      "brier_2015": 0.22754778533974593,
+      "early_accepted": false
+    }
+  ],
+  "paired_differences": {
+    "average_precision": {
+      "weeks": 49,
+      "mean": -0.017972071493379402,
+      "lower": -0.03500835686314832,
+      "upper": -0.0034320498748972323,
+      "block_weeks": 8,
+      "replicates": 2000,
+      "seed": 1234,
+      "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+    },
+    "precision": {
+      "weeks": 49,
+      "mean": -0.013702623906705538,
+      "lower": -0.035104956268221583,
+      "upper": 0.009215743440233215,
+      "block_weeks": 8,
+      "replicates": 2000,
+      "seed": 1234,
+      "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+    },
+    "recall": {
+      "weeks": 49,
+      "mean": -0.0061108403419521656,
+      "lower": -0.01508486237634648,
+      "upper": 0.004039622529748913,
+      "block_weeks": 8,
+      "replicates": 2000,
+      "seed": 1234,
+      "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+    },
+    "brier": {
+      "weeks": 49,
+      "mean": 0.004148106513579725,
+      "lower": -0.0002837515139837435,
+      "upper": 0.0114185688373439,
+      "block_weeks": 8,
+      "replicates": 2000,
+      "seed": 1234,
+      "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+    }
+  },
+  "actual_fits": 17,
+  "results_2016": [
+    {
+      "id": "P10",
+      "year": 2016,
+      "fraction": 0.1,
+      "metrics": {
+        "rows": 24212,
+        "events": 7283,
+        "alerts": 2450,
+        "tp": 1101,
+        "fp": 1349,
+        "tn": 15580,
+        "fn": 6182,
+        "source_jump_rows": 5,
+        "weeks": 49,
+        "valid_ap_weeks": 49,
+        "prevalence": 0.30080125557574755,
+        "accuracy": 0.6889558896415001,
+        "precision_at_alert_budget": 0.4493877551020408,
+        "recall_at_alert_budget": 0.15117396677193465,
+        "mean_weekly_ap": 0.4093800036313903,
+        "mean_weekly_auc": 0.6250302497910637,
+        "mean_weekly_balanced_accuracy": 0.5467635258211256,
+        "mean_weekly_precision_lift": 1.6741308504267918,
+        "brier": 0.20828103644819254,
+        "pooled_ap": 0.3497689555605175,
+        "pooled_auc": 0.565140157331538,
+        "f2": 0.17430815021214616
+      },
+      "cutoff_forecasts": 26220,
+      "cutoff_alerts": 2650,
+      "unavailable_outcomes": 2008,
+      "unavailable_alert_outcomes": 200
+    },
+    {
+      "id": "G_d1_s10_n60",
+      "year": 2016,
+      "fraction": 0.1,
+      "metrics": {
+        "rows": 24212,
+        "events": 7283,
+        "alerts": 2448,
+        "tp": 1066,
+        "fp": 1382,
+        "tn": 15547,
+        "fn": 6217,
+        "source_jump_rows": 5,
+        "weeks": 49,
+        "valid_ap_weeks": 49,
+        "prevalence": 0.30080125557574755,
+        "accuracy": 0.6861473649430034,
+        "precision_at_alert_budget": 0.4354575163398693,
+        "recall_at_alert_budget": 0.14636825484003846,
+        "mean_weekly_ap": 0.39140793213801084,
+        "mean_weekly_auc": 0.6130216538827536,
+        "mean_weekly_balanced_accuracy": 0.542613678870339,
+        "mean_weekly_precision_lift": 1.6150629372255432,
+        "brier": 0.21242914296177226,
+        "pooled_ap": 0.34165342015993483,
+        "pooled_auc": 0.5539268416564982,
+        "f2": 0.168777707409753
+      },
+      "cutoff_forecasts": 26220,
+      "cutoff_alerts": 2650,
+      "unavailable_outcomes": 2008,
+      "unavailable_alert_outcomes": 202
+    }
+  ],
+  "risk_reproduction": {
+    "max_probability_error": 0,
+    "different_alerts": 0,
+    "fraction": 0.1,
+    "rows": 26220
+  }
+}

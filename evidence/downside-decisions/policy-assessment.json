@@ -1,0 +1,26 @@
+{
+  "confirmation": {
+    "candidate": "P15",
+    "baseline": "P10",
+    "years": [
+      2016
+    ],
+    "differences": {
+      "2016": {
+        "mean_weekly_ap": 0,
+        "precision_at_alert_budget": -0.019330268105052062,
+        "recall_at_alert_budget": 0.06453384594260606,
+        "brier": 0
+      }
+    },
+    "checks": {
+      "mean_recall_gain_at_least_02": true,
+      "no_year_recall_loss": true,
+      "no_year_precision_loss_over_02": true
+    },
+    "accepted": true
+  },
+  "passed": true,
+  "ranking_score_improved": false,
+  "decision_utc": "2026-11-03T10:42:53.522538+00:00"
+}

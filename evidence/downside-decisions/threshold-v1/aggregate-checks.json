@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "source_commit": "f7ba3d47e8f39754e646599dd8f01a918ad2dd8f",
+  "actual_fits": 0,
+  "policy_selected": "P15",
+  "policy_passed": true,
+  "tree_triggered": false,
+  "tree_selected": null,
+  "reloads": 1,
+  "checks": "independent conditional branch, early-only choices, gates, threshold invariance/nesting, confusion counts/F2, grid, fit chronology/maturity, reloads, notebook, YARN/HDFS, exports, cleanup"
+}

@@ -1,0 +1,92 @@
+{
+  "selected": "P15",
+  "fraction": 0.15,
+  "checks": [
+    {
+      "candidate": "P05",
+      "baseline": "P10",
+      "years": [
+        2014,
+        2015
+      ],
+      "differences": {
+        "2014": {
+          "mean_weekly_ap": 0,
+          "precision_at_alert_budget": 0.012512880587463249,
+          "recall_at_alert_budget": -0.07425410660408985,
+          "brier": 0
+        },
+        "2015": {
+          "mean_weekly_ap": 0,
+          "precision_at_alert_budget": 0.004024585243541545,
+          "recall_at_alert_budget": -0.0731108930323847,
+          "brier": 0
+        }
+      },
+      "checks": {
+        "mean_recall_gain_at_least_02": false,
+        "no_year_recall_loss": false,
+        "no_year_precision_loss_over_02": true
+      },
+      "accepted": false
+    },
+    {
+      "candidate": "P15",
+      "baseline": "P10",
+      "years": [
+        2014,
+        2015
+      ],
+      "differences": {
+        "2014": {
+          "mean_weekly_ap": 0,
+          "precision_at_alert_budget": -0.018434621435043486,
+          "recall_at_alert_budget": 0.06604089842440497,
+          "brier": 0
+        },
+        "2015": {
+          "mean_weekly_ap": 0,
+          "precision_at_alert_budget": -0.018182278911749283,
+          "recall_at_alert_budget": 0.06636408243375858,
+          "brier": 0
+        }
+      },
+      "checks": {
+        "mean_recall_gain_at_least_02": true,
+        "no_year_recall_loss": true,
+        "no_year_precision_loss_over_02": true
+      },
+      "accepted": true
+    },
+    {
+      "candidate": "P20",
+      "baseline": "P10",
+      "years": [
+        2014,
+        2015
+      ],
+      "differences": {
+        "2014": {
+          "mean_weekly_ap": 0,
+          "precision_at_alert_budget": -0.0358605171109746,
+          "recall_at_alert_budget": 0.1258799865906805,
+          "brier": 0
+        },
+        "2015": {
+          "mean_weekly_ap": 0,
+          "precision_at_alert_budget": -0.03158143534196445,
+          "recall_at_alert_budget": 0.13064278704612362,
+          "brier": 0
+        }
+      },
+      "checks": {
+        "mean_recall_gain_at_least_02": true,
+        "no_year_recall_loss": true,
+        "no_year_precision_loss_over_02": false
+      },
+      "accepted": false
+    }
+  ],
+  "frozen_utc": "2026-11-03T10:42:42.070426+00:00",
+  "scope": "Guardrails are research assumptions, not verified analyst costs or investment utility"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_commit": "7ccadab2da739eb3b26318638bd342b425768188",
+  "actual_fits": 17,
+  "policy_selected": "P15",
+  "policy_passed": true,
+  "tree_triggered": true,
+  "tree_selected": "G_d1_s10_n60",
+  "reloads": 2,
+  "checks": "independent conditional branch, early-only choices, gates, threshold invariance/nesting, confusion counts/F2, grid, fit chronology/maturity, reloads, notebook, YARN/HDFS, exports, cleanup",
+  "threshold_curves_reproduced_across_runs": true,
+  "clusters_sequential_no_overlap": true,
+  "total_instances_terminated": 6,
+  "total_volumes_removed": 14
+}

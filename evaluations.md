@@ -208,3 +208,27 @@ Completed the user-authorised [risk-first study](docs/downside-sparse.md): eight
 | C0_original8 | 0.407838 | 0.447530 | 0.150487 | 0.211652 |
 
 Ranking and probability quality are separate outcomes. Already-exposed years remain development evidence; no new 2017 test, portfolio rerun or default promotion. Main unchanged. See the full report for per-predictor decisions, every grid setting, coefficients, uncertainty and verified resource cleanup.
+
+## Alert thresholds and reduced-input shallow boosting - 3 November 2026
+
+Completed the user-authorised [sequential experiment](docs/downside-decisions.md). Tested 5/10/15/20% alert budgets on frozen risk-only scores. Operating-point guardrails passed: **True**. AP/AUC/Brier remain unchanged when only the alert budget changes.
+
+
+
+| 2016 risk-only review budget | Precision | Recall | Accuracy | Weekly AP |
+| --- | --- | --- | --- | --- |
+| 5% | 45.55% | 7.66% | 69.47% | 0.409380 |
+| 10% | 44.94% | 15.12% | 68.90% | 0.409380 |
+| 15% | 43.01% | 21.57% | 67.81% | 0.409380 |
+| 20% | 41.41% | 27.65% | 66.47% | 0.409380 |
+
+The 15% budget passed the assumed recall/precision guardrails in all three years, at roughly 50% more review capacity. It is an operating-point option, not better predictive accuracy, ranking or established investment benefit.
+
+Although the operating-point gate passed, AP remained unchanged. A separately registered follow-up ran the eight-setting reduced-input GBT grid: 17 fits. Early-selected **G_d1_s10_n60**; early eligible **False**; final success checks **False**.
+
+| 2016 at 10% budget | Weekly AP | Precision | Recall | Brier |
+| --- | --- | --- | --- | --- |
+| P10 | 0.409380 | 0.449388 | 0.151174 | 0.208281 |
+| G_d1_s10_n60 | 0.391408 | 0.435458 | 0.146368 | 0.212429 |
+
+All source checks and independent aggregate checks passed; saved models reproduce after fresh reload. All study EC2/EBS resources were removed. Exposed-year development evidence, no new 2017 evaluation, default promotion or portfolio rerun. Main unchanged.

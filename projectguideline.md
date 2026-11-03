@@ -99,3 +99,9 @@ Completed the authorised [market-context, monthly-expanding and fixed portfolio-
 ## Risk-first screening and regularisation - 3 November 2026
 
 The user reopened model experimentation and authorised the [risk-first predictor-screening/regularisation study](docs/downside-sparse.md). Completed 70 actual fits, preserving the downside target, corpus, chronological maturity guards and alert budget. Early-selected `T_screened_l1000_a00`; review the [evaluation log](evaluations.md) for 2016 ranking and probability-error comparisons. The default model and main remain unchanged. These are exposed-year development results; no portfolio rerun or new 2017 evaluation. All study EC2/EBS resources were removed. This supersedes the earlier stopping recommendation for this authorised study. The full coursework benchmark and final combined notebook remain pending.
+
+## Alert thresholds and reduced-input shallow boosting - 3 November 2026
+
+Completed the authorised [threshold-policy and conditional shallow-tree study](docs/downside-decisions.md). Preserve the frozen downside target, corpus, maturity guards and forecast cohorts. Alert budgets are operating choices, not AP improvements. See [evaluations](evaluations.md) for both outcomes and every success check. The current default and main remain unchanged; all study instances/volumes were removed. No new 2017 test or portfolio-policy rerun. The full raw-data coursework benchmark and final combined notebook remain separate pending work.
+
+Outcome: the 15% review budget passed the declared operating guardrails, while AP stayed unchanged and ordinary accuracy fell. The separately registered shallow-tree follow-up failed its early and 2016 ranking checks. Retain risk-only as the comparison baseline; the 15% budget is an optional wider research watchlist if review capacity permits. No production/default configuration was changed.
