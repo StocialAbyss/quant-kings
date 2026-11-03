@@ -175,3 +175,24 @@ Selected **W0_expanding8**, frozen on 2014/2015 before 2016 fitting.
 | global_frequency | 0.300945 | n/a | 0.000000 | 0.210581 |
 
 Conditional assessment passes all checks: **False**. Default model unchanged. See [full experiment](docs/downside-windows.md) for actual training histories, duplicate-fit reuse, gates, uncertainty and reproduction. Already-exposed years are development evidence; no new 2017 evaluation, monthly retraining or profit test.
+
+
+## Final context, monthly updates and business policy - 3 November 2026
+
+Completed the bounded [context/frequency/decision experiment](docs/downside-actions.md). 30 actual fits / 32 cases.
+
+| Early test | AP change | Brier change | Accepted? |
+|---|---:|---:|---|
+| A1_basket_stress | -0.005888 | 0.003126 | False |
+| M1_monthly_expanding | 0.001492 | -0.001117 | False |
+
+Selected **A0_original8** before 2016 fits. Default unchanged. Prediction assessment passes all checks: **False**. Business audit: **completed_original_policy_with_explicit_blocked_years**. See the full report for matched-cash/risk-rule comparisons, fixed-cost sensitivity, reliability bins and execution evidence. These are exposed-year development comparisons and price-only simulations, not verified investment profits. No further model search in this bounded plan.
+
+| Fixed 2016 policy, 10 bps one-way cost | Net price return | Weekly observed max drawdown |
+|---|---:|---:|
+| A0_original8 | 12.06% | -7.69% |
+| CASH_MATCHED | 14.29% | -8.45% |
+| NO_FILTER | 15.91% | -9.39% |
+| historical_sigma | 13.33% | -7.38% |
+
+The original policy is computable for 2014 and 2016. The 2015 business ledger is explicitly unavailable due to missing execution quotes; its classification results remain included. No stocks/intervals were deleted within reported yearly ledgers, and no pooled all-years return is claimed.

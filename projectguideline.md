@@ -90,3 +90,8 @@ Authorised bounded continuation of the downside model, using three one-at-a-time
 ## Downside training-history windows - 3 November 2026
 
 Completed the authorised [annual-origin 6/12/24-month training-window comparison](docs/downside-windows.md), with fixed eight-feature logistic inputs and annual refit frequency. Early-selected W0_expanding8; default prototype and main unchanged. See [evaluations](evaluations.md). Exposed years remain development evidence. Monthly retraining was not tested; the full raw-data/runtime/resource benchmark remains pending.
+
+
+## Final context, monthly updates and business policy - 3 November 2026
+
+Completed the authorised [market-context, monthly-expanding and fixed portfolio-policy experiment](docs/downside-actions.md). Selected A0_original8 using 2014/2015 gates before 2016 fits; no choice used portfolio returns. Default model and main unchanged. Stop the bounded model search here. Full raw-pipeline/repeated resource benchmark, final combined notebook and remaining report/submission work are separate pending deliverables. See [evaluations](evaluations.md).

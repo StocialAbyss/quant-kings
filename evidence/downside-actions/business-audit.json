@@ -1,0 +1,89 @@
+{
+  "status": "completed_original_policy_with_explicit_blocked_years",
+  "available_years": [
+    2014,
+    2016
+  ],
+  "blocked_years": [
+    2015
+  ],
+  "required_holding_rows": 300588,
+  "missing_execution_rows": 36,
+  "price_jump_rows": 44,
+  "year_audits": {
+    "2014": {
+      "required_holding_rows": 98300,
+      "missing_execution_rows": 0,
+      "price_jump_rows": 12,
+      "policy": "Weekly rebalance at recorded opens; top-10% alerts held as zero-yield cash; no redistribution. Last annual cutoff liquidates. No future-outcome filtering.",
+      "valuation": "Non-overlapping open-to-next-open intervals; weekly observed drawdown including costs; no dividends, financing or intraperiod drawdown",
+      "primary_cost_bps": 10,
+      "cost_sensitivities_bps": [
+        0,
+        5,
+        10,
+        25
+      ],
+      "status": "completed_strict_quotes",
+      "strategies": [
+        "A0_original8",
+        "historical_sigma",
+        "NO_FILTER",
+        "CASH_MATCHED"
+      ],
+      "max_fee_solver_residual": 0
+    },
+    "2015": {
+      "required_holding_rows": 99400,
+      "missing_execution_rows": 36,
+      "price_jump_rows": 16,
+      "policy": "Weekly rebalance at recorded opens; top-10% alerts held as zero-yield cash; no redistribution. Last annual cutoff liquidates. No future-outcome filtering.",
+      "valuation": "Non-overlapping open-to-next-open intervals; weekly observed drawdown including costs; no dividends, financing or intraperiod drawdown",
+      "primary_cost_bps": 10,
+      "cost_sensitivities_bps": [
+        0,
+        5,
+        10,
+        25
+      ],
+      "status": "blocked_missing_execution_quotes_no_silent_row_deletion",
+      "missing_by_year": [
+        {
+          "year": 2015,
+          "count": 36
+        }
+      ]
+    },
+    "2016": {
+      "required_holding_rows": 102888,
+      "missing_execution_rows": 0,
+      "price_jump_rows": 16,
+      "policy": "Weekly rebalance at recorded opens; top-10% alerts held as zero-yield cash; no redistribution. Last annual cutoff liquidates. No future-outcome filtering.",
+      "valuation": "Non-overlapping open-to-next-open intervals; weekly observed drawdown including costs; no dividends, financing or intraperiod drawdown",
+      "primary_cost_bps": 10,
+      "cost_sensitivities_bps": [
+        0,
+        5,
+        10,
+        25
+      ],
+      "status": "completed_strict_quotes",
+      "strategies": [
+        "A0_original8",
+        "historical_sigma",
+        "NO_FILTER",
+        "CASH_MATCHED"
+      ],
+      "max_fee_solver_residual": 0
+    }
+  },
+  "policy": "Original recorded-open policy, one independent ledger per study year. Quote-incomplete years explicitly unavailable; no stock or interval removed from any reported yearly ledger.",
+  "primary_cost_bps": 10,
+  "cost_sensitivities_bps": [
+    0,
+    5,
+    10,
+    25
+  ],
+  "scope": "Available years reported separately; no pooled all-years performance claim. 2016 remains the prespecified main comparison."
+}

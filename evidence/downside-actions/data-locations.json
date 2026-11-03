@@ -1,0 +1,38 @@
+{
+  "run_id": "actions-20261103-v1",
+  "region": "ap-southeast-2",
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "model_report": {
+    "key": "evidence/downside-actions/actions-20261103-v1/develop.json",
+    "version_id": "c29m5VMPqSdP7KG47zg1gcuoevmiMXX_",
+    "etag": "\"9d273597ee4523a0ca05717d97c9ce39\"",
+    "weekly_rows": 1303,
+    "main_exported_files": 672,
+    "supplement": {
+      "key": "evidence/downside-actions/actions-20261103-v1/policy-supplement.json",
+      "version_id": "yqFn1fEjGWIwidHNK1UP40iuYdHNkQzy",
+      "etag": "\"753f07030ead9da29d1364e5d7b8996e\"",
+      "business_weekly_rows": 1680,
+      "exported_files": 40
+    },
+    "exported_files": 712
+  },
+  "policy_report": {
+    "key": "evidence/downside-actions/actions-20261103-v1/policy-supplement.json",
+    "version_id": "yqFn1fEjGWIwidHNK1UP40iuYdHNkQzy",
+    "etag": "\"753f07030ead9da29d1364e5d7b8996e\"",
+    "business_weekly_rows": 1680,
+    "exported_files": 40
+  },
+  "complete_manifest": {
+    "key": "evidence/downside-actions/actions-20261103-v1/artifact-manifest.json",
+    "objects": 712,
+    "logical_bytes": 18044988
+  },
+  "business_series": {
+    "source_key": "evidence/downside-actions/actions-20261103-v1/policy-supplement.json",
+    "source_field": "business_weekly",
+    "rows": 1680
+  },
+  "note": "Large computed JSON evidence is retained in S3. The development aggregate combines the frozen model report with the policy supplement; preserve original_open_business_audit and replace business_audit/business_results using the supplement. No raw source data or model outputs were changed."
+}
