@@ -80,3 +80,8 @@ The [corpus audit](docs/task1-corpus.md), [Task 2 execution](docs/task2-executio
 ## Model accuracy benchmark - 3 November 2026
 
 The user chose model accuracy first. The [fixed-model/seed benchmark](docs/accuracy-benchmark.md) is executed from the saved downside prepared table, with 36 fits and unchanged target, features, cohorts and alert budget. It does not fulfil the raw-to-output runtime/resource benchmark. The strategy chosen on 2014/2015 was D1_logistic8_mean3; tuning readiness was not established. Default prototype and main remain unchanged. See [evaluations](evaluations.md).
+
+
+## Sequential downside refinement - 3 November 2026
+
+Authorised bounded continuation of the downside model, using three one-at-a-time causal features. See the [registered protocol and executed results](docs/downside-refinement.md) and [evaluation log](evaluations.md). Selected R0_original8 on early-fold acceptance; default prototype unchanged. This is exploratory evidence on exposed years and does not complete the full raw-data benchmark.

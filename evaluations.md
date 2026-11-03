@@ -131,3 +131,25 @@ User-selected scope: model accuracy and seed stability from saved prepared input
 | global_frequency | 0.300945 | n/a | 0.000000 | 0.210581 |
 
 Readiness for limited exploratory tuning: **not established**. The default downside prototype remains unchanged. See [the complete benchmark](docs/accuracy-benchmark.md) for every seed, ensemble, early-selection decision, uncertainty interval, saved-model check and cloud cleanup. Three seeds do not create independent market data. No new 2017 evaluation or profit test was performed.
+
+
+## Sequential downside refinement - 3 November 2026
+
+Three causal feature additions were tested one at a time with acceptance rules fixed before fitting; 12 fits in total. All choices used 2014/2015 and were frozen before 2016. Already-exposed years remain development evidence.
+
+| Stage | Added feature | Kept? |
+|---|---|---|
+| R1_log_sigma | log_sigma_20 | no |
+| R2_downside_asymmetry | downside_sigma_ratio_20 | no |
+| R3_trend_risk | trend_risk_interaction_20 | no |
+
+| 2016 strategy | Weekly AP | Alert precision | Event recall | Brier |
+|---|---:|---:|---:|---:|
+| R0_original8 | 0.407838 | 0.447530 | 0.150487 | 0.211652 |
+| B1_log_sigma_only | 0.409380 | 0.449388 | 0.151174 | 0.208281 |
+| historical_sigma | 0.409380 | 0.449388 | 0.151174 | n/a |
+| global_frequency | 0.300945 | n/a | 0.000000 | 0.210581 |
+
+Selected **R0_original8**; conditional assessment passes all checks: **False**. Default model unchanged. See [complete experiment](docs/downside-refinement.md) for per-feature effects, uncertainty, calibration and reproduction evidence. No portfolio-profit test or new 2017 evaluation.
+
+The risk-only control has worse Brier than the original in both earlier years. Its favourable 2016 probability error does not establish general superiority.

@@ -1,0 +1,101 @@
+[
+  {
+    "incumbent": "R0_original8",
+    "candidate": "R1_log_sigma",
+    "differences": {
+      "mean_weekly_ap": -0.001967940543217944,
+      "recall_at_alert_budget": -0.0006643798008801466,
+      "brier": 0.00011775985752446316
+    },
+    "checks": {
+      "ap_gain_at_least_002": false,
+      "mean_recall_loss_at_most_002": true,
+      "brier_no_worse": false,
+      "no_fold_ap_loss_over_005": true
+    },
+    "accepted": false,
+    "selection_years": [
+      2014,
+      2015
+    ],
+    "added_feature": "log_sigma_20",
+    "candidate_features": [
+      "raw_move_5",
+      "raw_move_20",
+      "sigma_20",
+      "downside_deviation_20",
+      "drawdown_60",
+      "log_relative_volume_20",
+      "daily_range",
+      "history_event_frequency_60",
+      "log_sigma_20"
+    ],
+    "decided_utc": "2026-11-03T03:36:03.432786+00:00"
+  },
+  {
+    "incumbent": "R0_original8",
+    "candidate": "R2_downside_asymmetry",
+    "differences": {
+      "mean_weekly_ap": -0.0019387280686753994,
+      "recall_at_alert_budget": -0.0006685948868909303,
+      "brier": -0.000028280092345817076
+    },
+    "checks": {
+      "ap_gain_at_least_002": false,
+      "mean_recall_loss_at_most_002": true,
+      "brier_no_worse": true,
+      "no_fold_ap_loss_over_005": true
+    },
+    "accepted": false,
+    "selection_years": [
+      2014,
+      2015
+    ],
+    "added_feature": "downside_sigma_ratio_20",
+    "candidate_features": [
+      "raw_move_5",
+      "raw_move_20",
+      "sigma_20",
+      "downside_deviation_20",
+      "drawdown_60",
+      "log_relative_volume_20",
+      "daily_range",
+      "history_event_frequency_60",
+      "downside_sigma_ratio_20"
+    ],
+    "decided_utc": "2026-11-03T03:36:13.912981+00:00"
+  },
+  {
+    "incumbent": "R0_original8",
+    "candidate": "R3_trend_risk",
+    "differences": {
+      "mean_weekly_ap": -0.0012863036420642793,
+      "recall_at_alert_budget": -0.000887244763177128,
+      "brier": 0.0001022770834899489
+    },
+    "checks": {
+      "ap_gain_at_least_002": false,
+      "mean_recall_loss_at_most_002": true,
+      "brier_no_worse": false,
+      "no_fold_ap_loss_over_005": true
+    },
+    "accepted": false,
+    "selection_years": [
+      2014,
+      2015
+    ],
+    "added_feature": "trend_risk_interaction_20",
+    "candidate_features": [
+      "raw_move_5",
+      "raw_move_20",
+      "sigma_20",
+      "downside_deviation_20",
+      "drawdown_60",
+      "log_relative_volume_20",
+      "daily_range",
+      "history_event_frequency_60",
+      "trend_risk_interaction_20"
+    ],
+    "decided_utc": "2026-11-03T03:36:22.900180+00:00"
+  }
+]
