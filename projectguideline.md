@@ -1,6 +1,6 @@
 # Quant Kings: project guideline
 
-Agreed direction, 3 November 2026. Start from `daryl`. [projectpipeline.md](projectpipeline.md#handoff-start-here) is the handoff guide: file map, private access checklist, execution flow and next steps. [evaluations.md](evaluations.md) records experiment results.
+Agreed direction, 3 November 2026. Start from `main`. [projectpipeline.md](projectpipeline.md#handoff-start-here) is the handoff guide: file map, private access checklist, execution flow and next steps. [evaluations.md](evaluations.md) records experiment results.
 
 ## Objective
 

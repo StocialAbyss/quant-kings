@@ -1,9 +1,19 @@
-# Scripts
+# Scripts: current and historical roles
 
-- `task1/`: exact historical acquisition/staging/audit scripts plus a separately labelled safer Wikinews revision. Read [the runbook](../docs/task1-runbook.md) before running cloud scripts.
-- `verify_task1_checkpoint.py`: offline inventory/provenance reconciliation.
-- `corpus.py`: optional local acquisition/inventory, now planning the official 311 SEC files.
-- `inspect_stocks.py`: original distributed inspector, separate from the four-source raw audit.
-- `sec_catalog.py` and `select_sec_filings.py`: historical catalogue/sample utilities. The seeded sample is superseded; do not replace the official inventory.
+Start with [the project handoff](../projectpipeline.md#handoff-start-here) and [the concise guideline](../projectguideline.md). Task 2 has been executed; the remaining work is the combined downside notebook and full-project benchmark, not a paused corpus-preparation task.
 
-Task 2 remains paused. Do not install another Spark distribution over EMR's bundled Spark.
+| Location | Role |
+| --- | --- |
+| `task1/` | Captured acquisition, staging and quality-audit scripts. Preserve their bytes: the Task 1 checkpoint verifies their recorded hashes. |
+| `verify_task1_checkpoint.py` | Offline consistency check of the official SEC inventory, selected-file manifest, hashes and audit counts; it does not query live AWS resources. |
+| `task2/` | Actual GDELT Hadoop Streaming, Hive orchestration, distributed price preparation, runtime/resource sampling and output checks. |
+| `recovery/downside_features.py` | Current closing-price loss labels, historical features and maturity boundaries. |
+| `recovery/downside_sparse.py` | Agreed risk-only logistic specification and the recorded screening/regularisation experiment. |
+| `recovery/downside_metrics.py` | Tie-aware AP/AUC, alert selection and evaluation metrics. |
+| `recovery/run_downside_decisions.py` | Recorded 5/10/15/20% budget evaluation and reduced-input tree experiment. |
+| Other `recovery/` executors and collectors | Historical, bounded experiment entry points and their evidence collection. They are not one combined project launcher. |
+| `task3/` and `task4/` | Earlier continuation/reversal training and analytics; preserve them as historical work. |
+| `corpus.py`, `inspect_stocks.py` | Original acquisition/inspection utilities, separate from the captured four-source corpus audit. |
+| `sec_catalog.py`, `select_sec_filings.py` | Superseded SEC sample-selection utilities. Use the official 311-filing inventory for the current corpus. |
+
+Run financial preparation, fitting and row-level evaluation on distributed Spark. Use EMR's bundled Spark; do not install a second Spark distribution over it. Keep private plans/credentials outside Git and use fresh run IDs. Do not rerun every historical experiment to continue the project.

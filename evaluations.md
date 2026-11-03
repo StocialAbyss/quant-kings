@@ -237,3 +237,8 @@ All source checks and independent aggregate checks passed; saved models reproduc
 ## Agreed project benchmark and review policy - 3 November 2026
 
 Adopted risk-only logistic regression (`log_sigma_20`) as the project benchmark, retaining the 10% alert budget for model comparisons. A 15% watchlist is an optional operating point when greater analyst review capacity is available. This records the current project choice; it does not rewrite earlier experiment selections or claim a production deployment. The 15% option improves recall at lower precision and accuracy; AP remains 0.409380 in the 2016 development assessment. No consistent predictive advantage over historical-risk ranking or improved investment returns has been established. See [the short guideline](projectguideline.md) and [the complete pipeline](projectpipeline.md).
+
+
+## Handoff publication and repository cleanup - 3 November 2026
+
+The current handoff, concise guideline, evaluation ledger and their versioned source/evidence are published on `main`. Start new integration work from `main`; retain the existing team README. Source and notebook navigation now distinguishes current downside work from historical experiments. The cleanup preserves reproducibility records and curated data, and ignores local credentials, caches and bulk generated files.

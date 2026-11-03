@@ -11,7 +11,7 @@ For handoff, read the checklist below, then jump to [next work in order](project
 
 The corpus, distributed preparation and downside experiments are completed and saved. **Your next task is to integrate and reproduce the agreed risk-only workflow, then finish its full-project benchmark and submission.** You do not need to recollect the corpus or repeat every model search.
 
-1. Start from the current `daryl` branch and create your own integration branch. Main and its README have been preserved for the team.
+1. Start from the current `main` branch and create your own integration branch. The team README is preserved; this document and the guideline are the project handoff entry points.
 2. Read the short [guideline](projectguideline.md), this pipeline, then the latest section of [evaluations.md](evaluations.md). Older task notebooks and `config/project.json` include the previous continuation/reversal design; they are not the current downside specification.
 3. Obtain the private handoff items below before launching compute. Public documentation is not a complete credential or input-location bundle.
 4. First reproduce the saved benchmark on the saved prepared table. Then build the combined raw-to-output notebook and run the assessed resource/runtime comparison.
@@ -19,7 +19,7 @@ The corpus, distributed preparation and downside experiments are completed and s
 ```bash
 git clone https://github.com/StocialAbyss/quant-kings.git
 cd quant-kings
-git switch daryl
+git switch main
 git switch -c handoff-integration
 ```
 
