@@ -153,3 +153,25 @@ Three causal feature additions were tested one at a time with acceptance rules f
 Selected **R0_original8**; conditional assessment passes all checks: **False**. Default model unchanged. See [complete experiment](docs/downside-refinement.md) for per-feature effects, uncertainty, calibration and reproduction evidence. No portfolio-profit test or new 2017 evaluation.
 
 The risk-only control has worse Brier than the original in both earlier years. Its favourable 2016 probability error does not establish general superiority.
+
+
+## Downside training-history windows - 3 November 2026
+
+Compared recent 6/12/24 calendar months against expanding history, keeping annual refit frequency, features, labels, model settings and review budget fixed. 12 evaluated model cases used 9 actual fits; identical nested histories reused pipelines.
+
+| Early window comparison | Mean AP difference | Mean Brier difference | Passed gates? |
+|---|---:|---:|---|
+| W1_recent6m | -0.018954 | 0.000963 | False |
+| W2_recent12m | -0.008591 | -0.000389 | False |
+| W3_recent24m | 0.000000 | 0.000000 | False |
+
+Selected **W0_expanding8**, frozen on 2014/2015 before 2016 fitting.
+
+| 2016 strategy | Weekly AP | Alert precision | Event recall | Brier |
+|---|---:|---:|---:|---:|
+| W0_expanding8 | 0.407838 | 0.447530 | 0.150487 | 0.211652 |
+| B1_log_sigma_only | 0.409380 | 0.449388 | 0.151174 | 0.208281 |
+| historical_sigma | 0.409380 | 0.449388 | 0.151174 | n/a |
+| global_frequency | 0.300945 | n/a | 0.000000 | 0.210581 |
+
+Conditional assessment passes all checks: **False**. Default model unchanged. See [full experiment](docs/downside-windows.md) for actual training histories, duplicate-fit reuse, gates, uncertainty and reproduction. Already-exposed years are development evidence; no new 2017 evaluation, monthly retraining or profit test.

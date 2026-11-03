@@ -1,0 +1,62 @@
+[
+  {
+    "incumbent": "W0_expanding8",
+    "candidate": "W1_recent6m",
+    "differences": {
+      "mean_weekly_ap": -0.018954492130703077,
+      "recall_at_alert_budget": -0.009083140248125038,
+      "brier": 0.0009627235992492045
+    },
+    "checks": {
+      "ap_gain_at_least_002": false,
+      "mean_recall_loss_at_most_002": false,
+      "brier_no_worse": false,
+      "no_fold_ap_loss_over_005": false
+    },
+    "accepted": false,
+    "selection_years": [
+      2014,
+      2015
+    ]
+  },
+  {
+    "incumbent": "W0_expanding8",
+    "candidate": "W2_recent12m",
+    "differences": {
+      "mean_weekly_ap": -0.00859125935933358,
+      "recall_at_alert_budget": -0.0027600588812561333,
+      "brier": -0.0003888894762122119
+    },
+    "checks": {
+      "ap_gain_at_least_002": false,
+      "mean_recall_loss_at_most_002": false,
+      "brier_no_worse": true,
+      "no_fold_ap_loss_over_005": false
+    },
+    "accepted": false,
+    "selection_years": [
+      2014,
+      2015
+    ]
+  },
+  {
+    "incumbent": "W0_expanding8",
+    "candidate": "W3_recent24m",
+    "differences": {
+      "mean_weekly_ap": 0,
+      "recall_at_alert_budget": 0,
+      "brier": 0
+    },
+    "checks": {
+      "ap_gain_at_least_002": false,
+      "mean_recall_loss_at_most_002": true,
+      "brier_no_worse": true,
+      "no_fold_ap_loss_over_005": true
+    },
+    "accepted": false,
+    "selection_years": [
+      2014,
+      2015
+    ]
+  }
+]

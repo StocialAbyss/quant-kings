@@ -85,3 +85,8 @@ The user chose model accuracy first. The [fixed-model/seed benchmark](docs/accur
 ## Sequential downside refinement - 3 November 2026
 
 Authorised bounded continuation of the downside model, using three one-at-a-time causal features. See the [registered protocol and executed results](docs/downside-refinement.md) and [evaluation log](evaluations.md). Selected R0_original8 on early-fold acceptance; default prototype unchanged. This is exploratory evidence on exposed years and does not complete the full raw-data benchmark.
+
+
+## Downside training-history windows - 3 November 2026
+
+Completed the authorised [annual-origin 6/12/24-month training-window comparison](docs/downside-windows.md), with fixed eight-feature logistic inputs and annual refit frequency. Early-selected W0_expanding8; default prototype and main unchanged. See [evaluations](evaluations.md). Exposed years remain development evidence. Monthly retraining was not tested; the full raw-data/runtime/resource benchmark remains pending.

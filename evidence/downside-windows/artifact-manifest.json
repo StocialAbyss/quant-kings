@@ -1,0 +1,677 @@
+{
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "prefix": "outputs/downside-windows/windows-20261103-v1/",
+  "complete": true,
+  "objects": [
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/metadata/part-00000",
+      "bytes": 310,
+      "etag": "\"8664eb644fa2e205c21597a8fefb970d\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/stages/0_SQLTransformer_899cb1aee12d/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/stages/0_SQLTransformer_899cb1aee12d/metadata/part-00000",
+      "bytes": 265,
+      "etag": "\"eb41d5ab9a549413cb1fdff09c0a17cc\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/stages/1_VectorAssembler_e86121a1a17c/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/stages/1_VectorAssembler_e86121a1a17c/metadata/part-00000",
+      "bytes": 334,
+      "etag": "\"100612b9c468ae18fe29248a2aba3853\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/stages/2_StandardScaler_3594ce9572c6/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/stages/2_StandardScaler_3594ce9572c6/data/part-00000-e27bf0e0-db19-405b-b662-286d884ea332-c000.snappy.parquet",
+      "bytes": 2835,
+      "etag": "\"c98de419001b436fce34eb4df6b28fbb\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/stages/2_StandardScaler_3594ce9572c6/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/stages/2_StandardScaler_3594ce9572c6/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"ae8ef4182fa2a568a4a0213856475627\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/stages/3_LogisticRegression_bc1578ba1db5/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/stages/3_LogisticRegression_bc1578ba1db5/data/part-00000-7bc5f09d-9fa9-4cf3-8e3b-a327214ef8aa-c000.snappy.parquet",
+      "bytes": 4550,
+      "etag": "\"ede1c511e7c7eb9200229f3d3cfedd8c\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/stages/3_LogisticRegression_bc1578ba1db5/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only/stages/3_LogisticRegression_bc1578ba1db5/metadata/part-00000",
+      "bytes": 664,
+      "etag": "\"483036dd4527bc9a6eaf6b6bd26e95fb\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/W0_expanding8/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/W0_expanding8/metadata/part-00000",
+      "bytes": 280,
+      "etag": "\"30b6316ceeb666ac15d0944eed0bf8bd\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/W0_expanding8/stages/0_VectorAssembler_6a9561cbcc5a/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/W0_expanding8/stages/0_VectorAssembler_6a9561cbcc5a/metadata/part-00000",
+      "bytes": 463,
+      "etag": "\"cba92a609148d23bdd4d352d3a8982a9\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/W0_expanding8/stages/1_StandardScaler_4e20d058259f/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/W0_expanding8/stages/1_StandardScaler_4e20d058259f/data/part-00000-8224b595-be59-4da1-90a8-fe523aee641b-c000.snappy.parquet",
+      "bytes": 2955,
+      "etag": "\"262fbfab9a6ab79a1565802e4d6a3f8d\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/W0_expanding8/stages/1_StandardScaler_4e20d058259f/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/W0_expanding8/stages/1_StandardScaler_4e20d058259f/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"1aa91d40a188f621085f89fdc9b5b708\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/W0_expanding8/stages/2_LogisticRegression_38bbadb50632/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/W0_expanding8/stages/2_LogisticRegression_38bbadb50632/data/part-00000-e2c320f2-5ad8-45cc-bf21-7e98e2effb5f-c000.snappy.parquet",
+      "bytes": 4610,
+      "etag": "\"82d2f053bc77e88fea60588cf8bdb1a4\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/W0_expanding8/stages/2_LogisticRegression_38bbadb50632/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/models/W0_expanding8/stages/2_LogisticRegression_38bbadb50632/metadata/part-00000",
+      "bytes": 664,
+      "etag": "\"1497b086b9d103d9df3b8ce3171906a1\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/B1_log_sigma_only/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00000-d7b244fd-f3f0-4bd1-8153-fcbae4991c3c-c000.snappy.parquet",
+      "bytes": 128195,
+      "etag": "\"192e0d3e7546d92113cb1824616c93f9\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00001-d7b244fd-f3f0-4bd1-8153-fcbae4991c3c-c000.snappy.parquet",
+      "bytes": 20589,
+      "etag": "\"496b81a744efb046a8f87e8ab271d687\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00002-d7b244fd-f3f0-4bd1-8153-fcbae4991c3c-c000.snappy.parquet",
+      "bytes": 28741,
+      "etag": "\"f57a5cb83a22f36bfc7e40d2ecf63165\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00003-d7b244fd-f3f0-4bd1-8153-fcbae4991c3c-c000.snappy.parquet",
+      "bytes": 69967,
+      "etag": "\"478b0c810730fe3add90c3f5b818ba0d\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00004-d7b244fd-f3f0-4bd1-8153-fcbae4991c3c-c000.snappy.parquet",
+      "bytes": 86747,
+      "etag": "\"c28a67e75909826cd3ef5e8bbeca0986\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00005-d7b244fd-f3f0-4bd1-8153-fcbae4991c3c-c000.snappy.parquet",
+      "bytes": 37217,
+      "etag": "\"b1d0e51c7f007e99178f49494d28eeeb\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00006-d7b244fd-f3f0-4bd1-8153-fcbae4991c3c-c000.snappy.parquet",
+      "bytes": 45355,
+      "etag": "\"518388c14882f69d0363f9d7f93f261b\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00007-d7b244fd-f3f0-4bd1-8153-fcbae4991c3c-c000.snappy.parquet",
+      "bytes": 45487,
+      "etag": "\"64ec0550991572ad0d208aa589e4a69c\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W0_expanding8/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W0_expanding8/part-00000-c2f90562-34f4-41fc-bc04-61b7f9ef94f4-c000.snappy.parquet",
+      "bytes": 128185,
+      "etag": "\"06f11707898eaf5a2696f3148e3ec061\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W0_expanding8/part-00001-c2f90562-34f4-41fc-bc04-61b7f9ef94f4-c000.snappy.parquet",
+      "bytes": 20572,
+      "etag": "\"80ee8a1091546a4832f49b520f8cbb95\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W0_expanding8/part-00002-c2f90562-34f4-41fc-bc04-61b7f9ef94f4-c000.snappy.parquet",
+      "bytes": 28718,
+      "etag": "\"87d6aaf25e39e976ed63ba91c5c16403\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W0_expanding8/part-00003-c2f90562-34f4-41fc-bc04-61b7f9ef94f4-c000.snappy.parquet",
+      "bytes": 69969,
+      "etag": "\"b21e7b8ec1afcb8de4eda2da2ce07fcf\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W0_expanding8/part-00004-c2f90562-34f4-41fc-bc04-61b7f9ef94f4-c000.snappy.parquet",
+      "bytes": 86751,
+      "etag": "\"1fee8a47402e84d5cc83deabd72ef1ea\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W0_expanding8/part-00005-c2f90562-34f4-41fc-bc04-61b7f9ef94f4-c000.snappy.parquet",
+      "bytes": 37244,
+      "etag": "\"749737e49e3e4aa22a3f471ec763eb8e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W0_expanding8/part-00006-c2f90562-34f4-41fc-bc04-61b7f9ef94f4-c000.snappy.parquet",
+      "bytes": 45383,
+      "etag": "\"4c105156de35cb2bcd6c9ff100007990\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W0_expanding8/part-00007-c2f90562-34f4-41fc-bc04-61b7f9ef94f4-c000.snappy.parquet",
+      "bytes": 45450,
+      "etag": "\"0b87bfa44eee9f9f663f0ddb710b5c9f\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W1_recent6m/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W1_recent6m/part-00000-ab4a233c-688c-476a-8b62-92abf9a6093e-c000.snappy.parquet",
+      "bytes": 128193,
+      "etag": "\"7cbcb9e1cd7b140d0749d293fffa33d5\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W1_recent6m/part-00001-ab4a233c-688c-476a-8b62-92abf9a6093e-c000.snappy.parquet",
+      "bytes": 20580,
+      "etag": "\"2cf92615f80fa937fb19b3a0b305bcd9\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W1_recent6m/part-00002-ab4a233c-688c-476a-8b62-92abf9a6093e-c000.snappy.parquet",
+      "bytes": 28722,
+      "etag": "\"2709f7a0b1e6f9a3168e3314aeb970d4\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W1_recent6m/part-00003-ab4a233c-688c-476a-8b62-92abf9a6093e-c000.snappy.parquet",
+      "bytes": 69993,
+      "etag": "\"e2777bd5f5539443268b19bca7ce56e9\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W1_recent6m/part-00004-ab4a233c-688c-476a-8b62-92abf9a6093e-c000.snappy.parquet",
+      "bytes": 86775,
+      "etag": "\"381011bcef576317db146b9a6e4e47ed\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W1_recent6m/part-00005-ab4a233c-688c-476a-8b62-92abf9a6093e-c000.snappy.parquet",
+      "bytes": 37232,
+      "etag": "\"607f3b422a02a466e4d89532151be0ef\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W1_recent6m/part-00006-ab4a233c-688c-476a-8b62-92abf9a6093e-c000.snappy.parquet",
+      "bytes": 45368,
+      "etag": "\"cf5c51d3686d539aef8b67a4532ffc08\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W1_recent6m/part-00007-ab4a233c-688c-476a-8b62-92abf9a6093e-c000.snappy.parquet",
+      "bytes": 45485,
+      "etag": "\"6708a303fe7de8631cdd66be94ca50d4\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W2_recent12m/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W2_recent12m/part-00000-2bf63a16-fba0-427e-b057-3878cb354b3f-c000.snappy.parquet",
+      "bytes": 128185,
+      "etag": "\"06f11707898eaf5a2696f3148e3ec061\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W2_recent12m/part-00001-2bf63a16-fba0-427e-b057-3878cb354b3f-c000.snappy.parquet",
+      "bytes": 20572,
+      "etag": "\"80ee8a1091546a4832f49b520f8cbb95\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W2_recent12m/part-00002-2bf63a16-fba0-427e-b057-3878cb354b3f-c000.snappy.parquet",
+      "bytes": 28718,
+      "etag": "\"87d6aaf25e39e976ed63ba91c5c16403\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W2_recent12m/part-00003-2bf63a16-fba0-427e-b057-3878cb354b3f-c000.snappy.parquet",
+      "bytes": 69969,
+      "etag": "\"b21e7b8ec1afcb8de4eda2da2ce07fcf\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W2_recent12m/part-00004-2bf63a16-fba0-427e-b057-3878cb354b3f-c000.snappy.parquet",
+      "bytes": 86751,
+      "etag": "\"1fee8a47402e84d5cc83deabd72ef1ea\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W2_recent12m/part-00005-2bf63a16-fba0-427e-b057-3878cb354b3f-c000.snappy.parquet",
+      "bytes": 37244,
+      "etag": "\"e33ee76319aaf3f67ffb46c0bdc484a0\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W2_recent12m/part-00006-2bf63a16-fba0-427e-b057-3878cb354b3f-c000.snappy.parquet",
+      "bytes": 45383,
+      "etag": "\"bc032dfd81223f017dc4443bb64204a9\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W2_recent12m/part-00007-2bf63a16-fba0-427e-b057-3878cb354b3f-c000.snappy.parquet",
+      "bytes": 45450,
+      "etag": "\"9f54a32b571431b481a9f155c6d4ef16\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W3_recent24m/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W3_recent24m/part-00000-b5b15cd1-3d3d-46ed-9b31-b800224dba56-c000.snappy.parquet",
+      "bytes": 128185,
+      "etag": "\"06f11707898eaf5a2696f3148e3ec061\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W3_recent24m/part-00001-b5b15cd1-3d3d-46ed-9b31-b800224dba56-c000.snappy.parquet",
+      "bytes": 20572,
+      "etag": "\"80ee8a1091546a4832f49b520f8cbb95\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W3_recent24m/part-00002-b5b15cd1-3d3d-46ed-9b31-b800224dba56-c000.snappy.parquet",
+      "bytes": 28718,
+      "etag": "\"87d6aaf25e39e976ed63ba91c5c16403\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W3_recent24m/part-00003-b5b15cd1-3d3d-46ed-9b31-b800224dba56-c000.snappy.parquet",
+      "bytes": 69969,
+      "etag": "\"b21e7b8ec1afcb8de4eda2da2ce07fcf\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W3_recent24m/part-00004-b5b15cd1-3d3d-46ed-9b31-b800224dba56-c000.snappy.parquet",
+      "bytes": 86751,
+      "etag": "\"f674c4c41787f36fc6d0f57ee047a51e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W3_recent24m/part-00005-b5b15cd1-3d3d-46ed-9b31-b800224dba56-c000.snappy.parquet",
+      "bytes": 37244,
+      "etag": "\"e33ee76319aaf3f67ffb46c0bdc484a0\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W3_recent24m/part-00006-b5b15cd1-3d3d-46ed-9b31-b800224dba56-c000.snappy.parquet",
+      "bytes": 45383,
+      "etag": "\"4c105156de35cb2bcd6c9ff100007990\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2014/W3_recent24m/part-00007-b5b15cd1-3d3d-46ed-9b31-b800224dba56-c000.snappy.parquet",
+      "bytes": 45450,
+      "etag": "\"9f54a32b571431b481a9f155c6d4ef16\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/B1_log_sigma_only/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00000-eb81188b-e6a0-4560-8b8e-f363262b5f8b-c000.snappy.parquet",
+      "bytes": 45850,
+      "etag": "\"756ecfef645c8cae2c75358e2f1f2448\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00001-eb81188b-e6a0-4560-8b8e-f363262b5f8b-c000.snappy.parquet",
+      "bytes": 79486,
+      "etag": "\"2ca9b05d142307e46f8998cd3aaf09a8\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00002-eb81188b-e6a0-4560-8b8e-f363262b5f8b-c000.snappy.parquet",
+      "bytes": 70987,
+      "etag": "\"952559a421b7a54aab60d18c85d54d00\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00003-eb81188b-e6a0-4560-8b8e-f363262b5f8b-c000.snappy.parquet",
+      "bytes": 70734,
+      "etag": "\"d7c6a8e9439f311b7c4fcabcb7b62392\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00004-eb81188b-e6a0-4560-8b8e-f363262b5f8b-c000.snappy.parquet",
+      "bytes": 37476,
+      "etag": "\"23b3a222553ce6a342b78ba90727f567\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00005-eb81188b-e6a0-4560-8b8e-f363262b5f8b-c000.snappy.parquet",
+      "bytes": 20852,
+      "etag": "\"356bf032aff17e0d1fb9d50469578b45\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00006-eb81188b-e6a0-4560-8b8e-f363262b5f8b-c000.snappy.parquet",
+      "bytes": 87677,
+      "etag": "\"927bd11ea88e5c780b3ad33348aef6cb\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00007-eb81188b-e6a0-4560-8b8e-f363262b5f8b-c000.snappy.parquet",
+      "bytes": 54270,
+      "etag": "\"8fc597296cf7197672b017e3c0c6923d\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W0_expanding8/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W0_expanding8/part-00000-b4300638-0843-46af-8240-a2bbcfca4b9b-c000.snappy.parquet",
+      "bytes": 45838,
+      "etag": "\"6545d68d279dc770059772ad54e5e8b5\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W0_expanding8/part-00001-b4300638-0843-46af-8240-a2bbcfca4b9b-c000.snappy.parquet",
+      "bytes": 79489,
+      "etag": "\"b2d86ba3db41e96aea6932c1155f4a1a\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W0_expanding8/part-00002-b4300638-0843-46af-8240-a2bbcfca4b9b-c000.snappy.parquet",
+      "bytes": 70992,
+      "etag": "\"364c25cbe52814efdef7ddad933c9e4c\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W0_expanding8/part-00003-b4300638-0843-46af-8240-a2bbcfca4b9b-c000.snappy.parquet",
+      "bytes": 70713,
+      "etag": "\"f5cf4dfd90ec764bbcc7d65bee38d545\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W0_expanding8/part-00004-b4300638-0843-46af-8240-a2bbcfca4b9b-c000.snappy.parquet",
+      "bytes": 37478,
+      "etag": "\"e4c1fe893180f85b698e96f08e5bca64\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W0_expanding8/part-00005-b4300638-0843-46af-8240-a2bbcfca4b9b-c000.snappy.parquet",
+      "bytes": 20857,
+      "etag": "\"c446f2a9bf9869e905036ba9973cc1f9\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W0_expanding8/part-00006-b4300638-0843-46af-8240-a2bbcfca4b9b-c000.snappy.parquet",
+      "bytes": 87666,
+      "etag": "\"d5378f11e38e1371bc9b89ce008bfb7e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W0_expanding8/part-00007-b4300638-0843-46af-8240-a2bbcfca4b9b-c000.snappy.parquet",
+      "bytes": 54280,
+      "etag": "\"c805dcf59000ee5c56352a4340d5350e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W1_recent6m/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W1_recent6m/part-00000-c1acaf65-1940-43b8-abd1-2173a7c5ee15-c000.snappy.parquet",
+      "bytes": 45849,
+      "etag": "\"94246162fe3c792ff085df06a3825cc5\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W1_recent6m/part-00001-c1acaf65-1940-43b8-abd1-2173a7c5ee15-c000.snappy.parquet",
+      "bytes": 79498,
+      "etag": "\"9b67575ecc493a219f37a0c94edab994\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W1_recent6m/part-00002-c1acaf65-1940-43b8-abd1-2173a7c5ee15-c000.snappy.parquet",
+      "bytes": 70980,
+      "etag": "\"9d4fe66d2c44fbacd0bb24ae21fc9b55\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W1_recent6m/part-00003-c1acaf65-1940-43b8-abd1-2173a7c5ee15-c000.snappy.parquet",
+      "bytes": 70723,
+      "etag": "\"9b7c4fac00db94f7cc4c1950b49ffc59\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W1_recent6m/part-00004-c1acaf65-1940-43b8-abd1-2173a7c5ee15-c000.snappy.parquet",
+      "bytes": 37470,
+      "etag": "\"fc874b24e1beec63fd2a0f9eea3f50f9\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W1_recent6m/part-00005-c1acaf65-1940-43b8-abd1-2173a7c5ee15-c000.snappy.parquet",
+      "bytes": 20847,
+      "etag": "\"ab042e14d2cb53895341c94f77c7a7dd\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W1_recent6m/part-00006-c1acaf65-1940-43b8-abd1-2173a7c5ee15-c000.snappy.parquet",
+      "bytes": 87683,
+      "etag": "\"4b89ebeb2e27933c1bc38c336d875b18\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W1_recent6m/part-00007-c1acaf65-1940-43b8-abd1-2173a7c5ee15-c000.snappy.parquet",
+      "bytes": 54269,
+      "etag": "\"e3f06680dae815aee4f9a70a980157a8\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W2_recent12m/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W2_recent12m/part-00000-51347468-2638-41e6-9762-39ed3ecb74e1-c000.snappy.parquet",
+      "bytes": 45831,
+      "etag": "\"cd3a38f84fa054f5617664ab63374597\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W2_recent12m/part-00001-51347468-2638-41e6-9762-39ed3ecb74e1-c000.snappy.parquet",
+      "bytes": 79486,
+      "etag": "\"79c11334f5ed219a51ec5851740ab277\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W2_recent12m/part-00002-51347468-2638-41e6-9762-39ed3ecb74e1-c000.snappy.parquet",
+      "bytes": 70999,
+      "etag": "\"39f41fde6ab331429375c2e2441d940f\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W2_recent12m/part-00003-51347468-2638-41e6-9762-39ed3ecb74e1-c000.snappy.parquet",
+      "bytes": 70720,
+      "etag": "\"b74d2e1a424c51413a5b832252b4d8fe\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W2_recent12m/part-00004-51347468-2638-41e6-9762-39ed3ecb74e1-c000.snappy.parquet",
+      "bytes": 37488,
+      "etag": "\"62b1615de900d05410c8a6b0f10f549c\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W2_recent12m/part-00005-51347468-2638-41e6-9762-39ed3ecb74e1-c000.snappy.parquet",
+      "bytes": 20842,
+      "etag": "\"5984b904b7704d94cd07a88e7d564176\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W2_recent12m/part-00006-51347468-2638-41e6-9762-39ed3ecb74e1-c000.snappy.parquet",
+      "bytes": 87680,
+      "etag": "\"e04091836dc205da9503a6ebe19efe02\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W2_recent12m/part-00007-51347468-2638-41e6-9762-39ed3ecb74e1-c000.snappy.parquet",
+      "bytes": 54287,
+      "etag": "\"b70c7e4e6bc2d7f818c13d66f23d220f\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W3_recent24m/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W3_recent24m/part-00000-5a6f2840-39ea-41a0-b5ce-18ff85999704-c000.snappy.parquet",
+      "bytes": 45838,
+      "etag": "\"6545d68d279dc770059772ad54e5e8b5\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W3_recent24m/part-00001-5a6f2840-39ea-41a0-b5ce-18ff85999704-c000.snappy.parquet",
+      "bytes": 79489,
+      "etag": "\"b2d86ba3db41e96aea6932c1155f4a1a\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W3_recent24m/part-00002-5a6f2840-39ea-41a0-b5ce-18ff85999704-c000.snappy.parquet",
+      "bytes": 70992,
+      "etag": "\"364c25cbe52814efdef7ddad933c9e4c\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W3_recent24m/part-00003-5a6f2840-39ea-41a0-b5ce-18ff85999704-c000.snappy.parquet",
+      "bytes": 70713,
+      "etag": "\"f5cf4dfd90ec764bbcc7d65bee38d545\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W3_recent24m/part-00004-5a6f2840-39ea-41a0-b5ce-18ff85999704-c000.snappy.parquet",
+      "bytes": 37478,
+      "etag": "\"e4c1fe893180f85b698e96f08e5bca64\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W3_recent24m/part-00005-5a6f2840-39ea-41a0-b5ce-18ff85999704-c000.snappy.parquet",
+      "bytes": 20857,
+      "etag": "\"c446f2a9bf9869e905036ba9973cc1f9\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W3_recent24m/part-00006-5a6f2840-39ea-41a0-b5ce-18ff85999704-c000.snappy.parquet",
+      "bytes": 87666,
+      "etag": "\"d5378f11e38e1371bc9b89ce008bfb7e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2015/W3_recent24m/part-00007-5a6f2840-39ea-41a0-b5ce-18ff85999704-c000.snappy.parquet",
+      "bytes": 54280,
+      "etag": "\"c805dcf59000ee5c56352a4340d5350e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/B1_log_sigma_only/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00000-e05ea308-6782-4361-aa61-031eda6ea785-c000.snappy.parquet",
+      "bytes": 63468,
+      "etag": "\"da3a96ab25fcbf2dc478530c9a96a416\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00001-e05ea308-6782-4361-aa61-031eda6ea785-c000.snappy.parquet",
+      "bytes": 97250,
+      "etag": "\"99587b62807284a5e7e71ca558b3ee8c\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00002-e05ea308-6782-4361-aa61-031eda6ea785-c000.snappy.parquet",
+      "bytes": 63668,
+      "etag": "\"9ce2fc67cd853827b92ebe05644dd57b\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00003-e05ea308-6782-4361-aa61-031eda6ea785-c000.snappy.parquet",
+      "bytes": 72007,
+      "etag": "\"a2acadaa79251744e760343a540a4156\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00004-e05ea308-6782-4361-aa61-031eda6ea785-c000.snappy.parquet",
+      "bytes": 37982,
+      "etag": "\"7209d7fdd673395d62357e6125a25286\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00005-e05ea308-6782-4361-aa61-031eda6ea785-c000.snappy.parquet",
+      "bytes": 21017,
+      "etag": "\"3b08bb9280693b9c6b5d268fe02ab827\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00006-e05ea308-6782-4361-aa61-031eda6ea785-c000.snappy.parquet",
+      "bytes": 46744,
+      "etag": "\"0fb0c3e1cdfe77d6d123f329ca737457\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00007-e05ea308-6782-4361-aa61-031eda6ea785-c000.snappy.parquet",
+      "bytes": 80550,
+      "etag": "\"ed38bb31bc74dde6862384b59e1d7ac5\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/W0_expanding8/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/W0_expanding8/part-00000-352b9c77-228b-44b5-a60c-080c3e171abd-c000.snappy.parquet",
+      "bytes": 63461,
+      "etag": "\"9990d1acd5481bba7347e2319bf4c47b\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/W0_expanding8/part-00001-352b9c77-228b-44b5-a60c-080c3e171abd-c000.snappy.parquet",
+      "bytes": 97255,
+      "etag": "\"2d1cdb0cfb31a9d40f55193ef585cdf6\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/W0_expanding8/part-00002-352b9c77-228b-44b5-a60c-080c3e171abd-c000.snappy.parquet",
+      "bytes": 63673,
+      "etag": "\"6d4bf10afb7ad0139fd4f223c26063ab\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/W0_expanding8/part-00003-352b9c77-228b-44b5-a60c-080c3e171abd-c000.snappy.parquet",
+      "bytes": 72027,
+      "etag": "\"df2d77cc8ee22059684e0da44ad660ae\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/W0_expanding8/part-00004-352b9c77-228b-44b5-a60c-080c3e171abd-c000.snappy.parquet",
+      "bytes": 37980,
+      "etag": "\"0740390aed9e32d878dc435b4f34cacb\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/W0_expanding8/part-00005-352b9c77-228b-44b5-a60c-080c3e171abd-c000.snappy.parquet",
+      "bytes": 21003,
+      "etag": "\"bb4830dd0bf6e038ea05f6f6751023cd\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/W0_expanding8/part-00006-352b9c77-228b-44b5-a60c-080c3e171abd-c000.snappy.parquet",
+      "bytes": 46696,
+      "etag": "\"528486c090de8037d67efacc5ffbad77\""
+    },
+    {
+      "key": "outputs/downside-windows/windows-20261103-v1/develop/reference/2016/W0_expanding8/part-00007-352b9c77-228b-44b5-a60c-080c3e171abd-c000.snappy.parquet",
+      "bytes": 80533,
+      "etag": "\"5e99c81e62d5a843cb2e6fc22f76bd3a\""
+    }
+  ]
+}

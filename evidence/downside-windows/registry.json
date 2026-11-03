@@ -1,0 +1,976 @@
+{
+  "run_id": "windows-20261103-v1",
+  "source_commit": "6d4c480626f5b474463c6844b661edb057c21060",
+  "plan": {
+    "version": "20261103-downside-windows-v1",
+    "region": "ap-southeast-2",
+    "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+    "prepared_prefix": "outputs/downside/downside-20261102-v1/develop/prepared/downside",
+    "input_sets": [
+      {
+        "prefix": "outputs/downside/downside-20261102-v1/develop/prepared/downside/",
+        "objects": [
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/_SUCCESS",
+            "bytes": 0,
+            "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+          },
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00000-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+            "bytes": 2215783,
+            "etag": "\"df99d3e9a2eef7053382222c7f3009bd\""
+          },
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00001-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+            "bytes": 2566949,
+            "etag": "\"c8215c4229384ac2f841363676d3deac\""
+          },
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00002-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+            "bytes": 2600149,
+            "etag": "\"70b85c6ed9f6195562a1b1b0d316f19d\""
+          },
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00003-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+            "bytes": 2435222,
+            "etag": "\"09ac64c0fb9d5129737736cdb0734439\""
+          }
+        ]
+      },
+      {
+        "prefix": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/",
+        "objects": [
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/_SUCCESS",
+            "bytes": 0,
+            "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+          },
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00000-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+            "bytes": 63461,
+            "etag": "\"bdebff76c302767909829ceb22c7416d\""
+          },
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00001-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+            "bytes": 97255,
+            "etag": "\"57726c67105d5a28c90f4219f510d59c\""
+          },
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00002-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+            "bytes": 63673,
+            "etag": "\"0331c37517a3402c37542916b873d0d4\""
+          },
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00003-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+            "bytes": 72027,
+            "etag": "\"49fcd8df8a7ad1421ced9f5ca1a483f3\""
+          },
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00004-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+            "bytes": 37980,
+            "etag": "\"e26c98bb35d38c3395060dfec82f925b\""
+          },
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00005-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+            "bytes": 21005,
+            "etag": "\"c193aa108fbbcfb36e8c8de7ab5d8f1b\""
+          },
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00006-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+            "bytes": 46696,
+            "etag": "\"6948396fbad452cc57226f41be63beb2\""
+          },
+          {
+            "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00007-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+            "bytes": 80533,
+            "etag": "\"84df257de745cd476769b713026cd19b\""
+          }
+        ]
+      }
+    ],
+    "expected_forecast_rows": 92803,
+    "cohorts": [
+      {
+        "year": 2014,
+        "cutoff_forecasts": 25061,
+        "unavailable_horizon_or_split_boundary": 1978,
+        "rows": 23083,
+        "events": 5966
+      },
+      {
+        "year": 2015,
+        "cutoff_forecasts": 25342,
+        "unavailable_horizon_or_split_boundary": 2003,
+        "rows": 23339,
+        "events": 8152
+      },
+      {
+        "year": 2016,
+        "cutoff_forecasts": 26220,
+        "unavailable_horizon_or_split_boundary": 2008,
+        "rows": 24212,
+        "events": 7283
+      }
+    ],
+    "training_priors": [
+      {
+        "year": 2014,
+        "rows": 14239,
+        "events": 3344,
+        "prior": 0.23484795280567455
+      },
+      {
+        "year": 2015,
+        "rows": 39247,
+        "events": 9613,
+        "prior": 0.24493591866894285
+      },
+      {
+        "year": 2016,
+        "rows": 64528,
+        "events": 18497,
+        "prior": 0.286650756260848
+      }
+    ],
+    "fit_cap": 13,
+    "years": [
+      2014,
+      2015,
+      2016
+    ],
+    "pilot_report": {
+      "key": "evidence/downside/downside-20261102-v1/develop.json",
+      "version_id": "ybIvKnQpzA4ZPWgS.kT_kIiKYjXZZJHh",
+      "etag": "\"c4bdd9311faa2988e805d154adb9c78d\""
+    },
+    "pilot_model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside/downside-20261102-v1/develop/models/D1_logistic8",
+    "pilot_reference_prefix": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8",
+    "primary_metric": "mean weekly non-interpolated AP",
+    "review_fraction": 0.1,
+    "selection": "2014/2015 gates versus expanding, then highest early AP/recall/ID; frozen before 2016",
+    "test_2017_evaluated": false,
+    "scope": "Annual-origin recent-history development on exposed 2014-2016; unchanged refit frequency/features/target, no independent validation or new 2017 evaluation",
+    "acceptance": {
+      "ap_gain": 0.002,
+      "max_mean_recall_loss": 0.002,
+      "max_fold_ap_loss": 0.005,
+      "brier_no_worse": true
+    },
+    "window_months": [
+      6,
+      12,
+      24
+    ]
+  },
+  "fit_cases": [
+    {
+      "id": "W0_expanding8",
+      "year": 2014,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": null,
+      "window_start": null,
+      "train_rows": 14239,
+      "train_events": 3344,
+      "training_prior": 0.23484795280567455,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2013-11-29",
+      "latest_training_label": "2013-12-27",
+      "started_utc": "2026-11-03T04:05:34.266059+00:00",
+      "completed_utc": "2026-11-03T04:05:47.686692+00:00",
+      "fit_seconds": 7.221949676000008,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "raw_move_5": -0.08651363609149826,
+        "raw_move_20": 0.33842933585301344,
+        "sigma_20": -0.05055526027986662,
+        "downside_deviation_20": 0.17205823186551214,
+        "drawdown_60": -0.05004446757769951,
+        "log_relative_volume_20": 0.04759738584242651,
+        "daily_range": 0.14382354490520133,
+        "history_event_frequency_60": 0.10702228115580993
+      },
+      "intercept": -1.2099392917188585
+    },
+    {
+      "id": "W1_recent6m",
+      "year": 2014,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": 6,
+      "window_start": "2013-07-01",
+      "train_rows": 10465,
+      "train_events": 2161,
+      "training_prior": 0.20649784997611084,
+      "first_training_anchor": "2013-07-05",
+      "last_training_anchor": "2013-11-29",
+      "latest_training_label": "2013-12-27",
+      "started_utc": "2026-11-03T04:05:48.165614+00:00",
+      "completed_utc": "2026-11-03T04:05:53.164373+00:00",
+      "fit_seconds": 1.3156657250000308,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "raw_move_5": -0.02357667183649788,
+        "raw_move_20": 0.3797092286522186,
+        "sigma_20": -0.03731212375808879,
+        "downside_deviation_20": 0.21799265390650582,
+        "drawdown_60": -0.04167701415177302,
+        "log_relative_volume_20": 0.10350256002752142,
+        "daily_range": 0.03604281498882636,
+        "history_event_frequency_60": 0.2214825198218115
+      },
+      "intercept": -1.393460767673414
+    },
+    {
+      "id": "W2_recent12m",
+      "year": 2014,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": 12,
+      "window_start": "2013-01-01",
+      "train_rows": 14239,
+      "train_events": 3344,
+      "training_prior": 0.23484795280567455,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2013-11-29",
+      "latest_training_label": "2013-12-27",
+      "started_utc": "2026-11-03T04:05:55.457848+00:00",
+      "completed_utc": "2026-11-03T04:05:59.458271+00:00",
+      "fit_seconds": 0,
+      "reused_from": "W0_expanding8",
+      "scaled_coefficients": {
+        "raw_move_5": -0.08651363609149826,
+        "raw_move_20": 0.33842933585301344,
+        "sigma_20": -0.05055526027986662,
+        "downside_deviation_20": 0.17205823186551214,
+        "drawdown_60": -0.05004446757769951,
+        "log_relative_volume_20": 0.04759738584242651,
+        "daily_range": 0.14382354490520133,
+        "history_event_frequency_60": 0.10702228115580993
+      },
+      "intercept": -1.2099392917188585
+    },
+    {
+      "id": "W3_recent24m",
+      "year": 2014,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": 24,
+      "window_start": "2012-01-01",
+      "train_rows": 14239,
+      "train_events": 3344,
+      "training_prior": 0.23484795280567455,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2013-11-29",
+      "latest_training_label": "2013-12-27",
+      "started_utc": "2026-11-03T04:06:01.585614+00:00",
+      "completed_utc": "2026-11-03T04:06:04.856657+00:00",
+      "fit_seconds": 0,
+      "reused_from": "W0_expanding8",
+      "scaled_coefficients": {
+        "raw_move_5": -0.08651363609149826,
+        "raw_move_20": 0.33842933585301344,
+        "sigma_20": -0.05055526027986662,
+        "downside_deviation_20": 0.17205823186551214,
+        "drawdown_60": -0.05004446757769951,
+        "log_relative_volume_20": 0.04759738584242651,
+        "daily_range": 0.14382354490520133,
+        "history_event_frequency_60": 0.10702228115580993
+      },
+      "intercept": -1.2099392917188585
+    },
+    {
+      "id": "B1_log_sigma_only",
+      "year": 2014,
+      "features": [
+        "log_sigma_20"
+      ],
+      "window_months": null,
+      "window_start": null,
+      "train_rows": 14239,
+      "train_events": 3344,
+      "training_prior": 0.23484795280567455,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2013-11-29",
+      "latest_training_label": "2013-12-27",
+      "started_utc": "2026-11-03T04:06:06.750265+00:00",
+      "completed_utc": "2026-11-03T04:06:11.483119+00:00",
+      "fit_seconds": 0.9515170100000887,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "log_sigma_20": 0.1981518701830071
+      },
+      "intercept": -1.19138925917661
+    },
+    {
+      "id": "W0_expanding8",
+      "year": 2015,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": null,
+      "window_start": null,
+      "train_rows": 39247,
+      "train_events": 9613,
+      "training_prior": 0.24493591866894285,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2014-11-28",
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-03T04:06:20.980917+00:00",
+      "completed_utc": "2026-11-03T04:06:25.662904+00:00",
+      "fit_seconds": 1.447190876000036,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "raw_move_5": -0.052339106622539905,
+        "raw_move_20": 0.22444643725709468,
+        "sigma_20": -0.02087368420790081,
+        "downside_deviation_20": 0.054211724451208775,
+        "drawdown_60": -0.13039080929003785,
+        "log_relative_volume_20": 0.05134087663974884,
+        "daily_range": 0.09458747471815035,
+        "history_event_frequency_60": 0.07162234282521819
+      },
+      "intercept": -1.1402163668594791
+    },
+    {
+      "id": "W1_recent6m",
+      "year": 2015,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": 6,
+      "window_start": "2014-07-01",
+      "train_rows": 10589,
+      "train_events": 3191,
+      "training_prior": 0.3013504580224762,
+      "first_training_anchor": "2014-07-07",
+      "last_training_anchor": "2014-11-28",
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-03T04:06:25.999658+00:00",
+      "completed_utc": "2026-11-03T04:06:30.250510+00:00",
+      "fit_seconds": 1.1125816579999537,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "raw_move_5": -0.1560770650741742,
+        "raw_move_20": 0.08326433506587312,
+        "sigma_20": -0.043781934738529815,
+        "downside_deviation_20": -0.14524784783474293,
+        "drawdown_60": -0.24847743689640378,
+        "log_relative_volume_20": 0.06439891650184934,
+        "daily_range": -0.028842068327190745,
+        "history_event_frequency_60": 0.19655782616450665
+      },
+      "intercept": -0.8618918175748779
+    },
+    {
+      "id": "W2_recent12m",
+      "year": 2015,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": 12,
+      "window_start": "2014-01-01",
+      "train_rows": 23083,
+      "train_events": 5966,
+      "training_prior": 0.2584586059004462,
+      "first_training_anchor": "2014-01-03",
+      "last_training_anchor": "2014-11-28",
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-03T04:06:32.412133+00:00",
+      "completed_utc": "2026-11-03T04:06:36.671031+00:00",
+      "fit_seconds": 1.5286716399999705,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "raw_move_5": -0.051429918397245936,
+        "raw_move_20": 0.16231181322022284,
+        "sigma_20": 0.018164995622108028,
+        "downside_deviation_20": -0.036488593420663164,
+        "drawdown_60": -0.18955428942653657,
+        "log_relative_volume_20": 0.09991323359500137,
+        "daily_range": 0.032456825549517204,
+        "history_event_frequency_60": 0.05216775468176383
+      },
+      "intercept": -1.0652916224482287
+    },
+    {
+      "id": "W3_recent24m",
+      "year": 2015,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": 24,
+      "window_start": "2013-01-01",
+      "train_rows": 39247,
+      "train_events": 9613,
+      "training_prior": 0.24493591866894285,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2014-11-28",
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-03T04:06:38.634203+00:00",
+      "completed_utc": "2026-11-03T04:06:41.888721+00:00",
+      "fit_seconds": 0,
+      "reused_from": "W0_expanding8",
+      "scaled_coefficients": {
+        "raw_move_5": -0.052339106622539905,
+        "raw_move_20": 0.22444643725709468,
+        "sigma_20": -0.02087368420790081,
+        "downside_deviation_20": 0.054211724451208775,
+        "drawdown_60": -0.13039080929003785,
+        "log_relative_volume_20": 0.05134087663974884,
+        "daily_range": 0.09458747471815035,
+        "history_event_frequency_60": 0.07162234282521819
+      },
+      "intercept": -1.1402163668594791
+    },
+    {
+      "id": "B1_log_sigma_only",
+      "year": 2015,
+      "features": [
+        "log_sigma_20"
+      ],
+      "window_months": null,
+      "window_start": null,
+      "train_rows": 39247,
+      "train_events": 9613,
+      "training_prior": 0.24493591866894285,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2014-11-28",
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-03T04:06:43.720449+00:00",
+      "completed_utc": "2026-11-03T04:06:47.803426+00:00",
+      "fit_seconds": 0.8005187550000983,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "log_sigma_20": 0.10262732041230457
+      },
+      "intercept": -1.1284759684736139
+    },
+    {
+      "id": "W0_expanding8",
+      "year": 2016,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": null,
+      "window_start": null,
+      "train_rows": 64528,
+      "train_events": 18497,
+      "training_prior": 0.286650756260848,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2015-11-27",
+      "latest_training_label": "2015-12-24",
+      "started_utc": "2026-11-03T04:06:56.738414+00:00",
+      "completed_utc": "2026-11-03T04:07:01.889131+00:00",
+      "fit_seconds": 1.502950329999976,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "raw_move_5": -0.01095531421570446,
+        "raw_move_20": 0.12968458815395217,
+        "sigma_20": 0.048138944750534776,
+        "downside_deviation_20": 0.07363881393414883,
+        "drawdown_60": -0.10321785364131005,
+        "log_relative_volume_20": -0.029360702798880017,
+        "daily_range": 0.10687890813490195,
+        "history_event_frequency_60": 0.1597112486173709
+      },
+      "intercept": -0.9325727894732061
+    },
+    {
+      "id": "B1_log_sigma_only",
+      "year": 2016,
+      "features": [
+        "log_sigma_20"
+      ],
+      "window_months": null,
+      "window_start": null,
+      "train_rows": 64528,
+      "train_events": 18497,
+      "training_prior": 0.286650756260848,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2015-11-27",
+      "latest_training_label": "2015-12-24",
+      "started_utc": "2026-11-03T04:07:03.040579+00:00",
+      "completed_utc": "2026-11-03T04:07:08.488873+00:00",
+      "fit_seconds": 0.7540612330000158,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "log_sigma_20": 0.25529238033856805
+      },
+      "intercept": -0.9250738231368035
+    }
+  ],
+  "fits": [
+    {
+      "id": "W0_expanding8",
+      "year": 2014,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": null,
+      "window_start": null,
+      "train_rows": 14239,
+      "train_events": 3344,
+      "training_prior": 0.23484795280567455,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2013-11-29",
+      "latest_training_label": "2013-12-27",
+      "started_utc": "2026-11-03T04:05:34.266059+00:00",
+      "completed_utc": "2026-11-03T04:05:47.686692+00:00",
+      "fit_seconds": 7.221949676000008,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "raw_move_5": -0.08651363609149826,
+        "raw_move_20": 0.33842933585301344,
+        "sigma_20": -0.05055526027986662,
+        "downside_deviation_20": 0.17205823186551214,
+        "drawdown_60": -0.05004446757769951,
+        "log_relative_volume_20": 0.04759738584242651,
+        "daily_range": 0.14382354490520133,
+        "history_event_frequency_60": 0.10702228115580993
+      },
+      "intercept": -1.2099392917188585
+    },
+    {
+      "id": "W1_recent6m",
+      "year": 2014,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": 6,
+      "window_start": "2013-07-01",
+      "train_rows": 10465,
+      "train_events": 2161,
+      "training_prior": 0.20649784997611084,
+      "first_training_anchor": "2013-07-05",
+      "last_training_anchor": "2013-11-29",
+      "latest_training_label": "2013-12-27",
+      "started_utc": "2026-11-03T04:05:48.165614+00:00",
+      "completed_utc": "2026-11-03T04:05:53.164373+00:00",
+      "fit_seconds": 1.3156657250000308,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "raw_move_5": -0.02357667183649788,
+        "raw_move_20": 0.3797092286522186,
+        "sigma_20": -0.03731212375808879,
+        "downside_deviation_20": 0.21799265390650582,
+        "drawdown_60": -0.04167701415177302,
+        "log_relative_volume_20": 0.10350256002752142,
+        "daily_range": 0.03604281498882636,
+        "history_event_frequency_60": 0.2214825198218115
+      },
+      "intercept": -1.393460767673414
+    },
+    {
+      "id": "B1_log_sigma_only",
+      "year": 2014,
+      "features": [
+        "log_sigma_20"
+      ],
+      "window_months": null,
+      "window_start": null,
+      "train_rows": 14239,
+      "train_events": 3344,
+      "training_prior": 0.23484795280567455,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2013-11-29",
+      "latest_training_label": "2013-12-27",
+      "started_utc": "2026-11-03T04:06:06.750265+00:00",
+      "completed_utc": "2026-11-03T04:06:11.483119+00:00",
+      "fit_seconds": 0.9515170100000887,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "log_sigma_20": 0.1981518701830071
+      },
+      "intercept": -1.19138925917661
+    },
+    {
+      "id": "W0_expanding8",
+      "year": 2015,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": null,
+      "window_start": null,
+      "train_rows": 39247,
+      "train_events": 9613,
+      "training_prior": 0.24493591866894285,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2014-11-28",
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-03T04:06:20.980917+00:00",
+      "completed_utc": "2026-11-03T04:06:25.662904+00:00",
+      "fit_seconds": 1.447190876000036,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "raw_move_5": -0.052339106622539905,
+        "raw_move_20": 0.22444643725709468,
+        "sigma_20": -0.02087368420790081,
+        "downside_deviation_20": 0.054211724451208775,
+        "drawdown_60": -0.13039080929003785,
+        "log_relative_volume_20": 0.05134087663974884,
+        "daily_range": 0.09458747471815035,
+        "history_event_frequency_60": 0.07162234282521819
+      },
+      "intercept": -1.1402163668594791
+    },
+    {
+      "id": "W1_recent6m",
+      "year": 2015,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": 6,
+      "window_start": "2014-07-01",
+      "train_rows": 10589,
+      "train_events": 3191,
+      "training_prior": 0.3013504580224762,
+      "first_training_anchor": "2014-07-07",
+      "last_training_anchor": "2014-11-28",
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-03T04:06:25.999658+00:00",
+      "completed_utc": "2026-11-03T04:06:30.250510+00:00",
+      "fit_seconds": 1.1125816579999537,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "raw_move_5": -0.1560770650741742,
+        "raw_move_20": 0.08326433506587312,
+        "sigma_20": -0.043781934738529815,
+        "downside_deviation_20": -0.14524784783474293,
+        "drawdown_60": -0.24847743689640378,
+        "log_relative_volume_20": 0.06439891650184934,
+        "daily_range": -0.028842068327190745,
+        "history_event_frequency_60": 0.19655782616450665
+      },
+      "intercept": -0.8618918175748779
+    },
+    {
+      "id": "W2_recent12m",
+      "year": 2015,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": 12,
+      "window_start": "2014-01-01",
+      "train_rows": 23083,
+      "train_events": 5966,
+      "training_prior": 0.2584586059004462,
+      "first_training_anchor": "2014-01-03",
+      "last_training_anchor": "2014-11-28",
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-03T04:06:32.412133+00:00",
+      "completed_utc": "2026-11-03T04:06:36.671031+00:00",
+      "fit_seconds": 1.5286716399999705,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "raw_move_5": -0.051429918397245936,
+        "raw_move_20": 0.16231181322022284,
+        "sigma_20": 0.018164995622108028,
+        "downside_deviation_20": -0.036488593420663164,
+        "drawdown_60": -0.18955428942653657,
+        "log_relative_volume_20": 0.09991323359500137,
+        "daily_range": 0.032456825549517204,
+        "history_event_frequency_60": 0.05216775468176383
+      },
+      "intercept": -1.0652916224482287
+    },
+    {
+      "id": "B1_log_sigma_only",
+      "year": 2015,
+      "features": [
+        "log_sigma_20"
+      ],
+      "window_months": null,
+      "window_start": null,
+      "train_rows": 39247,
+      "train_events": 9613,
+      "training_prior": 0.24493591866894285,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2014-11-28",
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-03T04:06:43.720449+00:00",
+      "completed_utc": "2026-11-03T04:06:47.803426+00:00",
+      "fit_seconds": 0.8005187550000983,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "log_sigma_20": 0.10262732041230457
+      },
+      "intercept": -1.1284759684736139
+    },
+    {
+      "id": "W0_expanding8",
+      "year": 2016,
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": null,
+      "window_start": null,
+      "train_rows": 64528,
+      "train_events": 18497,
+      "training_prior": 0.286650756260848,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2015-11-27",
+      "latest_training_label": "2015-12-24",
+      "started_utc": "2026-11-03T04:06:56.738414+00:00",
+      "completed_utc": "2026-11-03T04:07:01.889131+00:00",
+      "fit_seconds": 1.502950329999976,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "raw_move_5": -0.01095531421570446,
+        "raw_move_20": 0.12968458815395217,
+        "sigma_20": 0.048138944750534776,
+        "downside_deviation_20": 0.07363881393414883,
+        "drawdown_60": -0.10321785364131005,
+        "log_relative_volume_20": -0.029360702798880017,
+        "daily_range": 0.10687890813490195,
+        "history_event_frequency_60": 0.1597112486173709
+      },
+      "intercept": -0.9325727894732061
+    },
+    {
+      "id": "B1_log_sigma_only",
+      "year": 2016,
+      "features": [
+        "log_sigma_20"
+      ],
+      "window_months": null,
+      "window_start": null,
+      "train_rows": 64528,
+      "train_events": 18497,
+      "training_prior": 0.286650756260848,
+      "first_training_anchor": "2013-05-10",
+      "last_training_anchor": "2015-11-27",
+      "latest_training_label": "2015-12-24",
+      "started_utc": "2026-11-03T04:07:03.040579+00:00",
+      "completed_utc": "2026-11-03T04:07:08.488873+00:00",
+      "fit_seconds": 0.7540612330000158,
+      "reused_from": null,
+      "scaled_coefficients": {
+        "log_sigma_20": 0.25529238033856805
+      },
+      "intercept": -0.9250738231368035
+    }
+  ],
+  "models": {
+    "W0_expanding8": {
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside-windows/windows-20261103-v1/develop/models/W0_expanding8",
+      "features": [
+        "raw_move_5",
+        "raw_move_20",
+        "sigma_20",
+        "downside_deviation_20",
+        "drawdown_60",
+        "log_relative_volume_20",
+        "daily_range",
+        "history_event_frequency_60"
+      ],
+      "window_months": null
+    },
+    "B1_log_sigma_only": {
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside-windows/windows-20261103-v1/develop/models/B1_log_sigma_only",
+      "features": [
+        "log_sigma_20"
+      ],
+      "window_months": null
+    }
+  },
+  "window_checks": [
+    {
+      "incumbent": "W0_expanding8",
+      "candidate": "W1_recent6m",
+      "differences": {
+        "mean_weekly_ap": -0.018954492130703077,
+        "recall_at_alert_budget": -0.009083140248125038,
+        "brier": 0.0009627235992492045
+      },
+      "checks": {
+        "ap_gain_at_least_002": false,
+        "mean_recall_loss_at_most_002": false,
+        "brier_no_worse": false,
+        "no_fold_ap_loss_over_005": false
+      },
+      "accepted": false,
+      "selection_years": [
+        2014,
+        2015
+      ]
+    },
+    {
+      "incumbent": "W0_expanding8",
+      "candidate": "W2_recent12m",
+      "differences": {
+        "mean_weekly_ap": -0.00859125935933358,
+        "recall_at_alert_budget": -0.0027600588812561333,
+        "brier": -0.0003888894762122119
+      },
+      "checks": {
+        "ap_gain_at_least_002": false,
+        "mean_recall_loss_at_most_002": false,
+        "brier_no_worse": true,
+        "no_fold_ap_loss_over_005": false
+      },
+      "accepted": false,
+      "selection_years": [
+        2014,
+        2015
+      ]
+    },
+    {
+      "incumbent": "W0_expanding8",
+      "candidate": "W3_recent24m",
+      "differences": {
+        "mean_weekly_ap": 0,
+        "recall_at_alert_budget": 0,
+        "brier": 0
+      },
+      "checks": {
+        "ap_gain_at_least_002": false,
+        "mean_recall_loss_at_most_002": true,
+        "brier_no_worse": true,
+        "no_fold_ap_loss_over_005": true
+      },
+      "accepted": false,
+      "selection_years": [
+        2014,
+        2015
+      ]
+    }
+  ],
+  "early_selection": {
+    "selected": "W0_expanding8",
+    "window_months": null,
+    "features": [
+      "raw_move_5",
+      "raw_move_20",
+      "sigma_20",
+      "downside_deviation_20",
+      "drawdown_60",
+      "log_relative_volume_20",
+      "daily_range",
+      "history_event_frequency_60"
+    ],
+    "frozen_utc": "2026-11-03T04:06:47.916076+00:00",
+    "scope": "Choose history using 2014/2015 only; frozen before all 2016 fits; annual refit frequency unchanged"
+  },
+  "assessment": {
+    "selected": "W0_expanding8",
+    "strongest_comparator": "historical_sigma",
+    "matched_frequency_control": "global_frequency",
+    "beats_comparator_ap": false,
+    "recall_matches_comparator": false,
+    "brier_no_worse_than_global": false,
+    "brier_no_worse_than_matched_frequency": false,
+    "positive_ap_interval": false,
+    "scope": "Conditional development evidence on exposed years; no independent validation, monthly refitting or profit test",
+    "passes_all_checks": false
+  },
+  "default_model_changed": false
+}

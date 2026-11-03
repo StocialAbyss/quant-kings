@@ -1,0 +1,65 @@
+{
+  "checked_utc": "2026-11-03T04:10:48.477614+00:00",
+  "cluster_id": "j-030002837GSMNYOH1QKJ",
+  "cluster_status": {
+    "State": "TERMINATED",
+    "StateChangeReason": {
+      "Code": "ALL_STEPS_COMPLETED",
+      "Message": "Steps completed"
+    },
+    "Timeline": {
+      "CreationDateTime": "2026-11-03T03:56:28.338000+00:00",
+      "ReadyDateTime": "2026-11-03T04:04:17.574000+00:00",
+      "EndDateTime": "2026-11-03T04:09:45.361000+00:00"
+    }
+  },
+  "instances": [
+    {
+      "id": "i-0ad8680c86576dbbb",
+      "state": "terminated"
+    },
+    {
+      "id": "i-09c363366dc539036",
+      "state": "terminated"
+    },
+    {
+      "id": "i-079b31ceb837a7f80",
+      "state": "terminated"
+    }
+  ],
+  "checked_volume_ids": [
+    "vol-0304eeae22969190a",
+    "vol-019972c1d1f97d1f7",
+    "vol-07ecd22f6f682d949",
+    "vol-08c919d70574c449f",
+    "vol-0882acc8230e915ba",
+    "vol-02a038b8af21a18bf",
+    "vol-017da0f4d83af4075"
+  ],
+  "remaining_volume_ids": [],
+  "steps": [
+    {
+      "Id": "s-03749763HWEMMS0188GJ",
+      "Name": "Downside-Training-Windows-and-Fresh-Reload",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; mkdir -p /home/hadoop/quant-kings-windows; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/downside-windows/6d4c480626f5b474463c6844b661edb057c21060/ /home/hadoop/quant-kings-windows/ --recursive; python3 -m pip install --user --quiet nbformat==5.10.4 nbclient==0.10.2 ipykernel==6.29.5 python-dateutil==2.8.2; python3 -m ipykernel install --user --name python3; python3 /home/hadoop/quant-kings-windows/execute_downside_windows.py --plan /home/hadoop/quant-kings-windows/downside-windows-plan.json --run-id windows-20261103-v1 --source-commit 6d4c480626f5b474463c6844b661edb057c21060; python3 /home/hadoop/quant-kings-windows/collect_downside_windows.py --plan /home/hadoop/quant-kings-windows/downside-windows-plan.json --run-id windows-20261103-v1 --source-commit 6d4c480626f5b474463c6844b661edb057c21060"
+        ]
+      },
+      "ActionOnFailure": "TERMINATE_CLUSTER",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-11-03T03:56:28.382000+00:00",
+          "StartDateTime": "2026-11-03T04:04:23.352000+00:00",
+          "EndDateTime": "2026-11-03T04:08:23.574000+00:00"
+        }
+      }
+    }
+  ]
+}
