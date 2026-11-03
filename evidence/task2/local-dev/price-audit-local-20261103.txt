@@ -1,0 +1,17 @@
+LOCAL DEVELOPMENT RUN - not assessed EMR evidence.
+Run: 2026-11-03 in a Linux sandbox (Python 3.13.18), by Claude for Mowli.
+Input: all_stocks_5yr.csv, SHA-256 6aea253cd19de60b568143991aaf1fa482456565c389205658d236e595e716cf
+Command: python3 scripts/task2/price_audit/mapper.py < all_stocks_5yr.csv | LC_ALL=C sort -t$'\t' -k1,1 -k2,2 | python3 scripts/task2/price_audit/reducer.py
+Purpose: check the Streaming job reconciles with the Task 1 Spark audit before running on EMR.
+
+Counters:
+  flag_JUMP_REVIEW,28
+  flag_SPIKE_REVERSAL,3
+  flag_ZERO_VOLUME,4
+  reason_MISSING_NUMERIC,11
+  reason_OHLC_INCONSISTENT,12
+  status_ACCEPTED,605887
+  status_OUT_OF_SCOPE,13130
+  status_REJECTED,23
+
+Task 1 audit (docs/task1-quality-audit-20261030.md): 605,887 candidate usable bars, 23 in-scope flags (11 missing numeric + 12 OHLC), 13,130 out of scope. Result: MATCH.

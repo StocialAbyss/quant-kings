@@ -1,0 +1,17 @@
+{
+  "check": "Re-acquire the price CSV from the brief's source link and compare with the staged file",
+  "performed_by": "Claude (AI assistant) for Mowli, in a cloud sandbox; not an EMR run",
+  "acquired_utc": "2026-11-03T09:54:42Z",
+  "source_url": "https://raw.githubusercontent.com/plotly/datasets/master/all_stocks_5yr.csv",
+  "pinned_source_url": "https://raw.githubusercontent.com/plotly/datasets/0c447c47b757ad74edecab31f0d72f849d2e67c2/all_stocks_5yr.csv",
+  "source_repository_head_commit": "0c447c47b757ad74edecab31f0d72f849d2e67c2",
+  "http_status": 200,
+  "http_etag": "d42003e61c2fa9ef885321b2e014b8f8c5ecf3a804db48605b6856f735f2218d",
+  "bytes": 29580549,
+  "lines_including_header": 619041,
+  "sha256": "6aea253cd19de60b568143991aaf1fa482456565c389205658d236e595e716cf",
+  "expected_sha256_from_task1": "6aea253cd19de60b568143991aaf1fa482456565c389205658d236e595e716cf",
+  "pinned_url_sha256": "6aea253cd19de60b568143991aaf1fa482456565c389205658d236e595e716cf",
+  "result": "MATCH: the staged price CSV can be re-acquired byte-for-byte from the pinned commit URL",
+  "limitation": "The original 28 October 2026 download time remains user-reported; this record establishes re-acquirability, not the original acquisition time."
+}
