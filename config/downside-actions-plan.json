@@ -1,0 +1,353 @@
+{
+  "version": "20261103-downside-actions-v1",
+  "region": "ap-southeast-2",
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "prepared_prefix": "outputs/downside/downside-20261102-v1/develop/prepared/downside",
+  "input_sets": [
+    {
+      "prefix": "outputs/downside/downside-20261102-v1/develop/prepared/downside/",
+      "objects": [
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00000-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2215783,
+          "etag": "\"df99d3e9a2eef7053382222c7f3009bd\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00001-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2566949,
+          "etag": "\"c8215c4229384ac2f841363676d3deac\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00002-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2600149,
+          "etag": "\"70b85c6ed9f6195562a1b1b0d316f19d\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00003-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2435222,
+          "etag": "\"09ac64c0fb9d5129737736cdb0734439\""
+        }
+      ]
+    },
+    {
+      "prefix": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/",
+      "objects": [
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00000-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 63461,
+          "etag": "\"bdebff76c302767909829ceb22c7416d\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00001-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 97255,
+          "etag": "\"57726c67105d5a28c90f4219f510d59c\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00002-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 63673,
+          "etag": "\"0331c37517a3402c37542916b873d0d4\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00003-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 72027,
+          "etag": "\"49fcd8df8a7ad1421ced9f5ca1a483f3\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00004-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 37980,
+          "etag": "\"e26c98bb35d38c3395060dfec82f925b\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00005-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 21005,
+          "etag": "\"c193aa108fbbcfb36e8c8de7ab5d8f1b\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00006-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 46696,
+          "etag": "\"6948396fbad452cc57226f41be63beb2\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00007-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 80533,
+          "etag": "\"84df257de745cd476769b713026cd19b\""
+        }
+      ]
+    },
+    {
+      "prefix": "outputs/task2/full-20261031-v1/cleaned/prices/",
+      "objects": [
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00000-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 536624,
+          "etag": "\"e828461c05a19c9b2ab7cb56412f340b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00001-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 528948,
+          "etag": "\"e68bc9f48f5733f43dc30ad65de8ae92\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00002-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 531716,
+          "etag": "\"614a08873c7c18b4f61a7740272a56ab\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00003-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 531968,
+          "etag": "\"83d811d94bfe4615fe0bf3c9cfd30d00\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00004-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 535715,
+          "etag": "\"565016849e775e8328d2b69b595fa769\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00005-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 534405,
+          "etag": "\"74b1277dc15c8bdf4060a9b5c5c4ed3c\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00006-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 531573,
+          "etag": "\"3afb9fb4efa4e6b91b674b07d94dbdea\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00007-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 525863,
+          "etag": "\"ce5305503482e2f26cf8a6832a5df065\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00008-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 527550,
+          "etag": "\"c217e1541d96144b42fa1ec9f23c136e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00009-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 534849,
+          "etag": "\"ddd042b192d83a3acb0f690fefcf2c51\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00010-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530357,
+          "etag": "\"327622fc9cc2da3977376e1cc1332f4b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00011-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 533064,
+          "etag": "\"81ec835879d79c6e3524f7f077e0dc77\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00012-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 534530,
+          "etag": "\"f8c9aa266beaf5bf2dcdcf648f70507c\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00013-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 526742,
+          "etag": "\"8fe3fc2e17fba064c04a09b035f33b9f\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00014-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 529658,
+          "etag": "\"8179c2e64b84b5b321a998ec835c714b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00015-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530313,
+          "etag": "\"377e8faea8a8883589ee6ec84c5d09a5\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00016-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 529847,
+          "etag": "\"bbe8e8ed44b3fcd7e09b7cff2db710b4\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00017-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 535108,
+          "etag": "\"3cac1607cf9942d2cf4d0928713ea001\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00018-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 533339,
+          "etag": "\"175c1efd709b64bf56decc1236c4f443\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00019-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 533289,
+          "etag": "\"42ed61d65dffa73c75301a70e12c8290\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00020-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530202,
+          "etag": "\"2f7a0ffeda337074019e12858b300e27\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00021-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 532260,
+          "etag": "\"1eb78c5f20c8a9c1dca9924ab2f27a27\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00022-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 528607,
+          "etag": "\"b8b92fbeb3c2beee4f0cafb4218911f1\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00023-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 532354,
+          "etag": "\"0ed3a60c479db3c467d1f183bd17786b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00024-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 534140,
+          "etag": "\"48724e947c5915f5a665f7444f19c824\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00025-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530997,
+          "etag": "\"556bfe8c429ba4ad4b824fe4ef57a1b3\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00026-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 532202,
+          "etag": "\"4c1a1c027d125d1697df696ace8c504d\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00027-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 532231,
+          "etag": "\"f108ff3d2ba1dd9df9c001ff5cb05639\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00028-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 533434,
+          "etag": "\"46cf0a479de2a2063ef413cb10d1e0c0\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00029-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530204,
+          "etag": "\"b19a0dac56d50ad5104db81dbcd808b4\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00030-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 527297,
+          "etag": "\"a7ba9c528c523e5aa66a1c4d59bed93f\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00031-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530359,
+          "etag": "\"5454a1f1f6d48301c10dcaa108eb6f37\""
+        }
+      ]
+    },
+    {
+      "prefix": "raw/raw/all_stocks_5yr.csv",
+      "objects": [
+        {
+          "key": "raw/raw/all_stocks_5yr.csv",
+          "bytes": 29580549,
+          "etag": "\"12ba7aad559c7d8244a11aa20c1d5365-2\""
+        }
+      ]
+    }
+  ],
+  "expected_forecast_rows": 92803,
+  "cohorts": [
+    {
+      "year": 2014,
+      "cutoff_forecasts": 25061,
+      "unavailable_horizon_or_split_boundary": 1978,
+      "rows": 23083,
+      "events": 5966
+    },
+    {
+      "year": 2015,
+      "cutoff_forecasts": 25342,
+      "unavailable_horizon_or_split_boundary": 2003,
+      "rows": 23339,
+      "events": 8152
+    },
+    {
+      "year": 2016,
+      "cutoff_forecasts": 26220,
+      "unavailable_horizon_or_split_boundary": 2008,
+      "rows": 24212,
+      "events": 7283
+    }
+  ],
+  "training_priors": [
+    {
+      "year": 2014,
+      "rows": 14239,
+      "events": 3344,
+      "prior": 0.23484795280567455
+    },
+    {
+      "year": 2015,
+      "rows": 39247,
+      "events": 9613,
+      "prior": 0.24493591866894285
+    },
+    {
+      "year": 2016,
+      "rows": 64528,
+      "events": 18497,
+      "prior": 0.286650756260848
+    }
+  ],
+  "fit_cap": 42,
+  "years": [
+    2014,
+    2015,
+    2016
+  ],
+  "pilot_report": {
+    "key": "evidence/downside/downside-20261102-v1/develop.json",
+    "version_id": "ybIvKnQpzA4ZPWgS.kT_kIiKYjXZZJHh",
+    "etag": "\"c4bdd9311faa2988e805d154adb9c78d\""
+  },
+  "pilot_model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside/downside-20261102-v1/develop/models/D1_logistic8",
+  "pilot_reference_prefix": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8",
+  "primary_metric": "mean weekly non-interpolated AP",
+  "review_fraction": 0.1,
+  "selection": "Early 2014/2015 context gate, then monthly-frequency gate; freeze before 2016; portfolio outcomes never select models or policy",
+  "test_2017_evaluated": false,
+  "scope": "Final bounded context and monthly-expanding experiment with fixed price-only weekly policy; exposed 2014-2016 development, no independent validation, no new 2017 evaluation or default promotion",
+  "acceptance": {
+    "ap_gain": 0.002,
+    "max_mean_recall_loss": 0.002,
+    "max_fold_ap_loss": 0.005,
+    "brier_no_worse": true
+  },
+  "cleaned_prices_prefix": "outputs/task2/full-20261031-v1/cleaned/prices",
+  "raw_prices_key": "raw/raw/all_stocks_5yr.csv",
+  "policy": {
+    "review_fraction": 0.1,
+    "cash_yield": 0,
+    "cost_bps": [
+      0,
+      5,
+      10,
+      25
+    ],
+    "primary_cost_bps": 10,
+    "rebalancing": "weekly at cutoff recorded open; no redistribution; final annual cutoff liquidates",
+    "drawdown": "weekly observed, not intraperiod",
+    "missing_quotes": "block primary ledger, no silent deletion; recover valid opens only from same raw corpus when cleaned row unavailable"
+  },
+  "stopping_rule": "One context interaction and one monthly expanding-frequency policy only; no further tuning after this run"
+}
