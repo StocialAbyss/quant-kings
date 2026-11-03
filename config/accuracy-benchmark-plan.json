@@ -1,0 +1,155 @@
+{
+  "version": "20261103-accuracy-benchmark-v1",
+  "region": "ap-southeast-2",
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "prepared_prefix": "outputs/downside/downside-20261102-v1/develop/prepared/downside",
+  "input_sets": [
+    {
+      "prefix": "outputs/downside/downside-20261102-v1/develop/prepared/downside/",
+      "objects": [
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00000-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2215783,
+          "etag": "\"df99d3e9a2eef7053382222c7f3009bd\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00001-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2566949,
+          "etag": "\"c8215c4229384ac2f841363676d3deac\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00002-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2600149,
+          "etag": "\"70b85c6ed9f6195562a1b1b0d316f19d\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00003-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2435222,
+          "etag": "\"09ac64c0fb9d5129737736cdb0734439\""
+        }
+      ]
+    },
+    {
+      "prefix": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/",
+      "objects": [
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00000-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 63461,
+          "etag": "\"bdebff76c302767909829ceb22c7416d\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00001-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 97255,
+          "etag": "\"57726c67105d5a28c90f4219f510d59c\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00002-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 63673,
+          "etag": "\"0331c37517a3402c37542916b873d0d4\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00003-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 72027,
+          "etag": "\"49fcd8df8a7ad1421ced9f5ca1a483f3\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00004-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 37980,
+          "etag": "\"e26c98bb35d38c3395060dfec82f925b\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00005-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 21005,
+          "etag": "\"c193aa108fbbcfb36e8c8de7ab5d8f1b\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00006-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 46696,
+          "etag": "\"6948396fbad452cc57226f41be63beb2\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8/part-00007-2969ec20-bea8-40cb-9fee-08476c7ac9f2-c000.snappy.parquet",
+          "bytes": 80533,
+          "etag": "\"84df257de745cd476769b713026cd19b\""
+        }
+      ]
+    }
+  ],
+  "expected_forecast_rows": 92803,
+  "cohorts": [
+    {
+      "year": 2014,
+      "cutoff_forecasts": 25061,
+      "unavailable_horizon_or_split_boundary": 1978,
+      "rows": 23083,
+      "events": 5966
+    },
+    {
+      "year": 2015,
+      "cutoff_forecasts": 25342,
+      "unavailable_horizon_or_split_boundary": 2003,
+      "rows": 23339,
+      "events": 8152
+    },
+    {
+      "year": 2016,
+      "cutoff_forecasts": 26220,
+      "unavailable_horizon_or_split_boundary": 2008,
+      "rows": 24212,
+      "events": 7283
+    }
+  ],
+  "training_priors": [
+    {
+      "year": 2014,
+      "rows": 14239,
+      "events": 3344,
+      "prior": 0.23484795280567455
+    },
+    {
+      "year": 2015,
+      "rows": 39247,
+      "events": 9613,
+      "prior": 0.24493591866894285
+    },
+    {
+      "year": 2016,
+      "rows": 64528,
+      "events": 18497,
+      "prior": 0.286650756260848
+    }
+  ],
+  "seeds": [
+    1234,
+    2026,
+    3407
+  ],
+  "fit_cap": 36,
+  "years": [
+    2014,
+    2015,
+    2016
+  ],
+  "pilot_report": {
+    "key": "evidence/downside/downside-20261102-v1/develop.json",
+    "version_id": "ybIvKnQpzA4ZPWgS.kT_kIiKYjXZZJHh",
+    "etag": "\"c4bdd9311faa2988e805d154adb9c78d\""
+  },
+  "pilot_model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside/downside-20261102-v1/develop/models/D1_logistic8",
+  "pilot_reference_prefix": "outputs/downside/downside-20261102-v1/develop/reference/D1_logistic8",
+  "primary_metric": "mean weekly non-interpolated AP",
+  "review_fraction": 0.1,
+  "selection": "2014/2015 only: highest mean weekly AP, then alert recall and ID; seed1234 single models and equal-probability three-seed ensembles only",
+  "test_2017_evaluated": false,
+  "scope": "Model accuracy and seed stability from saved prepared inputs; not the coursework raw-data/resource benchmark"
+}
