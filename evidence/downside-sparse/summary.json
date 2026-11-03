@@ -1,0 +1,783 @@
+{
+  "run_id": "sparse-20261103-v1",
+  "source_commit": "6a68a71f663af1f1d4e2b8e4bb0e0a7a5023075c",
+  "status": "completed_risk_first_regularisation_no_2017",
+  "screening": {
+    "features": [
+      "log_sigma_20",
+      "history_event_frequency_60"
+    ],
+    "checks": [
+      {
+        "candidate": "S1_plus_raw_move_5",
+        "baseline": "S0_risk_only",
+        "selection_years": [
+          2014,
+          2015
+        ],
+        "per_year_differences": {
+          "2014": {
+            "mean_weekly_ap": 0.001383251305953015,
+            "recall_at_alert_budget": -0.000838082467314788,
+            "brier": -0.00004443603744666569
+          },
+          "2015": {
+            "mean_weekly_ap": -0.004283365664820016,
+            "recall_at_alert_budget": -0.003802747791952915,
+            "brier": -0.00015534158674923582
+          }
+        },
+        "mean_differences": {
+          "mean_weekly_ap": -0.0014500571794335004,
+          "recall_at_alert_budget": -0.0023204151296338515,
+          "brier": -0.00009988881209795075
+        },
+        "training_converged": true,
+        "ranking_route": false,
+        "equal_ranking_probability_route": false,
+        "accepted": false
+      },
+      {
+        "candidate": "S2_plus_raw_move_20",
+        "baseline": "S0_risk_only",
+        "selection_years": [
+          2014,
+          2015
+        ],
+        "per_year_differences": {
+          "2014": {
+            "mean_weekly_ap": -0.03241635368142892,
+            "recall_at_alert_budget": -0.020784445189406642,
+            "brier": 0.0008332439137318515
+          },
+          "2015": {
+            "mean_weekly_ap": -0.028025418663419233,
+            "recall_at_alert_budget": -0.010917566241413157,
+            "brier": 0.0012643810266923516
+          }
+        },
+        "mean_differences": {
+          "mean_weekly_ap": -0.030220886172424077,
+          "recall_at_alert_budget": -0.0158510057154099,
+          "brier": 0.0010488124702121016
+        },
+        "training_converged": true,
+        "ranking_route": false,
+        "equal_ranking_probability_route": false,
+        "accepted": false
+      },
+      {
+        "candidate": "S3_plus_sigma_20",
+        "baseline": "S0_risk_only",
+        "selection_years": [
+          2014,
+          2015
+        ],
+        "per_year_differences": {
+          "2014": {
+            "mean_weekly_ap": 0,
+            "recall_at_alert_budget": 0,
+            "brier": -0.00014928172137301798
+          },
+          "2015": {
+            "mean_weekly_ap": 0,
+            "recall_at_alert_budget": 0,
+            "brier": -0.0005056009811787165
+          }
+        },
+        "mean_differences": {
+          "mean_weekly_ap": 0,
+          "recall_at_alert_budget": 0,
+          "brier": -0.00032744135127586727
+        },
+        "training_converged": true,
+        "ranking_route": false,
+        "equal_ranking_probability_route": false,
+        "accepted": false
+      },
+      {
+        "candidate": "S4_plus_downside_deviation_20",
+        "baseline": "S0_risk_only",
+        "selection_years": [
+          2014,
+          2015
+        ],
+        "per_year_differences": {
+          "2014": {
+            "mean_weekly_ap": -0.014903580976226849,
+            "recall_at_alert_budget": -0.006201810258129409,
+            "brier": 0.00023563907788748395
+          },
+          "2015": {
+            "mean_weekly_ap": 0.0005081059908651486,
+            "recall_at_alert_budget": -0.000490677134445533,
+            "brier": -0.000027475645887869993
+          }
+        },
+        "mean_differences": {
+          "mean_weekly_ap": -0.00719773749268085,
+          "recall_at_alert_budget": -0.003346243696287471,
+          "brier": 0.00010408171599980698
+        },
+        "training_converged": true,
+        "ranking_route": false,
+        "equal_ranking_probability_route": false,
+        "accepted": false
+      },
+      {
+        "candidate": "S5_plus_drawdown_60",
+        "baseline": "S0_risk_only",
+        "selection_years": [
+          2014,
+          2015
+        ],
+        "per_year_differences": {
+          "2014": {
+            "mean_weekly_ap": -0.005845718955701185,
+            "recall_at_alert_budget": -0.000838082467314788,
+            "brier": 0.00022187539719714655
+          },
+          "2015": {
+            "mean_weekly_ap": -0.0006159983825019255,
+            "recall_at_alert_budget": -0.0028213935230618215,
+            "brier": -0.0020038175482815224
+          }
+        },
+        "mean_differences": {
+          "mean_weekly_ap": -0.003230858669101555,
+          "recall_at_alert_budget": -0.0018297379951883047,
+          "brier": -0.0008909710755421879
+        },
+        "training_converged": true,
+        "ranking_route": false,
+        "equal_ranking_probability_route": false,
+        "accepted": false
+      },
+      {
+        "candidate": "S6_plus_log_relative_volume_20",
+        "baseline": "S0_risk_only",
+        "selection_years": [
+          2014,
+          2015
+        ],
+        "per_year_differences": {
+          "2014": {
+            "mean_weekly_ap": -0.004860042920055485,
+            "recall_at_alert_budget": -0.006704659738518276,
+            "brier": -0.00047687044660099653
+          },
+          "2015": {
+            "mean_weekly_ap": -0.03497285980810794,
+            "recall_at_alert_budget": -0.01680569185475958,
+            "brier": 0.0005153249341058042
+          }
+        },
+        "mean_differences": {
+          "mean_weekly_ap": -0.01991645136408171,
+          "recall_at_alert_budget": -0.011755175796638928,
+          "brier": 0.00001922724375240381
+        },
+        "training_converged": true,
+        "ranking_route": false,
+        "equal_ranking_probability_route": false,
+        "accepted": false
+      },
+      {
+        "candidate": "S7_plus_daily_range",
+        "baseline": "S0_risk_only",
+        "selection_years": [
+          2014,
+          2015
+        ],
+        "per_year_differences": {
+          "2014": {
+            "mean_weekly_ap": 0.010710419988736009,
+            "recall_at_alert_budget": -0.0006704659738518415,
+            "brier": -0.0003785550800752824
+          },
+          "2015": {
+            "mean_weekly_ap": -0.02108381265001935,
+            "recall_at_alert_budget": -0.013493621197252226,
+            "brier": -0.0006562643611254526
+          }
+        },
+        "mean_differences": {
+          "mean_weekly_ap": -0.005186696330641671,
+          "recall_at_alert_budget": -0.007082043585552034,
+          "brier": -0.0005174097206003675
+        },
+        "training_converged": true,
+        "ranking_route": false,
+        "equal_ranking_probability_route": false,
+        "accepted": false
+      },
+      {
+        "candidate": "S8_plus_history_event_frequency_60",
+        "baseline": "S0_risk_only",
+        "selection_years": [
+          2014,
+          2015
+        ],
+        "per_year_differences": {
+          "2014": {
+            "mean_weekly_ap": 0.008177666477673096,
+            "recall_at_alert_budget": 0.0035199463627220984,
+            "brier": -0.000552778770878809
+          },
+          "2015": {
+            "mean_weekly_ap": 0.014839956786267539,
+            "recall_at_alert_budget": 0.00515210991167811,
+            "brier": -0.003597325033559806
+          }
+        },
+        "mean_differences": {
+          "mean_weekly_ap": 0.011508811631970317,
+          "recall_at_alert_budget": 0.004336028137200104,
+          "brier": -0.0020750519022193076
+        },
+        "training_converged": true,
+        "ranking_route": true,
+        "equal_ranking_probability_route": false,
+        "accepted": true
+      }
+    ],
+    "frozen_utc": "2026-11-03T06:58:55.484898+00:00",
+    "maximum_additions": 2
+  },
+  "assessment": {
+    "selected": "T_screened_l1000_a00",
+    "ap_beats_risk_rule": false,
+    "recall_matches_risk_rule": false,
+    "brier_beats_risk_probability_baseline": false,
+    "positive_paired_ap_interval": false,
+    "scope": "Ranking and probability error are distinct; this is exposed-year exploratory evidence, not independent validation or a portfolio-profit test."
+  },
+  "paired_differences": [
+    {
+      "baseline": "C0_original8",
+      "intervals": {
+        "average_precision": {
+          "weeks": 49,
+          "mean": -0.0002888841853745063,
+          "lower": -0.005217766054757918,
+          "upper": 0.0046932662817557435,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        },
+        "precision": {
+          "weeks": 49,
+          "mean": 0.0020824656393169435,
+          "lower": -0.00871303623490213,
+          "upper": 0.01265306122448979,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        },
+        "recall": {
+          "weeks": 49,
+          "mean": -0.001415578751075367,
+          "lower": -0.00800890010311197,
+          "upper": 0.004141197786203325,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        },
+        "brier": {
+          "weeks": 49,
+          "mean": -0.003113189841723927,
+          "lower": -0.008748114520193358,
+          "upper": 0.000498497446567863,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        }
+      }
+    },
+    {
+      "baseline": "S0_risk_only",
+      "intervals": {
+        "average_precision": {
+          "weeks": 49,
+          "mean": -0.0018305858422670862,
+          "lower": -0.013463986986608554,
+          "upper": 0.010134705416532148,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        },
+        "precision": {
+          "weeks": 49,
+          "mean": 0.00014993752603082285,
+          "lower": -0.013469387755102034,
+          "upper": 0.015000208246563894,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        },
+        "recall": {
+          "weeks": 49,
+          "mean": -0.0003863222971794026,
+          "lower": -0.00586596522330343,
+          "upper": 0.005414295114462215,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        },
+        "brier": {
+          "weeks": 49,
+          "mean": 0.00025818264374185255,
+          "lower": -0.001656912169457772,
+          "upper": 0.0027274360492367377,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        }
+      }
+    },
+    {
+      "baseline": "global_frequency",
+      "intervals": {
+        "average_precision": {
+          "weeks": 49,
+          "mean": 0.10660450626145614,
+          "lower": 0.07390387411928111,
+          "upper": 0.13998642137914483,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        },
+        "precision": {
+          "weeks": 0,
+          "mean": null,
+          "lower": null,
+          "upper": null
+        },
+        "recall": {
+          "weeks": 49,
+          "mean": 0.1690925130720944,
+          "lower": 0.14125437615893188,
+          "upper": 0.2073458544117095,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        },
+        "brier": {
+          "weeks": 49,
+          "mean": -0.002042175536129129,
+          "lower": -0.008488218075248162,
+          "upper": 0.005257737428823124,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        }
+      }
+    },
+    {
+      "baseline": "historical_sigma",
+      "intervals": {
+        "average_precision": {
+          "weeks": 49,
+          "mean": -0.0018305858422670862,
+          "lower": -0.013463986986608554,
+          "upper": 0.010134705416532148,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        },
+        "precision": {
+          "weeks": 49,
+          "mean": 0.00014993752603082285,
+          "lower": -0.013469387755102034,
+          "upper": 0.015000208246563894,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        },
+        "recall": {
+          "weeks": 49,
+          "mean": -0.0003863222971794026,
+          "lower": -0.00586596522330343,
+          "upper": 0.005414295114462215,
+          "block_weeks": 8,
+          "replicates": 2000,
+          "seed": 1234,
+          "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+        },
+        "brier": {
+          "weeks": 0,
+          "mean": null,
+          "lower": null,
+          "upper": null
+        }
+      }
+    }
+  ],
+  "models": {
+    "S0_risk_only": {
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside-sparse/sparse-20261103-v1/develop/models/S0_risk_only",
+      "features": [
+        "log_sigma_20"
+      ],
+      "reg_param": 0.01,
+      "elastic_net": 0,
+      "reference": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only"
+    },
+    "T_screened_l1000_a00": {
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside-sparse/sparse-20261103-v1/develop/models/T_screened_l1000_a00",
+      "features": [
+        "log_sigma_20",
+        "history_event_frequency_60"
+      ],
+      "reg_param": 0.1,
+      "elastic_net": 0,
+      "reference": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/T_screened_l1000_a00"
+    },
+    "C0_original8": {
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside/downside-20261102-v1/develop/models/D1_logistic8",
+      "source": "existing frozen pilot; no refit",
+      "reference": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/C0_original8"
+    }
+  },
+  "risk_baseline_reproduction": {
+    "id": "S0_risk_only",
+    "max_probability_error": 2.220446049250313e-16,
+    "different_alerts": 0
+  },
+  "original_eight_reproduction": {
+    "id": "C0_original8",
+    "max_probability_error": 0,
+    "different_alerts": 0
+  },
+  "selected_spec": {
+    "id": "T_screened_l1000_a00",
+    "family": "screened",
+    "features": [
+      "log_sigma_20",
+      "history_event_frequency_60"
+    ],
+    "reg_param": 0.1,
+    "elastic_net": 0
+  },
+  "actual_fits": 70,
+  "model_cases": 74,
+  "results_2016": [
+    {
+      "id": "S0_risk_only",
+      "year": 2016,
+      "metrics": {
+        "rows": 24212,
+        "events": 7283,
+        "alerts": 2450,
+        "tp": 1101,
+        "fp": 1349,
+        "tn": 15580,
+        "fn": 6182,
+        "source_jump_rows": 5,
+        "weeks": 49,
+        "valid_ap_weeks": 49,
+        "prevalence": 0.30080125557574755,
+        "accuracy": 0.6889558896415001,
+        "precision_at_alert_budget": 0.4493877551020408,
+        "recall_at_alert_budget": 0.15117396677193465,
+        "mean_weekly_ap": 0.4093800036313903,
+        "mean_weekly_auc": 0.6250302497910637,
+        "mean_weekly_balanced_accuracy": 0.5467635258211256,
+        "mean_weekly_precision_lift": 1.6741308504267918,
+        "brier": 0.20828103644819254,
+        "pooled_ap": 0.3497689555605175,
+        "pooled_auc": 0.565140157331538
+      },
+      "cutoff_forecasts": 26220,
+      "cutoff_alerts": 2650,
+      "unavailable_outcomes": 2008,
+      "unavailable_alert_outcomes": 200,
+      "training_converged": true
+    },
+    {
+      "id": "T_screened_l1000_a00",
+      "year": 2016,
+      "metrics": {
+        "rows": 24212,
+        "events": 7283,
+        "alerts": 2448,
+        "tp": 1100,
+        "fp": 1348,
+        "tn": 15581,
+        "fn": 6183,
+        "source_jump_rows": 5,
+        "weeks": 49,
+        "valid_ap_weeks": 49,
+        "prevalence": 0.30080125557574755,
+        "accuracy": 0.6889558896415001,
+        "precision_at_alert_budget": 0.4493464052287582,
+        "recall_at_alert_budget": 0.1510366607167376,
+        "mean_weekly_ap": 0.40754941778912324,
+        "mean_weekly_auc": 0.6234738158436531,
+        "mean_weekly_balanced_accuracy": 0.5464990556759927,
+        "mean_weekly_precision_lift": 1.6716239609043055,
+        "brier": 0.20853921909193435,
+        "pooled_ap": 0.3495344203531769,
+        "pooled_auc": 0.5620476119716126
+      },
+      "cutoff_forecasts": 26220,
+      "cutoff_alerts": 2650,
+      "unavailable_outcomes": 2008,
+      "unavailable_alert_outcomes": 202,
+      "training_converged": true
+    },
+    {
+      "id": "C0_original8",
+      "year": 2016,
+      "metrics": {
+        "rows": 24212,
+        "events": 7283,
+        "alerts": 2449,
+        "tp": 1096,
+        "fp": 1353,
+        "tn": 15576,
+        "fn": 6187,
+        "source_jump_rows": 5,
+        "weeks": 49,
+        "valid_ap_weeks": 49,
+        "prevalence": 0.30080125557574755,
+        "accuracy": 0.6885841731372873,
+        "precision_at_alert_budget": 0.4475296039199673,
+        "recall_at_alert_budget": 0.15048743649594948,
+        "mean_weekly_ap": 0.40783830197449755,
+        "mean_weekly_auc": 0.619171287472319,
+        "mean_weekly_balanced_accuracy": 0.5468268753455032,
+        "mean_weekly_precision_lift": 1.6847610787556484,
+        "brier": 0.2116524089336583,
+        "pooled_ap": 0.35086546150331005,
+        "pooled_auc": 0.5568241502801922
+      },
+      "cutoff_forecasts": 26220,
+      "cutoff_alerts": 2650,
+      "unavailable_outcomes": 2008,
+      "unavailable_alert_outcomes": 201,
+      "training_converged": true
+    },
+    {
+      "id": "historical_sigma",
+      "year": 2016,
+      "metrics": {
+        "rows": 24212,
+        "events": 7283,
+        "alerts": 2450,
+        "tp": 1101,
+        "fp": 1349,
+        "tn": 15580,
+        "fn": 6182,
+        "source_jump_rows": 5,
+        "weeks": 49,
+        "valid_ap_weeks": 49,
+        "prevalence": 0.30080125557574755,
+        "accuracy": 0.6889558896415001,
+        "precision_at_alert_budget": 0.4493877551020408,
+        "recall_at_alert_budget": 0.15117396677193465,
+        "mean_weekly_ap": 0.4093800036313903,
+        "mean_weekly_auc": 0.6250302497910637,
+        "mean_weekly_balanced_accuracy": 0.5467635258211256,
+        "mean_weekly_precision_lift": 1.6741308504267918,
+        "brier": null,
+        "pooled_ap": 0.3497689555605175,
+        "pooled_auc": 0.565140157331538
+      },
+      "cutoff_forecasts": 26220,
+      "cutoff_alerts": 2650,
+      "unavailable_outcomes": 2008,
+      "unavailable_alert_outcomes": 200,
+      "training_converged": true
+    },
+    {
+      "id": "global_frequency",
+      "year": 2016,
+      "metrics": {
+        "rows": 24212,
+        "events": 7283,
+        "alerts": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 16929,
+        "fn": 7283,
+        "source_jump_rows": 5,
+        "weeks": 49,
+        "valid_ap_weeks": 49,
+        "prevalence": 0.30080125557574755,
+        "accuracy": 0.6991987444242524,
+        "precision_at_alert_budget": null,
+        "recall_at_alert_budget": 0,
+        "mean_weekly_ap": 0.30094491152766706,
+        "mean_weekly_auc": 0.5,
+        "mean_weekly_balanced_accuracy": 0.5,
+        "mean_weekly_precision_lift": null,
+        "brier": 0.2105813946280634,
+        "pooled_ap": 0.30080125557574755,
+        "pooled_auc": 0.5
+      },
+      "cutoff_forecasts": 26220,
+      "cutoff_alerts": 0,
+      "unavailable_outcomes": 2008,
+      "unavailable_alert_outcomes": 0,
+      "training_converged": true
+    },
+    {
+      "id": "never_event",
+      "year": 2016,
+      "metrics": {
+        "rows": 24212,
+        "events": 7283,
+        "alerts": 0,
+        "tp": 0,
+        "fp": 0,
+        "tn": 16929,
+        "fn": 7283,
+        "source_jump_rows": 5,
+        "weeks": 49,
+        "valid_ap_weeks": 49,
+        "prevalence": 0.30080125557574755,
+        "accuracy": 0.6991987444242524,
+        "precision_at_alert_budget": null,
+        "recall_at_alert_budget": 0,
+        "mean_weekly_ap": 0.30094491152766706,
+        "mean_weekly_auc": 0.5,
+        "mean_weekly_balanced_accuracy": 0.5,
+        "mean_weekly_precision_lift": null,
+        "brier": 0.30094491152766706,
+        "pooled_ap": 0.30080125557574755,
+        "pooled_auc": 0.5
+      },
+      "cutoff_forecasts": 26220,
+      "cutoff_alerts": 0,
+      "unavailable_outcomes": 2008,
+      "unavailable_alert_outcomes": 0,
+      "training_converged": true
+    }
+  ],
+  "selected_coefficients": [
+    {
+      "id": "T_screened_l1000_a00",
+      "year": 2014,
+      "features": [
+        "log_sigma_20",
+        "history_event_frequency_60"
+      ],
+      "family": "screened",
+      "reg_param": 0.1,
+      "elastic_net": 0,
+      "max_iter": 200,
+      "train_rows": 14239,
+      "train_events": 3344,
+      "latest_training_label": "2013-12-27",
+      "started_utc": "2026-11-03T07:01:32.339855+00:00",
+      "completed_utc": "2026-11-03T07:01:32.919047+00:00",
+      "fit_seconds": 0.5742899610000904,
+      "reused_from": null,
+      "iterations": 7,
+      "training_converged": true,
+      "final_training_objective": 0.5414807505035234,
+      "scaled_coefficients": {
+        "log_sigma_20": 0.11434123270368535,
+        "history_event_frequency_60": 0.0862949896852473
+      },
+      "active_coefficients": 2,
+      "intercept": -1.188443236781313
+    },
+    {
+      "id": "T_screened_l1000_a00",
+      "year": 2015,
+      "features": [
+        "log_sigma_20",
+        "history_event_frequency_60"
+      ],
+      "family": "screened",
+      "reg_param": 0.1,
+      "elastic_net": 0,
+      "max_iter": 200,
+      "train_rows": 39247,
+      "train_events": 9613,
+      "latest_training_label": "2014-12-26",
+      "started_utc": "2026-11-03T07:01:35.294934+00:00",
+      "completed_utc": "2026-11-03T07:01:35.916472+00:00",
+      "fit_seconds": 0.6181099890000041,
+      "reused_from": null,
+      "iterations": 6,
+      "training_converged": true,
+      "final_training_objective": 0.5549202384890741,
+      "scaled_coefficients": {
+        "log_sigma_20": 0.04544111216400168,
+        "history_event_frequency_60": 0.08961849747848771
+      },
+      "active_coefficients": 2,
+      "intercept": -1.1292395882071802
+    },
+    {
+      "id": "T_screened_l1000_a00",
+      "year": 2016,
+      "features": [
+        "log_sigma_20",
+        "history_event_frequency_60"
+      ],
+      "family": "screened",
+      "reg_param": 0.1,
+      "elastic_net": 0,
+      "max_iter": 200,
+      "train_rows": 64528,
+      "train_events": 18497,
+      "latest_training_label": "2015-12-24",
+      "started_utc": "2026-11-03T07:02:02.960174+00:00",
+      "completed_utc": "2026-11-03T07:02:04.226901+00:00",
+      "fit_seconds": 1.2641361449999522,
+      "reused_from": null,
+      "iterations": 9,
+      "training_converged": true,
+      "final_training_objective": 0.5907518444452353,
+      "scaled_coefficients": {
+        "log_sigma_20": 0.12664708231684305,
+        "history_event_frequency_60": 0.15749811223465152
+      },
+      "active_coefficients": 2,
+      "intercept": -0.9241288624172701
+    }
+  ],
+  "cross_year_comparison": [
+    {
+      "year": 2014,
+      "risk_ap": 0.3556417318323229,
+      "selected_ap": 0.3632709076267629,
+      "ap_change": 0.007629175794440002,
+      "risk_brier": 0.19318547956919588,
+      "selected_brier": 0.19205460160933785
+    },
+    {
+      "year": 2015,
+      "risk_ap": 0.4598095882873768,
+      "selected_ap": 0.4760829808815363,
+      "ap_change": 0.016273392594159497,
+      "risk_brier": 0.2338932725158862,
+      "selected_brier": 0.23199809755288484
+    },
+    {
+      "year": 2016,
+      "risk_ap": 0.4093800036313903,
+      "selected_ap": 0.40754941778912324,
+      "ap_change": -0.001830585842267085,
+      "risk_brier": 0.20828103644819254,
+      "selected_brier": 0.20853921909193435
+    }
+  ]
+}

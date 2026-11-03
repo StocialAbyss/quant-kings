@@ -1,0 +1,51 @@
+{
+  "run_id": "sparse-20261103-v1",
+  "region": "ap-southeast-2",
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "source_commit": "6a68a71f663af1f1d4e2b8e4bb0e0a7a5023075c",
+  "model_report": {
+    "key": "evidence/downside-sparse/sparse-20261103-v1/develop.json",
+    "version_id": "9PFPYt9ZrIoAfMaUK7F6U6ntPmx3wiME",
+    "etag": "\"73b2f7df7ca826f1c9c4b21a97549281\"",
+    "weekly_rows": 4328,
+    "exported_files": 667
+  },
+  "retest.json": {
+    "key": "evidence/downside-sparse/sparse-20261103-v1/retest.json",
+    "version_id": "cfazfE7.k9nz.eIsHgRoUJVdYe9oPd_w",
+    "etag": "\"25d35588dc7a88b501de4747d61b1309\""
+  },
+  "runtime-evidence.json": {
+    "key": "evidence/downside-sparse/sparse-20261103-v1/runtime-evidence.json",
+    "version_id": "u.RFm8cmywu9Dmih75b1zJsBqQ09kJnA",
+    "etag": "\"a139981eea7b02d53f3ef1c2bef8cb69\""
+  },
+  "notebook-status.json": {
+    "key": "evidence/downside-sparse/sparse-20261103-v1/notebook-status.json",
+    "version_id": "6OTxiJtgEgD7Pj6Lw2hApUdYbiWNpG2d",
+    "etag": "\"7694726bef3016d7c91615ed822d3498\""
+  },
+  "Downside_Sparse_Executed.ipynb": {
+    "key": "evidence/downside-sparse/sparse-20261103-v1/Downside_Sparse_Executed.ipynb",
+    "version_id": "O7jReP91CA6dbrGjVG3JXXPYZVdgIGaf",
+    "etag": "\"33955f7f9e4339c913c0fd52fc799498\""
+  },
+  "artifact-manifest.json": {
+    "key": "evidence/downside-sparse/sparse-20261103-v1/artifact-manifest.json",
+    "version_id": "PfvbufImbWWuSs9ANSdzHEatLLHb9Pqi",
+    "etag": "\"04056b0bd2843697a79bab25a8d33f28\""
+  },
+  "artifact_summary": {
+    "objects": 667,
+    "bytes": 28216574,
+    "complete": true,
+    "source": {
+      "key": "evidence/downside-sparse/sparse-20261103-v1/artifact-manifest.json",
+      "version_id": "PfvbufImbWWuSs9ANSdzHEatLLHb9Pqi",
+      "etag": "\"04056b0bd2843697a79bab25a8d33f28\""
+    }
+  },
+  "compact_develop_note": "The repository publishes summary.json. The full versioned model_report includes every fit, per-week aggregate and exported prediction/model path; large computed JSON is retained in S3.",
+  "no_new_2017_evaluation": true,
+  "no_default_promotion": true
+}

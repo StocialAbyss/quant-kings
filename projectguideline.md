@@ -94,4 +94,8 @@ Completed the authorised [annual-origin 6/12/24-month training-window comparison
 
 ## Final context, monthly updates and business policy - 3 November 2026
 
-Completed the authorised [market-context, monthly-expanding and fixed portfolio-policy experiment](docs/downside-actions.md). Selected A0_original8 using 2014/2015 gates before 2016 fits; no choice used portfolio returns. Default model and main unchanged. Stop the bounded model search here. Full raw-pipeline/repeated resource benchmark, final combined notebook and remaining report/submission work are separate pending deliverables. See [evaluations](evaluations.md).
+Completed the authorised [market-context, monthly-expanding and fixed portfolio-policy experiment](docs/downside-actions.md). Selected A0_original8 using 2014/2015 gates before 2016 fits; no choice used portfolio returns. Default model and main unchanged. The earlier bounded study ended here; the user subsequently authorised the risk-first experiment below. Full raw-pipeline/repeated resource benchmark, final combined notebook and remaining report/submission work are separate pending deliverables. See [evaluations](evaluations.md).
+
+## Risk-first screening and regularisation - 3 November 2026
+
+The user reopened model experimentation and authorised the [risk-first predictor-screening/regularisation study](docs/downside-sparse.md). Completed 70 actual fits, preserving the downside target, corpus, chronological maturity guards and alert budget. Early-selected `T_screened_l1000_a00`; review the [evaluation log](evaluations.md) for 2016 ranking and probability-error comparisons. The default model and main remain unchanged. These are exposed-year development results; no portfolio rerun or new 2017 evaluation. All study EC2/EBS resources were removed. This supersedes the earlier stopping recommendation for this authorised study. The full coursework benchmark and final combined notebook remain pending.

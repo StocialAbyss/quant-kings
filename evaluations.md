@@ -196,3 +196,15 @@ Selected **A0_original8** before 2016 fits. Default unchanged. Prediction assess
 | historical_sigma | 13.33% | -7.38% |
 
 The original policy is computable for 2014 and 2016. The 2015 business ledger is explicitly unavailable due to missing execution quotes; its classification results remain included. No stocks/intervals were deleted within reported yearly ledgers, and no pooled all-years return is claimed.
+
+## Risk-first screening and regularisation - 3 November 2026
+
+Completed the user-authorised [risk-first study](docs/downside-sparse.md): eight single-predictor additions followed by a nine-setting ridge/elastic-net/L1 grid per feature set. 70 actual fits / 74 cases. Selected **T_screened_l1000_a00** using only 2014/2015 gates before 2016 fitting.
+
+| 2016 model | Weekly AP | Precision | Recall | Brier |
+| --- | --- | --- | --- | --- |
+| S0_risk_only | 0.409380 | 0.449388 | 0.151174 | 0.208281 |
+| T_screened_l1000_a00 | 0.407549 | 0.449346 | 0.151037 | 0.208539 |
+| C0_original8 | 0.407838 | 0.447530 | 0.150487 | 0.211652 |
+
+Ranking and probability quality are separate outcomes. Already-exposed years remain development evidence; no new 2017 test, portfolio rerun or default promotion. Main unchanged. See the full report for per-predictor decisions, every grid setting, coefficients, uncertainty and verified resource cleanup.
