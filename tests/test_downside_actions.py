@@ -85,5 +85,17 @@ class ActionTests(unittest.TestCase):
         self.assertEqual([r.execution_date for r in schedule.orderBy('anchor_date').collect()],[days[1],days[3],days[4]])
         self.assertEqual(mapped.where("Name='A' and date='2016-01-08'").first().open,101.)
 
+    def test_yearwise_quote_gate_preserves_complete_year_and_marks_gap_year_unavailable(self):
+        good,prices=self.toy()
+        bad=self.spark.createDataFrame([('C',date(2015,1,2),'NO_FILTER',2015,False),('C',date(2015,1,9),'NO_FILTER',2015,False)],good.schema)
+        quotes=prices.unionByName(self.spark.createDataFrame([('C',date(2015,1,2),100.)],prices.schema))
+        all_forecasts=good.unionByName(bad)
+        led,summary,audit,_=weekly_policy(all_forecasts.where('year=2015'),quotes,(0,))
+        self.assertIsNone(led);self.assertGreater(audit['missing_execution_rows'],0)
+        led,summary,audit,_=weekly_policy(all_forecasts.where('year=2016'),quotes,(0,))
+        self.assertEqual(audit['missing_execution_rows'],0)
+        self.assertAlmostEqual(summary.where("strategy='NO_FILTER'").first().net_price_return,.05)
+        led.unpersist()
+
 
 if __name__=='__main__':unittest.main()

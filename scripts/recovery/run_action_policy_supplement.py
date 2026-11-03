@@ -11,11 +11,13 @@ from downside_delayed_policy import delayed_quotes
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--plan',required=True);p.add_argument('--run-id',required=True)
-    p.add_argument('--source-commit',required=True);p.add_argument('--audit-only',action='store_true');a=p.parse_args()
+    p.add_argument('--source-commit',required=True);p.add_argument('--audit-only',action='store_true');p.add_argument('--original-by-year',action='store_true');a=p.parse_args()
+    if a.audit_only and a.original_by_year:p.error('Choose audit or original yearly evaluation')
     if not a.run_id.replace('-','').isalnum():p.error('Invalid run id')
     plan=json.loads(Path(a.plan).read_text());s3=client(plan);verify_inputs(s3,plan)
-    prefix='evidence/downside-actions/'+a.run_id;output='outputs/downside-actions/'+a.run_id+'/policy-delayed'
-    root='/user/hadoop/quant-kings/downside-actions/'+a.run_id+'/policy-delayed'
+    suffix='policy-yearwise' if a.original_by_year else 'policy-delayed'
+    prefix='evidence/downside-actions/'+a.run_id;output='outputs/downside-actions/'+a.run_id+'/'+suffix
+    root='/user/hadoop/quant-kings/downside-actions/'+a.run_id+'/'+suffix
     spark=(SparkSession.builder.appName('QuantKings-DelayedPolicy-'+('audit' if a.audit_only else 'evaluate'))
         .config('spark.sql.shuffle.partitions','8').getOrCreate());spark.sparkContext.setLogLevel('WARN')
     response=s3.get_object(Bucket=plan['bucket'],Key=prefix+'/develop.json')
@@ -35,7 +37,10 @@ def main():
     raw=(spark.read.option('header','true').schema('date string,open double,high double,low double,close double,volume double,Name string')
         .csv(uri(plan,plan['raw_prices_key'])).withColumn('date',F.to_date('date')).where((F.year('date')>=2013)&(F.year('date')<=2016)))
     prices,quote_audit=execution_quotes(clean,raw)
-    mapped,schedule=delayed_quotes(prices,signals)
+    if a.original_by_year:
+        mapped=prices
+        schedule=signals.withColumn('year',F.year('anchor_date')).withColumn('execution_date',F.col('anchor_date'))
+    else:mapped,schedule=delayed_quotes(prices,signals)
     report={'run_id':a.run_id,'policy_source_commit':a.source_commit,'model_source_commit':frozen['source_commit'],
         'started_utc':now(),'application_id':spark.sparkContext.applicationId,'audit_only':a.audit_only,
         'original_open_policy_status':frozen['business_audit']['status'],'execution_quote_audit':quote_audit,
@@ -56,6 +61,33 @@ def main():
         report['status']='completed_delayed_quote_availability_audit'
         report['scope']='Availability only; portfolio returns not computed'
         put_json(s3,plan,prefix+'/delayed-quote-audit.json',report)
+    elif a.original_by_year:
+        report['rule']='Original recorded-open policy, one independent ledger per study year. Quote-incomplete years explicitly unavailable; no stock or interval removed from any reported yearly ledger.'
+        all_results=[];all_weekly=[];year_audits={}
+        for year in [2014,2015,2016]:
+            ledger,summary,audit,missing=weekly_policy(forecasts.where(F.col('year')==year),mapped)
+            year_audits[str(year)]=audit
+            if ledger is None:
+                missing.write.parquet(root+'/unavailable/'+str(year))
+                continue
+            ledger=ledger.withColumn('execution_date',F.col('anchor_date'))
+            summary=summary.withColumn('first_execution',F.col('first_rebalance')).withColumn('last_execution',F.col('last_rebalance'))
+            ledger.write.parquet(root+'/ledger/'+str(year));summary.write.parquet(root+'/summary/'+str(year))
+            all_results += [r.asDict() for r in summary.orderBy('strategy','cost_bps').collect()]
+            all_weekly += [r.asDict() for r in ledger.select('strategy','year','anchor_date','execution_date','next_date','cost_bps','net_interval_return','wealth_before','wealth_after_cost','wealth_end','equity_weight','turnover','q','gross_factor').orderBy('strategy','cost_bps','anchor_date').collect()]
+            ledger.unpersist()
+        available=[int(y) for y,v in year_audits.items() if v['missing_execution_rows']==0]
+        blocked=[int(y) for y,v in year_audits.items() if v['missing_execution_rows']>0]
+        report['business_audit']={'status':'completed_original_policy_with_explicit_blocked_years','available_years':available,'blocked_years':blocked,
+            'required_holding_rows':sum(v['required_holding_rows'] for v in year_audits.values()),
+            'missing_execution_rows':sum(v['missing_execution_rows'] for v in year_audits.values()),
+            'price_jump_rows':sum(v['price_jump_rows'] for v in year_audits.values()),'year_audits':year_audits,
+            'policy':report['rule'],'primary_cost_bps':10,'cost_sensitivities_bps':[0,5,10,25],
+            'scope':'Available years reported separately; no pooled all-years performance claim. 2016 remains the prespecified main comparison.'}
+        report['business_results']=all_results;report['business_weekly']=all_weekly
+        report['status']='completed_original_policy_available_years_no_model_refits'
+        report['exported_files']=export_tree(s3,plan,root,output)
+        put_json(s3,plan,prefix+'/policy-supplement.json',report)
     else:
         if report['missing_distinct_holding_keys']:
             raise ValueError('Delayed policy still lacks required quotes; no results computed')
