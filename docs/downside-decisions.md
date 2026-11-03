@@ -10,6 +10,10 @@ Against the existing 10% budget, require mean early recall gain >=0.02, no recal
 
 If no early alternative passes or the frozen alternative fails 2016 confirmation, continue to Stage 2. Otherwise stop after threshold reporting. Record this branch decision before fitting any tree.
 
+## Follow-up registered before any tree fitting
+
+The first run (`decisions-20261103-v1`) completed Stage 1 and stopped as registered: the 15% budget passed both earlier years and 2016 confirmation. AP remained unchanged. The user asked to continue if the predictive score did not improve, so a second sequential run (`decisions-20261103-v2`) is authorised to execute the already-declared tree grid despite this operating-point success. This amendment is fixed before the first tree fit. The first run and its original branch decision, notebook and cleanup are preserved. The follow-up repeats the frozen threshold curves as a reproduction check; it is not independent market evidence. Each run uses one automatically terminating reference cluster, with no overlap or retained EC2/EBS resources.
+
 ## Stage 2: small nonlinear model on the two screened inputs
 
 Use only log_sigma_20 and history_event_frequency_60. Past event-frequency windows include only complete outcomes matured before the forecast cutoff. The previous tree experiments used eight/fourteen inputs; this test examines reduced-input nonlinearities. Fit complete Spark pipelines with training-fitted transforms/scaling and GBTClassifier. Grid: maxDepth 1/2, stepSize 0.03/0.1, maxIter 30/60: eight configurations. Fix minInstancesPerNode 50, maxBins 32, subsamplingRate 1 and seed 1234. No seed search or new inputs.

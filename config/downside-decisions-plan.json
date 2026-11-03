@@ -1,5 +1,5 @@
 {
-  "version": "20261103-decisions-v1",
+  "version": "20261103-decisions-v2",
   "region": "ap-southeast-2",
   "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
   "prepared_prefix": "outputs/downside/downside-20261102-v1/develop/prepared/downside",
@@ -239,7 +239,7 @@
   "review_fraction": 0.1,
   "selection": "Policy: mean recall +.02, no early-year recall decline, no year precision loss >.02; choose early then confirm 2016. If fail run 8 tree configs, choose early once then assess 2016",
   "test_2017_evaluated": false,
-  "scope": "User-authorised sequential alert-budget study then conditional shallow boosting on two inputs; corpus only; exposed 2014-2016; no new 2017, portfolio rerun or default promotion",
+  "scope": "User-authorised sequential alert-budget study then conditional shallow boosting on two inputs; corpus only; exposed 2014-2016; no new 2017, portfolio rerun or default promotion; follow-up proceeds to original tree grid despite operating-point success because AP remains unchanged",
   "acceptance": {
     "mean_ap_gain": 0.002,
     "no_year_ap_decline": true,
@@ -278,5 +278,6 @@
     "subsampling_rate": 1,
     "seed": 1234,
     "max_bins": 32
-  }
+  },
+  "continue_for_ranking": true
 }

@@ -78,7 +78,8 @@ def main():
             'ranking_score_improved':False,'decision_utc':now()}
         put_json(s3,p,evidence+'/policy-assessment.json',r['policy_assessment'])
         # This branch is fixed before any tree fit; no tree search if policy passes.
-        r['tree_experiment_triggered']=not r['policy_assessment']['passed']
+        r['tree_experiment_triggered']=not r['policy_assessment']['passed'] or p.get('continue_for_ranking',False)
+        r['tree_trigger_reason']='Predictive-score goal remains unmet because threshold changes preserve AP' if p.get('continue_for_ranking',False) else 'Original conditional operating-point protocol'
         risk=PipelineModel.load(p['risk_model_uri'])
         r['risk_reproduction']=compare(score_model(risk,vals[2016]),spark.read.parquet(uri(p,p['risk_references']['2016'])))
         chosen_fraction=fraction if r['policy_assessment']['passed'] else .1
