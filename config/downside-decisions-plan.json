@@ -1,0 +1,282 @@
+{
+  "version": "20261103-decisions-v1",
+  "region": "ap-southeast-2",
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "prepared_prefix": "outputs/downside/downside-20261102-v1/develop/prepared/downside",
+  "input_sets": [
+    {
+      "prefix": "outputs/downside/downside-20261102-v1/develop/prepared/downside/",
+      "objects": [
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00000-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2215783,
+          "etag": "\"df99d3e9a2eef7053382222c7f3009bd\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00001-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2566949,
+          "etag": "\"c8215c4229384ac2f841363676d3deac\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00002-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2600149,
+          "etag": "\"70b85c6ed9f6195562a1b1b0d316f19d\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00003-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2435222,
+          "etag": "\"09ac64c0fb9d5129737736cdb0734439\""
+        }
+      ]
+    },
+    {
+      "prefix": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2014/S0_risk_only/",
+      "objects": [
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2014/S0_risk_only/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2014/S0_risk_only/part-00000-64210ca5-f3d1-4a74-ad27-57f566eb5dd8-c000.snappy.parquet",
+          "bytes": 128195,
+          "etag": "\"5ddf17d79c602a283599bd7ddb239acc\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2014/S0_risk_only/part-00001-64210ca5-f3d1-4a74-ad27-57f566eb5dd8-c000.snappy.parquet",
+          "bytes": 20589,
+          "etag": "\"4f0afeda8b3f1f0160635774523ef1ca\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2014/S0_risk_only/part-00002-64210ca5-f3d1-4a74-ad27-57f566eb5dd8-c000.snappy.parquet",
+          "bytes": 28741,
+          "etag": "\"43e8ba5af4c5d440bebee385cd593775\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2014/S0_risk_only/part-00003-64210ca5-f3d1-4a74-ad27-57f566eb5dd8-c000.snappy.parquet",
+          "bytes": 69967,
+          "etag": "\"12d0fc88241be8c9f529d82e0f932cff\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2014/S0_risk_only/part-00004-64210ca5-f3d1-4a74-ad27-57f566eb5dd8-c000.snappy.parquet",
+          "bytes": 86747,
+          "etag": "\"04675b92fef1c3afa57060c3f6d4dd55\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2014/S0_risk_only/part-00005-64210ca5-f3d1-4a74-ad27-57f566eb5dd8-c000.snappy.parquet",
+          "bytes": 37217,
+          "etag": "\"32d210d386039d525140e02b15be9a8e\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2014/S0_risk_only/part-00006-64210ca5-f3d1-4a74-ad27-57f566eb5dd8-c000.snappy.parquet",
+          "bytes": 45355,
+          "etag": "\"b52185948cb411e2715a5e2ac94ed622\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2014/S0_risk_only/part-00007-64210ca5-f3d1-4a74-ad27-57f566eb5dd8-c000.snappy.parquet",
+          "bytes": 45487,
+          "etag": "\"0b2462cab2ec7b159508b71f5ded8b36\""
+        }
+      ]
+    },
+    {
+      "prefix": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2015/S0_risk_only/",
+      "objects": [
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2015/S0_risk_only/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2015/S0_risk_only/part-00000-b0237320-ffd2-4f54-9705-2c1c18907104-c000.snappy.parquet",
+          "bytes": 45850,
+          "etag": "\"43cd5f9094aa891863f81e44eebbf615\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2015/S0_risk_only/part-00001-b0237320-ffd2-4f54-9705-2c1c18907104-c000.snappy.parquet",
+          "bytes": 79486,
+          "etag": "\"ce66a8f82a64f3c2cda002b55f899618\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2015/S0_risk_only/part-00002-b0237320-ffd2-4f54-9705-2c1c18907104-c000.snappy.parquet",
+          "bytes": 70987,
+          "etag": "\"fc21084fe90c38d22a000146760f4945\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2015/S0_risk_only/part-00003-b0237320-ffd2-4f54-9705-2c1c18907104-c000.snappy.parquet",
+          "bytes": 70734,
+          "etag": "\"902f993359ab5f3e35e484c24f41c170\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2015/S0_risk_only/part-00004-b0237320-ffd2-4f54-9705-2c1c18907104-c000.snappy.parquet",
+          "bytes": 37476,
+          "etag": "\"649f78fb1796b6f7e2ca02e0bb19046d\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2015/S0_risk_only/part-00005-b0237320-ffd2-4f54-9705-2c1c18907104-c000.snappy.parquet",
+          "bytes": 20852,
+          "etag": "\"8027f156b15cd719114d7be318f3eea0\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2015/S0_risk_only/part-00006-b0237320-ffd2-4f54-9705-2c1c18907104-c000.snappy.parquet",
+          "bytes": 87677,
+          "etag": "\"6f8a01600ca77c162bb371e41d1e1752\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2015/S0_risk_only/part-00007-b0237320-ffd2-4f54-9705-2c1c18907104-c000.snappy.parquet",
+          "bytes": 54270,
+          "etag": "\"48e387a0bf908b8c65a5348f75a480d2\""
+        }
+      ]
+    },
+    {
+      "prefix": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/",
+      "objects": [
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00000-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 63468,
+          "etag": "\"ed9093549b45aed93783f332ce373ab6\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00001-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 97250,
+          "etag": "\"c73bb0eb931471da39a94084d19252be\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00002-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 63668,
+          "etag": "\"6491ac42e8090401ea8fb8359d00d10d\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00003-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 72007,
+          "etag": "\"3ca58c009bb78c91be813f8c0364038b\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00004-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 37982,
+          "etag": "\"e5024543e7e665656c84bfe702cafba5\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00005-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 21017,
+          "etag": "\"e1e0d5d641656f517afa396e3a928f5d\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00006-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 46744,
+          "etag": "\"ef6da780ee82e93a6fd41a9348271a7e\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00007-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 80550,
+          "etag": "\"49bf88fb09c369e50fa1ac69f49a33a6\""
+        }
+      ]
+    }
+  ],
+  "expected_forecast_rows": 92803,
+  "cohorts": [
+    {
+      "year": 2014,
+      "cutoff_forecasts": 25061,
+      "unavailable_horizon_or_split_boundary": 1978,
+      "rows": 23083,
+      "events": 5966
+    },
+    {
+      "year": 2015,
+      "cutoff_forecasts": 25342,
+      "unavailable_horizon_or_split_boundary": 2003,
+      "rows": 23339,
+      "events": 8152
+    },
+    {
+      "year": 2016,
+      "cutoff_forecasts": 26220,
+      "unavailable_horizon_or_split_boundary": 2008,
+      "rows": 24212,
+      "events": 7283
+    }
+  ],
+  "training_priors": [
+    {
+      "year": 2014,
+      "rows": 14239,
+      "events": 3344,
+      "prior": 0.23484795280567455
+    },
+    {
+      "year": 2015,
+      "rows": 39247,
+      "events": 9613,
+      "prior": 0.24493591866894285
+    },
+    {
+      "year": 2016,
+      "rows": 64528,
+      "events": 18497,
+      "prior": 0.286650756260848
+    }
+  ],
+  "fit_cap": 17,
+  "years": [
+    2014,
+    2015,
+    2016
+  ],
+  "primary_metric": "mean weekly non-interpolated AP",
+  "review_fraction": 0.1,
+  "selection": "Policy: mean recall +.02, no early-year recall decline, no year precision loss >.02; choose early then confirm 2016. If fail run 8 tree configs, choose early once then assess 2016",
+  "test_2017_evaluated": false,
+  "scope": "User-authorised sequential alert-budget study then conditional shallow boosting on two inputs; corpus only; exposed 2014-2016; no new 2017, portfolio rerun or default promotion",
+  "acceptance": {
+    "mean_ap_gain": 0.002,
+    "no_year_ap_decline": true,
+    "mean_recall_loss_at_most": 0.002,
+    "ranking_brier_no_worse": true,
+    "equal_ap_tolerance": 1e-12,
+    "probability_mean_brier_gain": 0.0005,
+    "probability_brier_gain_in_both_years": true
+  },
+  "risk_references": {
+    "2014": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2014/S0_risk_only",
+    "2015": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2015/S0_risk_only",
+    "2016": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only"
+  },
+  "risk_model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside-sparse/sparse-20261103-v1/develop/models/S0_risk_only",
+  "policy_budgets": [
+    0.05,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "tree_grid": {
+    "depth": [
+      1,
+      2
+    ],
+    "step_size": [
+      0.03,
+      0.1
+    ],
+    "iterations": [
+      30,
+      60
+    ],
+    "min_instances_per_node": 50,
+    "subsampling_rate": 1,
+    "seed": 1234,
+    "max_bins": 32
+  }
+}
