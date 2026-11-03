@@ -1,0 +1,2978 @@
+{
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "prefix": "outputs/accuracy-benchmark/accuracy-20261103-v1/",
+  "complete": true,
+  "checked_utc": "2026-11-03T01:41:30.523001+00:00",
+  "objects": [
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed1234/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed1234/metadata/part-00000",
+      "bytes": 280,
+      "etag": "\"e5c634b3aca67bd7f35e2b3838190d9c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed1234/stages/0_VectorAssembler_634af6d8d385/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed1234/stages/0_VectorAssembler_634af6d8d385/metadata/part-00000",
+      "bytes": 463,
+      "etag": "\"5af022db0052d1fde0a1acf9d74ddef3\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed1234/stages/1_StandardScaler_2be42b50de5d/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed1234/stages/1_StandardScaler_2be42b50de5d/data/part-00000-7e393a5a-57e4-43fe-92ed-9895837a00c7-c000.snappy.parquet",
+      "bytes": 2955,
+      "etag": "\"1e9fb02e6af3a33e34fd07d1de5ee410\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed1234/stages/1_StandardScaler_2be42b50de5d/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed1234/stages/1_StandardScaler_2be42b50de5d/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"8f2515d78af05d160ffe71ca52a14581\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed1234/stages/2_LogisticRegression_08ed1eb867d9/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed1234/stages/2_LogisticRegression_08ed1eb867d9/data/part-00000-8f357d5e-d339-4d77-8114-e6f7ddcdf96d-c000.snappy.parquet",
+      "bytes": 4610,
+      "etag": "\"a6259ce5838f56aecbbf6dec2502c0b2\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed1234/stages/2_LogisticRegression_08ed1eb867d9/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed1234/stages/2_LogisticRegression_08ed1eb867d9/metadata/part-00000",
+      "bytes": 664,
+      "etag": "\"90669b1bf63b21974be50343d89d2792\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed2026/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed2026/metadata/part-00000",
+      "bytes": 280,
+      "etag": "\"10ab61f585ab8253d6c4e8e25a7e977a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed2026/stages/0_VectorAssembler_fe696c5432de/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed2026/stages/0_VectorAssembler_fe696c5432de/metadata/part-00000",
+      "bytes": 463,
+      "etag": "\"920b3442c23fa48a8528d28829d673bf\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed2026/stages/1_StandardScaler_425b7e93752e/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed2026/stages/1_StandardScaler_425b7e93752e/data/part-00000-19bdbbd7-8fd9-4567-9b3e-824cfb8b4806-c000.snappy.parquet",
+      "bytes": 2955,
+      "etag": "\"1e9fb02e6af3a33e34fd07d1de5ee410\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed2026/stages/1_StandardScaler_425b7e93752e/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed2026/stages/1_StandardScaler_425b7e93752e/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"e45a8032a933b7da58ecd64408f4e09a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed2026/stages/2_LogisticRegression_9584a906e87d/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed2026/stages/2_LogisticRegression_9584a906e87d/data/part-00000-87cd73c2-cf51-46c9-a7b1-fc36f490057c-c000.snappy.parquet",
+      "bytes": 4610,
+      "etag": "\"9a7d944a29525088636c49dbe6c6d19d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed2026/stages/2_LogisticRegression_9584a906e87d/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed2026/stages/2_LogisticRegression_9584a906e87d/metadata/part-00000",
+      "bytes": 664,
+      "etag": "\"63134498236c9bab78a5308cd57ec4ef\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed3407/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed3407/metadata/part-00000",
+      "bytes": 280,
+      "etag": "\"fea9b3f34626edb4fe8c1970b550d9c7\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed3407/stages/0_VectorAssembler_ba081ddc8e0b/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed3407/stages/0_VectorAssembler_ba081ddc8e0b/metadata/part-00000",
+      "bytes": 463,
+      "etag": "\"3273cb1cdaf32c6a9bee486b0deb98fa\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed3407/stages/1_StandardScaler_e27cae48cf4b/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed3407/stages/1_StandardScaler_e27cae48cf4b/data/part-00000-00b11f8e-22b5-40d8-9922-831ff0b18005-c000.snappy.parquet",
+      "bytes": 2955,
+      "etag": "\"1e9fb02e6af3a33e34fd07d1de5ee410\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed3407/stages/1_StandardScaler_e27cae48cf4b/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed3407/stages/1_StandardScaler_e27cae48cf4b/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"ad98c400451e42431b3f515e05245dc4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed3407/stages/2_LogisticRegression_4b6e85b2307d/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed3407/stages/2_LogisticRegression_4b6e85b2307d/data/part-00000-c3f9cf72-9a75-468a-9b88-c7390fb76827-c000.snappy.parquet",
+      "bytes": 4610,
+      "etag": "\"fe8f193ce3c01c57a425391756a14a67\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed3407/stages/2_LogisticRegression_4b6e85b2307d/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D1_logistic8_seed3407/stages/2_LogisticRegression_4b6e85b2307d/metadata/part-00000",
+      "bytes": 664,
+      "etag": "\"dd2371eb2aac5ffd13d4481e10ad8cbb\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/metadata/part-00000",
+      "bytes": 275,
+      "etag": "\"bfe0b42158d6894666bfa6e7694e3fb3\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/stages/0_VectorAssembler_8d31c2c864c2/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/stages/0_VectorAssembler_8d31c2c864c2/metadata/part-00000",
+      "bytes": 463,
+      "etag": "\"76f6f3bdc7b3998d3d86d36c2084eb9a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/stages/1_StandardScaler_238068c51c1b/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/stages/1_StandardScaler_238068c51c1b/data/part-00000-00fc7b69-ac19-4e23-a94c-1890dc816cb6-c000.snappy.parquet",
+      "bytes": 2955,
+      "etag": "\"262fbfab9a6ab79a1565802e4d6a3f8d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/stages/1_StandardScaler_238068c51c1b/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/stages/1_StandardScaler_238068c51c1b/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"fbc2770103e5be0b2642ad93e9454bd8\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/stages/2_GBTClassifier_e29d5d5a2f0d/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/stages/2_GBTClassifier_e29d5d5a2f0d/data/part-00000-7bfdfa03-3814-4b6a-b304-cf1ddf674675-c000.snappy.parquet",
+      "bytes": 14833,
+      "etag": "\"776f0d1fb501e026fbb371ca852c7b35\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/stages/2_GBTClassifier_e29d5d5a2f0d/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/stages/2_GBTClassifier_e29d5d5a2f0d/metadata/part-00000",
+      "bytes": 878,
+      "etag": "\"7c61740b1752c44a2f12bf9b482ce824\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/stages/2_GBTClassifier_e29d5d5a2f0d/treesMetadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed1234/stages/2_GBTClassifier_e29d5d5a2f0d/treesMetadata/part-00000-d4de325a-f5bf-4d04-a8a7-1fea3946760b-c000.snappy.parquet",
+      "bytes": 5570,
+      "etag": "\"4b54bd4a948bd49bcaa4fd92272331d3\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/metadata/part-00000",
+      "bytes": 275,
+      "etag": "\"88f46bfeabb3a08f43cc7ea714e1a54c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/stages/0_VectorAssembler_4946eb00c232/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/stages/0_VectorAssembler_4946eb00c232/metadata/part-00000",
+      "bytes": 463,
+      "etag": "\"bffc89e12b9f68d7df045178b4c61720\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/stages/1_StandardScaler_ac7057b5d13f/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/stages/1_StandardScaler_ac7057b5d13f/data/part-00000-be30dd17-5fce-48ad-8099-bcfa3647979f-c000.snappy.parquet",
+      "bytes": 2955,
+      "etag": "\"0cd24f7e975c6e4996d968c3d2161503\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/stages/1_StandardScaler_ac7057b5d13f/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/stages/1_StandardScaler_ac7057b5d13f/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"6597c49a219e5b810a5a12a5c28eb930\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/stages/2_GBTClassifier_25b356769287/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/stages/2_GBTClassifier_25b356769287/data/part-00000-6650a752-9d79-43df-aa8c-cb4fa864870d-c000.snappy.parquet",
+      "bytes": 14829,
+      "etag": "\"1437eea600d13ec64af2b0bc6f5bf5e8\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/stages/2_GBTClassifier_25b356769287/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/stages/2_GBTClassifier_25b356769287/metadata/part-00000",
+      "bytes": 878,
+      "etag": "\"582c10443842f5aaeb1859d66fce3b92\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/stages/2_GBTClassifier_25b356769287/treesMetadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed2026/stages/2_GBTClassifier_25b356769287/treesMetadata/part-00000-63ca806a-3053-495d-8a46-0e4e0c4fc9ce-c000.snappy.parquet",
+      "bytes": 5584,
+      "etag": "\"09f3437450da763e9370f5b35f05c0cd\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/metadata/part-00000",
+      "bytes": 275,
+      "etag": "\"93256af75fe72997e8db512745f7f881\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/stages/0_VectorAssembler_fbc1df626dd5/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/stages/0_VectorAssembler_fbc1df626dd5/metadata/part-00000",
+      "bytes": 463,
+      "etag": "\"f31a14dae3d949e7c346567effc79b77\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/stages/1_StandardScaler_7a263c984aa7/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/stages/1_StandardScaler_7a263c984aa7/data/part-00000-e6401a25-d931-4c80-879e-a6c99fa5fd2c-c000.snappy.parquet",
+      "bytes": 2955,
+      "etag": "\"0cd24f7e975c6e4996d968c3d2161503\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/stages/1_StandardScaler_7a263c984aa7/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/stages/1_StandardScaler_7a263c984aa7/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"18742d094c5bce91bbd634712ad5ec84\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/stages/2_GBTClassifier_2a9b84dbc333/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/stages/2_GBTClassifier_2a9b84dbc333/data/part-00000-1686c012-2bd8-4792-bd72-c03da211f14c-c000.snappy.parquet",
+      "bytes": 14817,
+      "etag": "\"39c63e750ab29c5f15827e1aaf823db8\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/stages/2_GBTClassifier_2a9b84dbc333/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/stages/2_GBTClassifier_2a9b84dbc333/metadata/part-00000",
+      "bytes": 878,
+      "etag": "\"238a5695ec1a4300992d988eb0f850e6\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/stages/2_GBTClassifier_2a9b84dbc333/treesMetadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D2_boost8_seed3407/stages/2_GBTClassifier_2a9b84dbc333/treesMetadata/part-00000-1c73acd3-a49f-4780-b974-d5e4b6b25ec3-c000.snappy.parquet",
+      "bytes": 5549,
+      "etag": "\"7d6d10ff54d064017c206f57eb436a17\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/metadata/part-00000",
+      "bytes": 284,
+      "etag": "\"5769dd7c72cd43094d8f10af9adbc60a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/stages/0_VectorAssembler_82b13f17f07d/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/stages/0_VectorAssembler_82b13f17f07d/metadata/part-00000",
+      "bytes": 463,
+      "etag": "\"74ae8b9e474b17afd4ec61cdb3311fa8\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/stages/1_StandardScaler_a7781631e964/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/stages/1_StandardScaler_a7781631e964/data/part-00000-ec3ccd59-9151-48eb-9b41-5a852bb42db6-c000.snappy.parquet",
+      "bytes": 2955,
+      "etag": "\"0824162e97076904a41a0df27f776157\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/stages/1_StandardScaler_a7781631e964/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/stages/1_StandardScaler_a7781631e964/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"c06e5e8198e094369fe4b2678e433551\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/stages/2_RandomForestClassifier_fa441bd6a54b/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/stages/2_RandomForestClassifier_fa441bd6a54b/data/part-00000-7b6d342a-5ed4-4d3d-9462-f8120a2b63e7-c000.snappy.parquet",
+      "bytes": 15996,
+      "etag": "\"f09b9b7811907f5e40e7d0d67cde091a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/stages/2_RandomForestClassifier_fa441bd6a54b/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/stages/2_RandomForestClassifier_fa441bd6a54b/metadata/part-00000",
+      "bytes": 886,
+      "etag": "\"7f3ab54022df2a99f16089574dc747ae\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/stages/2_RandomForestClassifier_fa441bd6a54b/treesMetadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed1234/stages/2_RandomForestClassifier_fa441bd6a54b/treesMetadata/part-00000-24e99710-082d-440f-a412-293a256bd99d-c000.snappy.parquet",
+      "bytes": 8978,
+      "etag": "\"c5e9421f3efc5e52fc3b820b0921904c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/metadata/part-00000",
+      "bytes": 284,
+      "etag": "\"758342208f5befe9a43741c7ddfa4e85\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/stages/0_VectorAssembler_209047d94ecf/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/stages/0_VectorAssembler_209047d94ecf/metadata/part-00000",
+      "bytes": 463,
+      "etag": "\"fcde491d6979c1685e7d66f878710513\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/stages/1_StandardScaler_15fdba399295/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/stages/1_StandardScaler_15fdba399295/data/part-00000-f72db4a6-0ba5-4125-86b8-744200b887c7-c000.snappy.parquet",
+      "bytes": 2955,
+      "etag": "\"0824162e97076904a41a0df27f776157\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/stages/1_StandardScaler_15fdba399295/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/stages/1_StandardScaler_15fdba399295/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"f3d6cff27a943040f87c813708d084d4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/stages/2_RandomForestClassifier_b08b5a52d88b/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/stages/2_RandomForestClassifier_b08b5a52d88b/data/part-00000-decf51f3-3b5c-4cce-b180-1aa7334038b9-c000.snappy.parquet",
+      "bytes": 15706,
+      "etag": "\"1fdfba81abc2cf42a92457b2411ec5bc\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/stages/2_RandomForestClassifier_b08b5a52d88b/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/stages/2_RandomForestClassifier_b08b5a52d88b/metadata/part-00000",
+      "bytes": 886,
+      "etag": "\"1832c261c375a1e0d9159ab2789bddbd\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/stages/2_RandomForestClassifier_b08b5a52d88b/treesMetadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed2026/stages/2_RandomForestClassifier_b08b5a52d88b/treesMetadata/part-00000-6b6ddd22-fd32-4a77-8b93-a30d13caea2d-c000.snappy.parquet",
+      "bytes": 9112,
+      "etag": "\"454ca9f08fa176e161b60ee04e6f134f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/metadata/part-00000",
+      "bytes": 284,
+      "etag": "\"f6a68cb5dd0c5255f822de6c58a11c39\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/stages/0_VectorAssembler_8c7e029a8be0/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/stages/0_VectorAssembler_8c7e029a8be0/metadata/part-00000",
+      "bytes": 463,
+      "etag": "\"e415018d3f370dbd6df705095832c24f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/stages/1_StandardScaler_d5f9e4f6abb0/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/stages/1_StandardScaler_d5f9e4f6abb0/data/part-00000-cff1651e-fa59-406c-97eb-090c60b46aaf-c000.snappy.parquet",
+      "bytes": 2955,
+      "etag": "\"0824162e97076904a41a0df27f776157\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/stages/1_StandardScaler_d5f9e4f6abb0/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/stages/1_StandardScaler_d5f9e4f6abb0/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"fab88a315d2ad03572fc04b7936f4df2\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/stages/2_RandomForestClassifier_34e279bf824c/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/stages/2_RandomForestClassifier_34e279bf824c/data/part-00000-d3945ca7-6498-454e-91d5-50f96ccdb667-c000.snappy.parquet",
+      "bytes": 16498,
+      "etag": "\"7a56b91d9df3092aa48456cb3356a29f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/stages/2_RandomForestClassifier_34e279bf824c/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/stages/2_RandomForestClassifier_34e279bf824c/metadata/part-00000",
+      "bytes": 886,
+      "etag": "\"5d01223b0376ce7d9014cd218e3ab636\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/stages/2_RandomForestClassifier_34e279bf824c/treesMetadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D3_forest8_seed3407/stages/2_RandomForestClassifier_34e279bf824c/treesMetadata/part-00000-32979228-cdee-46ce-aebb-451a8276060f-c000.snappy.parquet",
+      "bytes": 9060,
+      "etag": "\"10a7e1ebfd7047d072cf739babe209c3\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/metadata/part-00000",
+      "bytes": 275,
+      "etag": "\"a42456e5958aabb4e98f141c02c804df\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/stages/0_VectorAssembler_e6b33e15c856/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/stages/0_VectorAssembler_e6b33e15c856/metadata/part-00000",
+      "bytes": 577,
+      "etag": "\"cd824f5823e45135605786fb2a0b420d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/stages/1_StandardScaler_cc8f5ba5c0bf/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/stages/1_StandardScaler_cc8f5ba5c0bf/data/part-00000-41e51327-28d0-40b2-8526-27140f5b5f7d-c000.snappy.parquet",
+      "bytes": 3055,
+      "etag": "\"7927c9123ae52d55b145978f89d86b1c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/stages/1_StandardScaler_cc8f5ba5c0bf/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/stages/1_StandardScaler_cc8f5ba5c0bf/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"bd098105883b35a93c6e3d7aa48ffd2c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/stages/2_GBTClassifier_3dba78d84284/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/stages/2_GBTClassifier_3dba78d84284/data/part-00000-19c6250a-6d75-4345-886e-098015db4d74-c000.snappy.parquet",
+      "bytes": 14911,
+      "etag": "\"be03532672486042e56158294664860c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/stages/2_GBTClassifier_3dba78d84284/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/stages/2_GBTClassifier_3dba78d84284/metadata/part-00000",
+      "bytes": 879,
+      "etag": "\"1b4efba1f241cfa08eb8e40ce564e302\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/stages/2_GBTClassifier_3dba78d84284/treesMetadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed1234/stages/2_GBTClassifier_3dba78d84284/treesMetadata/part-00000-6cd55bda-e8d9-4dd6-af9e-b49c727af6fa-c000.snappy.parquet",
+      "bytes": 5602,
+      "etag": "\"62fdb031a9e09ee09fa51ca742cd2edc\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/metadata/part-00000",
+      "bytes": 275,
+      "etag": "\"cb5afb4b78d8d1081060abe8ff492a7a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/stages/0_VectorAssembler_be87b420529a/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/stages/0_VectorAssembler_be87b420529a/metadata/part-00000",
+      "bytes": 577,
+      "etag": "\"06635509b1cdeb8eb06abc2b86e83085\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/stages/1_StandardScaler_0a20d12795c8/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/stages/1_StandardScaler_0a20d12795c8/data/part-00000-ca5e35ad-a131-451b-9471-d65957819bed-c000.snappy.parquet",
+      "bytes": 3055,
+      "etag": "\"8f3530decafc0fd84cac694831f9a73d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/stages/1_StandardScaler_0a20d12795c8/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/stages/1_StandardScaler_0a20d12795c8/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"57f84007f514fa63d0725d160c30d1eb\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/stages/2_GBTClassifier_f5f6cb8c90ff/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/stages/2_GBTClassifier_f5f6cb8c90ff/data/part-00000-b3057cc8-187b-4c68-8286-75a223b957f0-c000.snappy.parquet",
+      "bytes": 14905,
+      "etag": "\"5a36fcc91eec8b22a1c021cadde6bdbd\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/stages/2_GBTClassifier_f5f6cb8c90ff/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/stages/2_GBTClassifier_f5f6cb8c90ff/metadata/part-00000",
+      "bytes": 879,
+      "etag": "\"bab18ba60c7307fbf665f9d569c68348\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/stages/2_GBTClassifier_f5f6cb8c90ff/treesMetadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed2026/stages/2_GBTClassifier_f5f6cb8c90ff/treesMetadata/part-00000-a4a35f21-490f-4df2-b765-88c36a61e2d5-c000.snappy.parquet",
+      "bytes": 5641,
+      "etag": "\"b83bc4742bb63c4192f6b9b3dd39acde\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/metadata/part-00000",
+      "bytes": 275,
+      "etag": "\"82e5d592ace9279246d0829b51007127\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/stages/0_VectorAssembler_7cf39fc15c5a/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/stages/0_VectorAssembler_7cf39fc15c5a/metadata/part-00000",
+      "bytes": 577,
+      "etag": "\"7f0f2fefafec7f6005fa19037476f54b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/stages/1_StandardScaler_b4757545e611/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/stages/1_StandardScaler_b4757545e611/data/part-00000-d9ef403e-243b-4b21-b0e5-bdf1efee8571-c000.snappy.parquet",
+      "bytes": 3055,
+      "etag": "\"7927c9123ae52d55b145978f89d86b1c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/stages/1_StandardScaler_b4757545e611/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/stages/1_StandardScaler_b4757545e611/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"11d019ab86cd469f0e86a13b2d96e5b5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/stages/2_GBTClassifier_dab08f11841d/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/stages/2_GBTClassifier_dab08f11841d/data/part-00000-1effc589-54ab-4b12-8216-3146143f800f-c000.snappy.parquet",
+      "bytes": 14908,
+      "etag": "\"2ba57303dcc86cc37da31bed35f5104a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/stages/2_GBTClassifier_dab08f11841d/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/stages/2_GBTClassifier_dab08f11841d/metadata/part-00000",
+      "bytes": 879,
+      "etag": "\"dc19e7a309107a0130eb08069af6c0bd\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/stages/2_GBTClassifier_dab08f11841d/treesMetadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/models/D4_boost14_seed3407/stages/2_GBTClassifier_dab08f11841d/treesMetadata/part-00000-ee3a27be-ab5b-427b-a771-a64cbc2caf68-c000.snappy.parquet",
+      "bytes": 5597,
+      "etag": "\"c22a1eb86024809eeb2dd1a76898d372\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_mean3/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_mean3/part-00000-edb9b9bd-7149-429d-94a9-784daa8f409a-c000.snappy.parquet",
+      "bytes": 128185,
+      "etag": "\"2cfcd859ad0fa975b59432b7b64623db\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_mean3/part-00001-edb9b9bd-7149-429d-94a9-784daa8f409a-c000.snappy.parquet",
+      "bytes": 20572,
+      "etag": "\"983908c1aea8fdc4a790e7bbb50946de\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_mean3/part-00002-edb9b9bd-7149-429d-94a9-784daa8f409a-c000.snappy.parquet",
+      "bytes": 28718,
+      "etag": "\"550ff0fcad06d261f49f623518b816e1\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_mean3/part-00003-edb9b9bd-7149-429d-94a9-784daa8f409a-c000.snappy.parquet",
+      "bytes": 69969,
+      "etag": "\"f51f7e3e27b4acbede33e4d27f2ad2e5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_mean3/part-00004-edb9b9bd-7149-429d-94a9-784daa8f409a-c000.snappy.parquet",
+      "bytes": 86751,
+      "etag": "\"c2e93cd4713079abd0b2b964a48464b9\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_mean3/part-00005-edb9b9bd-7149-429d-94a9-784daa8f409a-c000.snappy.parquet",
+      "bytes": 37244,
+      "etag": "\"03911f6809beacb98d19f6d7e5f9eba5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_mean3/part-00006-edb9b9bd-7149-429d-94a9-784daa8f409a-c000.snappy.parquet",
+      "bytes": 45381,
+      "etag": "\"6433a331a62b99a812739c775deaf4d4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_mean3/part-00007-edb9b9bd-7149-429d-94a9-784daa8f409a-c000.snappy.parquet",
+      "bytes": 45452,
+      "etag": "\"933a775baed658491f0bc231a72db6c4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed1234/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed1234/part-00000-c9828626-f689-4f6e-ab8e-767c677f5805-c000.snappy.parquet",
+      "bytes": 128186,
+      "etag": "\"eb959aafe81d3db697402c3b46a7d2a7\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed1234/part-00001-c9828626-f689-4f6e-ab8e-767c677f5805-c000.snappy.parquet",
+      "bytes": 20570,
+      "etag": "\"e55fde7b50e14f00c6bb5d7acb64b196\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed1234/part-00002-c9828626-f689-4f6e-ab8e-767c677f5805-c000.snappy.parquet",
+      "bytes": 28718,
+      "etag": "\"5d36b79da19e926c0419fee5324f52e3\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed1234/part-00003-c9828626-f689-4f6e-ab8e-767c677f5805-c000.snappy.parquet",
+      "bytes": 69969,
+      "etag": "\"70404803d9906d5244e2fee5475954af\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed1234/part-00004-c9828626-f689-4f6e-ab8e-767c677f5805-c000.snappy.parquet",
+      "bytes": 86751,
+      "etag": "\"8c52317ca2490f75447f1dc945235341\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed1234/part-00005-c9828626-f689-4f6e-ab8e-767c677f5805-c000.snappy.parquet",
+      "bytes": 37244,
+      "etag": "\"d8c8860bef059619a99088b2c145cb11\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed1234/part-00006-c9828626-f689-4f6e-ab8e-767c677f5805-c000.snappy.parquet",
+      "bytes": 45383,
+      "etag": "\"ad58e5c4700eb4c70789d1cd635ee424\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed1234/part-00007-c9828626-f689-4f6e-ab8e-767c677f5805-c000.snappy.parquet",
+      "bytes": 45452,
+      "etag": "\"ef326e1327fd87e9c40cb6d9c266508a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed2026/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed2026/part-00000-9c45b8ca-8138-4ec5-8673-0f1c8ceeb136-c000.snappy.parquet",
+      "bytes": 128186,
+      "etag": "\"aba88bbac919b8a895e5b568d957ad1a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed2026/part-00001-9c45b8ca-8138-4ec5-8673-0f1c8ceeb136-c000.snappy.parquet",
+      "bytes": 20572,
+      "etag": "\"65093e4ab5dbe44f121d60fd5cae88e5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed2026/part-00002-9c45b8ca-8138-4ec5-8673-0f1c8ceeb136-c000.snappy.parquet",
+      "bytes": 28718,
+      "etag": "\"cb01b88728fe2892e1d287b88acab85e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed2026/part-00003-9c45b8ca-8138-4ec5-8673-0f1c8ceeb136-c000.snappy.parquet",
+      "bytes": 69969,
+      "etag": "\"5966a535795d88664ca37d6853c9facf\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed2026/part-00004-9c45b8ca-8138-4ec5-8673-0f1c8ceeb136-c000.snappy.parquet",
+      "bytes": 86751,
+      "etag": "\"14696e20fce1a2835bb73824cfd1d1fd\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed2026/part-00005-9c45b8ca-8138-4ec5-8673-0f1c8ceeb136-c000.snappy.parquet",
+      "bytes": 37244,
+      "etag": "\"6913e35290501b14b208cfb8b101a888\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed2026/part-00006-9c45b8ca-8138-4ec5-8673-0f1c8ceeb136-c000.snappy.parquet",
+      "bytes": 45383,
+      "etag": "\"5af26c5b30b96bba3c805bc2550a0586\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed2026/part-00007-9c45b8ca-8138-4ec5-8673-0f1c8ceeb136-c000.snappy.parquet",
+      "bytes": 45452,
+      "etag": "\"486cb274883c608c1de60814b7675a80\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed3407/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed3407/part-00000-1152db78-edf5-4f6d-a9bd-31bbad1c53a3-c000.snappy.parquet",
+      "bytes": 128185,
+      "etag": "\"dc8a13c027d86cbb87f75883046966c4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed3407/part-00001-1152db78-edf5-4f6d-a9bd-31bbad1c53a3-c000.snappy.parquet",
+      "bytes": 20572,
+      "etag": "\"e859a0930a248ca8127f29e0164e961e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed3407/part-00002-1152db78-edf5-4f6d-a9bd-31bbad1c53a3-c000.snappy.parquet",
+      "bytes": 28718,
+      "etag": "\"b67b1235440d0b8cdef0387cea04f2e8\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed3407/part-00003-1152db78-edf5-4f6d-a9bd-31bbad1c53a3-c000.snappy.parquet",
+      "bytes": 69969,
+      "etag": "\"d83d0fb15ba21581c66d3fecabfdcfee\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed3407/part-00004-1152db78-edf5-4f6d-a9bd-31bbad1c53a3-c000.snappy.parquet",
+      "bytes": 86751,
+      "etag": "\"ef145fc27bb7d629ff4df09b02e81dd4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed3407/part-00005-1152db78-edf5-4f6d-a9bd-31bbad1c53a3-c000.snappy.parquet",
+      "bytes": 37244,
+      "etag": "\"b181cdceb599ae4464d53af35847d452\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed3407/part-00006-1152db78-edf5-4f6d-a9bd-31bbad1c53a3-c000.snappy.parquet",
+      "bytes": 45383,
+      "etag": "\"266429008942053639a2072a2a3e140e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D1_logistic8_seed3407/part-00007-1152db78-edf5-4f6d-a9bd-31bbad1c53a3-c000.snappy.parquet",
+      "bytes": 45452,
+      "etag": "\"21d1034b0347cbb9f6396da22aa900ea\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_mean3/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_mean3/part-00000-f3ecdcb2-c9a7-4136-b0c3-5072481c18cf-c000.snappy.parquet",
+      "bytes": 124818,
+      "etag": "\"08ae0c6e78db174b760e7833247374a4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_mean3/part-00001-f3ecdcb2-c9a7-4136-b0c3-5072481c18cf-c000.snappy.parquet",
+      "bytes": 20582,
+      "etag": "\"e3187daa51265184477164be776360c2\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_mean3/part-00002-f3ecdcb2-c9a7-4136-b0c3-5072481c18cf-c000.snappy.parquet",
+      "bytes": 28748,
+      "etag": "\"f51175f9bf46c503fe52d0a7ac5d5b4b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_mean3/part-00003-f3ecdcb2-c9a7-4136-b0c3-5072481c18cf-c000.snappy.parquet",
+      "bytes": 68837,
+      "etag": "\"c0abc024b8f2ae005ae3e72e58a303c6\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_mean3/part-00004-f3ecdcb2-c9a7-4136-b0c3-5072481c18cf-c000.snappy.parquet",
+      "bytes": 86755,
+      "etag": "\"e004db74cc1bc52af368b9430c92d396\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_mean3/part-00005-f3ecdcb2-c9a7-4136-b0c3-5072481c18cf-c000.snappy.parquet",
+      "bytes": 37235,
+      "etag": "\"ad1ba791d144bc07284046218e5f2c09\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_mean3/part-00006-f3ecdcb2-c9a7-4136-b0c3-5072481c18cf-c000.snappy.parquet",
+      "bytes": 45373,
+      "etag": "\"ea8458fd634dc65f9dce98c81521ce86\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_mean3/part-00007-f3ecdcb2-c9a7-4136-b0c3-5072481c18cf-c000.snappy.parquet",
+      "bytes": 45453,
+      "etag": "\"83abf2939a80e1e2f342b73af41c3ecd\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed1234/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed1234/part-00000-028a5e64-d3bb-430f-b0f8-d8d168a8a937-c000.snappy.parquet",
+      "bytes": 76803,
+      "etag": "\"6b85c4baf4aeee3d1fb4d13b73b4c193\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed1234/part-00001-028a5e64-d3bb-430f-b0f8-d8d168a8a937-c000.snappy.parquet",
+      "bytes": 16881,
+      "etag": "\"cad0f72209bbd9eba4348afd34e0eb4e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed1234/part-00002-028a5e64-d3bb-430f-b0f8-d8d168a8a937-c000.snappy.parquet",
+      "bytes": 22990,
+      "etag": "\"86b01d68ab4d183ea072d68c48075335\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed1234/part-00003-028a5e64-d3bb-430f-b0f8-d8d168a8a937-c000.snappy.parquet",
+      "bytes": 44377,
+      "etag": "\"999bca8a9c34abafe878ae431c452317\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed1234/part-00004-028a5e64-d3bb-430f-b0f8-d8d168a8a937-c000.snappy.parquet",
+      "bytes": 54784,
+      "etag": "\"ec2cfc623e61da1910b52bc1eb00c04c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed1234/part-00005-028a5e64-d3bb-430f-b0f8-d8d168a8a937-c000.snappy.parquet",
+      "bytes": 29095,
+      "etag": "\"135baf51f9f2edb7cf3db315e38651e4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed1234/part-00006-028a5e64-d3bb-430f-b0f8-d8d168a8a937-c000.snappy.parquet",
+      "bytes": 34359,
+      "etag": "\"8e9238f3170a5760eabc9734f7fa123f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed1234/part-00007-028a5e64-d3bb-430f-b0f8-d8d168a8a937-c000.snappy.parquet",
+      "bytes": 36492,
+      "etag": "\"33924ae1fcbc2af005c78afe87721467\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed2026/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed2026/part-00000-8b3bac26-d331-444a-b2a4-063605c123fb-c000.snappy.parquet",
+      "bytes": 77003,
+      "etag": "\"221bb8daa257aba47a74f55546210fbf\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed2026/part-00001-8b3bac26-d331-444a-b2a4-063605c123fb-c000.snappy.parquet",
+      "bytes": 16678,
+      "etag": "\"4469fa4aca76e00d09481d1b294fc469\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed2026/part-00002-8b3bac26-d331-444a-b2a4-063605c123fb-c000.snappy.parquet",
+      "bytes": 23092,
+      "etag": "\"325705ba919be7e06bfd049748186881\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed2026/part-00003-8b3bac26-d331-444a-b2a4-063605c123fb-c000.snappy.parquet",
+      "bytes": 44930,
+      "etag": "\"991116b3c7bc328b239c3e6883e73d08\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed2026/part-00004-8b3bac26-d331-444a-b2a4-063605c123fb-c000.snappy.parquet",
+      "bytes": 54682,
+      "etag": "\"508826204d0a203a09a9fdddaa6ef512\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed2026/part-00005-8b3bac26-d331-444a-b2a4-063605c123fb-c000.snappy.parquet",
+      "bytes": 28176,
+      "etag": "\"7da359e6fa4e5d6fd03b2cd8e54d1ee9\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed2026/part-00006-8b3bac26-d331-444a-b2a4-063605c123fb-c000.snappy.parquet",
+      "bytes": 34481,
+      "etag": "\"89b2ea4a22c3e1f52b313a0f5aab5a3e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed2026/part-00007-8b3bac26-d331-444a-b2a4-063605c123fb-c000.snappy.parquet",
+      "bytes": 34598,
+      "etag": "\"8058dbac3f287d505d098fd66b62a33a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed3407/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed3407/part-00000-283ffe38-394f-438d-be9a-13f53bc6a65b-c000.snappy.parquet",
+      "bytes": 85573,
+      "etag": "\"2d5b2ccf9a97608347437bee7f403cda\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed3407/part-00001-283ffe38-394f-438d-be9a-13f53bc6a65b-c000.snappy.parquet",
+      "bytes": 18221,
+      "etag": "\"196a2059e7c3cc833c29c4d4146e645e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed3407/part-00002-283ffe38-394f-438d-be9a-13f53bc6a65b-c000.snappy.parquet",
+      "bytes": 24370,
+      "etag": "\"2413475d0d03b8069037a655703ce661\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed3407/part-00003-283ffe38-394f-438d-be9a-13f53bc6a65b-c000.snappy.parquet",
+      "bytes": 48854,
+      "etag": "\"7a4ada3006736a8afa981c5659f7984a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed3407/part-00004-283ffe38-394f-438d-be9a-13f53bc6a65b-c000.snappy.parquet",
+      "bytes": 60784,
+      "etag": "\"9b7cd62b72dfbe7fbce4c3a70225e5a4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed3407/part-00005-283ffe38-394f-438d-be9a-13f53bc6a65b-c000.snappy.parquet",
+      "bytes": 32278,
+      "etag": "\"f1fcba8d9f21142081c5ad6a60748eb3\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed3407/part-00006-283ffe38-394f-438d-be9a-13f53bc6a65b-c000.snappy.parquet",
+      "bytes": 36631,
+      "etag": "\"ec9a5585a35eff98c5a8465d9048c47f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D2_boost8_seed3407/part-00007-283ffe38-394f-438d-be9a-13f53bc6a65b-c000.snappy.parquet",
+      "bytes": 37899,
+      "etag": "\"ce4b3f7f8c880cfb40bc9a39b04ee821\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_mean3/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_mean3/part-00000-336c3bae-151b-48a9-a2b9-9f2cdca46ab7-c000.snappy.parquet",
+      "bytes": 59784,
+      "etag": "\"81b1310e8862b49dc4336bb5b0689eaa\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_mean3/part-00001-336c3bae-151b-48a9-a2b9-9f2cdca46ab7-c000.snappy.parquet",
+      "bytes": 14082,
+      "etag": "\"ff6703eed0e7d91ed58eef96511801d8\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_mean3/part-00002-336c3bae-151b-48a9-a2b9-9f2cdca46ab7-c000.snappy.parquet",
+      "bytes": 15659,
+      "etag": "\"4fafdb2ea3f12d62df670a19e0073e20\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_mean3/part-00003-336c3bae-151b-48a9-a2b9-9f2cdca46ab7-c000.snappy.parquet",
+      "bytes": 32417,
+      "etag": "\"b7a2c3e19041223d3ac329a2e97454a4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_mean3/part-00004-336c3bae-151b-48a9-a2b9-9f2cdca46ab7-c000.snappy.parquet",
+      "bytes": 40364,
+      "etag": "\"cce7a75bf523360aa02d5966f85e2337\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_mean3/part-00005-336c3bae-151b-48a9-a2b9-9f2cdca46ab7-c000.snappy.parquet",
+      "bytes": 24966,
+      "etag": "\"752833e61e9a75d1dc8a3027c2e0a7f1\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_mean3/part-00006-336c3bae-151b-48a9-a2b9-9f2cdca46ab7-c000.snappy.parquet",
+      "bytes": 25825,
+      "etag": "\"d3afebb7d0a00227cd928353876c0abf\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_mean3/part-00007-336c3bae-151b-48a9-a2b9-9f2cdca46ab7-c000.snappy.parquet",
+      "bytes": 31384,
+      "etag": "\"231ac5d14dc5d45874e558f6105f45fe\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed1234/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed1234/part-00000-84bf8dfd-0639-46e4-9c40-cffa39d98bb4-c000.snappy.parquet",
+      "bytes": 41463,
+      "etag": "\"2f85c998a99323f9208270e94b871653\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed1234/part-00001-84bf8dfd-0639-46e4-9c40-cffa39d98bb4-c000.snappy.parquet",
+      "bytes": 11053,
+      "etag": "\"53bb70f6b7f727d6d419c1be261d9356\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed1234/part-00002-84bf8dfd-0639-46e4-9c40-cffa39d98bb4-c000.snappy.parquet",
+      "bytes": 12369,
+      "etag": "\"c6b0dfad84074973462c54cf7b39cc79\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed1234/part-00003-84bf8dfd-0639-46e4-9c40-cffa39d98bb4-c000.snappy.parquet",
+      "bytes": 22920,
+      "etag": "\"4bbb0efcf492596e335bd149012be715\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed1234/part-00004-84bf8dfd-0639-46e4-9c40-cffa39d98bb4-c000.snappy.parquet",
+      "bytes": 27533,
+      "etag": "\"1a2cd320452a1946c27b32dff8709b66\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed1234/part-00005-84bf8dfd-0639-46e4-9c40-cffa39d98bb4-c000.snappy.parquet",
+      "bytes": 18451,
+      "etag": "\"5bfcca40997ddd53ce8f8efb47ed9673\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed1234/part-00006-84bf8dfd-0639-46e4-9c40-cffa39d98bb4-c000.snappy.parquet",
+      "bytes": 19301,
+      "etag": "\"9c3edb97551999de60c6f2f8872d95e1\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed1234/part-00007-84bf8dfd-0639-46e4-9c40-cffa39d98bb4-c000.snappy.parquet",
+      "bytes": 22338,
+      "etag": "\"81c41f7a8f54ae769af8211ccf2b100d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed2026/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed2026/part-00000-aa0da25a-b954-48cd-9dc5-57f222660604-c000.snappy.parquet",
+      "bytes": 37650,
+      "etag": "\"62e4f1eed86de33e0dc29e0d961755be\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed2026/part-00001-aa0da25a-b954-48cd-9dc5-57f222660604-c000.snappy.parquet",
+      "bytes": 11244,
+      "etag": "\"65afa7ec27a1b1892c2cf3ff8a5ab5e8\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed2026/part-00002-aa0da25a-b954-48cd-9dc5-57f222660604-c000.snappy.parquet",
+      "bytes": 11661,
+      "etag": "\"d0c122f3695e91e97568ebeb8788b9b5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed2026/part-00003-aa0da25a-b954-48cd-9dc5-57f222660604-c000.snappy.parquet",
+      "bytes": 21176,
+      "etag": "\"95680a0537693901504ff59b6514d171\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed2026/part-00004-aa0da25a-b954-48cd-9dc5-57f222660604-c000.snappy.parquet",
+      "bytes": 25530,
+      "etag": "\"63e787e2fe5384b5a7a96adbbc6c8028\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed2026/part-00005-aa0da25a-b954-48cd-9dc5-57f222660604-c000.snappy.parquet",
+      "bytes": 17201,
+      "etag": "\"151fa5e022b3b437ff8729b006005312\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed2026/part-00006-aa0da25a-b954-48cd-9dc5-57f222660604-c000.snappy.parquet",
+      "bytes": 17467,
+      "etag": "\"a37000fa48e63efe47e46eacbe174db8\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed2026/part-00007-aa0da25a-b954-48cd-9dc5-57f222660604-c000.snappy.parquet",
+      "bytes": 20912,
+      "etag": "\"f6eb2c9c91a581767f9fe1c6f896c7ff\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed3407/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed3407/part-00000-27623c08-ac32-4bb1-8f54-79a39a160245-c000.snappy.parquet",
+      "bytes": 34303,
+      "etag": "\"9bcf3efc8a161a17855b5f227cbb46d2\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed3407/part-00001-27623c08-ac32-4bb1-8f54-79a39a160245-c000.snappy.parquet",
+      "bytes": 11146,
+      "etag": "\"2ed667103f63f8b70b8fe96fef75a5f8\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed3407/part-00002-27623c08-ac32-4bb1-8f54-79a39a160245-c000.snappy.parquet",
+      "bytes": 10814,
+      "etag": "\"61259c46ff1b8f138c227da8e9bcae48\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed3407/part-00003-27623c08-ac32-4bb1-8f54-79a39a160245-c000.snappy.parquet",
+      "bytes": 19581,
+      "etag": "\"6f065a502e9463868c8e25b72dd67642\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed3407/part-00004-27623c08-ac32-4bb1-8f54-79a39a160245-c000.snappy.parquet",
+      "bytes": 23877,
+      "etag": "\"ef82fc69f254a3408261f13993f659d3\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed3407/part-00005-27623c08-ac32-4bb1-8f54-79a39a160245-c000.snappy.parquet",
+      "bytes": 16903,
+      "etag": "\"3297f4481605825e5a07430bcb3e0cf9\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed3407/part-00006-27623c08-ac32-4bb1-8f54-79a39a160245-c000.snappy.parquet",
+      "bytes": 15258,
+      "etag": "\"e92b36e8eacc97858b827c63107ef6eb\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D3_forest8_seed3407/part-00007-27623c08-ac32-4bb1-8f54-79a39a160245-c000.snappy.parquet",
+      "bytes": 19331,
+      "etag": "\"5aa54d0a2bc449da1b210f6d0c0626b6\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_mean3/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_mean3/part-00000-409e45e6-9e99-4634-8771-4544aa8879c1-c000.snappy.parquet",
+      "bytes": 128189,
+      "etag": "\"d0da3fc5edd17e99610a40f71ec9a13b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_mean3/part-00001-409e45e6-9e99-4634-8771-4544aa8879c1-c000.snappy.parquet",
+      "bytes": 20577,
+      "etag": "\"448553dffa699a68cb0a9405e05689e0\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_mean3/part-00002-409e45e6-9e99-4634-8771-4544aa8879c1-c000.snappy.parquet",
+      "bytes": 28728,
+      "etag": "\"966f2fe421b890b1fae58e71584522b6\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_mean3/part-00003-409e45e6-9e99-4634-8771-4544aa8879c1-c000.snappy.parquet",
+      "bytes": 69978,
+      "etag": "\"583aabf0c70d1e9e74c59311ba8fb5ea\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_mean3/part-00004-409e45e6-9e99-4634-8771-4544aa8879c1-c000.snappy.parquet",
+      "bytes": 86753,
+      "etag": "\"4ab6afcf48133e1a16715eb161f0b135\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_mean3/part-00005-409e45e6-9e99-4634-8771-4544aa8879c1-c000.snappy.parquet",
+      "bytes": 37234,
+      "etag": "\"9f7ac511aea311cd5cfba276b407a312\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_mean3/part-00006-409e45e6-9e99-4634-8771-4544aa8879c1-c000.snappy.parquet",
+      "bytes": 45381,
+      "etag": "\"6cdba02de54ca18a8e6ab51f93d8d0e9\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_mean3/part-00007-409e45e6-9e99-4634-8771-4544aa8879c1-c000.snappy.parquet",
+      "bytes": 45467,
+      "etag": "\"adbe23a49a5d757879ca57c3f5e00022\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed1234/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed1234/part-00000-ecc48b2d-882a-4e6e-a011-3fbad9c720e4-c000.snappy.parquet",
+      "bytes": 112780,
+      "etag": "\"78a1c4e6702a3aec66ca724f8ac48e91\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed1234/part-00001-ecc48b2d-882a-4e6e-a011-3fbad9c720e4-c000.snappy.parquet",
+      "bytes": 19988,
+      "etag": "\"627dca753c1bc87292192cd817c7c1f6\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed1234/part-00002-ecc48b2d-882a-4e6e-a011-3fbad9c720e4-c000.snappy.parquet",
+      "bytes": 27381,
+      "etag": "\"2d5e76f5ee03146a03d4d40243b78b38\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed1234/part-00003-ecc48b2d-882a-4e6e-a011-3fbad9c720e4-c000.snappy.parquet",
+      "bytes": 64611,
+      "etag": "\"ecce74a146e91330670d0b3a0416edcd\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed1234/part-00004-ecc48b2d-882a-4e6e-a011-3fbad9c720e4-c000.snappy.parquet",
+      "bytes": 75931,
+      "etag": "\"18acaf164123ec88732db096bc753e0c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed1234/part-00005-ecc48b2d-882a-4e6e-a011-3fbad9c720e4-c000.snappy.parquet",
+      "bytes": 35932,
+      "etag": "\"9f81365c3ba3dfcb65149408c74e352c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed1234/part-00006-ecc48b2d-882a-4e6e-a011-3fbad9c720e4-c000.snappy.parquet",
+      "bytes": 40941,
+      "etag": "\"b523a3925ab7cf6a0f3c0a035378d18f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed1234/part-00007-ecc48b2d-882a-4e6e-a011-3fbad9c720e4-c000.snappy.parquet",
+      "bytes": 44323,
+      "etag": "\"0e2cd4effdec403ad815ece246d23172\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed2026/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed2026/part-00000-07c5c750-8ed8-4819-aa94-8e58175fc218-c000.snappy.parquet",
+      "bytes": 106218,
+      "etag": "\"b24e1a783ff0812f81ee036cedf27c4f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed2026/part-00001-07c5c750-8ed8-4819-aa94-8e58175fc218-c000.snappy.parquet",
+      "bytes": 19665,
+      "etag": "\"810706f389a8877dd0fef3ce1f34c66c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed2026/part-00002-07c5c750-8ed8-4819-aa94-8e58175fc218-c000.snappy.parquet",
+      "bytes": 26943,
+      "etag": "\"6457a81fbf39f867da27862954e6fc5f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed2026/part-00003-07c5c750-8ed8-4819-aa94-8e58175fc218-c000.snappy.parquet",
+      "bytes": 59871,
+      "etag": "\"6b7650f2c984f56ef26b20af321496a1\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed2026/part-00004-07c5c750-8ed8-4819-aa94-8e58175fc218-c000.snappy.parquet",
+      "bytes": 72271,
+      "etag": "\"a8f8ae4a94ad0531971fbd5e58698b64\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed2026/part-00005-07c5c750-8ed8-4819-aa94-8e58175fc218-c000.snappy.parquet",
+      "bytes": 35040,
+      "etag": "\"681f83439b0a131c1f5d59203f291ad4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed2026/part-00006-07c5c750-8ed8-4819-aa94-8e58175fc218-c000.snappy.parquet",
+      "bytes": 39586,
+      "etag": "\"192b76422f59158d0917ab58ff7f6b7c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed2026/part-00007-07c5c750-8ed8-4819-aa94-8e58175fc218-c000.snappy.parquet",
+      "bytes": 43289,
+      "etag": "\"45d89e527f4f56c548a8591e6af2daaf\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed3407/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed3407/part-00000-9c8291d6-0927-4994-bacb-4b4d0eff8c6a-c000.snappy.parquet",
+      "bytes": 117243,
+      "etag": "\"7eacefbafffd42c4906d9fe0bc06b561\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed3407/part-00001-9c8291d6-0927-4994-bacb-4b4d0eff8c6a-c000.snappy.parquet",
+      "bytes": 19979,
+      "etag": "\"fecfe0edcfa2d29c9a71dbf685c39bb6\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed3407/part-00002-9c8291d6-0927-4994-bacb-4b4d0eff8c6a-c000.snappy.parquet",
+      "bytes": 28701,
+      "etag": "\"adfd1a5d6fe29253ff9c55dc401a1147\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed3407/part-00003-9c8291d6-0927-4994-bacb-4b4d0eff8c6a-c000.snappy.parquet",
+      "bytes": 68034,
+      "etag": "\"5d3ca42e7653e9c58dfae3dce23a886e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed3407/part-00004-9c8291d6-0927-4994-bacb-4b4d0eff8c6a-c000.snappy.parquet",
+      "bytes": 78794,
+      "etag": "\"e1e066648ec8eda8b63ef9e5b9ca37b9\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed3407/part-00005-9c8291d6-0927-4994-bacb-4b4d0eff8c6a-c000.snappy.parquet",
+      "bytes": 36886,
+      "etag": "\"fa9180a81fd3dca6562e11113e95a5dc\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed3407/part-00006-9c8291d6-0927-4994-bacb-4b4d0eff8c6a-c000.snappy.parquet",
+      "bytes": 43544,
+      "etag": "\"cf8e14c833ea23592508e5820ca17206\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2014/D4_boost14_seed3407/part-00007-9c8291d6-0927-4994-bacb-4b4d0eff8c6a-c000.snappy.parquet",
+      "bytes": 45413,
+      "etag": "\"81ed04aea2a891bf6a6adce071775c9a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_mean3/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_mean3/part-00000-5d01288d-899a-44c4-8da4-75165cd1cbaf-c000.snappy.parquet",
+      "bytes": 45838,
+      "etag": "\"9fc7a48937e290febe0c3c19b5589dea\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_mean3/part-00001-5d01288d-899a-44c4-8da4-75165cd1cbaf-c000.snappy.parquet",
+      "bytes": 79489,
+      "etag": "\"332ff9d2b298102e898e0b75f2a2cbeb\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_mean3/part-00002-5d01288d-899a-44c4-8da4-75165cd1cbaf-c000.snappy.parquet",
+      "bytes": 70992,
+      "etag": "\"81f8a933985902620c0c0b0075d9bcea\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_mean3/part-00003-5d01288d-899a-44c4-8da4-75165cd1cbaf-c000.snappy.parquet",
+      "bytes": 70713,
+      "etag": "\"32419afbcaa058e4c249dc10f904bcbc\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_mean3/part-00004-5d01288d-899a-44c4-8da4-75165cd1cbaf-c000.snappy.parquet",
+      "bytes": 37480,
+      "etag": "\"c9d8a949bc2e2c363f8b1e6545c9f73c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_mean3/part-00005-5d01288d-899a-44c4-8da4-75165cd1cbaf-c000.snappy.parquet",
+      "bytes": 20857,
+      "etag": "\"d4ce981230bee30127c3103a630a09b7\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_mean3/part-00006-5d01288d-899a-44c4-8da4-75165cd1cbaf-c000.snappy.parquet",
+      "bytes": 87666,
+      "etag": "\"5746ef099948b6d52ecf8914fe19ba95\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_mean3/part-00007-5d01288d-899a-44c4-8da4-75165cd1cbaf-c000.snappy.parquet",
+      "bytes": 54280,
+      "etag": "\"719cf3aaab86f770c81f2268e25e5ded\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed1234/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed1234/part-00000-7c3cb242-5e33-451f-8208-4eb7a9c5f74d-c000.snappy.parquet",
+      "bytes": 45838,
+      "etag": "\"5dab3625459a0574b0cd6a64d51bfdcd\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed1234/part-00001-7c3cb242-5e33-451f-8208-4eb7a9c5f74d-c000.snappy.parquet",
+      "bytes": 79489,
+      "etag": "\"b93e8df2ea2fa31c6b3631fabb0b33b6\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed1234/part-00002-7c3cb242-5e33-451f-8208-4eb7a9c5f74d-c000.snappy.parquet",
+      "bytes": 70992,
+      "etag": "\"bf0e0fc3f2f5307c2e5105ac1127d310\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed1234/part-00003-7c3cb242-5e33-451f-8208-4eb7a9c5f74d-c000.snappy.parquet",
+      "bytes": 70713,
+      "etag": "\"c7c2bd6d3ee571dda66e129d1afe98c5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed1234/part-00004-7c3cb242-5e33-451f-8208-4eb7a9c5f74d-c000.snappy.parquet",
+      "bytes": 37480,
+      "etag": "\"52684aab14839455324794ee39194070\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed1234/part-00005-7c3cb242-5e33-451f-8208-4eb7a9c5f74d-c000.snappy.parquet",
+      "bytes": 20857,
+      "etag": "\"a25f3836f41695eac407c66c3576825c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed1234/part-00006-7c3cb242-5e33-451f-8208-4eb7a9c5f74d-c000.snappy.parquet",
+      "bytes": 87666,
+      "etag": "\"63e1da5e972a1bea71140e281d2fa203\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed1234/part-00007-7c3cb242-5e33-451f-8208-4eb7a9c5f74d-c000.snappy.parquet",
+      "bytes": 54280,
+      "etag": "\"b51923306f397a6bde7bf1841e90cf66\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed2026/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed2026/part-00000-dc6b2028-96bc-4415-bcb4-2df4a787e4e6-c000.snappy.parquet",
+      "bytes": 45838,
+      "etag": "\"969a7725c069ea5759a221a9eaff3093\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed2026/part-00001-dc6b2028-96bc-4415-bcb4-2df4a787e4e6-c000.snappy.parquet",
+      "bytes": 79489,
+      "etag": "\"2d30af043bcdd5e7875da466771beb8b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed2026/part-00002-dc6b2028-96bc-4415-bcb4-2df4a787e4e6-c000.snappy.parquet",
+      "bytes": 70992,
+      "etag": "\"0e7a9c05b8fcf93f3ae60b09ae9163d6\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed2026/part-00003-dc6b2028-96bc-4415-bcb4-2df4a787e4e6-c000.snappy.parquet",
+      "bytes": 70713,
+      "etag": "\"5f8915dc0e1b4c74ee21f32dedd35dd1\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed2026/part-00004-dc6b2028-96bc-4415-bcb4-2df4a787e4e6-c000.snappy.parquet",
+      "bytes": 37478,
+      "etag": "\"6002aca71946657c98bfcf3fcd625ad1\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed2026/part-00005-dc6b2028-96bc-4415-bcb4-2df4a787e4e6-c000.snappy.parquet",
+      "bytes": 20857,
+      "etag": "\"620c3d6bc26fff526e14597e6328c605\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed2026/part-00006-dc6b2028-96bc-4415-bcb4-2df4a787e4e6-c000.snappy.parquet",
+      "bytes": 87666,
+      "etag": "\"617a737b9130594480fe3a656af6b857\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed2026/part-00007-dc6b2028-96bc-4415-bcb4-2df4a787e4e6-c000.snappy.parquet",
+      "bytes": 54280,
+      "etag": "\"15e7a1a4cc5ba20d9da717c1fc79ed1c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed3407/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed3407/part-00000-2a3a1b4b-f830-414e-9787-e99962b37799-c000.snappy.parquet",
+      "bytes": 45836,
+      "etag": "\"250833020a829c71f08842e55b2bbd3d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed3407/part-00001-2a3a1b4b-f830-414e-9787-e99962b37799-c000.snappy.parquet",
+      "bytes": 79489,
+      "etag": "\"5abdaf67c8d6475cdb3fb82e03dc6ce3\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed3407/part-00002-2a3a1b4b-f830-414e-9787-e99962b37799-c000.snappy.parquet",
+      "bytes": 70992,
+      "etag": "\"42c349931b9c9d564fb6aed4058a482d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed3407/part-00003-2a3a1b4b-f830-414e-9787-e99962b37799-c000.snappy.parquet",
+      "bytes": 70713,
+      "etag": "\"8c30c2b4944336c760db50ff9a33dacf\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed3407/part-00004-2a3a1b4b-f830-414e-9787-e99962b37799-c000.snappy.parquet",
+      "bytes": 37480,
+      "etag": "\"32c634dd4c71931560825ed7c83ce2ab\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed3407/part-00005-2a3a1b4b-f830-414e-9787-e99962b37799-c000.snappy.parquet",
+      "bytes": 20857,
+      "etag": "\"2efe0387f10b5c34456347f539bced15\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed3407/part-00006-2a3a1b4b-f830-414e-9787-e99962b37799-c000.snappy.parquet",
+      "bytes": 87666,
+      "etag": "\"d98db355411c35254f32728757fcafa2\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D1_logistic8_seed3407/part-00007-2a3a1b4b-f830-414e-9787-e99962b37799-c000.snappy.parquet",
+      "bytes": 54280,
+      "etag": "\"8206ed20416ffebcac17e55246a16a56\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_mean3/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_mean3/part-00000-5289291c-b1f6-4fe2-99e0-0f81cb0475b1-c000.snappy.parquet",
+      "bytes": 45742,
+      "etag": "\"7a82f2df7afe63f7784677a237c446bb\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_mean3/part-00001-5289291c-b1f6-4fe2-99e0-0f81cb0475b1-c000.snappy.parquet",
+      "bytes": 79495,
+      "etag": "\"03e5edd6dc7594ecdcec74e8116f0860\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_mean3/part-00002-5289291c-b1f6-4fe2-99e0-0f81cb0475b1-c000.snappy.parquet",
+      "bytes": 70992,
+      "etag": "\"75464904a803234b3fb9b8bda7e27530\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_mean3/part-00003-5289291c-b1f6-4fe2-99e0-0f81cb0475b1-c000.snappy.parquet",
+      "bytes": 70658,
+      "etag": "\"21f2b8634638f8d34095d6f82189b425\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_mean3/part-00004-5289291c-b1f6-4fe2-99e0-0f81cb0475b1-c000.snappy.parquet",
+      "bytes": 37464,
+      "etag": "\"0bb63d65de79dfa4c66828ae5ec2edee\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_mean3/part-00005-5289291c-b1f6-4fe2-99e0-0f81cb0475b1-c000.snappy.parquet",
+      "bytes": 20830,
+      "etag": "\"11eab3262442fbbfa33e653c7d27d4b2\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_mean3/part-00006-5289291c-b1f6-4fe2-99e0-0f81cb0475b1-c000.snappy.parquet",
+      "bytes": 87629,
+      "etag": "\"3ba4b0bb2a7fd1920c42e485977b8b5d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_mean3/part-00007-5289291c-b1f6-4fe2-99e0-0f81cb0475b1-c000.snappy.parquet",
+      "bytes": 54288,
+      "etag": "\"89642848fb5d578a7dacc7c5f4b50f91\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed1234/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed1234/part-00000-15bf6532-93e2-4fba-b0eb-b95ffd5ab432-c000.snappy.parquet",
+      "bytes": 39972,
+      "etag": "\"7da4b2781a766e6bc46356d977ee774e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed1234/part-00001-15bf6532-93e2-4fba-b0eb-b95ffd5ab432-c000.snappy.parquet",
+      "bytes": 68757,
+      "etag": "\"a669275fc67010f2c52fb6eea145df02\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed1234/part-00002-15bf6532-93e2-4fba-b0eb-b95ffd5ab432-c000.snappy.parquet",
+      "bytes": 62187,
+      "etag": "\"4bb161632b4b636416f9f8b96d00331b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed1234/part-00003-15bf6532-93e2-4fba-b0eb-b95ffd5ab432-c000.snappy.parquet",
+      "bytes": 61172,
+      "etag": "\"377a1e5b833019cecae96021b3838303\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed1234/part-00004-15bf6532-93e2-4fba-b0eb-b95ffd5ab432-c000.snappy.parquet",
+      "bytes": 34670,
+      "etag": "\"f18f69cc01dcf3e416fce3591e3e2b45\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed1234/part-00005-15bf6532-93e2-4fba-b0eb-b95ffd5ab432-c000.snappy.parquet",
+      "bytes": 20813,
+      "etag": "\"d0446b75d344ba30cf789246e60e0d28\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed1234/part-00006-15bf6532-93e2-4fba-b0eb-b95ffd5ab432-c000.snappy.parquet",
+      "bytes": 71803,
+      "etag": "\"271f23fdcf3fb79ac83689d8605170cc\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed1234/part-00007-15bf6532-93e2-4fba-b0eb-b95ffd5ab432-c000.snappy.parquet",
+      "bytes": 49960,
+      "etag": "\"9073da6b98b58ee1e83df2fbe8132196\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed2026/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed2026/part-00000-c9956bd3-4a08-4889-8734-5250af7fa9d5-c000.snappy.parquet",
+      "bytes": 35293,
+      "etag": "\"7493ac9381690e71bbfd752579fd6f0e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed2026/part-00001-c9956bd3-4a08-4889-8734-5250af7fa9d5-c000.snappy.parquet",
+      "bytes": 62220,
+      "etag": "\"98a04c11a8c194163ad936b7d5654130\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed2026/part-00002-c9956bd3-4a08-4889-8734-5250af7fa9d5-c000.snappy.parquet",
+      "bytes": 56664,
+      "etag": "\"1aa01cf84f7648a6dc84abc383185434\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed2026/part-00003-c9956bd3-4a08-4889-8734-5250af7fa9d5-c000.snappy.parquet",
+      "bytes": 55108,
+      "etag": "\"e26f6471b1d24fa5e0f827fecd462c4f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed2026/part-00004-c9956bd3-4a08-4889-8734-5250af7fa9d5-c000.snappy.parquet",
+      "bytes": 31699,
+      "etag": "\"d059472975a7eaa92a893d845c142ff8\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed2026/part-00005-c9956bd3-4a08-4889-8734-5250af7fa9d5-c000.snappy.parquet",
+      "bytes": 19782,
+      "etag": "\"cbabba7aa6170c946ee511125c677eab\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed2026/part-00006-c9956bd3-4a08-4889-8734-5250af7fa9d5-c000.snappy.parquet",
+      "bytes": 62951,
+      "etag": "\"53e700fd8d480d01d96d3032ad073ea1\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed2026/part-00007-c9956bd3-4a08-4889-8734-5250af7fa9d5-c000.snappy.parquet",
+      "bytes": 45207,
+      "etag": "\"64aaec25752a6e6f05ca9ad18fdede92\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed3407/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed3407/part-00000-1930c1b2-d223-42ff-bbaf-3ce6f3e4e8bf-c000.snappy.parquet",
+      "bytes": 38990,
+      "etag": "\"24d84f2d6a928171f42c56fe65dbb51f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed3407/part-00001-1930c1b2-d223-42ff-bbaf-3ce6f3e4e8bf-c000.snappy.parquet",
+      "bytes": 66557,
+      "etag": "\"352048162a7fd50ce7e6d4bc56691d4b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed3407/part-00002-1930c1b2-d223-42ff-bbaf-3ce6f3e4e8bf-c000.snappy.parquet",
+      "bytes": 58899,
+      "etag": "\"c9721c40b385c7044516d360729e5426\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed3407/part-00003-1930c1b2-d223-42ff-bbaf-3ce6f3e4e8bf-c000.snappy.parquet",
+      "bytes": 59072,
+      "etag": "\"6be37dc1d3538795817dfad71e7b5a0a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed3407/part-00004-1930c1b2-d223-42ff-bbaf-3ce6f3e4e8bf-c000.snappy.parquet",
+      "bytes": 33359,
+      "etag": "\"6f644efcf2903f9dd3d69689618e1aae\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed3407/part-00005-1930c1b2-d223-42ff-bbaf-3ce6f3e4e8bf-c000.snappy.parquet",
+      "bytes": 20494,
+      "etag": "\"35f21f83cb7eb09045009bc64aaec477\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed3407/part-00006-1930c1b2-d223-42ff-bbaf-3ce6f3e4e8bf-c000.snappy.parquet",
+      "bytes": 68479,
+      "etag": "\"1ba7a947a2585b920cf258c5d81fad5f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D2_boost8_seed3407/part-00007-1930c1b2-d223-42ff-bbaf-3ce6f3e4e8bf-c000.snappy.parquet",
+      "bytes": 47253,
+      "etag": "\"6e9f96a7a3bd58b42a068766aa08a659\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_mean3/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_mean3/part-00000-7cf28952-4264-476c-975d-2d10341f48ff-c000.snappy.parquet",
+      "bytes": 26027,
+      "etag": "\"251d1598aca4967032b3bdc76e4d9da8\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_mean3/part-00001-7cf28952-4264-476c-975d-2d10341f48ff-c000.snappy.parquet",
+      "bytes": 41827,
+      "etag": "\"ef72039ec2fdb71c800522981c0e6a29\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_mean3/part-00002-7cf28952-4264-476c-975d-2d10341f48ff-c000.snappy.parquet",
+      "bytes": 38219,
+      "etag": "\"ec1e8259afa403eb6cc4e8ab2b20c380\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_mean3/part-00003-7cf28952-4264-476c-975d-2d10341f48ff-c000.snappy.parquet",
+      "bytes": 35886,
+      "etag": "\"a6a867d943d200275ad36f6bc4cd67e0\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_mean3/part-00004-7cf28952-4264-476c-975d-2d10341f48ff-c000.snappy.parquet",
+      "bytes": 22198,
+      "etag": "\"adfd6a3ab55e3651db015f790fb150df\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_mean3/part-00005-7cf28952-4264-476c-975d-2d10341f48ff-c000.snappy.parquet",
+      "bytes": 14044,
+      "etag": "\"c0f89199daeb7cb5c41dd3a0a5ee58b6\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_mean3/part-00006-7cf28952-4264-476c-975d-2d10341f48ff-c000.snappy.parquet",
+      "bytes": 44010,
+      "etag": "\"5200790acac044df777985ecc77969e4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_mean3/part-00007-7cf28952-4264-476c-975d-2d10341f48ff-c000.snappy.parquet",
+      "bytes": 33684,
+      "etag": "\"59550c0ddb7ae54957299bf039347fb7\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed1234/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed1234/part-00000-265d6084-5ca3-48e6-8a6f-ad0056ddc2ab-c000.snappy.parquet",
+      "bytes": 14354,
+      "etag": "\"1914aeaca9eca4a36d503007f314440d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed1234/part-00001-265d6084-5ca3-48e6-8a6f-ad0056ddc2ab-c000.snappy.parquet",
+      "bytes": 21131,
+      "etag": "\"03edc7a43087c8af795cba0ade0e5b82\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed1234/part-00002-265d6084-5ca3-48e6-8a6f-ad0056ddc2ab-c000.snappy.parquet",
+      "bytes": 20795,
+      "etag": "\"384db5253c43bcb72b8c265ff03f1083\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed1234/part-00003-265d6084-5ca3-48e6-8a6f-ad0056ddc2ab-c000.snappy.parquet",
+      "bytes": 18454,
+      "etag": "\"a870381c2cedcac587f2cd9c0b18178e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed1234/part-00004-265d6084-5ca3-48e6-8a6f-ad0056ddc2ab-c000.snappy.parquet",
+      "bytes": 11878,
+      "etag": "\"3a2f1f40fbce549f23b8175f2935d870\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed1234/part-00005-265d6084-5ca3-48e6-8a6f-ad0056ddc2ab-c000.snappy.parquet",
+      "bytes": 8833,
+      "etag": "\"f71085d2a3b4a568eb79388775635ee5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed1234/part-00006-265d6084-5ca3-48e6-8a6f-ad0056ddc2ab-c000.snappy.parquet",
+      "bytes": 22572,
+      "etag": "\"ee3eb3fc09cd699ea950721e12b87463\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed1234/part-00007-265d6084-5ca3-48e6-8a6f-ad0056ddc2ab-c000.snappy.parquet",
+      "bytes": 17909,
+      "etag": "\"4242e6208cbc12118d70e6c9333fa956\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed2026/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed2026/part-00000-ca27b0e2-1ca7-4442-b32b-f78785316014-c000.snappy.parquet",
+      "bytes": 15145,
+      "etag": "\"1fcd4dac9050d11f86901db889c74828\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed2026/part-00001-ca27b0e2-1ca7-4442-b32b-f78785316014-c000.snappy.parquet",
+      "bytes": 22986,
+      "etag": "\"3d0c24cede3e1d76fd9c0f9b008b7155\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed2026/part-00002-ca27b0e2-1ca7-4442-b32b-f78785316014-c000.snappy.parquet",
+      "bytes": 22375,
+      "etag": "\"a70263e790d25dcd5fcab56a1e9031dd\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed2026/part-00003-ca27b0e2-1ca7-4442-b32b-f78785316014-c000.snappy.parquet",
+      "bytes": 19565,
+      "etag": "\"46d27bd8e548fd53ea3f30a4187ebdac\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed2026/part-00004-ca27b0e2-1ca7-4442-b32b-f78785316014-c000.snappy.parquet",
+      "bytes": 13351,
+      "etag": "\"9b9065d9648f0d87dae7560f838748da\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed2026/part-00005-ca27b0e2-1ca7-4442-b32b-f78785316014-c000.snappy.parquet",
+      "bytes": 9284,
+      "etag": "\"addddb9a688202543b8d70ea7abb7564\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed2026/part-00006-ca27b0e2-1ca7-4442-b32b-f78785316014-c000.snappy.parquet",
+      "bytes": 23556,
+      "etag": "\"08de5f821bf0246e09e7ddb6cf222998\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed2026/part-00007-ca27b0e2-1ca7-4442-b32b-f78785316014-c000.snappy.parquet",
+      "bytes": 19296,
+      "etag": "\"6a7069d9f243d97a4c7dc29c657669c5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed3407/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed3407/part-00000-ee88ac3e-b8d3-43e9-bcf5-cf11dcb5c62f-c000.snappy.parquet",
+      "bytes": 16617,
+      "etag": "\"0887f1e9bd71a6471905252d5eefec5e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed3407/part-00001-ee88ac3e-b8d3-43e9-bcf5-cf11dcb5c62f-c000.snappy.parquet",
+      "bytes": 24021,
+      "etag": "\"2e0adb162dc3077ccc0743bc2e1be380\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed3407/part-00002-ee88ac3e-b8d3-43e9-bcf5-cf11dcb5c62f-c000.snappy.parquet",
+      "bytes": 22581,
+      "etag": "\"596afbfe6198179d11c3019e0c574e16\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed3407/part-00003-ee88ac3e-b8d3-43e9-bcf5-cf11dcb5c62f-c000.snappy.parquet",
+      "bytes": 21215,
+      "etag": "\"976717f9d1e768a4165f14005625819e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed3407/part-00004-ee88ac3e-b8d3-43e9-bcf5-cf11dcb5c62f-c000.snappy.parquet",
+      "bytes": 14215,
+      "etag": "\"8c8e27939a526634735f5d2cbe44ed9b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed3407/part-00005-ee88ac3e-b8d3-43e9-bcf5-cf11dcb5c62f-c000.snappy.parquet",
+      "bytes": 9586,
+      "etag": "\"4e53d2772c52c00afc99cad012785310\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed3407/part-00006-ee88ac3e-b8d3-43e9-bcf5-cf11dcb5c62f-c000.snappy.parquet",
+      "bytes": 25244,
+      "etag": "\"d22d53b129ec6ec96d9f9ae5441ba1e9\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D3_forest8_seed3407/part-00007-ee88ac3e-b8d3-43e9-bcf5-cf11dcb5c62f-c000.snappy.parquet",
+      "bytes": 20438,
+      "etag": "\"e93e2f002c113bc7705a07a0314ec59b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_mean3/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_mean3/part-00000-996ab190-1b2a-4db2-aaf4-1a720d222ca5-c000.snappy.parquet",
+      "bytes": 45831,
+      "etag": "\"420efd981227b48af4a874ce78f61100\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_mean3/part-00001-996ab190-1b2a-4db2-aaf4-1a720d222ca5-c000.snappy.parquet",
+      "bytes": 79492,
+      "etag": "\"ec17de8e51e1027a6dc2357032236dc4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_mean3/part-00002-996ab190-1b2a-4db2-aaf4-1a720d222ca5-c000.snappy.parquet",
+      "bytes": 70987,
+      "etag": "\"0fa789353e61e6dd2e282b0a0c346c41\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_mean3/part-00003-996ab190-1b2a-4db2-aaf4-1a720d222ca5-c000.snappy.parquet",
+      "bytes": 70709,
+      "etag": "\"86b21d54cd322875768d7d4877a88bfb\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_mean3/part-00004-996ab190-1b2a-4db2-aaf4-1a720d222ca5-c000.snappy.parquet",
+      "bytes": 37477,
+      "etag": "\"a695a4ea14a31d9402005d260ea2ba38\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_mean3/part-00005-996ab190-1b2a-4db2-aaf4-1a720d222ca5-c000.snappy.parquet",
+      "bytes": 20834,
+      "etag": "\"e6cfc2c8888d9f2a5fcb5539e285e6b5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_mean3/part-00006-996ab190-1b2a-4db2-aaf4-1a720d222ca5-c000.snappy.parquet",
+      "bytes": 87655,
+      "etag": "\"efe09a65d9004a859b6a615e1d555ad2\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_mean3/part-00007-996ab190-1b2a-4db2-aaf4-1a720d222ca5-c000.snappy.parquet",
+      "bytes": 54281,
+      "etag": "\"64342400664fdf4af794597f0f76e253\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed1234/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed1234/part-00000-7a0133be-7a1e-4808-85d2-6dabfe7663f1-c000.snappy.parquet",
+      "bytes": 45847,
+      "etag": "\"9cda8d3c654d53f625a82eb4abf9bdfa\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed1234/part-00001-7a0133be-7a1e-4808-85d2-6dabfe7663f1-c000.snappy.parquet",
+      "bytes": 78807,
+      "etag": "\"aa9aed45c1192eab9ff69967f511ea1e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed1234/part-00002-7a0133be-7a1e-4808-85d2-6dabfe7663f1-c000.snappy.parquet",
+      "bytes": 70993,
+      "etag": "\"8ab8e69772929d15611b592fab9b33e6\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed1234/part-00003-7a0133be-7a1e-4808-85d2-6dabfe7663f1-c000.snappy.parquet",
+      "bytes": 68601,
+      "etag": "\"c0fcc937d50238985dde3bee4a26450f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed1234/part-00004-7a0133be-7a1e-4808-85d2-6dabfe7663f1-c000.snappy.parquet",
+      "bytes": 37480,
+      "etag": "\"8e28235ae30fe865063638e08c2d67e4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed1234/part-00005-7a0133be-7a1e-4808-85d2-6dabfe7663f1-c000.snappy.parquet",
+      "bytes": 20818,
+      "etag": "\"ecda5cb5cbc5dba3f8720f4ef412c1a3\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed1234/part-00006-7a0133be-7a1e-4808-85d2-6dabfe7663f1-c000.snappy.parquet",
+      "bytes": 84149,
+      "etag": "\"96ef63d8ee623635496244e678d3081d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed1234/part-00007-7a0133be-7a1e-4808-85d2-6dabfe7663f1-c000.snappy.parquet",
+      "bytes": 54283,
+      "etag": "\"3906dd3bb5d6708ed15cc47afa11309c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed2026/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed2026/part-00000-aa0f5d8f-5f3f-4ae6-8880-a7f37fd742c1-c000.snappy.parquet",
+      "bytes": 45840,
+      "etag": "\"b4fa38b0d1c3e7f66729dd09842c0c32\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed2026/part-00001-aa0f5d8f-5f3f-4ae6-8880-a7f37fd742c1-c000.snappy.parquet",
+      "bytes": 72223,
+      "etag": "\"bdd9b1bde3df119e66b5509af1a7e8d4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed2026/part-00002-aa0f5d8f-5f3f-4ae6-8880-a7f37fd742c1-c000.snappy.parquet",
+      "bytes": 65341,
+      "etag": "\"39c5895b24825ef2465684479b997770\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed2026/part-00003-aa0f5d8f-5f3f-4ae6-8880-a7f37fd742c1-c000.snappy.parquet",
+      "bytes": 65136,
+      "etag": "\"4eea5c3434117b884965da5b4d03087c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed2026/part-00004-aa0f5d8f-5f3f-4ae6-8880-a7f37fd742c1-c000.snappy.parquet",
+      "bytes": 36247,
+      "etag": "\"b02ef10ba0562e7efcd3a15102b0d225\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed2026/part-00005-aa0f5d8f-5f3f-4ae6-8880-a7f37fd742c1-c000.snappy.parquet",
+      "bytes": 20837,
+      "etag": "\"24e5fdc9f0757caa4b1d6e31bbf2606b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed2026/part-00006-aa0f5d8f-5f3f-4ae6-8880-a7f37fd742c1-c000.snappy.parquet",
+      "bytes": 76010,
+      "etag": "\"fb8be66883de0e0f91d4967f4e5d31fb\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed2026/part-00007-aa0f5d8f-5f3f-4ae6-8880-a7f37fd742c1-c000.snappy.parquet",
+      "bytes": 53197,
+      "etag": "\"a9f25a78532b3b97990586f33f17eb11\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed3407/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed3407/part-00000-f65a9dbd-5074-48fb-b34e-875dfd7a35dd-c000.snappy.parquet",
+      "bytes": 45827,
+      "etag": "\"4deec5d4f9471a240f8bfa74235dea8a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed3407/part-00001-f65a9dbd-5074-48fb-b34e-875dfd7a35dd-c000.snappy.parquet",
+      "bytes": 71710,
+      "etag": "\"a72d348069eefc6db5850cd2894b27ff\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed3407/part-00002-f65a9dbd-5074-48fb-b34e-875dfd7a35dd-c000.snappy.parquet",
+      "bytes": 64868,
+      "etag": "\"bda2337dd41bd78cecef227ebaf4cdaf\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed3407/part-00003-f65a9dbd-5074-48fb-b34e-875dfd7a35dd-c000.snappy.parquet",
+      "bytes": 65698,
+      "etag": "\"ed761a9bb0e7970cb16e49a8e8f69ac1\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed3407/part-00004-f65a9dbd-5074-48fb-b34e-875dfd7a35dd-c000.snappy.parquet",
+      "bytes": 35858,
+      "etag": "\"693e13d525f22254c784333465dccbd4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed3407/part-00005-f65a9dbd-5074-48fb-b34e-875dfd7a35dd-c000.snappy.parquet",
+      "bytes": 20810,
+      "etag": "\"460f9036822fdba040c9033d42fb0d3a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed3407/part-00006-f65a9dbd-5074-48fb-b34e-875dfd7a35dd-c000.snappy.parquet",
+      "bytes": 76344,
+      "etag": "\"636d523ef312255f9c1e93dfcbb04f06\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2015/D4_boost14_seed3407/part-00007-f65a9dbd-5074-48fb-b34e-875dfd7a35dd-c000.snappy.parquet",
+      "bytes": 52272,
+      "etag": "\"8a93c8cdbf6fcda3c320cd9013747b55\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_mean3/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_mean3/part-00000-a029d55a-61b0-4367-9567-28f9950e52c5-c000.snappy.parquet",
+      "bytes": 63461,
+      "etag": "\"355c9b36c6a413a70f296301cc6a75b3\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_mean3/part-00001-a029d55a-61b0-4367-9567-28f9950e52c5-c000.snappy.parquet",
+      "bytes": 97255,
+      "etag": "\"863e0b10abe3d7f013a5741833dde75b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_mean3/part-00002-a029d55a-61b0-4367-9567-28f9950e52c5-c000.snappy.parquet",
+      "bytes": 63673,
+      "etag": "\"f446f2329090b9ec4fed5cf2e5147db0\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_mean3/part-00003-a029d55a-61b0-4367-9567-28f9950e52c5-c000.snappy.parquet",
+      "bytes": 72027,
+      "etag": "\"a254c903eb29b0873eba95c39b20bf47\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_mean3/part-00004-a029d55a-61b0-4367-9567-28f9950e52c5-c000.snappy.parquet",
+      "bytes": 37978,
+      "etag": "\"8383a13b3ad1ec58236aadd896ee3588\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_mean3/part-00005-a029d55a-61b0-4367-9567-28f9950e52c5-c000.snappy.parquet",
+      "bytes": 21005,
+      "etag": "\"62a957bdc3de6af2205710236c33e6e7\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_mean3/part-00006-a029d55a-61b0-4367-9567-28f9950e52c5-c000.snappy.parquet",
+      "bytes": 46696,
+      "etag": "\"634191e7d4b9c706bec0dc004d9de86c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_mean3/part-00007-a029d55a-61b0-4367-9567-28f9950e52c5-c000.snappy.parquet",
+      "bytes": 80533,
+      "etag": "\"a758afb3532492fb2c93c90c9890358f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed1234/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed1234/part-00000-d5fd2925-db9e-4e7f-9d9d-702e98a24233-c000.snappy.parquet",
+      "bytes": 63461,
+      "etag": "\"355bf043955a4e09b18d72bd31a5866a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed1234/part-00001-d5fd2925-db9e-4e7f-9d9d-702e98a24233-c000.snappy.parquet",
+      "bytes": 97255,
+      "etag": "\"9ea0e07eac64da4f52f5e4b2ae631683\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed1234/part-00002-d5fd2925-db9e-4e7f-9d9d-702e98a24233-c000.snappy.parquet",
+      "bytes": 63673,
+      "etag": "\"f7c13f6bab70bd4fad4ac4d193051a76\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed1234/part-00003-d5fd2925-db9e-4e7f-9d9d-702e98a24233-c000.snappy.parquet",
+      "bytes": 72027,
+      "etag": "\"3dc713e79b9a679788abec243af35c79\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed1234/part-00004-d5fd2925-db9e-4e7f-9d9d-702e98a24233-c000.snappy.parquet",
+      "bytes": 37980,
+      "etag": "\"546817b6c5ee582be2a09591e428b0f1\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed1234/part-00005-d5fd2925-db9e-4e7f-9d9d-702e98a24233-c000.snappy.parquet",
+      "bytes": 21005,
+      "etag": "\"8338c17a18fb512e7a8ddbba5135a49f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed1234/part-00006-d5fd2925-db9e-4e7f-9d9d-702e98a24233-c000.snappy.parquet",
+      "bytes": 46696,
+      "etag": "\"ee2da87166e27bbb9c403d7065317158\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed1234/part-00007-d5fd2925-db9e-4e7f-9d9d-702e98a24233-c000.snappy.parquet",
+      "bytes": 80533,
+      "etag": "\"d9b0170ad9f7872027e0f95603979a11\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed2026/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed2026/part-00000-87e36314-8776-4cff-b552-de92842295c5-c000.snappy.parquet",
+      "bytes": 63461,
+      "etag": "\"353a36ba8f7e27adbe9719e8e9adb662\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed2026/part-00001-87e36314-8776-4cff-b552-de92842295c5-c000.snappy.parquet",
+      "bytes": 97255,
+      "etag": "\"7a1add6f299c89af08abd36d1d78955d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed2026/part-00002-87e36314-8776-4cff-b552-de92842295c5-c000.snappy.parquet",
+      "bytes": 63673,
+      "etag": "\"ffa42967e3a7027103164e17572e13a0\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed2026/part-00003-87e36314-8776-4cff-b552-de92842295c5-c000.snappy.parquet",
+      "bytes": 72025,
+      "etag": "\"ed7e622dc980a8eb6e3b1cede617f74b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed2026/part-00004-87e36314-8776-4cff-b552-de92842295c5-c000.snappy.parquet",
+      "bytes": 37980,
+      "etag": "\"9bca8ed1cc1d9ba3a7d86eb9ba7f069e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed2026/part-00005-87e36314-8776-4cff-b552-de92842295c5-c000.snappy.parquet",
+      "bytes": 21005,
+      "etag": "\"ddf9882d7477f05437f8e532ac2e400b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed2026/part-00006-87e36314-8776-4cff-b552-de92842295c5-c000.snappy.parquet",
+      "bytes": 46696,
+      "etag": "\"fb1b4382f6c5cc473e9f27c12f4ca28b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed2026/part-00007-87e36314-8776-4cff-b552-de92842295c5-c000.snappy.parquet",
+      "bytes": 80533,
+      "etag": "\"01ad85a702ba76b333eec1704bbd7a52\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed3407/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed3407/part-00000-6d2fba18-6dd5-40ab-998e-5a771929dd72-c000.snappy.parquet",
+      "bytes": 63461,
+      "etag": "\"1dd9dd234fff1b29f14a816ec8dad109\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed3407/part-00001-6d2fba18-6dd5-40ab-998e-5a771929dd72-c000.snappy.parquet",
+      "bytes": 97255,
+      "etag": "\"ceb6d34a68557e28e0289bb82c8a788a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed3407/part-00002-6d2fba18-6dd5-40ab-998e-5a771929dd72-c000.snappy.parquet",
+      "bytes": 63671,
+      "etag": "\"8ba2fe23fa9e8dbbfd1e5a7db1b7d8d3\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed3407/part-00003-6d2fba18-6dd5-40ab-998e-5a771929dd72-c000.snappy.parquet",
+      "bytes": 72027,
+      "etag": "\"a41eb3b1e6f27b202c3ca225ccc9e012\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed3407/part-00004-6d2fba18-6dd5-40ab-998e-5a771929dd72-c000.snappy.parquet",
+      "bytes": 37980,
+      "etag": "\"66bd7d25551db79d35be5f93eb7e7f09\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed3407/part-00005-6d2fba18-6dd5-40ab-998e-5a771929dd72-c000.snappy.parquet",
+      "bytes": 21005,
+      "etag": "\"526c1b7fe408a2e448e6bdc59f73ff35\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed3407/part-00006-6d2fba18-6dd5-40ab-998e-5a771929dd72-c000.snappy.parquet",
+      "bytes": 46696,
+      "etag": "\"ebdc03f709ee43d00ee7dd3ab3ffbd00\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D1_logistic8_seed3407/part-00007-6d2fba18-6dd5-40ab-998e-5a771929dd72-c000.snappy.parquet",
+      "bytes": 80533,
+      "etag": "\"5f192af803f01d9438564fad18b19426\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_mean3/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_mean3/part-00000-af4b87d3-5c3d-43d6-8c25-8cd39282ec13-c000.snappy.parquet",
+      "bytes": 63440,
+      "etag": "\"e3200624ebf15c5c9ba43614895aaa16\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_mean3/part-00001-af4b87d3-5c3d-43d6-8c25-8cd39282ec13-c000.snappy.parquet",
+      "bytes": 97244,
+      "etag": "\"37543320a13a689efd1047e04b5905bf\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_mean3/part-00002-af4b87d3-5c3d-43d6-8c25-8cd39282ec13-c000.snappy.parquet",
+      "bytes": 63684,
+      "etag": "\"02b8a278ff27d19885515092db53490d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_mean3/part-00003-af4b87d3-5c3d-43d6-8c25-8cd39282ec13-c000.snappy.parquet",
+      "bytes": 71961,
+      "etag": "\"da3b7c16c55794df11ec2ef3668b3007\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_mean3/part-00004-af4b87d3-5c3d-43d6-8c25-8cd39282ec13-c000.snappy.parquet",
+      "bytes": 37933,
+      "etag": "\"eb3696d5d5ee56b310c40330c70a19a9\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_mean3/part-00005-af4b87d3-5c3d-43d6-8c25-8cd39282ec13-c000.snappy.parquet",
+      "bytes": 21010,
+      "etag": "\"9dd71f3366867f902ec36c1e57fa3043\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_mean3/part-00006-af4b87d3-5c3d-43d6-8c25-8cd39282ec13-c000.snappy.parquet",
+      "bytes": 46698,
+      "etag": "\"f63094d2b5a61d066b7813e7dc0c563d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_mean3/part-00007-af4b87d3-5c3d-43d6-8c25-8cd39282ec13-c000.snappy.parquet",
+      "bytes": 80450,
+      "etag": "\"3347c8cf925a840a47a9af1a6ff4fa20\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed1234/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed1234/part-00000-ce3bedea-feb8-43c6-b0e1-d2dbea75261e-c000.snappy.parquet",
+      "bytes": 48417,
+      "etag": "\"be7cb53f259c780ac64ed3c3eca13510\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed1234/part-00001-ce3bedea-feb8-43c6-b0e1-d2dbea75261e-c000.snappy.parquet",
+      "bytes": 71260,
+      "etag": "\"16f36fb1da3860dd29da5a046428e7f8\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed1234/part-00002-ce3bedea-feb8-43c6-b0e1-d2dbea75261e-c000.snappy.parquet",
+      "bytes": 49094,
+      "etag": "\"d17a128e908ac95aa7f72f884026dc89\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed1234/part-00003-ce3bedea-feb8-43c6-b0e1-d2dbea75261e-c000.snappy.parquet",
+      "bytes": 55993,
+      "etag": "\"ac0b09d290ab425f4fcd7fb7ae55d122\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed1234/part-00004-ce3bedea-feb8-43c6-b0e1-d2dbea75261e-c000.snappy.parquet",
+      "bytes": 34673,
+      "etag": "\"c4a65e8765a06fad3451589bc681fc6a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed1234/part-00005-ce3bedea-feb8-43c6-b0e1-d2dbea75261e-c000.snappy.parquet",
+      "bytes": 19543,
+      "etag": "\"7ac84ac01e6a0be6cc4e45f250ccc503\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed1234/part-00006-ce3bedea-feb8-43c6-b0e1-d2dbea75261e-c000.snappy.parquet",
+      "bytes": 39184,
+      "etag": "\"332e4c79d31607d50432c77db77fac68\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed1234/part-00007-ce3bedea-feb8-43c6-b0e1-d2dbea75261e-c000.snappy.parquet",
+      "bytes": 61228,
+      "etag": "\"a77586a912203d0277556cb79b9a2465\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed2026/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed2026/part-00000-19caa038-1cb5-4270-95c1-c455c74681a4-c000.snappy.parquet",
+      "bytes": 46820,
+      "etag": "\"ea753dcece1933395ce35cbbfe8c79a4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed2026/part-00001-19caa038-1cb5-4270-95c1-c455c74681a4-c000.snappy.parquet",
+      "bytes": 69299,
+      "etag": "\"f8a1bb4e8c05ca06ad01998b35d9dbe0\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed2026/part-00002-19caa038-1cb5-4270-95c1-c455c74681a4-c000.snappy.parquet",
+      "bytes": 47017,
+      "etag": "\"249ff280156a805d0d7a271e03741368\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed2026/part-00003-19caa038-1cb5-4270-95c1-c455c74681a4-c000.snappy.parquet",
+      "bytes": 53864,
+      "etag": "\"97e3430954a3652ebee3eb735371d51c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed2026/part-00004-19caa038-1cb5-4270-95c1-c455c74681a4-c000.snappy.parquet",
+      "bytes": 33236,
+      "etag": "\"dc498a9953f32fa71808688240cf755b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed2026/part-00005-19caa038-1cb5-4270-95c1-c455c74681a4-c000.snappy.parquet",
+      "bytes": 19174,
+      "etag": "\"4b8799891fdab750c32b50b1cd087ba5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed2026/part-00006-19caa038-1cb5-4270-95c1-c455c74681a4-c000.snappy.parquet",
+      "bytes": 36906,
+      "etag": "\"eeba6d44c975f744b28a0aab7081b42d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed2026/part-00007-19caa038-1cb5-4270-95c1-c455c74681a4-c000.snappy.parquet",
+      "bytes": 58034,
+      "etag": "\"008d0f61f367d68c4a93d42323e4ef87\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed3407/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed3407/part-00000-7f1bedbb-80ab-44b6-b9c0-75960488bc89-c000.snappy.parquet",
+      "bytes": 44258,
+      "etag": "\"fa21d45ba55bacbeb948b7052b45c31e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed3407/part-00001-7f1bedbb-80ab-44b6-b9c0-75960488bc89-c000.snappy.parquet",
+      "bytes": 64659,
+      "etag": "\"b41a072d171dbda78349fd97d0c91805\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed3407/part-00002-7f1bedbb-80ab-44b6-b9c0-75960488bc89-c000.snappy.parquet",
+      "bytes": 43270,
+      "etag": "\"ded490a50f3e394d8b7340c6ea4d7893\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed3407/part-00003-7f1bedbb-80ab-44b6-b9c0-75960488bc89-c000.snappy.parquet",
+      "bytes": 53644,
+      "etag": "\"54eb08cb0fa73b0748ca6df5e24f175b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed3407/part-00004-7f1bedbb-80ab-44b6-b9c0-75960488bc89-c000.snappy.parquet",
+      "bytes": 32106,
+      "etag": "\"58b1438e1bfa34b0f1b9cd54cbca9c00\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed3407/part-00005-7f1bedbb-80ab-44b6-b9c0-75960488bc89-c000.snappy.parquet",
+      "bytes": 18242,
+      "etag": "\"ab4d6cf74c0b6808d6e066a6b93b5db4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed3407/part-00006-7f1bedbb-80ab-44b6-b9c0-75960488bc89-c000.snappy.parquet",
+      "bytes": 35779,
+      "etag": "\"72375311bca7f4fc90e75fa4634ee6da\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D2_boost8_seed3407/part-00007-7f1bedbb-80ab-44b6-b9c0-75960488bc89-c000.snappy.parquet",
+      "bytes": 53686,
+      "etag": "\"0472f7c1e8172330fea77d0d48ca3b21\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_mean3/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_mean3/part-00000-4036b192-5c5b-491d-8785-fa50b4750f02-c000.snappy.parquet",
+      "bytes": 34109,
+      "etag": "\"e0041bfde01e3b48931da4ea1e9025a9\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_mean3/part-00001-4036b192-5c5b-491d-8785-fa50b4750f02-c000.snappy.parquet",
+      "bytes": 50993,
+      "etag": "\"31f39a42b7ce904afa47c756139a7f1b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_mean3/part-00002-4036b192-5c5b-491d-8785-fa50b4750f02-c000.snappy.parquet",
+      "bytes": 32848,
+      "etag": "\"c21863689a982eef0a038550fe2a3b43\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_mean3/part-00003-4036b192-5c5b-491d-8785-fa50b4750f02-c000.snappy.parquet",
+      "bytes": 42349,
+      "etag": "\"712a50c067b212a4ec148470f844b6d2\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_mean3/part-00004-4036b192-5c5b-491d-8785-fa50b4750f02-c000.snappy.parquet",
+      "bytes": 28446,
+      "etag": "\"abb12058c1b3c66143f76f001f8104f7\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_mean3/part-00005-4036b192-5c5b-491d-8785-fa50b4750f02-c000.snappy.parquet",
+      "bytes": 13766,
+      "etag": "\"a3667cc2f661e007a237078599b11922\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_mean3/part-00006-4036b192-5c5b-491d-8785-fa50b4750f02-c000.snappy.parquet",
+      "bytes": 25868,
+      "etag": "\"032ed7125ab99d51dce183684919dd78\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_mean3/part-00007-4036b192-5c5b-491d-8785-fa50b4750f02-c000.snappy.parquet",
+      "bytes": 43782,
+      "etag": "\"f14c49bace06dd6d74cbbb0e446300d8\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed1234/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed1234/part-00000-0b85425f-ed9e-47cf-b72d-5a7dfb0d4e6b-c000.snappy.parquet",
+      "bytes": 24432,
+      "etag": "\"65caa737ac36724059b0364ca5db2413\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed1234/part-00001-0b85425f-ed9e-47cf-b72d-5a7dfb0d4e6b-c000.snappy.parquet",
+      "bytes": 35235,
+      "etag": "\"1d26f615c3c6906ab3176eb078c2643c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed1234/part-00002-0b85425f-ed9e-47cf-b72d-5a7dfb0d4e6b-c000.snappy.parquet",
+      "bytes": 23878,
+      "etag": "\"eace8f7b2b444c15f295464d084bb9af\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed1234/part-00003-0b85425f-ed9e-47cf-b72d-5a7dfb0d4e6b-c000.snappy.parquet",
+      "bytes": 28024,
+      "etag": "\"811122e7e082ab8445812b0985c5dee4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed1234/part-00004-0b85425f-ed9e-47cf-b72d-5a7dfb0d4e6b-c000.snappy.parquet",
+      "bytes": 21292,
+      "etag": "\"04a810d811ce662683dbc5def817ae44\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed1234/part-00005-0b85425f-ed9e-47cf-b72d-5a7dfb0d4e6b-c000.snappy.parquet",
+      "bytes": 10844,
+      "etag": "\"a001c8ac95978080af352de9246a5427\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed1234/part-00006-0b85425f-ed9e-47cf-b72d-5a7dfb0d4e6b-c000.snappy.parquet",
+      "bytes": 18795,
+      "etag": "\"cbf8828c21b20b56679bb1b011ed33bb\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed1234/part-00007-0b85425f-ed9e-47cf-b72d-5a7dfb0d4e6b-c000.snappy.parquet",
+      "bytes": 30632,
+      "etag": "\"3611fbd2725b771cdc9f17fcc265afa6\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed2026/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed2026/part-00000-b75845f2-f9ef-466f-aeb8-517ac33cee1e-c000.snappy.parquet",
+      "bytes": 23409,
+      "etag": "\"636838bd371670d79d924eb2dac99235\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed2026/part-00001-b75845f2-f9ef-466f-aeb8-517ac33cee1e-c000.snappy.parquet",
+      "bytes": 33835,
+      "etag": "\"77d24189d3133fb47b2d3ec6cc1da795\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed2026/part-00002-b75845f2-f9ef-466f-aeb8-517ac33cee1e-c000.snappy.parquet",
+      "bytes": 23119,
+      "etag": "\"0a8dd84d126146b856615a1e80ed1d1f\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed2026/part-00003-b75845f2-f9ef-466f-aeb8-517ac33cee1e-c000.snappy.parquet",
+      "bytes": 27193,
+      "etag": "\"903e40228af8e0bf406d386af67a1c94\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed2026/part-00004-b75845f2-f9ef-466f-aeb8-517ac33cee1e-c000.snappy.parquet",
+      "bytes": 20500,
+      "etag": "\"3f2c2c81eaec98b7998b2c56d91bcb52\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed2026/part-00005-b75845f2-f9ef-466f-aeb8-517ac33cee1e-c000.snappy.parquet",
+      "bytes": 10883,
+      "etag": "\"7b27d8df37e54d004c2bd14e1e54ce59\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed2026/part-00006-b75845f2-f9ef-466f-aeb8-517ac33cee1e-c000.snappy.parquet",
+      "bytes": 18316,
+      "etag": "\"9085774df36197bb43bb395c2899498b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed2026/part-00007-b75845f2-f9ef-466f-aeb8-517ac33cee1e-c000.snappy.parquet",
+      "bytes": 28563,
+      "etag": "\"3239e8aeadcb706541941d8d11c350cf\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed3407/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed3407/part-00000-5b55f40e-80a0-4728-a5b3-a831a93ba2ea-c000.snappy.parquet",
+      "bytes": 25614,
+      "etag": "\"c8afd8fa103454cf667a2360b7c6d743\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed3407/part-00001-5b55f40e-80a0-4728-a5b3-a831a93ba2ea-c000.snappy.parquet",
+      "bytes": 37166,
+      "etag": "\"42d55eae322eb18249d8ceb25dc5776d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed3407/part-00002-5b55f40e-80a0-4728-a5b3-a831a93ba2ea-c000.snappy.parquet",
+      "bytes": 23861,
+      "etag": "\"814c497993dd8a40c5c377c623be562e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed3407/part-00003-5b55f40e-80a0-4728-a5b3-a831a93ba2ea-c000.snappy.parquet",
+      "bytes": 29631,
+      "etag": "\"660e89e94342dc00eb40d35c5c046c6e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed3407/part-00004-5b55f40e-80a0-4728-a5b3-a831a93ba2ea-c000.snappy.parquet",
+      "bytes": 21911,
+      "etag": "\"bd0d85b78faff275c995fc6e2e27a3c5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed3407/part-00005-5b55f40e-80a0-4728-a5b3-a831a93ba2ea-c000.snappy.parquet",
+      "bytes": 10977,
+      "etag": "\"07931b3a15a49023477abddbb95e67c5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed3407/part-00006-5b55f40e-80a0-4728-a5b3-a831a93ba2ea-c000.snappy.parquet",
+      "bytes": 18966,
+      "etag": "\"4240902aa6deb7e1cdf2ba75bff45ea2\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D3_forest8_seed3407/part-00007-5b55f40e-80a0-4728-a5b3-a831a93ba2ea-c000.snappy.parquet",
+      "bytes": 31376,
+      "etag": "\"d60f6289c86d8109ba11bbaab28de143\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_mean3/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_mean3/part-00000-e34e3e1a-6701-4fb1-bedb-7d75f1dcc468-c000.snappy.parquet",
+      "bytes": 63488,
+      "etag": "\"c3b241b7debe7edf3836c8a13c700b18\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_mean3/part-00001-e34e3e1a-6701-4fb1-bedb-7d75f1dcc468-c000.snappy.parquet",
+      "bytes": 97253,
+      "etag": "\"e986155884d47376df110f37c76a3b38\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_mean3/part-00002-e34e3e1a-6701-4fb1-bedb-7d75f1dcc468-c000.snappy.parquet",
+      "bytes": 63685,
+      "etag": "\"18880be8ce71bdd90d6ef274e6aa58a5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_mean3/part-00003-e34e3e1a-6701-4fb1-bedb-7d75f1dcc468-c000.snappy.parquet",
+      "bytes": 72024,
+      "etag": "\"0aff21d48cefae88ad2cfcb8693336a5\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_mean3/part-00004-e34e3e1a-6701-4fb1-bedb-7d75f1dcc468-c000.snappy.parquet",
+      "bytes": 37894,
+      "etag": "\"8bad521067255014d01b25a8d9926797\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_mean3/part-00005-e34e3e1a-6701-4fb1-bedb-7d75f1dcc468-c000.snappy.parquet",
+      "bytes": 21021,
+      "etag": "\"9f531bc781983acd9f18015888ed02a7\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_mean3/part-00006-e34e3e1a-6701-4fb1-bedb-7d75f1dcc468-c000.snappy.parquet",
+      "bytes": 46724,
+      "etag": "\"ac31f7b0fe40e03f423253403df924f7\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_mean3/part-00007-e34e3e1a-6701-4fb1-bedb-7d75f1dcc468-c000.snappy.parquet",
+      "bytes": 80523,
+      "etag": "\"f979564d68ba30bc9572d2851fe72a9c\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed1234/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed1234/part-00000-91ba2f3b-06fc-4db4-94dd-d304a9cd644f-c000.snappy.parquet",
+      "bytes": 56320,
+      "etag": "\"dec05e19b59beea5dc9317e9298d1419\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed1234/part-00001-91ba2f3b-06fc-4db4-94dd-d304a9cd644f-c000.snappy.parquet",
+      "bytes": 85852,
+      "etag": "\"536c6a4f0044085169adfb28f4a562a9\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed1234/part-00002-91ba2f3b-06fc-4db4-94dd-d304a9cd644f-c000.snappy.parquet",
+      "bytes": 58146,
+      "etag": "\"7b0e2dafac19f812005a4fd1e56482f4\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed1234/part-00003-91ba2f3b-06fc-4db4-94dd-d304a9cd644f-c000.snappy.parquet",
+      "bytes": 65140,
+      "etag": "\"105db0206b0d7df4d9364f0d2ee2b818\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed1234/part-00004-91ba2f3b-06fc-4db4-94dd-d304a9cd644f-c000.snappy.parquet",
+      "bytes": 35713,
+      "etag": "\"fe565ec74bd41e67e414abf0f829e385\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed1234/part-00005-91ba2f3b-06fc-4db4-94dd-d304a9cd644f-c000.snappy.parquet",
+      "bytes": 20524,
+      "etag": "\"343ae385bf86b5464ec885c199f8ab7a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed1234/part-00006-91ba2f3b-06fc-4db4-94dd-d304a9cd644f-c000.snappy.parquet",
+      "bytes": 43167,
+      "etag": "\"45376e89c1be2747dc53d9c85e1a1760\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed1234/part-00007-91ba2f3b-06fc-4db4-94dd-d304a9cd644f-c000.snappy.parquet",
+      "bytes": 70576,
+      "etag": "\"2dc6b3d900ec4bd7afab272af319a28d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed2026/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed2026/part-00000-73ea9ee6-262e-4e42-8655-a2b4a69bfe7a-c000.snappy.parquet",
+      "bytes": 62278,
+      "etag": "\"8b30fd92eb5e7747b53ff9c62425fc2d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed2026/part-00001-73ea9ee6-262e-4e42-8655-a2b4a69bfe7a-c000.snappy.parquet",
+      "bytes": 96160,
+      "etag": "\"adbd8caa3277f02fc14096f64fd0bb5b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed2026/part-00002-73ea9ee6-262e-4e42-8655-a2b4a69bfe7a-c000.snappy.parquet",
+      "bytes": 61292,
+      "etag": "\"d292c62c48b0d2e4059a422cca7ac5fb\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed2026/part-00003-73ea9ee6-262e-4e42-8655-a2b4a69bfe7a-c000.snappy.parquet",
+      "bytes": 71890,
+      "etag": "\"e138ba2531884fd93225f6bf67ffd2a6\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed2026/part-00004-73ea9ee6-262e-4e42-8655-a2b4a69bfe7a-c000.snappy.parquet",
+      "bytes": 37804,
+      "etag": "\"540d99280d405e32ddf68d67ed41d00a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed2026/part-00005-73ea9ee6-262e-4e42-8655-a2b4a69bfe7a-c000.snappy.parquet",
+      "bytes": 21029,
+      "etag": "\"0ba6d1ed2ce5c01e7ce4da338a6fdd3b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed2026/part-00006-73ea9ee6-262e-4e42-8655-a2b4a69bfe7a-c000.snappy.parquet",
+      "bytes": 46705,
+      "etag": "\"4f734ed56066c548b0ee082a5de6cc20\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed2026/part-00007-73ea9ee6-262e-4e42-8655-a2b4a69bfe7a-c000.snappy.parquet",
+      "bytes": 78811,
+      "etag": "\"6f3c941e91ec1e728924eec4ef19499d\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed3407/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed3407/part-00000-b24b997e-326c-4c23-a2d4-c889a416fba6-c000.snappy.parquet",
+      "bytes": 55128,
+      "etag": "\"4453b3f954ebc9f9659928a3f340aa37\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed3407/part-00001-b24b997e-326c-4c23-a2d4-c889a416fba6-c000.snappy.parquet",
+      "bytes": 84412,
+      "etag": "\"e5d44f522fe369c112f04d6200db3ecc\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed3407/part-00002-b24b997e-326c-4c23-a2d4-c889a416fba6-c000.snappy.parquet",
+      "bytes": 53614,
+      "etag": "\"1f932aa4f50b34d1a43a46e550a255d1\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed3407/part-00003-b24b997e-326c-4c23-a2d4-c889a416fba6-c000.snappy.parquet",
+      "bytes": 64122,
+      "etag": "\"ddcad6712b4fcd79fe5bb3bf1b26477a\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed3407/part-00004-b24b997e-326c-4c23-a2d4-c889a416fba6-c000.snappy.parquet",
+      "bytes": 34400,
+      "etag": "\"05edda2aa0d5b9054b5dd4376eba3b4b\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed3407/part-00005-b24b997e-326c-4c23-a2d4-c889a416fba6-c000.snappy.parquet",
+      "bytes": 20588,
+      "etag": "\"c6c5a2d2e91be688a7ddd2c5c0911fa9\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed3407/part-00006-b24b997e-326c-4c23-a2d4-c889a416fba6-c000.snappy.parquet",
+      "bytes": 43580,
+      "etag": "\"4cc6c422237bb84a68d052da280e5211\""
+    },
+    {
+      "key": "outputs/accuracy-benchmark/accuracy-20261103-v1/develop/reference/2016/D4_boost14_seed3407/part-00007-b24b997e-326c-4c23-a2d4-c889a416fba6-c000.snappy.parquet",
+      "bytes": 69237,
+      "etag": "\"81b2ed5ca5c3270d754942f5ea139b51\""
+    }
+  ]
+}

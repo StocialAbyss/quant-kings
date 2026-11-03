@@ -1,0 +1,16 @@
+{
+  "selected": "D1_logistic8_mean3",
+  "heuristic": "historical_sigma",
+  "options": [
+    "D1_logistic8_seed1234",
+    "D1_logistic8_mean3",
+    "D2_boost8_seed1234",
+    "D2_boost8_mean3",
+    "D3_forest8_seed1234",
+    "D3_forest8_mean3",
+    "D4_boost14_seed1234",
+    "D4_boost14_mean3"
+  ],
+  "frozen_utc": "2026-11-03T01:35:54.961339+00:00",
+  "scope": "2014/2015 only; written before any 2016 model evaluation"
+}

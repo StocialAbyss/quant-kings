@@ -118,3 +118,16 @@ The primary cohort is unchanged. The following conditional diagnostic removes co
 The historical watchlist contains probabilities, cutoff-selected alerts and normalized research-attention weights, including forecasts with unavailable future outcomes. Weights allocate review attention, not investment capital. Calibration, risk ranking and recall do not demonstrate prevented portfolio losses or executable profits.
 
 [Development aggregates](evidence/downside/development.json), [reload](evidence/downside/reload.json), [runtime](evidence/downside/runtime.json), [verification](evidence/downside/verification.json), [cleanup](evidence/downside/cleanup.json), [registry](evidence/downside/registry.json), [manifest](evidence/downside/artifact-manifest.json), and [executed notebook](notebooks/Downside_Pilot_Executed.ipynb). Full weekly results, prepared labels/features, model checkpoints and risk-watchlist files remain under the recorded S3 prefix.
+
+
+## Model accuracy benchmark - 3 November 2026
+
+User-selected scope: model accuracy and seed stability from saved prepared inputs. Four fixed configurations were fitted at seeds 1234/2026/3407 over three chronological folds (36 fits); equal-probability three-seed ensembles were also scored without extra fits. Selection was frozen on 2014/2015 before 2016 fitting. This is not the full raw-pipeline/resource benchmark.
+
+| 2016 strategy | Mean weekly AP | Alert precision | Event recall | Brier |
+|---|---:|---:|---:|---:|
+| D1_logistic8_mean3 | 0.407838 | 0.447530 | 0.150487 | 0.211652 |
+| historical_sigma | 0.409380 | 0.449388 | 0.151174 | n/a |
+| global_frequency | 0.300945 | n/a | 0.000000 | 0.210581 |
+
+Readiness for limited exploratory tuning: **not established**. The default downside prototype remains unchanged. See [the complete benchmark](docs/accuracy-benchmark.md) for every seed, ensemble, early-selection decision, uncertainty interval, saved-model check and cloud cleanup. Three seeds do not create independent market data. No new 2017 evaluation or profit test was performed.

@@ -75,3 +75,8 @@ Use the authorised paid AWS account within the allowed project budget. Reuse sav
 ## Earlier work
 
 The [corpus audit](docs/task1-corpus.md), [Task 2 execution](docs/task2-execution-20261031.md), earlier task notebooks, frozen models, benchmark candidates and experiment evidence remain available. The [continuation/reversal archive](projectguideline-continuation-archive-20261102.md) records their exact scope and limitations. They are not rewritten as successful downside results.
+
+
+## Model accuracy benchmark - 3 November 2026
+
+The user chose model accuracy first. The [fixed-model/seed benchmark](docs/accuracy-benchmark.md) is executed from the saved downside prepared table, with 36 fits and unchanged target, features, cohorts and alert budget. It does not fulfil the raw-to-output runtime/resource benchmark. The strategy chosen on 2014/2015 was D1_logistic8_mean3; tuning readiness was not established. Default prototype and main remain unchanged. See [evaluations](evaluations.md).
