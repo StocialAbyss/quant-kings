@@ -1,0 +1,15 @@
+{
+  "registered_utc": "2026-11-03T05:37:43.144592+00:00",
+  "model_source": "5e5cfe2f9f7302aed35e4eba1a17d5f064243142",
+  "reason": "Six missing recorded opening quotes; three also lack closes. Original open policy stays blocked. No policy returns have been computed.",
+  "fixed_alternative": "Every active signal executes next common market session open for every stock/strategy; terminal annual cutoff liquidates at that cutoff open. No stock-specific availability selection or invented prices.",
+  "cost_bps": [
+    0,
+    5,
+    10,
+    25
+  ],
+  "primary_cost_bps": 10,
+  "no_model_refits": true,
+  "quote_audit_before_return_calculation": true
+}

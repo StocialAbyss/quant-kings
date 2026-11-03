@@ -6,6 +6,7 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'/'recovery'))
 from pyspark.sql import SparkSession,functions as F
 from downside_actions import add_context,matured_training,transaction_solution,weekly_policy,execution_quotes
+from downside_delayed_policy import delayed_quotes
 
 
 class ActionTests(unittest.TestCase):
@@ -75,6 +76,14 @@ class ActionTests(unittest.TestCase):
         clean=self.spark.createDataFrame([('A',date(2016,1,4),100.)],'Name string,date date,open double')
         raw=clean.withColumn('open',F.lit(101.))
         with self.assertRaises(ValueError):execution_quotes(clean,raw)
+
+    def test_common_execution_delay_does_not_choose_dates_by_stock_availability(self):
+        days=[date(2016,1,8),date(2016,1,11),date(2016,1,15),date(2016,1,18),date(2016,1,22)]
+        prices=self.spark.createDataFrame([(n,d,100.+i) for i,d in enumerate(days) for n in ['A','B'] if not(n=='A' and i==0)],'Name string,date date,open double')
+        signals=self.spark.createDataFrame([(days[0],),(days[2],),(days[4],)],'anchor_date date')
+        mapped,schedule=delayed_quotes(prices,signals)
+        self.assertEqual([r.execution_date for r in schedule.orderBy('anchor_date').collect()],[days[1],days[3],days[4]])
+        self.assertEqual(mapped.where("Name='A' and date='2016-01-08'").first().open,101.)
 
 
 if __name__=='__main__':unittest.main()

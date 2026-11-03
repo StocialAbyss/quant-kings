@@ -33,3 +33,11 @@ Record every feature/frequency decision, monthly model schedule, all fitted chec
 Use the same EMR 7.10.0 reference configuration (one primary/two core m5.xlarge, 30 GiB roots, 200 GiB gp3 per core, replication 2, two executors × two cores/6 GiB). Use one automatically terminating cluster for this complete bounded run. No default promotion. The full raw Hadoop Streaming/Hive/Spark runtime benchmark and repeated workload/resource comparison are separate pending submission work.
 
 Status: implemented; execution pending.
+
+## Availability-driven policy supplement, registered before returns
+
+The strict original open-to-open policy was blocked by six required opening-quote keys across nine stock/holding intervals in 2015. Three of those keys also have no closing quote. Preserve that blocked result and diagnosis; do not fill prices or delete those holdings.
+
+At 2026-11-03T05:37:43Z, before any portfolio returns were computed, register one alternative for every stock/strategy: execute each active signal at the next common market session's recorded open. Liquidate at the last annual signal cutoff open without opening new positions there. The calendar comes from market-wide observed trading dates, never a stock-specific search for a favourable or available price. Audit full quote coverage before calculating returns; remaining missing quotes block the alternative as well. Preserve the original prediction target, trained models, alert budget, cost assumptions and controls. No model refits or model reselection.
+
+Save the signal-to-execution schedule and actual execution dates. This is a separately labelled price-policy supplement driven by corpus availability, not a claim that the originally registered opening-price simulation succeeded. Keep both audits, registration, executed supplementary notebook and all runtime evidence.
