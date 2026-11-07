@@ -1,6 +1,6 @@
 # Task 3B: peer-relative weekly ranking
 
-Added 8 November 2026 as a second Task 3 model, alongside the agreed downside-risk benchmark (Task 3A). The teaching-team Q&A allows one specialised model per task and several approaches per task. **Status: code, plan and tests written; not yet executed on EMR.** Run the Spark unit tests (CI or EMR) before the first real run.
+Added 7 November 2026 as a second Task 3 model, alongside the agreed downside-risk benchmark (Task 3A). The teaching-team Q&A allows one specialised model per task and several approaches per task. **Status: code, plan and tests written. All 14 applicable unit tests, including the 6 Spark tests (local PySpark 3.5.6, Java 17), passed on 7 November 2026. Development run `t3b-dev-20261108` executed on EMR on 8 November 2026 (results below).**
 
 ## Question
 
@@ -66,7 +66,7 @@ hive --hivevar database=quant_kings_${RUN_ID//-/_} --hivevar root=$ROOT \
   -f sql/04_task3b_peers.sql
 ```
 
-`$TASK2_ROOT` must contain `cleaned/prices` and `audit/weekly_candidates` from `prepare_features.py`. Outputs:
+`$TASK2_ROOT` must contain `cleaned/prices` and `audit/weekly_candidates` from `prepare_features.py`. Task 2's `run_pipeline.py` exported its whole run root to `s3://<bucket>/outputs/task2/<run-id>/`, so a development run can read the saved full run (`outputs/task2/full-20261031-v1`) directly. The assessed end-to-end timing still needs Task 2 rerun from raw inputs. Outputs:
 
 | Location | Contents |
 | --- | --- |
@@ -95,6 +95,39 @@ If it fails after `test-started.json` is written, 2017 has been read. Rerun with
   - survivor universe and unverified price adjustments;
   - spreads are source-price diagnostics, not returns or proof of investability;
   - 2017 was previously used in the continuation study.
+
+## Results: run t3b-dev-20261108 (EMR cluster j-0680979CNFBIPE6KET8, commit 4f3f3cd)
+
+Stage times: prepare 2 min 05 s, train 1 min 37 s, evaluate 3 min 20 s (with 1,000 permutations per split). Labelled rows: train 55,919 (116 weeks), validation 25,650 (52), test 25,460 (51). All preparation checks passed. The cluster was launched with the Task 1 bootstrap, which lacks numpy; it was installed manually on the primary node with pip (`numpy==1.26.4`). Use `scripts/task3/bootstrap.sh` for assessed runs.
+
+Mean weekly IC, with one-sided permutation p-values (1,000 within-week shuffles):
+
+| Candidate | 2016 IC | 2016 p | 2017 IC | 2017 p | 2017 top-half accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **basket_reversal20 (selected; reference)** | +0.0261 | 0.001 | +0.0032 | 0.303 | 49.95% |
+| peer_reversal20 | +0.0250 | 0.001 | -0.0017 | 0.607 | 49.82% |
+| basket_reversal5 | +0.0145 | 0.013 | +0.0224 | 0.001 | 50.62% |
+| peer_reversal5 | +0.0086 | 0.067 | +0.0249 | 0.001 | 50.73% |
+| gbt_d2 (best learned) | +0.0091 | 0.064 | +0.0194 | 0.002 | 50.84% |
+| gbt_d3 | +0.0053 | 0.182 | +0.0169 | 0.006 | 50.34% |
+| ridge_100 | +0.0057 | 0.187 | +0.0161 | 0.004 | 50.74% |
+| ridge_010 | +0.0049 | 0.230 | +0.0150 | 0.007 | 50.55% |
+| logistic_001 | -0.0046 | 0.761 | +0.0136 | 0.018 | 50.29% |
+
+The max-over-candidates IC p-value for the selected rule was 0.001 in 2016 and 0.755 in 2017. The paired IC difference for gbt_d2 minus basket_reversal20 (4-week blocks) was -0.017 [-0.035, +0.001] in 2016 and +0.016 [-0.005, +0.038] in 2017.
+
+**Interpretation:**
+- The pre-declared selection, 20-session reversal, was clearly significant in 2016 but at chance level in 2017.
+- Several other candidates (5-session reversal and every learned model) beat chance in 2017. They were not selected in advance, so they are descriptive, not a confirmed result. Even so, the strongest 2017 p-values (0.001-0.002) stay below 0.05 after a Bonferroni adjustment for nine candidates.
+- Measuring against correlation peers did not measurably improve on the market-basket version in either year (20-session: 0.0250 vs 0.0261 in 2016; 5-session: 0.0249 vs 0.0224 in 2017).
+- Which reversal horizon worked changed between years. A single validation year was therefore an unreliable guide for choosing it; multi-year walk-forward validation is the natural improvement.
+- Top-half direction accuracy stayed within 49.8-50.8% throughout.
+- All five saved PipelineModels reloaded in the fresh evaluation application and reproduced their 2016 scores (reload check passed). Outputs were copied to `s3://<bucket>/outputs/task3b/t3b-dev-20261108/` with s3-dist-cp.
+
+Hive on Tez analytics (`sql/04_task3b_peers.sql`, `logs/hive.log`):
+
+- **Peer cohesion and stability.** There were 17 quarterly formations (2013 Q4 to 2017 Q4), covering 476-501 stocks with 10 peers each. Mean chosen-peer correlation ranged from 0.52 to 0.70. It peaked in 2015 Q4 and 2016 Q1 (0.70) and fell steadily through 2017 to 0.52. Only 35-58% of a stock's peers carried over from the previous quarter, so correlation peers are unstable stand-ins for industries.
+- **2017 watchlist reliability (selected rule).** The analysis split 2017 by quarter and by recent daily-range tercile, with cut points from training data. The top-minus-bottom decile spread was positive in 7 of 12 cells and negative in 5, ranging from -0.68% to +0.35% per week. Top-decile hit rates were 45.9-52.2%. There is no stable subgroup where the rule worked, which is consistent with its near-zero 2017 IC. The rule's top decile leans towards high-range (more volatile) stocks: 313-359 top rows per quarter in the high group, against 88-156 in the low group.
 
 ## References
 
