@@ -1,0 +1,66 @@
+{
+  "plan_version": "task3b-peer-20261108-v1",
+  "task": "Weekly peer-relative outperformance ranking (Task 3B)",
+  "question": "Can price-only signals measured against each stock's correlation peers rank next-week peer-relative outperformance better than chance, and better than the market-basket reversal rule?",
+  "prediction_time": "Task 2 weekly anchor: first panel session of each Friday-Thursday bucket; features through the preceding session",
+  "target_definition": "log(next anchor open / anchor open) minus the mean of the same log ratio over the stock's assigned peers with observed outcomes",
+  "label_definition": "1 if the peer-relative target is strictly positive, else 0",
+  "seed": 1234,
+  "spark": {"shuffle_partitions": 32},
+  "peers": {
+    "refresh": "quarter",
+    "lookback_sessions": 126,
+    "minimum_overlap_sessions": 100,
+    "peer_count": 10,
+    "return_clip": 0.25,
+    "minimum_peers_with_history": 8,
+    "minimum_peers_with_outcome": 8,
+    "method": "Top-k Pearson correlation of clipped daily close-to-close log returns over the lookback sessions strictly before each period's first session"
+  },
+  "peer_relative_features": {
+    "relative_move_5": "peer_move_5",
+    "relative_move_20": "peer_move_20",
+    "relative_move_60": "peer_move_60",
+    "relative_move_60_skip_5": "peer_move_60_skip_5",
+    "log_relative_volume_20": "peer_volume_20",
+    "daily_range": "peer_range"
+  },
+  "context_features": ["group_move_5", "peer_mean_correlation"],
+  "model_features": [
+    "peer_move_5",
+    "peer_move_20",
+    "peer_move_60",
+    "peer_move_60_skip_5",
+    "peer_volume_20",
+    "peer_range",
+    "group_move_5",
+    "peer_mean_correlation"
+  ],
+  "rules": {
+    "basket_reversal5": {"column": "relative_move_5", "sign": -1},
+    "basket_reversal20": {"column": "relative_move_20", "sign": -1},
+    "peer_reversal5": {"column": "peer_move_5", "sign": -1},
+    "peer_reversal20": {"column": "peer_move_20", "sign": -1}
+  },
+  "learned": [
+    {"id": "ridge_010", "family": "linear", "regParam": 0.1},
+    {"id": "ridge_100", "family": "linear", "regParam": 1.0},
+    {"id": "logistic_001", "family": "logistic", "regParam": 0.01},
+    {"id": "gbt_d2", "family": "gbt", "maxDepth": 2, "maxIter": 40, "stepSize": 0.1},
+    {"id": "gbt_d3", "family": "gbt", "maxDepth": 3, "maxIter": 40, "stepSize": 0.1}
+  ],
+  "selection": {
+    "metric": "mean weekly Spearman IC between score and peer-relative target on labelled 2016 rows",
+    "tie_breakers": ["mean weekly top-minus-bottom decile spread", "candidate id"],
+    "rules_eligible": true
+  },
+  "reference_rule": "basket_reversal20",
+  "watchlist_fraction": 0.1,
+  "permutation": {
+    "replicates": 1000,
+    "seed": 20261108,
+    "method": "Within-week permutation of targets, shared by all candidates in each replicate; one-sided (greater) p-values with +1 correction; max-over-candidates p-value for the selected model"
+  },
+  "bootstrap": {"block_weeks": 4, "replicates": 2000, "seed": 1234},
+  "reload_tolerance": 1e-9
+}
