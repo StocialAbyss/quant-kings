@@ -1,0 +1,15 @@
+{
+  "selected": "R0_original8",
+  "features": [
+    "raw_move_5",
+    "raw_move_20",
+    "sigma_20",
+    "downside_deviation_20",
+    "drawdown_60",
+    "log_relative_volume_20",
+    "daily_range",
+    "history_event_frequency_60"
+  ],
+  "frozen_utc": "2026-11-03T03:36:23.022707+00:00",
+  "scope": "Sequential acceptance using 2014/2015 only; no 2016 candidate selection"
+}

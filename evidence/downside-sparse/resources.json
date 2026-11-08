@@ -1,0 +1,153 @@
+{
+  "checked_utc": "2026-11-03T06:50:16.074964+00:00",
+  "cluster_id": "j-0267028NNJDT27X9HNN",
+  "instances": [
+    {
+      "id": "i-0a2c5839a88d7a9fb",
+      "type": "m5.xlarge",
+      "state": "running",
+      "block_devices": [
+        {
+          "DeviceName": "/dev/xvda",
+          "Ebs": {
+            "AttachTime": "2026-11-03T06:49:08+00:00",
+            "DeleteOnTermination": true,
+            "Status": "attached",
+            "VolumeId": "vol-066185b92b08c64fa",
+            "EbsCardIndex": 0
+          }
+        },
+        {
+          "DeviceName": "/dev/sdb",
+          "Ebs": {
+            "AttachTime": "2026-11-03T06:49:07.327000+00:00",
+            "DeleteOnTermination": true,
+            "Status": "attached",
+            "VolumeId": "vol-031fe8fe2c7975286",
+            "EbsCardIndex": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-07f0c6b66e945a416",
+      "type": "m5.xlarge",
+      "state": "running",
+      "block_devices": [
+        {
+          "DeviceName": "/dev/xvda",
+          "Ebs": {
+            "AttachTime": "2026-11-03T06:49:08+00:00",
+            "DeleteOnTermination": true,
+            "Status": "attached",
+            "VolumeId": "vol-066f5e1c09c33984c",
+            "EbsCardIndex": 0
+          }
+        },
+        {
+          "DeviceName": "/dev/sdb",
+          "Ebs": {
+            "AttachTime": "2026-11-03T06:49:07.327000+00:00",
+            "DeleteOnTermination": true,
+            "Status": "attached",
+            "VolumeId": "vol-0fab838cc27acbccd",
+            "EbsCardIndex": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "i-0df8b174c3ad83e47",
+      "type": "m5.xlarge",
+      "state": "running",
+      "block_devices": [
+        {
+          "DeviceName": "/dev/xvda",
+          "Ebs": {
+            "AttachTime": "2026-11-03T06:49:08+00:00",
+            "DeleteOnTermination": true,
+            "Status": "attached",
+            "VolumeId": "vol-0a6595ae9dd76313d",
+            "EbsCardIndex": 0
+          }
+        },
+        {
+          "DeviceName": "/dev/sdb",
+          "Ebs": {
+            "AttachTime": "2026-11-03T06:49:07.312000+00:00",
+            "DeleteOnTermination": true,
+            "Status": "attached",
+            "VolumeId": "vol-0f575c53c1d28ba58",
+            "EbsCardIndex": 0
+          }
+        },
+        {
+          "DeviceName": "/dev/sdc",
+          "Ebs": {
+            "AttachTime": "2026-11-03T06:49:07.312000+00:00",
+            "DeleteOnTermination": true,
+            "Status": "attached",
+            "VolumeId": "vol-0351cd75c636c3bf0",
+            "EbsCardIndex": 0
+          }
+        }
+      ]
+    }
+  ],
+  "volumes": [
+    {
+      "id": "vol-0f575c53c1d28ba58",
+      "type": "gp2",
+      "size_gib": 32,
+      "iops": 100,
+      "state": "in-use"
+    },
+    {
+      "id": "vol-0fab838cc27acbccd",
+      "type": "gp3",
+      "size_gib": 200,
+      "iops": 3000,
+      "throughput": 125,
+      "state": "in-use"
+    },
+    {
+      "id": "vol-031fe8fe2c7975286",
+      "type": "gp3",
+      "size_gib": 200,
+      "iops": 3000,
+      "throughput": 125,
+      "state": "in-use"
+    },
+    {
+      "id": "vol-0351cd75c636c3bf0",
+      "type": "gp2",
+      "size_gib": 32,
+      "iops": 100,
+      "state": "in-use"
+    },
+    {
+      "id": "vol-066185b92b08c64fa",
+      "type": "gp3",
+      "size_gib": 30,
+      "iops": 3000,
+      "throughput": 125,
+      "state": "in-use"
+    },
+    {
+      "id": "vol-0a6595ae9dd76313d",
+      "type": "gp3",
+      "size_gib": 30,
+      "iops": 3000,
+      "throughput": 125,
+      "state": "in-use"
+    },
+    {
+      "id": "vol-066f5e1c09c33984c",
+      "type": "gp3",
+      "size_gib": 30,
+      "iops": 3000,
+      "throughput": 125,
+      "state": "in-use"
+    }
+  ]
+}

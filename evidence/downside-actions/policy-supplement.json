@@ -1,0 +1,1504 @@
+{
+  "run_id": "actions-20261103-v1",
+  "policy_source_commit": "4fc79037e95a5f83e7ea7fb307aec97452ef45b1",
+  "model_source_commit": "5e5cfe2f9f7302aed35e4eba1a17d5f064243142",
+  "started_utc": "2026-11-03T05:50:23.225819+00:00",
+  "application_id": "application_1793683267383_0005",
+  "audit_only": false,
+  "original_open_policy_status": "blocked_missing_execution_quotes_no_silent_row_deletion",
+  "execution_quote_audit": {
+    "invalid_raw_open_rows": 10,
+    "raw_only_quote_rows": 12,
+    "rule": "Use cleaned open where present; otherwise valid opening quote from the exact same raw corpus CSV. No external source, label-based selection or invented quote."
+  },
+  "selection_unchanged": {
+    "selected": "A0_original8",
+    "annual_choice": "A0_original8",
+    "features": [
+      "raw_move_5",
+      "raw_move_20",
+      "sigma_20",
+      "downside_deviation_20",
+      "drawdown_60",
+      "log_relative_volume_20",
+      "daily_range",
+      "history_event_frequency_60"
+    ],
+    "context_check": {
+      "incumbent": "A0_original8",
+      "candidate": "A1_basket_stress",
+      "differences": {
+        "mean_weekly_ap": -0.005888067857159257,
+        "recall_at_alert_budget": -0.002098023079425873,
+        "brier": 0.0031264710586028643
+      },
+      "checks": {
+        "ap_gain_at_least_002": false,
+        "mean_recall_loss_at_most_002": false,
+        "brier_no_worse": false,
+        "no_fold_ap_loss_over_005": false
+      },
+      "accepted": false,
+      "selection_years": [
+        2014,
+        2015
+      ]
+    },
+    "frequency_check": {
+      "incumbent": "A0_original8",
+      "candidate": "M1_monthly_expanding",
+      "differences": {
+        "mean_weekly_ap": 0.0014922152223096619,
+        "recall_at_alert_budget": -0.00009737876754667418,
+        "brier": -0.001117034929838917
+      },
+      "checks": {
+        "ap_gain_at_least_002": false,
+        "mean_recall_loss_at_most_002": true,
+        "brier_no_worse": true,
+        "no_fold_ap_loss_over_005": false
+      },
+      "accepted": false,
+      "selection_years": [
+        2014,
+        2015
+      ]
+    },
+    "frozen_utc": "2026-11-03T05:26:29.036266+00:00",
+    "scope": "All feature/frequency choices fixed on 2014/2015 before 2016 fits; no selection by portfolio outcomes"
+  },
+  "new_model_fits": 0,
+  "rule": "Original recorded-open policy, one independent ledger per study year. Quote-incomplete years explicitly unavailable; no stock or interval removed from any reported yearly ledger.",
+  "execution_schedule": [
+    {
+      "anchor_date": "2014-01-03",
+      "year": 2014,
+      "execution_date": "2014-01-03"
+    },
+    {
+      "anchor_date": "2014-01-10",
+      "year": 2014,
+      "execution_date": "2014-01-10"
+    },
+    {
+      "anchor_date": "2014-01-17",
+      "year": 2014,
+      "execution_date": "2014-01-17"
+    },
+    {
+      "anchor_date": "2014-01-24",
+      "year": 2014,
+      "execution_date": "2014-01-24"
+    },
+    {
+      "anchor_date": "2014-01-31",
+      "year": 2014,
+      "execution_date": "2014-01-31"
+    },
+    {
+      "anchor_date": "2014-02-07",
+      "year": 2014,
+      "execution_date": "2014-02-07"
+    },
+    {
+      "anchor_date": "2014-02-14",
+      "year": 2014,
+      "execution_date": "2014-02-14"
+    },
+    {
+      "anchor_date": "2014-02-21",
+      "year": 2014,
+      "execution_date": "2014-02-21"
+    },
+    {
+      "anchor_date": "2014-02-28",
+      "year": 2014,
+      "execution_date": "2014-02-28"
+    },
+    {
+      "anchor_date": "2014-03-07",
+      "year": 2014,
+      "execution_date": "2014-03-07"
+    },
+    {
+      "anchor_date": "2014-03-14",
+      "year": 2014,
+      "execution_date": "2014-03-14"
+    },
+    {
+      "anchor_date": "2014-03-21",
+      "year": 2014,
+      "execution_date": "2014-03-21"
+    },
+    {
+      "anchor_date": "2014-03-28",
+      "year": 2014,
+      "execution_date": "2014-03-28"
+    },
+    {
+      "anchor_date": "2014-04-04",
+      "year": 2014,
+      "execution_date": "2014-04-04"
+    },
+    {
+      "anchor_date": "2014-04-11",
+      "year": 2014,
+      "execution_date": "2014-04-11"
+    },
+    {
+      "anchor_date": "2014-04-21",
+      "year": 2014,
+      "execution_date": "2014-04-21"
+    },
+    {
+      "anchor_date": "2014-04-25",
+      "year": 2014,
+      "execution_date": "2014-04-25"
+    },
+    {
+      "anchor_date": "2014-05-02",
+      "year": 2014,
+      "execution_date": "2014-05-02"
+    },
+    {
+      "anchor_date": "2014-05-09",
+      "year": 2014,
+      "execution_date": "2014-05-09"
+    },
+    {
+      "anchor_date": "2014-05-16",
+      "year": 2014,
+      "execution_date": "2014-05-16"
+    },
+    {
+      "anchor_date": "2014-05-23",
+      "year": 2014,
+      "execution_date": "2014-05-23"
+    },
+    {
+      "anchor_date": "2014-05-30",
+      "year": 2014,
+      "execution_date": "2014-05-30"
+    },
+    {
+      "anchor_date": "2014-06-06",
+      "year": 2014,
+      "execution_date": "2014-06-06"
+    },
+    {
+      "anchor_date": "2014-06-13",
+      "year": 2014,
+      "execution_date": "2014-06-13"
+    },
+    {
+      "anchor_date": "2014-06-20",
+      "year": 2014,
+      "execution_date": "2014-06-20"
+    },
+    {
+      "anchor_date": "2014-06-27",
+      "year": 2014,
+      "execution_date": "2014-06-27"
+    },
+    {
+      "anchor_date": "2014-07-07",
+      "year": 2014,
+      "execution_date": "2014-07-07"
+    },
+    {
+      "anchor_date": "2014-07-11",
+      "year": 2014,
+      "execution_date": "2014-07-11"
+    },
+    {
+      "anchor_date": "2014-07-18",
+      "year": 2014,
+      "execution_date": "2014-07-18"
+    },
+    {
+      "anchor_date": "2014-07-25",
+      "year": 2014,
+      "execution_date": "2014-07-25"
+    },
+    {
+      "anchor_date": "2014-08-01",
+      "year": 2014,
+      "execution_date": "2014-08-01"
+    },
+    {
+      "anchor_date": "2014-08-08",
+      "year": 2014,
+      "execution_date": "2014-08-08"
+    },
+    {
+      "anchor_date": "2014-08-15",
+      "year": 2014,
+      "execution_date": "2014-08-15"
+    },
+    {
+      "anchor_date": "2014-08-22",
+      "year": 2014,
+      "execution_date": "2014-08-22"
+    },
+    {
+      "anchor_date": "2014-08-29",
+      "year": 2014,
+      "execution_date": "2014-08-29"
+    },
+    {
+      "anchor_date": "2014-09-05",
+      "year": 2014,
+      "execution_date": "2014-09-05"
+    },
+    {
+      "anchor_date": "2014-09-12",
+      "year": 2014,
+      "execution_date": "2014-09-12"
+    },
+    {
+      "anchor_date": "2014-09-19",
+      "year": 2014,
+      "execution_date": "2014-09-19"
+    },
+    {
+      "anchor_date": "2014-09-26",
+      "year": 2014,
+      "execution_date": "2014-09-26"
+    },
+    {
+      "anchor_date": "2014-10-03",
+      "year": 2014,
+      "execution_date": "2014-10-03"
+    },
+    {
+      "anchor_date": "2014-10-10",
+      "year": 2014,
+      "execution_date": "2014-10-10"
+    },
+    {
+      "anchor_date": "2014-10-17",
+      "year": 2014,
+      "execution_date": "2014-10-17"
+    },
+    {
+      "anchor_date": "2014-10-24",
+      "year": 2014,
+      "execution_date": "2014-10-24"
+    },
+    {
+      "anchor_date": "2014-10-31",
+      "year": 2014,
+      "execution_date": "2014-10-31"
+    },
+    {
+      "anchor_date": "2014-11-07",
+      "year": 2014,
+      "execution_date": "2014-11-07"
+    },
+    {
+      "anchor_date": "2014-11-14",
+      "year": 2014,
+      "execution_date": "2014-11-14"
+    },
+    {
+      "anchor_date": "2014-11-21",
+      "year": 2014,
+      "execution_date": "2014-11-21"
+    },
+    {
+      "anchor_date": "2014-11-28",
+      "year": 2014,
+      "execution_date": "2014-11-28"
+    },
+    {
+      "anchor_date": "2014-12-05",
+      "year": 2014,
+      "execution_date": "2014-12-05"
+    },
+    {
+      "anchor_date": "2014-12-12",
+      "year": 2014,
+      "execution_date": "2014-12-12"
+    },
+    {
+      "anchor_date": "2014-12-19",
+      "year": 2014,
+      "execution_date": "2014-12-19"
+    },
+    {
+      "anchor_date": "2014-12-26",
+      "year": 2014,
+      "execution_date": "2014-12-26"
+    },
+    {
+      "anchor_date": "2015-01-02",
+      "year": 2015,
+      "execution_date": "2015-01-02"
+    },
+    {
+      "anchor_date": "2015-01-09",
+      "year": 2015,
+      "execution_date": "2015-01-09"
+    },
+    {
+      "anchor_date": "2015-01-16",
+      "year": 2015,
+      "execution_date": "2015-01-16"
+    },
+    {
+      "anchor_date": "2015-01-23",
+      "year": 2015,
+      "execution_date": "2015-01-23"
+    },
+    {
+      "anchor_date": "2015-01-30",
+      "year": 2015,
+      "execution_date": "2015-01-30"
+    },
+    {
+      "anchor_date": "2015-02-06",
+      "year": 2015,
+      "execution_date": "2015-02-06"
+    },
+    {
+      "anchor_date": "2015-02-13",
+      "year": 2015,
+      "execution_date": "2015-02-13"
+    },
+    {
+      "anchor_date": "2015-02-20",
+      "year": 2015,
+      "execution_date": "2015-02-20"
+    },
+    {
+      "anchor_date": "2015-02-27",
+      "year": 2015,
+      "execution_date": "2015-02-27"
+    },
+    {
+      "anchor_date": "2015-03-06",
+      "year": 2015,
+      "execution_date": "2015-03-06"
+    },
+    {
+      "anchor_date": "2015-03-13",
+      "year": 2015,
+      "execution_date": "2015-03-13"
+    },
+    {
+      "anchor_date": "2015-03-20",
+      "year": 2015,
+      "execution_date": "2015-03-20"
+    },
+    {
+      "anchor_date": "2015-03-27",
+      "year": 2015,
+      "execution_date": "2015-03-27"
+    },
+    {
+      "anchor_date": "2015-04-06",
+      "year": 2015,
+      "execution_date": "2015-04-06"
+    },
+    {
+      "anchor_date": "2015-04-10",
+      "year": 2015,
+      "execution_date": "2015-04-10"
+    },
+    {
+      "anchor_date": "2015-04-17",
+      "year": 2015,
+      "execution_date": "2015-04-17"
+    },
+    {
+      "anchor_date": "2015-04-24",
+      "year": 2015,
+      "execution_date": "2015-04-24"
+    },
+    {
+      "anchor_date": "2015-05-01",
+      "year": 2015,
+      "execution_date": "2015-05-01"
+    },
+    {
+      "anchor_date": "2015-05-08",
+      "year": 2015,
+      "execution_date": "2015-05-08"
+    },
+    {
+      "anchor_date": "2015-05-15",
+      "year": 2015,
+      "execution_date": "2015-05-15"
+    },
+    {
+      "anchor_date": "2015-05-22",
+      "year": 2015,
+      "execution_date": "2015-05-22"
+    },
+    {
+      "anchor_date": "2015-05-29",
+      "year": 2015,
+      "execution_date": "2015-05-29"
+    },
+    {
+      "anchor_date": "2015-06-05",
+      "year": 2015,
+      "execution_date": "2015-06-05"
+    },
+    {
+      "anchor_date": "2015-06-12",
+      "year": 2015,
+      "execution_date": "2015-06-12"
+    },
+    {
+      "anchor_date": "2015-06-19",
+      "year": 2015,
+      "execution_date": "2015-06-19"
+    },
+    {
+      "anchor_date": "2015-06-26",
+      "year": 2015,
+      "execution_date": "2015-06-26"
+    },
+    {
+      "anchor_date": "2015-07-06",
+      "year": 2015,
+      "execution_date": "2015-07-06"
+    },
+    {
+      "anchor_date": "2015-07-10",
+      "year": 2015,
+      "execution_date": "2015-07-10"
+    },
+    {
+      "anchor_date": "2015-07-17",
+      "year": 2015,
+      "execution_date": "2015-07-17"
+    },
+    {
+      "anchor_date": "2015-07-24",
+      "year": 2015,
+      "execution_date": "2015-07-24"
+    },
+    {
+      "anchor_date": "2015-07-31",
+      "year": 2015,
+      "execution_date": "2015-07-31"
+    },
+    {
+      "anchor_date": "2015-08-07",
+      "year": 2015,
+      "execution_date": "2015-08-07"
+    },
+    {
+      "anchor_date": "2015-08-14",
+      "year": 2015,
+      "execution_date": "2015-08-14"
+    },
+    {
+      "anchor_date": "2015-08-21",
+      "year": 2015,
+      "execution_date": "2015-08-21"
+    },
+    {
+      "anchor_date": "2015-08-28",
+      "year": 2015,
+      "execution_date": "2015-08-28"
+    },
+    {
+      "anchor_date": "2015-09-04",
+      "year": 2015,
+      "execution_date": "2015-09-04"
+    },
+    {
+      "anchor_date": "2015-09-11",
+      "year": 2015,
+      "execution_date": "2015-09-11"
+    },
+    {
+      "anchor_date": "2015-09-18",
+      "year": 2015,
+      "execution_date": "2015-09-18"
+    },
+    {
+      "anchor_date": "2015-09-25",
+      "year": 2015,
+      "execution_date": "2015-09-25"
+    },
+    {
+      "anchor_date": "2015-10-02",
+      "year": 2015,
+      "execution_date": "2015-10-02"
+    },
+    {
+      "anchor_date": "2015-10-09",
+      "year": 2015,
+      "execution_date": "2015-10-09"
+    },
+    {
+      "anchor_date": "2015-10-16",
+      "year": 2015,
+      "execution_date": "2015-10-16"
+    },
+    {
+      "anchor_date": "2015-10-23",
+      "year": 2015,
+      "execution_date": "2015-10-23"
+    },
+    {
+      "anchor_date": "2015-10-30",
+      "year": 2015,
+      "execution_date": "2015-10-30"
+    },
+    {
+      "anchor_date": "2015-11-06",
+      "year": 2015,
+      "execution_date": "2015-11-06"
+    },
+    {
+      "anchor_date": "2015-11-13",
+      "year": 2015,
+      "execution_date": "2015-11-13"
+    },
+    {
+      "anchor_date": "2015-11-20",
+      "year": 2015,
+      "execution_date": "2015-11-20"
+    },
+    {
+      "anchor_date": "2015-11-27",
+      "year": 2015,
+      "execution_date": "2015-11-27"
+    },
+    {
+      "anchor_date": "2015-12-04",
+      "year": 2015,
+      "execution_date": "2015-12-04"
+    },
+    {
+      "anchor_date": "2015-12-11",
+      "year": 2015,
+      "execution_date": "2015-12-11"
+    },
+    {
+      "anchor_date": "2015-12-18",
+      "year": 2015,
+      "execution_date": "2015-12-18"
+    },
+    {
+      "anchor_date": "2015-12-28",
+      "year": 2015,
+      "execution_date": "2015-12-28"
+    },
+    {
+      "anchor_date": "2016-01-04",
+      "year": 2016,
+      "execution_date": "2016-01-04"
+    },
+    {
+      "anchor_date": "2016-01-08",
+      "year": 2016,
+      "execution_date": "2016-01-08"
+    },
+    {
+      "anchor_date": "2016-01-15",
+      "year": 2016,
+      "execution_date": "2016-01-15"
+    },
+    {
+      "anchor_date": "2016-01-22",
+      "year": 2016,
+      "execution_date": "2016-01-22"
+    },
+    {
+      "anchor_date": "2016-01-29",
+      "year": 2016,
+      "execution_date": "2016-01-29"
+    },
+    {
+      "anchor_date": "2016-02-05",
+      "year": 2016,
+      "execution_date": "2016-02-05"
+    },
+    {
+      "anchor_date": "2016-02-12",
+      "year": 2016,
+      "execution_date": "2016-02-12"
+    },
+    {
+      "anchor_date": "2016-02-19",
+      "year": 2016,
+      "execution_date": "2016-02-19"
+    },
+    {
+      "anchor_date": "2016-02-26",
+      "year": 2016,
+      "execution_date": "2016-02-26"
+    },
+    {
+      "anchor_date": "2016-03-04",
+      "year": 2016,
+      "execution_date": "2016-03-04"
+    },
+    {
+      "anchor_date": "2016-03-11",
+      "year": 2016,
+      "execution_date": "2016-03-11"
+    },
+    {
+      "anchor_date": "2016-03-18",
+      "year": 2016,
+      "execution_date": "2016-03-18"
+    },
+    {
+      "anchor_date": "2016-03-28",
+      "year": 2016,
+      "execution_date": "2016-03-28"
+    },
+    {
+      "anchor_date": "2016-04-01",
+      "year": 2016,
+      "execution_date": "2016-04-01"
+    },
+    {
+      "anchor_date": "2016-04-08",
+      "year": 2016,
+      "execution_date": "2016-04-08"
+    },
+    {
+      "anchor_date": "2016-04-15",
+      "year": 2016,
+      "execution_date": "2016-04-15"
+    },
+    {
+      "anchor_date": "2016-04-22",
+      "year": 2016,
+      "execution_date": "2016-04-22"
+    },
+    {
+      "anchor_date": "2016-04-29",
+      "year": 2016,
+      "execution_date": "2016-04-29"
+    },
+    {
+      "anchor_date": "2016-05-06",
+      "year": 2016,
+      "execution_date": "2016-05-06"
+    },
+    {
+      "anchor_date": "2016-05-13",
+      "year": 2016,
+      "execution_date": "2016-05-13"
+    },
+    {
+      "anchor_date": "2016-05-20",
+      "year": 2016,
+      "execution_date": "2016-05-20"
+    },
+    {
+      "anchor_date": "2016-05-27",
+      "year": 2016,
+      "execution_date": "2016-05-27"
+    },
+    {
+      "anchor_date": "2016-06-03",
+      "year": 2016,
+      "execution_date": "2016-06-03"
+    },
+    {
+      "anchor_date": "2016-06-10",
+      "year": 2016,
+      "execution_date": "2016-06-10"
+    },
+    {
+      "anchor_date": "2016-06-17",
+      "year": 2016,
+      "execution_date": "2016-06-17"
+    },
+    {
+      "anchor_date": "2016-06-24",
+      "year": 2016,
+      "execution_date": "2016-06-24"
+    },
+    {
+      "anchor_date": "2016-07-01",
+      "year": 2016,
+      "execution_date": "2016-07-01"
+    },
+    {
+      "anchor_date": "2016-07-08",
+      "year": 2016,
+      "execution_date": "2016-07-08"
+    },
+    {
+      "anchor_date": "2016-07-15",
+      "year": 2016,
+      "execution_date": "2016-07-15"
+    },
+    {
+      "anchor_date": "2016-07-22",
+      "year": 2016,
+      "execution_date": "2016-07-22"
+    },
+    {
+      "anchor_date": "2016-07-29",
+      "year": 2016,
+      "execution_date": "2016-07-29"
+    },
+    {
+      "anchor_date": "2016-08-05",
+      "year": 2016,
+      "execution_date": "2016-08-05"
+    },
+    {
+      "anchor_date": "2016-08-12",
+      "year": 2016,
+      "execution_date": "2016-08-12"
+    },
+    {
+      "anchor_date": "2016-08-19",
+      "year": 2016,
+      "execution_date": "2016-08-19"
+    },
+    {
+      "anchor_date": "2016-08-26",
+      "year": 2016,
+      "execution_date": "2016-08-26"
+    },
+    {
+      "anchor_date": "2016-09-02",
+      "year": 2016,
+      "execution_date": "2016-09-02"
+    },
+    {
+      "anchor_date": "2016-09-09",
+      "year": 2016,
+      "execution_date": "2016-09-09"
+    },
+    {
+      "anchor_date": "2016-09-16",
+      "year": 2016,
+      "execution_date": "2016-09-16"
+    },
+    {
+      "anchor_date": "2016-09-23",
+      "year": 2016,
+      "execution_date": "2016-09-23"
+    },
+    {
+      "anchor_date": "2016-09-30",
+      "year": 2016,
+      "execution_date": "2016-09-30"
+    },
+    {
+      "anchor_date": "2016-10-07",
+      "year": 2016,
+      "execution_date": "2016-10-07"
+    },
+    {
+      "anchor_date": "2016-10-14",
+      "year": 2016,
+      "execution_date": "2016-10-14"
+    },
+    {
+      "anchor_date": "2016-10-21",
+      "year": 2016,
+      "execution_date": "2016-10-21"
+    },
+    {
+      "anchor_date": "2016-10-28",
+      "year": 2016,
+      "execution_date": "2016-10-28"
+    },
+    {
+      "anchor_date": "2016-11-04",
+      "year": 2016,
+      "execution_date": "2016-11-04"
+    },
+    {
+      "anchor_date": "2016-11-11",
+      "year": 2016,
+      "execution_date": "2016-11-11"
+    },
+    {
+      "anchor_date": "2016-11-18",
+      "year": 2016,
+      "execution_date": "2016-11-18"
+    },
+    {
+      "anchor_date": "2016-11-25",
+      "year": 2016,
+      "execution_date": "2016-11-25"
+    },
+    {
+      "anchor_date": "2016-12-02",
+      "year": 2016,
+      "execution_date": "2016-12-02"
+    },
+    {
+      "anchor_date": "2016-12-09",
+      "year": 2016,
+      "execution_date": "2016-12-09"
+    },
+    {
+      "anchor_date": "2016-12-16",
+      "year": 2016,
+      "execution_date": "2016-12-16"
+    },
+    {
+      "anchor_date": "2016-12-23",
+      "year": 2016,
+      "execution_date": "2016-12-23"
+    },
+    {
+      "anchor_date": "2016-12-30",
+      "year": 2016,
+      "execution_date": "2016-12-30"
+    }
+  ],
+  "required_distinct_holding_keys": 75147,
+  "missing_distinct_holding_keys": 9,
+  "business_audit": {
+    "status": "completed_original_policy_with_explicit_blocked_years",
+    "available_years": [
+      2014,
+      2016
+    ],
+    "blocked_years": [
+      2015
+    ],
+    "required_holding_rows": 300588,
+    "missing_execution_rows": 36,
+    "price_jump_rows": 44,
+    "year_audits": {
+      "2014": {
+        "required_holding_rows": 98300,
+        "missing_execution_rows": 0,
+        "price_jump_rows": 12,
+        "policy": "Weekly rebalance at recorded opens; top-10% alerts held as zero-yield cash; no redistribution. Last annual cutoff liquidates. No future-outcome filtering.",
+        "valuation": "Non-overlapping open-to-next-open intervals; weekly observed drawdown including costs; no dividends, financing or intraperiod drawdown",
+        "primary_cost_bps": 10,
+        "cost_sensitivities_bps": [
+          0,
+          5,
+          10,
+          25
+        ],
+        "status": "completed_strict_quotes",
+        "strategies": [
+          "A0_original8",
+          "historical_sigma",
+          "NO_FILTER",
+          "CASH_MATCHED"
+        ],
+        "max_fee_solver_residual": 0
+      },
+      "2015": {
+        "required_holding_rows": 99400,
+        "missing_execution_rows": 36,
+        "price_jump_rows": 16,
+        "policy": "Weekly rebalance at recorded opens; top-10% alerts held as zero-yield cash; no redistribution. Last annual cutoff liquidates. No future-outcome filtering.",
+        "valuation": "Non-overlapping open-to-next-open intervals; weekly observed drawdown including costs; no dividends, financing or intraperiod drawdown",
+        "primary_cost_bps": 10,
+        "cost_sensitivities_bps": [
+          0,
+          5,
+          10,
+          25
+        ],
+        "status": "blocked_missing_execution_quotes_no_silent_row_deletion",
+        "missing_by_year": [
+          {
+            "year": 2015,
+            "count": 36
+          }
+        ]
+      },
+      "2016": {
+        "required_holding_rows": 102888,
+        "missing_execution_rows": 0,
+        "price_jump_rows": 16,
+        "policy": "Weekly rebalance at recorded opens; top-10% alerts held as zero-yield cash; no redistribution. Last annual cutoff liquidates. No future-outcome filtering.",
+        "valuation": "Non-overlapping open-to-next-open intervals; weekly observed drawdown including costs; no dividends, financing or intraperiod drawdown",
+        "primary_cost_bps": 10,
+        "cost_sensitivities_bps": [
+          0,
+          5,
+          10,
+          25
+        ],
+        "status": "completed_strict_quotes",
+        "strategies": [
+          "A0_original8",
+          "historical_sigma",
+          "NO_FILTER",
+          "CASH_MATCHED"
+        ],
+        "max_fee_solver_residual": 0
+      }
+    },
+    "policy": "Original recorded-open policy, one independent ledger per study year. Quote-incomplete years explicitly unavailable; no stock or interval removed from any reported yearly ledger.",
+    "primary_cost_bps": 10,
+    "cost_sensitivities_bps": [
+      0,
+      5,
+      10,
+      25
+    ],
+    "scope": "Available years reported separately; no pooled all-years performance claim. 2016 remains the prespecified main comparison."
+  },
+  "business_results": [
+    {
+      "strategy": "A0_original8",
+      "year": 2014,
+      "cost_bps": 0,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.056561713694504245,
+      "worst_week": -0.03778649070545781,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 7.494582870430303,
+      "mean_equity_weight": 0.8989230547588215,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.1635777216205736,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "A0_original8",
+      "year": 2014,
+      "cost_bps": 5,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.0568533278546568,
+      "worst_week": -0.03784893189488303,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 7.494014872087061,
+      "mean_equity_weight": 0.8989230547588215,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.15922561497099963,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "A0_original8",
+      "year": 2014,
+      "cost_bps": 10,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.05714486310779343,
+      "worst_week": -0.037911370905702624,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 7.493454035387827,
+      "mean_equity_weight": 0.8989230547588215,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.15488977587235775,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "A0_original8",
+      "year": 2014,
+      "cost_bps": 25,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.05801900931198689,
+      "worst_week": -0.03809867902292219,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 7.491819424203965,
+      "mean_equity_weight": 0.8989230547588215,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.14197912271432922,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "CASH_MATCHED",
+      "year": 2014,
+      "cost_bps": 0,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.05972773667895348,
+      "worst_week": -0.038930131532923795,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 2.6823875857801633,
+      "mean_equity_weight": 0.89892305475882,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.16023044603385084,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "CASH_MATCHED",
+      "year": 2014,
+      "cost_bps": 5,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.059773233025142924,
+      "worst_week": -0.03893772030245446,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 2.6819839821111824,
+      "mean_equity_weight": 0.89892305475882,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.1586753924442843,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "CASH_MATCHED",
+      "year": 2014,
+      "cost_bps": 10,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.05981872874745087,
+      "worst_week": -0.038945309311995135,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 2.681580799833238,
+      "mean_equity_weight": 0.89892305475882,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.15712241722194698,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "CASH_MATCHED",
+      "year": 2014,
+      "cost_bps": 25,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.059955212173603445,
+      "worst_week": -0.03896807778079159,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 2.680374031384658,
+      "mean_equity_weight": 0.89892305475882,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.15247592812407196,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "NO_FILTER",
+      "year": 2014,
+      "cost_bps": 0,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.06629687336105838,
+      "worst_week": -0.04332546896405909,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 2.9826412529360358,
+      "mean_equity_weight": 1.0000000000000002,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.17880073118819118,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "NO_FILTER",
+      "year": 2014,
+      "cost_bps": 5,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.06634728971666826,
+      "worst_week": -0.04333388788267145,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 2.9821334273552886,
+      "mean_equity_weight": 1.0000000000000002,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.17704407327357585,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "NO_FILTER",
+      "year": 2014,
+      "cost_bps": 10,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.066397707684406,
+      "worst_week": -0.043342306051840085,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 2.9816261710964587,
+      "mean_equity_weight": 1.0000000000000002,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.17529003613159877,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "NO_FILTER",
+      "year": 2014,
+      "cost_bps": 25,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.06654897128069448,
+      "worst_week": -0.04336755606368503,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 2.980108302677137,
+      "mean_equity_weight": 1.0000000000000002,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.17004360170917865,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "historical_sigma",
+      "year": 2014,
+      "cost_bps": 0,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.05765487768939648,
+      "worst_week": -0.0363873816203828,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 5.250350494762881,
+      "mean_equity_weight": 0.8989230547588215,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.16158752424954215,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "historical_sigma",
+      "year": 2014,
+      "cost_bps": 5,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.05784341454004538,
+      "worst_week": -0.03642219175776629,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 5.249890520759337,
+      "mean_equity_weight": 0.8989230547588215,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.15854214793125165,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "historical_sigma",
+      "year": 2014,
+      "cost_bps": 10,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.05803192087245157,
+      "worst_week": -0.03645700142039021,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 5.249434075104064,
+      "mean_equity_weight": 0.8989230547588215,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.15550474273678105,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "historical_sigma",
+      "year": 2014,
+      "cost_bps": 25,
+      "first_rebalance": "2014-01-03",
+      "last_rebalance": "2014-12-26",
+      "weekly_observed_max_drawdown": -0.0585972573091339,
+      "worst_week": -0.03656142895834036,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 5.2480815977037585,
+      "mean_equity_weight": 0.8989230547588215,
+      "holding_intervals": 51,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.1464400995994397,
+      "first_execution": "2014-01-03",
+      "last_execution": "2014-12-26"
+    },
+    {
+      "strategy": "A0_original8",
+      "year": 2016,
+      "cost_bps": 0,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.07567077610542905,
+      "worst_week": -0.04263282167423632,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 5.305742411473707,
+      "mean_equity_weight": 0.8989169468036144,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.12655597026202603,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "A0_original8",
+      "year": 2016,
+      "cost_bps": 5,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.07628855411522184,
+      "worst_week": -0.04266191878815384,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 5.305319973173377,
+      "mean_equity_weight": 0.8989169468036144,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.12357129798323996,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "A0_original8",
+      "year": 2016,
+      "cost_bps": 10,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.07690573212390517,
+      "worst_week": -0.042691011171602566,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 5.304900071938675,
+      "mean_equity_weight": 0.8989169468036144,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.12059448049782606,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "A0_original8",
+      "year": 2016,
+      "cost_bps": 25,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.07875367824306079,
+      "worst_week": -0.0427782607767917,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 5.303651617102069,
+      "mean_equity_weight": 0.8989169468036144,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.1117109224420394,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "CASH_MATCHED",
+      "year": 2016,
+      "cost_bps": 0,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.08350687161311854,
+      "worst_week": -0.04827195875425183,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 2.9032923859517794,
+      "mean_equity_weight": 0.8989169468036159,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.14619125490300577,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "CASH_MATCHED",
+      "year": 2016,
+      "cost_bps": 5,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.08400063523386181,
+      "worst_week": -0.048283294681434885,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 2.9028905462224195,
+      "mean_equity_weight": 0.8989169468036159,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.1445285929392457,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "CASH_MATCHED",
+      "year": 2016,
+      "cost_bps": 10,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.0844939484950934,
+      "worst_week": -0.048294629780718856,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 2.902489103472556,
+      "mean_equity_weight": 0.8989169468036159,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.14286833276778932,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "CASH_MATCHED",
+      "year": 2016,
+      "cost_bps": 25,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.0859711922128038,
+      "worst_week": -0.048328630139308215,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 2.901287540539859,
+      "mean_equity_weight": 0.8989169468036159,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.1379019226481546,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "NO_FILTER",
+      "year": 2016,
+      "cost_bps": 0,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.09279005856019662,
+      "worst_week": -0.05373258757260402,
+      "weeks_losing_at_least_5pct": 1,
+      "one_way_turnover_sum": 3.2318347735943016,
+      "mean_equity_weight": 0.9999999999999999,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.16282999220143557,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "NO_FILTER",
+      "year": 2016,
+      "cost_bps": 5,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.09333446612347662,
+      "worst_week": -0.053745155658104116,
+      "weeks_losing_at_least_5pct": 1,
+      "one_way_turnover_sum": 3.231332105578637,
+      "mean_equity_weight": 0.9999999999999999,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.1609524693019342,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "NO_FILTER",
+      "year": 2016,
+      "cost_bps": 10,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.09387832578644151,
+      "worst_week": -0.05375772430561687,
+      "weeks_losing_at_least_5pct": 1,
+      "one_way_turnover_sum": 3.230830195622861,
+      "mean_equity_weight": 0.9999999999999999,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.15907797107427957,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "NO_FILTER",
+      "year": 2016,
+      "cost_bps": 25,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.09550662605287508,
+      "worst_week": -0.05379543375133666,
+      "weeks_losing_at_least_5pct": 1,
+      "one_way_turnover_sum": 3.2293288370933833,
+      "mean_equity_weight": 0.9999999999999999,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.15347256608584225,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "historical_sigma",
+      "year": 2016,
+      "cost_bps": 0,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.07264006433692716,
+      "worst_week": -0.04317992162851336,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 4.934165669754262,
+      "mean_equity_weight": 0.8989169468036144,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.1388918206172023,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "historical_sigma",
+      "year": 2016,
+      "cost_bps": 5,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.07322864714339328,
+      "worst_week": -0.04320863503853711,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 4.933750537985383,
+      "mean_equity_weight": 0.8989169468036144,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.13608551911763178,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "historical_sigma",
+      "year": 2016,
+      "cost_bps": 10,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.0738166695675142,
+      "worst_week": -0.04323734424721326,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 4.93333788109059,
+      "mean_equity_weight": 0.8989169468036144,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.13328608172783007,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    },
+    {
+      "strategy": "historical_sigma",
+      "year": 2016,
+      "cost_bps": 25,
+      "first_rebalance": "2016-01-04",
+      "last_rebalance": "2016-12-30",
+      "weekly_observed_max_drawdown": -0.07557738399068259,
+      "worst_week": -0.04332344693148871,
+      "weeks_losing_at_least_5pct": 0,
+      "one_way_turnover_sum": 4.932112625706245,
+      "mean_equity_weight": 0.8989169468036144,
+      "holding_intervals": 52,
+      "max_fee_solver_residual": 0,
+      "net_price_return": 0.12492875398645031,
+      "first_execution": "2016-01-04",
+      "last_execution": "2016-12-30"
+    }
+  ],
+  "status": "completed_original_policy_available_years_no_model_refits",
+  "full_evidence": {
+    "key": "evidence/downside-actions/actions-20261103-v1/policy-supplement.json",
+    "version_id": "yqFn1fEjGWIwidHNK1UP40iuYdHNkQzy",
+    "etag": "\"753f07030ead9da29d1364e5d7b8996e\"",
+    "business_weekly_rows": 1680,
+    "exported_files": 40
+  }
+}

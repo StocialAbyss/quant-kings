@@ -1,0 +1,21 @@
+{
+  "required_holding_rows": 300588,
+  "missing_execution_rows": 36,
+  "price_jump_rows": 44,
+  "policy": "Weekly rebalance at recorded opens; top-10% alerts held as zero-yield cash; no redistribution. Last annual cutoff liquidates. No future-outcome filtering.",
+  "valuation": "Non-overlapping open-to-next-open intervals; weekly observed drawdown including costs; no dividends, financing or intraperiod drawdown",
+  "primary_cost_bps": 10,
+  "cost_sensitivities_bps": [
+    0,
+    5,
+    10,
+    25
+  ],
+  "status": "blocked_missing_execution_quotes_no_silent_row_deletion",
+  "missing_by_year": [
+    {
+      "year": 2015,
+      "count": 36
+    }
+  ]
+}

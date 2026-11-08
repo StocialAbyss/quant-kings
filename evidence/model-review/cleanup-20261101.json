@@ -1,0 +1,115 @@
+{
+  "run_id": "continuation-review-20261101-v3",
+  "cluster_id": "j-0778479C29RK19PRNTD",
+  "status": {
+    "State": "TERMINATED",
+    "StateChangeReason": {
+      "Code": "USER_REQUEST",
+      "Message": "Terminated by user request"
+    },
+    "Timeline": {
+      "CreationDateTime": "2026-11-01T05:15:05.688000+00:00",
+      "ReadyDateTime": "2026-11-01T05:22:26.993000+00:00",
+      "EndDateTime": "2026-11-01T05:32:21.899000+00:00"
+    }
+  },
+  "instances": [
+    {
+      "id": "i-0509193af165f2c81",
+      "state": "terminated"
+    },
+    {
+      "id": "i-074a0b3fb8130a5e7",
+      "state": "terminated"
+    },
+    {
+      "id": "i-00a95f2c75d471d01",
+      "state": "terminated"
+    }
+  ],
+  "remaining_volumes": [],
+  "original_inventory_checks": [
+    {
+      "prefix": "outputs/task3/task3-20261101-v2/",
+      "objects": 144,
+      "bytes": 5207175,
+      "unchanged": true
+    },
+    {
+      "prefix": "outputs/task4/task4-20261101-v1/",
+      "objects": 115,
+      "bytes": 282035,
+      "unchanged": true
+    },
+    {
+      "prefix": "outputs/task2/full-20261031-v1/audit/weekly_candidates/",
+      "objects": 33,
+      "bytes": 8303251,
+      "unchanged": true
+    }
+  ],
+  "failed_attempts": [
+    {
+      "cluster_id": "j-077848017J5CC2OLWOON",
+      "status": {
+        "State": "TERMINATED_WITH_ERRORS",
+        "StateChangeReason": {
+          "Code": "BOOTSTRAP_FAILURE",
+          "Message": "On the master instance (i-06af87913063bebab), bootstrap action 2 returned a non-zero return code"
+        },
+        "Timeline": {
+          "CreationDateTime": "2026-11-01T04:57:12.729000+00:00",
+          "EndDateTime": "2026-11-01T05:01:23.646000+00:00"
+        },
+        "ErrorDetails": [
+          {
+            "ErrorCode": "BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE",
+            "ErrorData": [
+              {
+                "amazon-s3-path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/65430c99048590d300f3630fe29094aed8335dbb/monitor-bootstrap.sh",
+                "bootstrap-action": "2",
+                "primary-instance-id": "i-06af87913063bebab",
+                "public-doc": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE.html",
+                "return-code": "1"
+              }
+            ],
+            "ErrorMessage": "Your cluster has terminated because a bootstrap action failed on the primary instance. Revise the bootstrap script and launch a new cluster. Learn more at https://docs.aws.amazon.com/emr/latest/ManagementGuide/BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE.html"
+          }
+        ]
+      },
+      "remaining_volumes": [],
+      "model_fitting_started": false
+    },
+    {
+      "cluster_id": "j-069969410YPRC0GZE7VK",
+      "status": {
+        "State": "TERMINATED_WITH_ERRORS",
+        "StateChangeReason": {
+          "Code": "BOOTSTRAP_FAILURE",
+          "Message": "On the master instance (i-0b42c5938aa5f4ab3), bootstrap action 1 returned a non-zero return code"
+        },
+        "Timeline": {
+          "CreationDateTime": "2026-11-01T05:06:12.253000+00:00",
+          "EndDateTime": "2026-11-01T05:10:19.030000+00:00"
+        },
+        "ErrorDetails": [
+          {
+            "ErrorCode": "BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE",
+            "ErrorData": [
+              {
+                "amazon-s3-path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/53ff7ed0be978d285ad3b8d2a26ce050e03a9d9f/bootstrap.sh",
+                "bootstrap-action": "1",
+                "primary-instance-id": "i-0b42c5938aa5f4ab3",
+                "public-doc": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE.html",
+                "return-code": "1"
+              }
+            ],
+            "ErrorMessage": "Your cluster has terminated because a bootstrap action failed on the primary instance. Revise the bootstrap script and launch a new cluster. Learn more at https://docs.aws.amazon.com/emr/latest/ManagementGuide/BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE.html"
+          }
+        ]
+      },
+      "remaining_volumes": [],
+      "model_fitting_started": false
+    }
+  ]
+}

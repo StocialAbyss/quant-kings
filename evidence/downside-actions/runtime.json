@@ -1,0 +1,101 @@
+{
+  "completed_utc": "2026-11-03T05:51:52.099365+00:00",
+  "source_commit": "5e5cfe2f9f7302aed35e4eba1a17d5f064243142",
+  "policy_source_commit": "4fc79037e95a5f83e7ea7fb307aec97452ef45b1",
+  "python_version": "3.9.25",
+  "applications": [
+    {
+      "argv": [
+        "yarn",
+        "application",
+        "-status",
+        "application_1793683267383_0001"
+      ],
+      "output": "Application Report : \n\tApplication-Id : application_1793683267383_0001\n\tApplication-Name : QuantKings-DownsideActions-develop\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793683391161\n\tFinish-Time : 1793683644811\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-13-214.ap-southeast-2.compute.internal:18080/history/application_1793683267383_0001/1\n\tRPC Port : -1\n\tAM Host : 172.31.13.142\n\tAggregate Resource Allocation : 3824720 MB-seconds, 745 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "yarn",
+        "application",
+        "-status",
+        "application_1793683267383_0002"
+      ],
+      "output": "Application Report : \n\tApplication-Id : application_1793683267383_0002\n\tApplication-Name : QuantKings-DownsideActions-retest\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793683656135\n\tFinish-Time : 1793683700117\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-13-214.ap-southeast-2.compute.internal:18080/history/application_1793683267383_0002/1\n\tRPC Port : -1\n\tAM Host : 172.31.7.215\n\tAggregate Resource Allocation : 609401 MB-seconds, 122 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "yarn",
+        "application",
+        "-status",
+        "application_1793683267383_0003"
+      ],
+      "output": "Application Report : \n\tApplication-Id : application_1793683267383_0003\n\tApplication-Name : QuantKings-Execution-Quote-Diagnosis\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793683868704\n\tFinish-Time : 1793683894710\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-13-214.ap-southeast-2.compute.internal:18080/history/application_1793683267383_0003/1\n\tRPC Port : -1\n\tAM Host : 172.31.7.215\n\tAggregate Resource Allocation : 331555 MB-seconds, 68 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "yarn",
+        "application",
+        "-status",
+        "application_1793683267383_0004"
+      ],
+      "output": "Application Report : \n\tApplication-Id : application_1793683267383_0004\n\tApplication-Name : QuantKings-DelayedPolicy-audit\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793684308051\n\tFinish-Time : 1793684359352\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-13-214.ap-southeast-2.compute.internal:18080/history/application_1793683267383_0004/1\n\tRPC Port : -1\n\tAM Host : 172.31.7.215\n\tAggregate Resource Allocation : 716212 MB-seconds, 141 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "yarn",
+        "application",
+        "-status",
+        "application_1793683267383_0005"
+      ],
+      "output": "Application Report : \n\tApplication-Id : application_1793683267383_0005\n\tApplication-Name : QuantKings-DelayedPolicy-evaluate\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793684993161\n\tFinish-Time : 1793685098767\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-13-214.ap-southeast-2.compute.internal:18080/history/application_1793683267383_0005/1\n\tRPC Port : -1\n\tAM Host : 172.31.13.142\n\tAggregate Resource Allocation : 1562657 MB-seconds, 306 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n",
+      "exit_code": 0
+    }
+  ],
+  "hdfs_fsck": {
+    "argv": [
+      "hdfs",
+      "fsck",
+      "/user/hadoop/quant-kings/downside-actions/actions-20261103-v1"
+    ],
+    "output": "Connecting to namenode via http://ip-172-31-13-214.ap-southeast-2.compute.internal:9870/fsck?ugi=hadoop&path=%2Fuser%2Fhadoop%2Fquant-kings%2Fdownside-actions%2Factions-20261103-v1\nFSCK started by hadoop (auth:SIMPLE) from /172.31.13.214 for path /user/hadoop/quant-kings/downside-actions/actions-20261103-v1 at Tue Nov 03 05:51:51 UTC 2026\n\n......\n.\nStatus: HEALTHY\n Number of data-nodes:\t2\n Number of racks:\t\t1\n Total dirs:\t\t\t411\n Total symlinks:\t\t0\n\nReplicated Blocks:\n Total size:\t18044988 B\n Total files:\t712\n Total blocks (validated):\t477 (avg. block size 37830 B)\n Minimally replicated blocks:\t477 (100.0 %)\n Over-replicated blocks:\t0 (0.0 %)\n Under-replicated blocks:\t0 (0.0 %)\n Mis-replicated blocks:\t\t0 (0.0 %)\n Default replication factor:\t2\n Average block replication:\t2.0\n Missing blocks:\t\t0\n Corrupt blocks:\t\t0\n Missing replicas:\t\t0 (0.0 %)\n Blocks queued for replication:\t0\n\nErasure Coded Block Groups:\n Total size:\t0 B\n Total files:\t0\n Total block groups (validated):\t0\n Minimally erasure-coded block groups:\t0\n Over-erasure-coded block groups:\t0\n Under-erasure-coded block groups:\t0\n Unsatisfactory placement block groups:\t0\n Average block group size:\t0.0\n Missing block groups:\t\t0\n Corrupt block groups:\t\t0\n Missing internal blocks:\t0\n Blocks queued for replication:\t0\nFSCK ended at Tue Nov 03 05:51:51 UTC 2026 in 21 milliseconds\n\n\nThe filesystem under path '/user/hadoop/quant-kings/downside-actions/actions-20261103-v1' is HEALTHY\n",
+    "exit_code": 0
+  },
+  "hdfs_usage": {
+    "argv": [
+      "hdfs",
+      "dfs",
+      "-du",
+      "-s",
+      "/user/hadoop/quant-kings/downside-actions/actions-20261103-v1"
+    ],
+    "output": "18044988  36089976  /user/hadoop/quant-kings/downside-actions/actions-20261103-v1\n",
+    "exit_code": 0
+  },
+  "replication": {
+    "argv": [
+      "hdfs",
+      "getconf",
+      "-confKey",
+      "dfs.replication"
+    ],
+    "output": "2\n",
+    "exit_code": 0
+  },
+  "reload_checks": [
+    {
+      "model_key": "2016/A0_original8",
+      "max_probability_error": 0,
+      "different_alerts": 0
+    },
+    {
+      "model_key": "2016/B1_log_sigma_only",
+      "max_probability_error": 0,
+      "different_alerts": 0
+    }
+  ],
+  "test_2017_evaluated": false
+}

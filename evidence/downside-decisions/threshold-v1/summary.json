@@ -1,0 +1,523 @@
+{
+  "run_id": "decisions-20261103-v1",
+  "source_commit": "f7ba3d47e8f39754e646599dd8f01a918ad2dd8f",
+  "curves": [
+    {
+      "id": "P05",
+      "year": 2014,
+      "fraction": 0.05,
+      "metrics": {
+        "rows": 23083,
+        "events": 5966,
+        "alerts": 1185,
+        "tp": 487,
+        "fp": 698,
+        "tn": 16419,
+        "fn": 5479,
+        "source_jump_rows": 12,
+        "weeks": 48,
+        "valid_ap_weeks": 48,
+        "prevalence": 0.2584586059004462,
+        "accuracy": 0.7324004678767925,
+        "precision_at_alert_budget": 0.4109704641350211,
+        "recall_at_alert_budget": 0.08162923231645994,
+        "mean_weekly_ap": 0.3556417318323229,
+        "mean_weekly_auc": 0.6442327257605251,
+        "mean_weekly_balanced_accuracy": 0.5303969753674924,
+        "mean_weekly_precision_lift": 1.9595500918171274,
+        "brier": 0.19318547956919588,
+        "pooled_ap": 0.2730717270692577,
+        "pooled_auc": 0.5102194650917719,
+        "f2": 0.0972094694398978
+      },
+      "cutoff_forecasts": 25061,
+      "cutoff_alerts": 1285,
+      "unavailable_outcomes": 1978,
+      "unavailable_alert_outcomes": 100
+    },
+    {
+      "id": "P10",
+      "year": 2014,
+      "fraction": 0.1,
+      "metrics": {
+        "rows": 23083,
+        "events": 5966,
+        "alerts": 2334,
+        "tp": 930,
+        "fp": 1404,
+        "tn": 15713,
+        "fn": 5036,
+        "source_jump_rows": 12,
+        "weeks": 48,
+        "valid_ap_weeks": 48,
+        "prevalence": 0.2584586059004462,
+        "accuracy": 0.7210068015422605,
+        "precision_at_alert_budget": 0.39845758354755784,
+        "recall_at_alert_budget": 0.15588333892054979,
+        "mean_weekly_ap": 0.3556417318323229,
+        "mean_weekly_auc": 0.6442327257605251,
+        "mean_weekly_balanced_accuracy": 0.5539523978172657,
+        "mean_weekly_precision_lift": 1.8612346646773672,
+        "brier": 0.19318547956919588,
+        "pooled_ap": 0.2730717270692577,
+        "pooled_auc": 0.5102194650917719,
+        "f2": 0.17749446522635315
+      },
+      "cutoff_forecasts": 25061,
+      "cutoff_alerts": 2533,
+      "unavailable_outcomes": 1978,
+      "unavailable_alert_outcomes": 199
+    },
+    {
+      "id": "P15",
+      "year": 2014,
+      "fraction": 0.15,
+      "metrics": {
+        "rows": 23083,
+        "events": 5966,
+        "alerts": 3484,
+        "tp": 1324,
+        "fp": 2160,
+        "tn": 14957,
+        "fn": 4642,
+        "source_jump_rows": 12,
+        "weeks": 48,
+        "valid_ap_weeks": 48,
+        "prevalence": 0.2584586059004462,
+        "accuracy": 0.7053242646103193,
+        "precision_at_alert_budget": 0.38002296211251435,
+        "recall_at_alert_budget": 0.22192423734495476,
+        "mean_weekly_ap": 0.3556417318323229,
+        "mean_weekly_auc": 0.6442327257605251,
+        "mean_weekly_balanced_accuracy": 0.5730134156089124,
+        "mean_weekly_precision_lift": 1.7882143684566725,
+        "brier": 0.19318547956919588,
+        "pooled_ap": 0.2730717270692577,
+        "pooled_auc": 0.5102194650917719,
+        "f2": 0.24206523328945445
+      },
+      "cutoff_forecasts": 25061,
+      "cutoff_alerts": 3781,
+      "unavailable_outcomes": 1978,
+      "unavailable_alert_outcomes": 297
+    },
+    {
+      "id": "P20",
+      "year": 2014,
+      "fraction": 0.2,
+      "metrics": {
+        "rows": 23083,
+        "events": 5966,
+        "alerts": 4636,
+        "tp": 1681,
+        "fp": 2955,
+        "tn": 14162,
+        "fn": 4285,
+        "source_jump_rows": 12,
+        "weeks": 48,
+        "valid_ap_weeks": 48,
+        "prevalence": 0.2584586059004462,
+        "accuracy": 0.6863492613611749,
+        "precision_at_alert_budget": 0.36259706643658324,
+        "recall_at_alert_budget": 0.2817633255112303,
+        "mean_weekly_ap": 0.3556417318323229,
+        "mean_weekly_auc": 0.6442327257605251,
+        "mean_weekly_balanced_accuracy": 0.5819022849111493,
+        "mean_weekly_precision_lift": 1.6594919364936978,
+        "brier": 0.19318547956919588,
+        "pooled_ap": 0.2730717270692577,
+        "pooled_auc": 0.5102194650917719,
+        "f2": 0.2949122807017544
+      },
+      "cutoff_forecasts": 25061,
+      "cutoff_alerts": 5032,
+      "unavailable_outcomes": 1978,
+      "unavailable_alert_outcomes": 396
+    },
+    {
+      "id": "P05",
+      "year": 2015,
+      "fraction": 0.05,
+      "metrics": {
+        "rows": 23339,
+        "events": 8152,
+        "alerts": 1199,
+        "tp": 628,
+        "fp": 571,
+        "tn": 14616,
+        "fn": 7524,
+        "source_jump_rows": 12,
+        "weeks": 48,
+        "valid_ap_weeks": 48,
+        "prevalence": 0.349286601825271,
+        "accuracy": 0.6531556621963237,
+        "precision_at_alert_budget": 0.5237698081734778,
+        "recall_at_alert_budget": 0.07703631010794897,
+        "mean_weekly_ap": 0.4598095882873768,
+        "mean_weekly_auc": 0.6196382410737421,
+        "mean_weekly_balanced_accuracy": 0.5248644084021659,
+        "mean_weekly_precision_lift": 1.6999881730215394,
+        "brier": 0.2338932725158862,
+        "pooled_ap": 0.45152851455754245,
+        "pooled_auc": 0.5982380484238569,
+        "f2": 0.09288017274528944
+      },
+      "cutoff_forecasts": 25342,
+      "cutoff_alerts": 1300,
+      "unavailable_outcomes": 2003,
+      "unavailable_alert_outcomes": 101
+    },
+    {
+      "id": "P10",
+      "year": 2015,
+      "fraction": 0.1,
+      "metrics": {
+        "rows": 23339,
+        "events": 8152,
+        "alerts": 2355,
+        "tp": 1224,
+        "fp": 1131,
+        "tn": 14056,
+        "fn": 6928,
+        "source_jump_rows": 12,
+        "weeks": 48,
+        "valid_ap_weeks": 48,
+        "prevalence": 0.349286601825271,
+        "accuracy": 0.6546981447362783,
+        "precision_at_alert_budget": 0.5197452229299363,
+        "recall_at_alert_budget": 0.15014720314033367,
+        "mean_weekly_ap": 0.4598095882873768,
+        "mean_weekly_auc": 0.6196382410737421,
+        "mean_weekly_balanced_accuracy": 0.5475503067385293,
+        "mean_weekly_precision_lift": 1.6615842826484821,
+        "brier": 0.2338932725158862,
+        "pooled_ap": 0.45152851455754245,
+        "pooled_auc": 0.5982380484238569,
+        "f2": 0.1750421874553099
+      },
+      "cutoff_forecasts": 25342,
+      "cutoff_alerts": 2559,
+      "unavailable_outcomes": 2003,
+      "unavailable_alert_outcomes": 204
+    },
+    {
+      "id": "P15",
+      "year": 2015,
+      "fraction": 0.15,
+      "metrics": {
+        "rows": 23339,
+        "events": 8152,
+        "alerts": 3519,
+        "tp": 1765,
+        "fp": 1754,
+        "tn": 13433,
+        "fn": 6387,
+        "source_jump_rows": 12,
+        "weeks": 48,
+        "valid_ap_weeks": 48,
+        "prevalence": 0.349286601825271,
+        "accuracy": 0.6511847122841595,
+        "precision_at_alert_budget": 0.501562944018187,
+        "recall_at_alert_budget": 0.21651128557409224,
+        "mean_weekly_ap": 0.4598095882873768,
+        "mean_weekly_auc": 0.6196382410737421,
+        "mean_weekly_balanced_accuracy": 0.5609348390749594,
+        "mean_weekly_precision_lift": 1.5653948929715955,
+        "brier": 0.2338932725158862,
+        "pooled_ap": 0.45152851455754245,
+        "pooled_auc": 0.5982380484238569,
+        "f2": 0.24427713344589919
+      },
+      "cutoff_forecasts": 25342,
+      "cutoff_alerts": 3820,
+      "unavailable_outcomes": 2003,
+      "unavailable_alert_outcomes": 301
+    },
+    {
+      "id": "P20",
+      "year": 2015,
+      "fraction": 0.2,
+      "metrics": {
+        "rows": 23339,
+        "events": 8152,
+        "alerts": 4689,
+        "tp": 2289,
+        "fp": 2400,
+        "tn": 12787,
+        "fn": 5863,
+        "source_jump_rows": 12,
+        "weeks": 48,
+        "valid_ap_weeks": 48,
+        "prevalence": 0.349286601825271,
+        "accuracy": 0.6459574103432024,
+        "precision_at_alert_budget": 0.48816378758797185,
+        "recall_at_alert_budget": 0.2807899901864573,
+        "mean_weekly_ap": 0.4598095882873768,
+        "mean_weekly_auc": 0.6196382410737421,
+        "mean_weekly_balanced_accuracy": 0.5746466844068859,
+        "mean_weekly_precision_lift": 1.5137296646958582,
+        "brier": 0.2338932725158862,
+        "pooled_ap": 0.45152851455754245,
+        "pooled_auc": 0.5982380484238569,
+        "f2": 0.30686114164678124
+      },
+      "cutoff_forecasts": 25342,
+      "cutoff_alerts": 5093,
+      "unavailable_outcomes": 2003,
+      "unavailable_alert_outcomes": 404
+    },
+    {
+      "id": "P05",
+      "year": 2016,
+      "fraction": 0.05,
+      "metrics": {
+        "rows": 24212,
+        "events": 7283,
+        "alerts": 1225,
+        "tp": 558,
+        "fp": 667,
+        "tn": 16262,
+        "fn": 6725,
+        "source_jump_rows": 5,
+        "weeks": 49,
+        "valid_ap_weeks": 49,
+        "prevalence": 0.30080125557574755,
+        "accuracy": 0.6946968445398976,
+        "precision_at_alert_budget": 0.4555102040816327,
+        "recall_at_alert_budget": 0.07661677879994508,
+        "mean_weekly_ap": 0.4093800036313903,
+        "mean_weekly_auc": 0.6250302497910637,
+        "mean_weekly_balanced_accuracy": 0.5254725863120596,
+        "mean_weekly_precision_lift": 1.7438562024345134,
+        "brier": 0.20828103644819254,
+        "pooled_ap": 0.3497689555605175,
+        "pooled_auc": 0.565140157331538,
+        "f2": 0.09190631485324637
+      },
+      "cutoff_forecasts": 26220,
+      "cutoff_alerts": 1325,
+      "unavailable_outcomes": 2008,
+      "unavailable_alert_outcomes": 100
+    },
+    {
+      "id": "P10",
+      "year": 2016,
+      "fraction": 0.1,
+      "metrics": {
+        "rows": 24212,
+        "events": 7283,
+        "alerts": 2450,
+        "tp": 1101,
+        "fp": 1349,
+        "tn": 15580,
+        "fn": 6182,
+        "source_jump_rows": 5,
+        "weeks": 49,
+        "valid_ap_weeks": 49,
+        "prevalence": 0.30080125557574755,
+        "accuracy": 0.6889558896415001,
+        "precision_at_alert_budget": 0.4493877551020408,
+        "recall_at_alert_budget": 0.15117396677193465,
+        "mean_weekly_ap": 0.4093800036313903,
+        "mean_weekly_auc": 0.6250302497910637,
+        "mean_weekly_balanced_accuracy": 0.5467635258211256,
+        "mean_weekly_precision_lift": 1.6741308504267918,
+        "brier": 0.20828103644819254,
+        "pooled_ap": 0.3497689555605175,
+        "pooled_auc": 0.565140157331538,
+        "f2": 0.17430815021214616
+      },
+      "cutoff_forecasts": 26220,
+      "cutoff_alerts": 2650,
+      "unavailable_outcomes": 2008,
+      "unavailable_alert_outcomes": 200
+    },
+    {
+      "id": "P15",
+      "year": 2016,
+      "fraction": 0.15,
+      "metrics": {
+        "rows": 24212,
+        "events": 7283,
+        "alerts": 3653,
+        "tp": 1571,
+        "fp": 2082,
+        "tn": 14847,
+        "fn": 5712,
+        "source_jump_rows": 5,
+        "weeks": 49,
+        "valid_ap_weeks": 49,
+        "prevalence": 0.30080125557574755,
+        "accuracy": 0.6780935073517265,
+        "precision_at_alert_budget": 0.43005748699698876,
+        "recall_at_alert_budget": 0.2157078127145407,
+        "mean_weekly_ap": 0.4093800036313903,
+        "mean_weekly_auc": 0.6250302497910637,
+        "mean_weekly_balanced_accuracy": 0.55935330322391,
+        "mean_weekly_precision_lift": 1.5661921571667459,
+        "brier": 0.20828103644819254,
+        "pooled_ap": 0.3497689555605175,
+        "pooled_auc": 0.565140157331538,
+        "f2": 0.23959127649839865
+      },
+      "cutoff_forecasts": 26220,
+      "cutoff_alerts": 3954,
+      "unavailable_outcomes": 2008,
+      "unavailable_alert_outcomes": 301
+    },
+    {
+      "id": "P20",
+      "year": 2016,
+      "fraction": 0.2,
+      "metrics": {
+        "rows": 24212,
+        "events": 7283,
+        "alerts": 4864,
+        "tp": 2014,
+        "fp": 2850,
+        "tn": 14079,
+        "fn": 5269,
+        "source_jump_rows": 5,
+        "weeks": 49,
+        "valid_ap_weeks": 49,
+        "prevalence": 0.30080125557574755,
+        "accuracy": 0.6646704113662647,
+        "precision_at_alert_budget": 0.4140625,
+        "recall_at_alert_budget": 0.2765343951668269,
+        "mean_weekly_ap": 0.4093800036313903,
+        "mean_weekly_auc": 0.6250302497910637,
+        "mean_weekly_balanced_accuracy": 0.5668559242241699,
+        "mean_weekly_precision_lift": 1.4681985608197103,
+        "brier": 0.20828103644819254,
+        "pooled_ap": 0.3497689555605175,
+        "pooled_auc": 0.565140157331538,
+        "f2": 0.2962113189787034
+      },
+      "cutoff_forecasts": 26220,
+      "cutoff_alerts": 5267,
+      "unavailable_outcomes": 2008,
+      "unavailable_alert_outcomes": 403
+    }
+  ],
+  "policy_selection": {
+    "selected": "P15",
+    "fraction": 0.15,
+    "checks": [
+      {
+        "candidate": "P05",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": 0,
+            "precision_at_alert_budget": 0.012512880587463249,
+            "recall_at_alert_budget": -0.07425410660408985,
+            "brier": 0
+          },
+          "2015": {
+            "mean_weekly_ap": 0,
+            "precision_at_alert_budget": 0.004024585243541545,
+            "recall_at_alert_budget": -0.0731108930323847,
+            "brier": 0
+          }
+        },
+        "checks": {
+          "mean_recall_gain_at_least_02": false,
+          "no_year_recall_loss": false,
+          "no_year_precision_loss_over_02": true
+        },
+        "accepted": false
+      },
+      {
+        "candidate": "P15",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": 0,
+            "precision_at_alert_budget": -0.018434621435043486,
+            "recall_at_alert_budget": 0.06604089842440497,
+            "brier": 0
+          },
+          "2015": {
+            "mean_weekly_ap": 0,
+            "precision_at_alert_budget": -0.018182278911749283,
+            "recall_at_alert_budget": 0.06636408243375858,
+            "brier": 0
+          }
+        },
+        "checks": {
+          "mean_recall_gain_at_least_02": true,
+          "no_year_recall_loss": true,
+          "no_year_precision_loss_over_02": true
+        },
+        "accepted": true
+      },
+      {
+        "candidate": "P20",
+        "baseline": "P10",
+        "years": [
+          2014,
+          2015
+        ],
+        "differences": {
+          "2014": {
+            "mean_weekly_ap": 0,
+            "precision_at_alert_budget": -0.0358605171109746,
+            "recall_at_alert_budget": 0.1258799865906805,
+            "brier": 0
+          },
+          "2015": {
+            "mean_weekly_ap": 0,
+            "precision_at_alert_budget": -0.03158143534196445,
+            "recall_at_alert_budget": 0.13064278704612362,
+            "brier": 0
+          }
+        },
+        "checks": {
+          "mean_recall_gain_at_least_02": true,
+          "no_year_recall_loss": true,
+          "no_year_precision_loss_over_02": false
+        },
+        "accepted": false
+      }
+    ],
+    "frozen_utc": "2026-11-03T10:26:16.563953+00:00",
+    "scope": "Guardrails are research assumptions, not verified analyst costs or investment utility"
+  },
+  "policy_assessment": {
+    "confirmation": {
+      "candidate": "P15",
+      "baseline": "P10",
+      "years": [
+        2016
+      ],
+      "differences": {
+        "2016": {
+          "mean_weekly_ap": 0,
+          "precision_at_alert_budget": -0.019330268105052062,
+          "recall_at_alert_budget": 0.06453384594260606,
+          "brier": 0
+        }
+      },
+      "checks": {
+        "mean_recall_gain_at_least_02": true,
+        "no_year_recall_loss": true,
+        "no_year_precision_loss_over_02": true
+      },
+      "accepted": true
+    },
+    "passed": true,
+    "ranking_score_improved": false,
+    "decision_utc": "2026-11-03T10:26:27.221755+00:00"
+  },
+  "tree_experiment_triggered": false,
+  "actual_fits": 0,
+  "note": "First run stopped at successful operating-point decision; later tree follow-up is a separate preregistered run."
+}

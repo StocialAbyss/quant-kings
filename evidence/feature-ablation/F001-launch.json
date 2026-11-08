@@ -1,0 +1,122 @@
+{
+  "configuration": {
+    "Name": "QuantKings-F001-20261102",
+    "ReleaseLabel": "emr-7.10.0",
+    "Applications": [
+      {
+        "Name": "Hadoop"
+      },
+      {
+        "Name": "Hive"
+      },
+      {
+        "Name": "Tez"
+      },
+      {
+        "Name": "Spark"
+      },
+      {
+        "Name": "JupyterHub"
+      }
+    ],
+    "EbsRootVolumeSize": 30,
+    "Instances": {
+      "KeepJobFlowAliveWhenNoSteps": false,
+      "InstanceGroups": [
+        {
+          "Name": "Primary",
+          "InstanceRole": "MASTER",
+          "InstanceType": "m5.xlarge",
+          "InstanceCount": 1,
+          "Market": "ON_DEMAND"
+        },
+        {
+          "Name": "Core",
+          "InstanceRole": "CORE",
+          "InstanceType": "m5.xlarge",
+          "InstanceCount": 2,
+          "Market": "ON_DEMAND",
+          "EbsConfiguration": {
+            "EbsBlockDeviceConfigs": [
+              {
+                "VolumeSpecification": {
+                  "VolumeType": "gp3",
+                  "SizeInGB": 200,
+                  "Iops": 3000,
+                  "Throughput": 125
+                },
+                "VolumesPerInstance": 1
+              }
+            ]
+          }
+        }
+      ],
+      "Ec2SubnetId": "subnet-0c710209fa848d525"
+    },
+    "Configurations": [
+      {
+        "Classification": "hdfs-site",
+        "Properties": {
+          "dfs.replication": "2"
+        }
+      },
+      {
+        "Classification": "spark-defaults",
+        "Properties": {
+          "spark.dynamicAllocation.enabled": "false",
+          "spark.executor.instances": "2",
+          "spark.executor.cores": "2",
+          "spark.executor.memory": "6g"
+        }
+      },
+      {
+        "Classification": "hive-site",
+        "Properties": {
+          "hive.execution.engine": "tez"
+        }
+      }
+    ],
+    "ServiceRole": "EMR_DefaultRole_V2",
+    "JobFlowRole": "EMR_EC2_DefaultRole",
+    "LogUri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/logs/emr/",
+    "VisibleToAllUsers": true,
+    "Tags": [
+      {
+        "Key": "Project",
+        "Value": "QuantKings-INF2006"
+      },
+      {
+        "Key": "for-use-with-amazon-emr-managed-policies",
+        "Value": "true"
+      }
+    ],
+    "BootstrapActions": [
+      {
+        "Name": "Verified lightweight NumPy and Session Manager",
+        "ScriptBootstrapAction": {
+          "Path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/feature-ablation/df6aa70aa526ce112608f391897413aec7ee872e/bootstrap.sh"
+        }
+      }
+    ],
+    "StepConcurrencyLevel": 1,
+    "Steps": [
+      {
+        "Name": "F001-Matched-20-vs-21-Features",
+        "ActionOnFailure": "TERMINATE_CLUSTER",
+        "HadoopJarStep": {
+          "Jar": "command-runner.jar",
+          "Args": [
+            "bash",
+            "-lc",
+            "set -euo pipefail; mkdir -p /home/hadoop/quant-kings-f001; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/feature-ablation/df6aa70aa526ce112608f391897413aec7ee872e/ /home/hadoop/quant-kings-f001/ --recursive; python3 -m pip install --user --quiet nbformat==5.10.4 nbclient==0.10.2 ipykernel==6.29.5 python-dateutil==2.8.2; python3 -m ipykernel install --user --name python3; python3 /home/hadoop/quant-kings-f001/execute_single_feature.py --plan /home/hadoop/quant-kings-f001/improvement-plan.json --run-id feature-F001-20261102-v1 --source-commit df6aa70aa526ce112608f391897413aec7ee872e; python3 /home/hadoop/quant-kings-f001/collect_single_feature.py --plan /home/hadoop/quant-kings-f001/improvement-plan.json --run-id feature-F001-20261102-v1 --source-commit df6aa70aa526ce112608f391897413aec7ee872e"
+          ]
+        }
+      }
+    ]
+  },
+  "response": {
+    "JobFlowId": "j-0270213CJ2XSM38PGE6",
+    "ClusterArn": "arn:aws:elasticmapreduce:ap-southeast-2:043472819396:cluster/j-0270213CJ2XSM38PGE6"
+  },
+  "source_commit": "df6aa70aa526ce112608f391897413aec7ee872e"
+}

@@ -1,0 +1,1011 @@
+{
+  "run_id": "task3-20261101-v2",
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "source_commit": "df9385351b5a2e043da9c78dd0ead23ba5377d3d",
+  "selected_before_test": {
+    "a_price": "a_price__forest_d5",
+    "b_price": "b_price__forest_d3",
+    "b_context": "b_context__forest_d5"
+  },
+  "models": [
+    {
+      "arm": "a_price",
+      "family": "linear",
+      "model_id": "a_price__ridge_001",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001",
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range"
+      ],
+      "files": [
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/metadata/part-00000",
+          "bytes": 278
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/0_VectorAssembler_110babad61d2/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/0_VectorAssembler_110babad61d2/metadata/part-00000",
+          "bytes": 440
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/1_StandardScaler_44231c8ce533/data/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/1_StandardScaler_44231c8ce533/data/part-00000-983db1b6-6861-4c38-961d-4dda0b592f44-c000.snappy.parquet",
+          "bytes": 2919
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/1_StandardScaler_44231c8ce533/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/1_StandardScaler_44231c8ce533/metadata/part-00000",
+          "bytes": 344
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/2_LinearRegression_5ef4668fe6e7/data/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/2_LinearRegression_5ef4668fe6e7/data/part-00000-1c245471-5243-4ee2-b0ce-b02fa4dff7a4-c000.snappy.parquet",
+          "bytes": 2136
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/2_LinearRegression_5ef4668fe6e7/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/2_LinearRegression_5ef4668fe6e7/metadata/part-00000",
+          "bytes": 603
+        }
+      ]
+    },
+    {
+      "arm": "a_price",
+      "family": "forest",
+      "model_id": "a_price__forest_d5",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5",
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range"
+      ],
+      "files": [
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/metadata/part-00000",
+          "bytes": 283
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/0_VectorAssembler_f87c8ca8d93b/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/0_VectorAssembler_f87c8ca8d93b/metadata/part-00000",
+          "bytes": 440
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/1_StandardScaler_f0d0c46fb787/data/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/1_StandardScaler_f0d0c46fb787/data/part-00000-306dec0f-3a02-40ef-9af0-309f048a996d-c000.snappy.parquet",
+          "bytes": 2919
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/1_StandardScaler_f0d0c46fb787/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/1_StandardScaler_f0d0c46fb787/metadata/part-00000",
+          "bytes": 344
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/data/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/data/part-00000-3e541fa4-4fa6-4580-b89d-78ceff1fddfe-c000.snappy.parquet",
+          "bytes": 99427
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/metadata/part-00000",
+          "bytes": 791
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/treesMetadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/treesMetadata/part-00000-92440f3f-c4fc-4873-8c47-623cbfbeec79-c000.snappy.parquet",
+          "bytes": 6583
+        }
+      ]
+    },
+    {
+      "arm": "b_price",
+      "family": "linear",
+      "model_id": "b_price__ridge_010",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010",
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range"
+      ],
+      "files": [
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/metadata/part-00000",
+          "bytes": 278
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/0_VectorAssembler_ab27513c16b7/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/0_VectorAssembler_ab27513c16b7/metadata/part-00000",
+          "bytes": 440
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/1_StandardScaler_8935e1e7576a/data/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/1_StandardScaler_8935e1e7576a/data/part-00000-2d81c5b9-b022-4dca-9ba3-643916e6c91b-c000.snappy.parquet",
+          "bytes": 2909
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/1_StandardScaler_8935e1e7576a/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/1_StandardScaler_8935e1e7576a/metadata/part-00000",
+          "bytes": 344
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/2_LinearRegression_4921b0c687cd/data/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/2_LinearRegression_4921b0c687cd/data/part-00000-8392d5fc-bcc0-47a6-ae43-e65e7f867da0-c000.snappy.parquet",
+          "bytes": 2136
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/2_LinearRegression_4921b0c687cd/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/2_LinearRegression_4921b0c687cd/metadata/part-00000",
+          "bytes": 602
+        }
+      ]
+    },
+    {
+      "arm": "b_price",
+      "family": "forest",
+      "model_id": "b_price__forest_d3",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3",
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range"
+      ],
+      "files": [
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/metadata/part-00000",
+          "bytes": 283
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/0_VectorAssembler_9f385fa85abe/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/0_VectorAssembler_9f385fa85abe/metadata/part-00000",
+          "bytes": 440
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/1_StandardScaler_32544ab51371/data/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/1_StandardScaler_32544ab51371/data/part-00000-10220ee2-219a-4ba7-a800-3790a4e3e2a8-c000.snappy.parquet",
+          "bytes": 2909
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/1_StandardScaler_32544ab51371/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/1_StandardScaler_32544ab51371/metadata/part-00000",
+          "bytes": 344
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/data/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/data/part-00000-6711f18c-a2e3-4f4e-89a5-99304ed2ff44-c000.snappy.parquet",
+          "bytes": 32254
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/metadata/part-00000",
+          "bytes": 791
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/treesMetadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/treesMetadata/part-00000-c0a1fccc-f748-43c8-bd92-a5c87736f66a-c000.snappy.parquet",
+          "bytes": 6588
+        }
+      ]
+    },
+    {
+      "arm": "b_context",
+      "family": "linear",
+      "model_id": "b_context__ridge_010",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010",
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range",
+        "tone_7",
+        "event_intensity",
+        "conflict_share_7",
+        "move5_x_tone",
+        "move60_x_intensity",
+        "volume_x_tone"
+      ],
+      "files": [
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/metadata/part-00000",
+          "bytes": 278
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/0_VectorAssembler_537b7d39eb01/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/0_VectorAssembler_537b7d39eb01/metadata/part-00000",
+          "bytes": 538
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/1_StandardScaler_063305b5c01a/data/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/1_StandardScaler_063305b5c01a/data/part-00000-a0d873e2-344b-491d-8f5a-ade96a62e2d0-c000.snappy.parquet",
+          "bytes": 3011
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/1_StandardScaler_063305b5c01a/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/1_StandardScaler_063305b5c01a/metadata/part-00000",
+          "bytes": 344
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/2_LinearRegression_4a4fea2a086b/data/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/2_LinearRegression_4a4fea2a086b/data/part-00000-ce2f5896-99f1-42c1-9641-dc2304866589-c000.snappy.parquet",
+          "bytes": 2188
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/2_LinearRegression_4a4fea2a086b/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/2_LinearRegression_4a4fea2a086b/metadata/part-00000",
+          "bytes": 602
+        }
+      ]
+    },
+    {
+      "arm": "b_context",
+      "family": "forest",
+      "model_id": "b_context__forest_d5",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5",
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range",
+        "tone_7",
+        "event_intensity",
+        "conflict_share_7",
+        "move5_x_tone",
+        "move60_x_intensity",
+        "volume_x_tone"
+      ],
+      "files": [
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/metadata/part-00000",
+          "bytes": 283
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/0_VectorAssembler_d8a77eab3ca1/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/0_VectorAssembler_d8a77eab3ca1/metadata/part-00000",
+          "bytes": 538
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/1_StandardScaler_6ed8ac62bf90/data/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/1_StandardScaler_6ed8ac62bf90/data/part-00000-35281633-98cf-4fc6-b828-1530771825d9-c000.snappy.parquet",
+          "bytes": 3011
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/1_StandardScaler_6ed8ac62bf90/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/1_StandardScaler_6ed8ac62bf90/metadata/part-00000",
+          "bytes": 344
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/data/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/data/part-00000-171c83fe-e12f-4e1b-8af0-1cca306beedb-c000.snappy.parquet",
+          "bytes": 80266
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/metadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/metadata/part-00000",
+          "bytes": 792
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/treesMetadata/_SUCCESS",
+          "bytes": 0
+        },
+        {
+          "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/treesMetadata/part-00000-b4e39654-d980-40ae-b51f-c6ffdc10b42d-c000.snappy.parquet",
+          "bytes": 6512
+        }
+      ]
+    }
+  ],
+  "output_files": [
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/metadata/part-00000",
+      "bytes": 283
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/0_VectorAssembler_f87c8ca8d93b/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/0_VectorAssembler_f87c8ca8d93b/metadata/part-00000",
+      "bytes": 440
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/1_StandardScaler_f0d0c46fb787/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/1_StandardScaler_f0d0c46fb787/data/part-00000-306dec0f-3a02-40ef-9af0-309f048a996d-c000.snappy.parquet",
+      "bytes": 2919
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/1_StandardScaler_f0d0c46fb787/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/1_StandardScaler_f0d0c46fb787/metadata/part-00000",
+      "bytes": 344
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/data/part-00000-3e541fa4-4fa6-4580-b89d-78ceff1fddfe-c000.snappy.parquet",
+      "bytes": 99427
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/metadata/part-00000",
+      "bytes": 791
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/treesMetadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/treesMetadata/part-00000-92440f3f-c4fc-4873-8c47-623cbfbeec79-c000.snappy.parquet",
+      "bytes": 6583
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/metadata/part-00000",
+      "bytes": 278
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/0_VectorAssembler_110babad61d2/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/0_VectorAssembler_110babad61d2/metadata/part-00000",
+      "bytes": 440
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/1_StandardScaler_44231c8ce533/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/1_StandardScaler_44231c8ce533/data/part-00000-983db1b6-6861-4c38-961d-4dda0b592f44-c000.snappy.parquet",
+      "bytes": 2919
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/1_StandardScaler_44231c8ce533/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/1_StandardScaler_44231c8ce533/metadata/part-00000",
+      "bytes": 344
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/2_LinearRegression_5ef4668fe6e7/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/2_LinearRegression_5ef4668fe6e7/data/part-00000-1c245471-5243-4ee2-b0ce-b02fa4dff7a4-c000.snappy.parquet",
+      "bytes": 2136
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/2_LinearRegression_5ef4668fe6e7/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/2_LinearRegression_5ef4668fe6e7/metadata/part-00000",
+      "bytes": 603
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/metadata/part-00000",
+      "bytes": 283
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/0_VectorAssembler_d8a77eab3ca1/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/0_VectorAssembler_d8a77eab3ca1/metadata/part-00000",
+      "bytes": 538
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/1_StandardScaler_6ed8ac62bf90/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/1_StandardScaler_6ed8ac62bf90/data/part-00000-35281633-98cf-4fc6-b828-1530771825d9-c000.snappy.parquet",
+      "bytes": 3011
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/1_StandardScaler_6ed8ac62bf90/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/1_StandardScaler_6ed8ac62bf90/metadata/part-00000",
+      "bytes": 344
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/data/part-00000-171c83fe-e12f-4e1b-8af0-1cca306beedb-c000.snappy.parquet",
+      "bytes": 80266
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/metadata/part-00000",
+      "bytes": 792
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/treesMetadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/treesMetadata/part-00000-b4e39654-d980-40ae-b51f-c6ffdc10b42d-c000.snappy.parquet",
+      "bytes": 6512
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/metadata/part-00000",
+      "bytes": 278
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/0_VectorAssembler_537b7d39eb01/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/0_VectorAssembler_537b7d39eb01/metadata/part-00000",
+      "bytes": 538
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/1_StandardScaler_063305b5c01a/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/1_StandardScaler_063305b5c01a/data/part-00000-a0d873e2-344b-491d-8f5a-ade96a62e2d0-c000.snappy.parquet",
+      "bytes": 3011
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/1_StandardScaler_063305b5c01a/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/1_StandardScaler_063305b5c01a/metadata/part-00000",
+      "bytes": 344
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/2_LinearRegression_4a4fea2a086b/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/2_LinearRegression_4a4fea2a086b/data/part-00000-ce2f5896-99f1-42c1-9641-dc2304866589-c000.snappy.parquet",
+      "bytes": 2188
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/2_LinearRegression_4a4fea2a086b/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/2_LinearRegression_4a4fea2a086b/metadata/part-00000",
+      "bytes": 602
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/metadata/part-00000",
+      "bytes": 283
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/0_VectorAssembler_9f385fa85abe/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/0_VectorAssembler_9f385fa85abe/metadata/part-00000",
+      "bytes": 440
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/1_StandardScaler_32544ab51371/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/1_StandardScaler_32544ab51371/data/part-00000-10220ee2-219a-4ba7-a800-3790a4e3e2a8-c000.snappy.parquet",
+      "bytes": 2909
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/1_StandardScaler_32544ab51371/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/1_StandardScaler_32544ab51371/metadata/part-00000",
+      "bytes": 344
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/data/part-00000-6711f18c-a2e3-4f4e-89a5-99304ed2ff44-c000.snappy.parquet",
+      "bytes": 32254
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/metadata/part-00000",
+      "bytes": 791
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/treesMetadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/treesMetadata/part-00000-c0a1fccc-f748-43c8-bd92-a5c87736f66a-c000.snappy.parquet",
+      "bytes": 6588
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/metadata/part-00000",
+      "bytes": 278
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/0_VectorAssembler_ab27513c16b7/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/0_VectorAssembler_ab27513c16b7/metadata/part-00000",
+      "bytes": 440
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/1_StandardScaler_8935e1e7576a/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/1_StandardScaler_8935e1e7576a/data/part-00000-2d81c5b9-b022-4dca-9ba3-643916e6c91b-c000.snappy.parquet",
+      "bytes": 2909
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/1_StandardScaler_8935e1e7576a/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/1_StandardScaler_8935e1e7576a/metadata/part-00000",
+      "bytes": 344
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/2_LinearRegression_4921b0c687cd/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/2_LinearRegression_4921b0c687cd/data/part-00000-8392d5fc-bcc0-47a6-ae43-e65e7f867da0-c000.snappy.parquet",
+      "bytes": 2136
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/2_LinearRegression_4921b0c687cd/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/2_LinearRegression_4921b0c687cd/metadata/part-00000",
+      "bytes": 602
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__forest_d5/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__forest_d5/part-00000-ce4e559b-7cf3-4e34-8fc3-cc1be62e2b8e-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__forest_d5/part-00001-ce4e559b-7cf3-4e34-8fc3-cc1be62e2b8e-c000.snappy.parquet",
+      "bytes": 67336
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__forest_d5/part-00002-ce4e559b-7cf3-4e34-8fc3-cc1be62e2b8e-c000.snappy.parquet",
+      "bytes": 67348
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__forest_d5/part-00003-ce4e559b-7cf3-4e34-8fc3-cc1be62e2b8e-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__ridge_001/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__ridge_001/part-00000-433d86fc-0904-4558-bfb1-07b324a8f83d-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__ridge_001/part-00001-433d86fc-0904-4558-bfb1-07b324a8f83d-c000.snappy.parquet",
+      "bytes": 67336
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__ridge_001/part-00002-433d86fc-0904-4558-bfb1-07b324a8f83d-c000.snappy.parquet",
+      "bytes": 67348
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__ridge_001/part-00003-433d86fc-0904-4558-bfb1-07b324a8f83d-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__forest_d5/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__forest_d5/part-00000-e25b7fa6-b1be-4952-8466-f1f48733b126-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__forest_d5/part-00001-e25b7fa6-b1be-4952-8466-f1f48733b126-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__forest_d5/part-00002-e25b7fa6-b1be-4952-8466-f1f48733b126-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__forest_d5/part-00003-e25b7fa6-b1be-4952-8466-f1f48733b126-c000.snappy.parquet",
+      "bytes": 67327
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__ridge_010/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__ridge_010/part-00000-f39060f5-ac7b-4324-acd3-9e6fda508d89-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__ridge_010/part-00001-f39060f5-ac7b-4324-acd3-9e6fda508d89-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__ridge_010/part-00002-f39060f5-ac7b-4324-acd3-9e6fda508d89-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__ridge_010/part-00003-f39060f5-ac7b-4324-acd3-9e6fda508d89-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__forest_d3/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__forest_d3/part-00000-288f4e60-7ecf-48b5-8215-ea63530eab64-c000.snappy.parquet",
+      "bytes": 54486
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__forest_d3/part-00001-288f4e60-7ecf-48b5-8215-ea63530eab64-c000.snappy.parquet",
+      "bytes": 55126
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__forest_d3/part-00002-288f4e60-7ecf-48b5-8215-ea63530eab64-c000.snappy.parquet",
+      "bytes": 55053
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__forest_d3/part-00003-288f4e60-7ecf-48b5-8215-ea63530eab64-c000.snappy.parquet",
+      "bytes": 55438
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__ridge_010/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__ridge_010/part-00000-ec2e26a8-8eca-47f8-a180-3611d0596481-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__ridge_010/part-00001-ec2e26a8-8eca-47f8-a180-3611d0596481-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__ridge_010/part-00002-ec2e26a8-8eca-47f8-a180-3611d0596481-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__ridge_010/part-00003-ec2e26a8-8eca-47f8-a180-3611d0596481-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__forest_d5/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__forest_d5/part-00000-2c693218-ade4-489f-b8fc-7f0de7b19faf-c000.snappy.parquet",
+      "bytes": 180472
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__forest_d5/part-00001-2c693218-ade4-489f-b8fc-7f0de7b19faf-c000.snappy.parquet",
+      "bytes": 180508
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__forest_d5/part-00002-2c693218-ade4-489f-b8fc-7f0de7b19faf-c000.snappy.parquet",
+      "bytes": 180516
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__forest_d5/part-00003-2c693218-ade4-489f-b8fc-7f0de7b19faf-c000.snappy.parquet",
+      "bytes": 180508
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__ridge_001/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__ridge_001/part-00000-0e1c0733-2871-456f-968a-fd605c338d34-c000.snappy.parquet",
+      "bytes": 180472
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__ridge_001/part-00001-0e1c0733-2871-456f-968a-fd605c338d34-c000.snappy.parquet",
+      "bytes": 180508
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__ridge_001/part-00002-0e1c0733-2871-456f-968a-fd605c338d34-c000.snappy.parquet",
+      "bytes": 180516
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/a_price__ridge_001/part-00003-0e1c0733-2871-456f-968a-fd605c338d34-c000.snappy.parquet",
+      "bytes": 180508
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__forest_d5/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__forest_d5/part-00000-644efd98-3680-4ed7-a368-b1611cda52c5-c000.snappy.parquet",
+      "bytes": 93029
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__forest_d5/part-00001-644efd98-3680-4ed7-a368-b1611cda52c5-c000.snappy.parquet",
+      "bytes": 93047
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__forest_d5/part-00002-644efd98-3680-4ed7-a368-b1611cda52c5-c000.snappy.parquet",
+      "bytes": 93048
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__forest_d5/part-00003-644efd98-3680-4ed7-a368-b1611cda52c5-c000.snappy.parquet",
+      "bytes": 93043
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__ridge_010/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__ridge_010/part-00000-11534f9d-6840-4adb-8e50-9ad1ac4b4a33-c000.snappy.parquet",
+      "bytes": 93029
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__ridge_010/part-00001-11534f9d-6840-4adb-8e50-9ad1ac4b4a33-c000.snappy.parquet",
+      "bytes": 93047
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__ridge_010/part-00002-11534f9d-6840-4adb-8e50-9ad1ac4b4a33-c000.snappy.parquet",
+      "bytes": 93048
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_context__ridge_010/part-00003-11534f9d-6840-4adb-8e50-9ad1ac4b4a33-c000.snappy.parquet",
+      "bytes": 93043
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__forest_d3/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__forest_d3/part-00000-39086265-4f7b-4f05-95cc-42de401a7e12-c000.snappy.parquet",
+      "bytes": 85827
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__forest_d3/part-00001-39086265-4f7b-4f05-95cc-42de401a7e12-c000.snappy.parquet",
+      "bytes": 85949
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__forest_d3/part-00002-39086265-4f7b-4f05-95cc-42de401a7e12-c000.snappy.parquet",
+      "bytes": 85974
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__forest_d3/part-00003-39086265-4f7b-4f05-95cc-42de401a7e12-c000.snappy.parquet",
+      "bytes": 85809
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__ridge_010/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__ridge_010/part-00000-152567a7-e814-4193-8724-6067dd635809-c000.snappy.parquet",
+      "bytes": 93029
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__ridge_010/part-00001-152567a7-e814-4193-8724-6067dd635809-c000.snappy.parquet",
+      "bytes": 93047
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__ridge_010/part-00002-152567a7-e814-4193-8724-6067dd635809-c000.snappy.parquet",
+      "bytes": 93048
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/predictions/b_price__ridge_010/part-00003-152567a7-e814-4193-8724-6067dd635809-c000.snappy.parquet",
+      "bytes": 93043
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/weights/a_price/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/weights/a_price/part-00000-15ee1b20-2e17-4af7-991f-033e3877fac1-c000.snappy.parquet",
+      "bytes": 252539
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/weights/b_context/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/weights/b_context/part-00000-662c58c3-0359-4498-ab36-4a8cd1c9249f-c000.snappy.parquet",
+      "bytes": 130096
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/weights/b_price/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/evaluation/weights/b_price/part-00000-7f05a960-7b9b-44f6-a813-4e586ca61fd6-c000.snappy.parquet",
+      "bytes": 87117
+    }
+  ],
+  "fresh_reload_passed": true
+}

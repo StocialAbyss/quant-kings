@@ -1,0 +1,97 @@
+{
+  "run_id": "task3-20261101-v2",
+  "previous_run_id": "task3-20261101-v1",
+  "reason": "Missing NumPy import stopped first attempt before model fitting or test reads; dependency installed on all 3 nodes. Model/evaluation plan unchanged.",
+  "test_results_exposed_before_retry": false,
+  "numpy_install_command": "7dbfde3f-80e6-4436-a70c-fc19ec2b36a7",
+  "numpy_install_results": [
+    {
+      "instance": "i-0d7f397dbdc8bef50",
+      "status": "Success",
+      "plugins": [
+        {
+          "Name": "aws:runShellScript",
+          "Status": "Success",
+          "StatusDetails": "Success",
+          "ResponseCode": 0,
+          "ResponseStartDateTime": "2026-11-01T01:41:08.360000+00:00",
+          "ResponseFinishDateTime": "2026-11-01T01:41:13.165000+00:00",
+          "Output": "/usr/bin/python3 3.9.25 (main, Oct 19 2026, 00:00:00) \n[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)] 1.26.4\n\n----------ERROR-------\nERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\npandas 2.2.3 requires tzdata>=2022.7, which is not installed.\nmatplotlib 3.9.4 requires contourpy>=1.0.1, which is not installed.\nmatplotlib 3.9.4 requires cycler>=0.10, which is not installed.\nmatplotlib 3.9.4 requires fonttools>=4.22.0, which is not installed.\nmatplotlib 3.9.4 requires importlib-resources>=3.2.0; python_version < \"3.10\", which is not installed.\nmatplotlib 3.9.4 requires kiwisolver>=1.3.1, which is not installed.\nmatplotlib 3.9.4 requires pillow>=8, which is not installed.\npandas 2.2.3 requires python-dateutil>=2.8.2, but you have python-dateutil 2.8.1 which is incompatible.\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n",
+          "StandardOutputUrl": "",
+          "StandardErrorUrl": "",
+          "OutputS3Region": "ap-southeast-2",
+          "OutputS3BucketName": "",
+          "OutputS3KeyPrefix": ""
+        }
+      ]
+    },
+    {
+      "instance": "i-0d3396cacd319ae88",
+      "status": "Success",
+      "plugins": [
+        {
+          "Name": "aws:runShellScript",
+          "Status": "Success",
+          "StatusDetails": "Success",
+          "ResponseCode": 0,
+          "ResponseStartDateTime": "2026-11-01T01:41:08.430000+00:00",
+          "ResponseFinishDateTime": "2026-11-01T01:41:16.658000+00:00",
+          "Output": "/usr/bin/python3 3.9.25 (main, Oct 19 2026, 00:00:00) \n[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)] 1.26.4\n\n----------ERROR-------\nERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\npandas 2.2.3 requires tzdata>=2022.7, which is not installed.\nmatplotlib 3.9.4 requires contourpy>=1.0.1, which is not installed.\nmatplotlib 3.9.4 requires cycler>=0.10, which is not installed.\nmatplotlib 3.9.4 requires fonttools>=4.22.0, which is not installed.\nmatplotlib 3.9.4 requires importlib-resources>=3.2.0; python_version < \"3.10\", which is not installed.\nmatplotlib 3.9.4 requires kiwisolver>=1.3.1, which is not installed.\nmatplotlib 3.9.4 requires pillow>=8, which is not installed.\npandas 2.2.3 requires python-dateutil>=2.8.2, but you have python-dateutil 2.8.1 which is incompatible.\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n",
+          "StandardOutputUrl": "",
+          "StandardErrorUrl": "",
+          "OutputS3Region": "ap-southeast-2",
+          "OutputS3BucketName": "",
+          "OutputS3KeyPrefix": ""
+        }
+      ]
+    },
+    {
+      "instance": "i-0322fc51992890855",
+      "status": "Success",
+      "plugins": [
+        {
+          "Name": "aws:runShellScript",
+          "Status": "Success",
+          "StatusDetails": "Success",
+          "ResponseCode": 0,
+          "ResponseStartDateTime": "2026-11-01T01:41:11.313000+00:00",
+          "ResponseFinishDateTime": "2026-11-01T01:41:19.281000+00:00",
+          "Output": "/usr/bin/python3 3.9.25 (main, Oct 19 2026, 00:00:00) \n[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)] 1.26.4\n\n----------ERROR-------\nERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\npandas 2.2.3 requires tzdata>=2022.7, which is not installed.\nmatplotlib 3.9.4 requires contourpy>=1.0.1, which is not installed.\nmatplotlib 3.9.4 requires cycler>=0.10, which is not installed.\nmatplotlib 3.9.4 requires fonttools>=4.22.0, which is not installed.\nmatplotlib 3.9.4 requires importlib-resources>=3.2.0; python_version < \"3.10\", which is not installed.\nmatplotlib 3.9.4 requires kiwisolver>=1.3.1, which is not installed.\nmatplotlib 3.9.4 requires pillow>=8, which is not installed.\npandas 2.2.3 requires python-dateutil>=2.8.2, but you have python-dateutil 2.8.1 which is incompatible.\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n",
+          "StandardOutputUrl": "",
+          "StandardErrorUrl": "",
+          "OutputS3Region": "ap-southeast-2",
+          "OutputS3BucketName": "",
+          "OutputS3KeyPrefix": ""
+        }
+      ]
+    }
+  ],
+  "source_commit": "df9385351b5a2e043da9c78dd0ead23ba5377d3d",
+  "steps": [
+    {
+      "Name": "Task3-v2-Train-Freeze-Test-FreshReload-Notebook",
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "HadoopJarStep": {
+        "Jar": "command-runner.jar",
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; python3 /home/hadoop/quant-kings-task3/execute_notebook.py --plan /home/hadoop/quant-kings-task3/task3-plan.json --run-id task3-20261101-v2 --source-commit df9385351b5a2e043da9c78dd0ead23ba5377d3d"
+        ]
+      }
+    },
+    {
+      "Name": "Task3-v2-Collect-YARN-HDFS-Runtime-Evidence",
+      "ActionOnFailure": "CANCEL_AND_WAIT",
+      "HadoopJarStep": {
+        "Jar": "command-runner.jar",
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3api get-object --bucket quant-kings-corpus-043472819396-ap-southeast-2-an --key scripts/task3/instrumentation-20261101/collect_runtime.py --version-id 'h3KKtfUJ1NloJZcncBaoRo1.d6.AOwP.' /home/hadoop/quant-kings-task3/collect_runtime.py >/dev/null; python3 /home/hadoop/quant-kings-task3/collect_runtime.py --plan /home/hadoop/quant-kings-task3/task3-plan.json --run-id task3-20261101-v2 --source-commit df9385351b5a2e043da9c78dd0ead23ba5377d3d"
+        ]
+      }
+    }
+  ],
+  "memory_samples_run_id": "task3-20261101-v1"
+}

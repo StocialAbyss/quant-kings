@@ -1,0 +1,9 @@
+{
+  "runs": 2,
+  "clusters_overlap": false,
+  "successful_runs": 2,
+  "instances_terminated": 6,
+  "volumes_removed": 14,
+  "remaining_study_resources": 0,
+  "operational_identifiers_and_locations": "retained privately"
+}

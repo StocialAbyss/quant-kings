@@ -1,0 +1,314 @@
+{
+  "completed_utc": "2026-11-01T03:42:19.779632+00:00",
+  "source_commit": "7774bcbb37e233c19b1c860a9876eb497fac48a8",
+  "application_id": "application_1793504334749_0001",
+  "application_report": {
+    "argv": [
+      "yarn",
+      "application",
+      "-status",
+      "application_1793504334749_0001"
+    ],
+    "exit_code": 0,
+    "output": "Application Report : \n\tApplication-Id : application_1793504334749_0001\n\tApplication-Name : QuantKings-Task4-Frozen-Model-Analytics\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793504432701\n\tFinish-Time : 1793504533818\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-15-1.ap-southeast-2.compute.internal:18080/history/application_1793504334749_0001/1\n\tRPC Port : -1\n\tAM Host : 172.31.5.255\n\tAggregate Resource Allocation : 1473679 MB-seconds, 289 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n"
+  },
+  "hdfs_fsck": {
+    "argv": [
+      "hdfs",
+      "fsck",
+      "/user/hadoop/quant-kings/task4/task4-20261101-v1"
+    ],
+    "exit_code": 0,
+    "output": "Connecting to namenode via http://ip-172-31-15-1.ap-southeast-2.compute.internal:9870/fsck?ugi=hadoop&path=%2Fuser%2Fhadoop%2Fquant-kings%2Ftask4%2Ftask4-20261101-v1\nFSCK started by hadoop (auth:SIMPLE) from /172.31.15.1 for path /user/hadoop/quant-kings/task4/task4-20261101-v1 at Sun Nov 01 03:42:19 UTC 2026\n\n.\nStatus: HEALTHY\n Number of data-nodes:\t2\n Number of racks:\t\t1\n Total dirs:\t\t\t15\n Total symlinks:\t\t0\n\nReplicated Blocks:\n Total size:\t282035 B\n Total files:\t115\n Total blocks (validated):\t101 (avg. block size 2792 B)\n Minimally replicated blocks:\t101 (100.0 %)\n Over-replicated blocks:\t0 (0.0 %)\n Under-replicated blocks:\t0 (0.0 %)\n Mis-replicated blocks:\t\t0 (0.0 %)\n Default replication factor:\t2\n Average block replication:\t2.0\n Missing blocks:\t\t0\n Corrupt blocks:\t\t0\n Missing replicas:\t\t0 (0.0 %)\n Blocks queued for replication:\t0\n\nErasure Coded Block Groups:\n Total size:\t0 B\n Total files:\t0\n Total block groups (validated):\t0\n Minimally erasure-coded block groups:\t0\n Over-erasure-coded block groups:\t0\n Under-erasure-coded block groups:\t0\n Unsatisfactory placement block groups:\t0\n Average block group size:\t0.0\n Missing block groups:\t\t0\n Corrupt block groups:\t\t0\n Missing internal blocks:\t0\n Blocks queued for replication:\t0\nFSCK ended at Sun Nov 01 03:42:19 UTC 2026 in 20 milliseconds\n\n\nThe filesystem under path '/user/hadoop/quant-kings/task4/task4-20261101-v1' is HEALTHY\n"
+  },
+  "hdfs_usage": {
+    "argv": [
+      "hdfs",
+      "dfs",
+      "-du",
+      "-s",
+      "/user/hadoop/quant-kings/task4/task4-20261101-v1"
+    ],
+    "exit_code": 0,
+    "output": "282035  564070  /user/hadoop/quant-kings/task4/task4-20261101-v1\n"
+  },
+  "replication": {
+    "argv": [
+      "hdfs",
+      "getconf",
+      "-confKey",
+      "dfs.replication"
+    ],
+    "exit_code": 0,
+    "output": "2\n"
+  },
+  "python_version": "3.9.25",
+  "numpy_version": "1.26.4",
+  "nbformat_version": "5.10.4",
+  "nbclient_version": "0.10.2",
+  "job_groups": {
+    "overall_metrics": {
+      "group_id": "task4-20261101-v1:overall_metrics",
+      "job_ids": [
+        168,
+        167,
+        166,
+        165,
+        164,
+        163,
+        162,
+        161,
+        160,
+        159
+      ],
+      "rows": 15,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/overall_metrics"
+    },
+    "weekly_metrics": {
+      "group_id": "task4-20261101-v1:weekly_metrics",
+      "job_ids": [
+        174,
+        173,
+        172,
+        171,
+        170,
+        169
+      ],
+      "rows": 515,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/weekly_metrics"
+    },
+    "q1_direction_weekly": {
+      "group_id": "task4-20261101-v1:q1_direction_weekly",
+      "job_ids": [
+        182,
+        181,
+        180,
+        179,
+        178,
+        177,
+        176,
+        175
+      ],
+      "rows": 306,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q1_direction_weekly"
+    },
+    "q1_volume_rank": {
+      "group_id": "task4-20261101-v1:q1_volume_rank",
+      "job_ids": [
+        191,
+        190,
+        189,
+        188,
+        187,
+        186,
+        185,
+        184,
+        183
+      ],
+      "rows": 6,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q1_volume_rank"
+    },
+    "q1_volume_distribution": {
+      "group_id": "task4-20261101-v1:q1_volume_distribution",
+      "job_ids": [
+        200,
+        199,
+        198,
+        197,
+        196,
+        195,
+        194,
+        193,
+        192
+      ],
+      "rows": 3,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q1_volume_distribution"
+    },
+    "q2_paired_weekly": {
+      "group_id": "task4-20261101-v1:q2_paired_weekly",
+      "job_ids": [
+        228,
+        227,
+        226,
+        225,
+        224,
+        223,
+        222,
+        221,
+        220,
+        219,
+        218,
+        217,
+        216,
+        215,
+        214
+      ],
+      "rows": 52,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q2_paired_weekly"
+    },
+    "q2_linear_components": {
+      "group_id": "task4-20261101-v1:q2_linear_components",
+      "job_ids": [
+        238,
+        237,
+        236,
+        235,
+        234,
+        233,
+        232,
+        231
+      ],
+      "rows": 26,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q2_linear_components"
+    },
+    "q2_context_coverage": {
+      "group_id": "task4-20261101-v1:q2_context_coverage",
+      "job_ids": [
+        260,
+        259,
+        258,
+        257,
+        256,
+        255,
+        254
+      ],
+      "rows": 3,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q2_context_coverage"
+    },
+    "q3_quarter_rank": {
+      "group_id": "task4-20261101-v1:q3_quarter_rank",
+      "job_ids": [
+        271,
+        270,
+        269,
+        268,
+        267,
+        266,
+        265,
+        264,
+        263,
+        262,
+        261
+      ],
+      "rows": 40,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q3_quarter_rank"
+    },
+    "q1_volume_direction": {
+      "group_id": "task4-20261101-v1:q1_volume_direction",
+      "job_ids": [
+        280,
+        279,
+        278,
+        277,
+        276,
+        275,
+        274,
+        273,
+        272
+      ],
+      "rows": 6,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q1_volume_direction",
+      "sql": "SELECT volume_group, recent_direction, COUNT(*) AS weeks, SUM(rows) AS rows,\n       AVG(mean_target) AS mean_weekly_group_target,\n       SUM(target_sum)/SUM(rows) AS pooled_group_target\nFROM task4_direction_weekly\nGROUP BY volume_group, recent_direction\nORDER BY volume_group, recent_direction",
+      "sql_sha256": "4d3cd4459c8862cd250e4d22050f28f49734829fc6dd5ac0af0822718dad89e6"
+    },
+    "q2_tone": {
+      "group_id": "task4-20261101-v1:q2_tone",
+      "job_ids": [
+        296,
+        295,
+        294,
+        293,
+        292,
+        291,
+        290,
+        289,
+        288,
+        287,
+        286,
+        285,
+        284,
+        283,
+        282,
+        281
+      ],
+      "rows": 6,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q2_tone",
+      "sql": "SELECT family, tone_group, COUNT(*) AS weeks, SUM(rows) AS rows,\n       AVG(price_ic) AS price_ic, AVG(context_ic) AS context_ic,\n       AVG(context_ic-price_ic) AS mean_paired_difference\nFROM task4_paired_weekly\nGROUP BY family, tone_group\nORDER BY family, tone_group",
+      "sql_sha256": "da3575fcc5ad2dcb04437bda6340235e17294422572853d476112b5108486ae9"
+    },
+    "q2_intensity": {
+      "group_id": "task4-20261101-v1:q2_intensity",
+      "job_ids": [
+        312,
+        311,
+        310,
+        309,
+        308,
+        307,
+        306,
+        305,
+        304,
+        303,
+        302,
+        301,
+        300,
+        299,
+        298,
+        297
+      ],
+      "rows": 6,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q2_intensity",
+      "sql": "SELECT family, intensity_group, COUNT(*) AS weeks, SUM(rows) AS rows,\n       AVG(price_ic) AS price_ic, AVG(context_ic) AS context_ic,\n       AVG(context_ic-price_ic) AS mean_paired_difference\nFROM task4_paired_weekly\nGROUP BY family, intensity_group\nORDER BY family, intensity_group",
+      "sql_sha256": "cae2c04b20e44038ab2e04abcf061cf870cc91e5baab54064d5fb0a50ab30730"
+    },
+    "q3_quarter_error": {
+      "group_id": "task4-20261101-v1:q3_quarter_error",
+      "job_ids": [
+        321,
+        320,
+        319,
+        318,
+        317,
+        316,
+        315,
+        314,
+        313
+      ],
+      "rows": 40,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q3_quarter_error",
+      "sql": "SELECT arm, model_id, quarter, COUNT(*) AS rows, COUNT(DISTINCT anchor_date) AS weeks,\n       AVG(ABS(prediction-target)) AS mae,\n       SQRT(AVG(POWER(prediction-target,2))) AS rmse\nFROM task4_scored\nGROUP BY arm, model_id, quarter\nORDER BY arm, model_id, quarter",
+      "sql_sha256": "d77bf1aff4f68d52b9dfcce5b7075d02988b72c5894ae0c030b569a542dcd615"
+    },
+    "q3_range_error": {
+      "group_id": "task4-20261101-v1:q3_range_error",
+      "job_ids": [
+        330,
+        329,
+        328,
+        327,
+        326,
+        325,
+        324,
+        323,
+        322
+      ],
+      "rows": 18,
+      "hdfs_path": "/user/hadoop/quant-kings/task4/task4-20261101-v1/q3_range_error",
+      "sql": "SELECT arm, model_id, range_group, COUNT(*) AS rows, COUNT(DISTINCT anchor_date) AS weeks,\n       AVG(ABS(prediction-target)) AS mae,\n       SQRT(AVG(POWER(prediction-target,2))) AS rmse\nFROM task4_scored\nWHERE is_overall_selected OR model_id='zero'\nGROUP BY arm, model_id, range_group\nORDER BY arm, model_id, range_group",
+      "sql_sha256": "453e194f86ad25e2eee80429838a3ae5537d4a67710b043c12a7f41d4345e453"
+    }
+  },
+  "checks": {
+    "a_price__ridge_001_keys_labels_rows": true,
+    "a_price__forest_d5_keys_labels_rows": true,
+    "b_price__ridge_010_keys_labels_rows": true,
+    "b_price__forest_d3_keys_labels_rows": true,
+    "b_context__ridge_010_keys_labels_rows": true,
+    "b_context__forest_d5_keys_labels_rows": true,
+    "task3_metrics_reproduced": true,
+    "all_three_questions_executed": true,
+    "paired_event_weeks": true,
+    "linear_components_reproduce_saved_prediction": true,
+    "shared_additive_context_constant": true
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "checked_utc": "2026-11-03T05:57:21.638430+00:00",
+  "cluster_id": "j-02997222QJWOEZICF2Z7",
+  "cluster_status": {
+    "State": "TERMINATED",
+    "StateChangeReason": {
+      "Code": "ALL_STEPS_COMPLETED",
+      "Message": "Steps completed"
+    },
+    "Timeline": {
+      "CreationDateTime": "2026-11-03T05:14:41.173000+00:00",
+      "ReadyDateTime": "2026-11-03T05:22:29.449000+00:00",
+      "EndDateTime": "2026-11-03T05:52:47.544000+00:00"
+    }
+  },
+  "instances": [
+    {
+      "id": "i-0d35c1b81a1eb5f4b",
+      "state": "terminated"
+    },
+    {
+      "id": "i-08f024a78c5f665ae",
+      "state": "terminated"
+    },
+    {
+      "id": "i-074cb539eb4219e36",
+      "state": "terminated"
+    }
+  ],
+  "checked_volume_ids": [
+    "vol-00a6ec6b330233508",
+    "vol-034400c0aa926d757",
+    "vol-0e9f0a9c696fc5d9f",
+    "vol-0e29e4923a2936c35",
+    "vol-05ef3b0cb6d0c8c1a",
+    "vol-0c8707d7495447c01",
+    "vol-03df9d587c3b2084a"
+  ],
+  "remaining_volume_ids": [],
+  "steps": [
+    {
+      "Id": "s-03497261I50ASK4HM0YL",
+      "Name": "Original fixed policy with independent yearly quote gates",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; mkdir -p /home/hadoop/quant-kings-policy; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/ /home/hadoop/quant-kings-policy/ --recursive; python3 /home/hadoop/quant-kings-policy/execute_action_policy_supplement.py --plan /home/hadoop/quant-kings-policy/downside-actions-plan.json --run-id actions-20261103-v1 --source-commit 4fc79037e95a5f83e7ea7fb307aec97452ef45b1; python3 /home/hadoop/quant-kings-policy/collect_action_policy_supplement.py --plan /home/hadoop/quant-kings-policy/downside-actions-plan.json --run-id actions-20261103-v1 --source-commit 4fc79037e95a5f83e7ea7fb307aec97452ef45b1"
+        ]
+      },
+      "ActionOnFailure": "TERMINATE_CLUSTER",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-11-03T05:49:28.803000+00:00",
+          "StartDateTime": "2026-11-03T05:49:41.451000+00:00",
+          "EndDateTime": "2026-11-03T05:51:59.535000+00:00"
+        }
+      }
+    },
+    {
+      "Id": "s-07317142NPQ3XNCNOR4I",
+      "Name": "Audit common next-session quote coverage without returns",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/downside-policy/audit-v1/ /home/hadoop/quant-kings-actions/ --recursive; spark-submit --master yarn --deploy-mode client --num-executors 2 --executor-cores 2 --executor-memory 6g --py-files /home/hadoop/quant-kings-actions/downside_actions.py,/home/hadoop/quant-kings-actions/downside_features.py,/home/hadoop/quant-kings-actions/downside_refinement.py,/home/hadoop/quant-kings-actions/downside_delayed_policy.py,/home/hadoop/quant-kings-actions/review_io.py /home/hadoop/quant-kings-actions/run_action_policy_supplement.py --plan /home/hadoop/quant-kings-actions/downside-actions-plan.json --run-id actions-20261103-v1 --source-commit policy-audit-v1 --audit-only"
+        ]
+      },
+      "ActionOnFailure": "TERMINATE_CLUSTER",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-11-03T05:37:48.139000+00:00",
+          "StartDateTime": "2026-11-03T05:38:17.265000+00:00",
+          "EndDateTime": "2026-11-03T05:39:21.346000+00:00"
+        }
+      }
+    },
+    {
+      "Id": "s-09103673FFXOGDLS1OFS",
+      "Name": "Diagnose missing execution quotes without return selection",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/downside-actions/5e5cfe2f9f7302aed35e4eba1a17d5f064243142/diagnose_action_quotes.py /home/hadoop/quant-kings-actions/diagnose_action_quotes.py; spark-submit --master yarn --deploy-mode client --num-executors 2 --executor-cores 2 --executor-memory 6g /home/hadoop/quant-kings-actions/diagnose_action_quotes.py --plan /home/hadoop/quant-kings-actions/downside-actions-plan.json --run-id actions-20261103-v1"
+        ]
+      },
+      "ActionOnFailure": "TERMINATE_CLUSTER",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-11-03T05:30:52.571000+00:00",
+          "StartDateTime": "2026-11-03T05:30:59.051000+00:00",
+          "EndDateTime": "2026-11-03T05:31:37.182000+00:00"
+        }
+      }
+    },
+    {
+      "Id": "s-009731034LWKSCLXLMMV",
+      "Name": "Context-Monthly-Updates-Policy-and-Fresh-Reload",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; mkdir -p /home/hadoop/quant-kings-actions; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/downside-actions/5e5cfe2f9f7302aed35e4eba1a17d5f064243142/ /home/hadoop/quant-kings-actions/ --recursive; python3 -m pip install --user --quiet nbformat==5.10.4 nbclient==0.10.2 ipykernel==6.29.5 python-dateutil==2.8.2; python3 -m ipykernel install --user --name python3; python3 /home/hadoop/quant-kings-actions/execute_downside_actions.py --plan /home/hadoop/quant-kings-actions/downside-actions-plan.json --run-id actions-20261103-v1 --source-commit 5e5cfe2f9f7302aed35e4eba1a17d5f064243142; python3 /home/hadoop/quant-kings-actions/collect_downside_actions.py --plan /home/hadoop/quant-kings-actions/downside-actions-plan.json --run-id actions-20261103-v1 --source-commit 5e5cfe2f9f7302aed35e4eba1a17d5f064243142"
+        ]
+      },
+      "ActionOnFailure": "TERMINATE_CLUSTER",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-11-03T05:14:41.203000+00:00",
+          "StartDateTime": "2026-11-03T05:22:33.759000+00:00",
+          "EndDateTime": "2026-11-03T05:28:34.011000+00:00"
+        }
+      }
+    }
+  ],
+  "temporary_diagnostic_hold": "Same cluster retained for read-only quote audits and yearwise policy evaluation, with 1800-second idle safeguard. KeepJobFlowAliveWhenNoSteps restored false before final step; no model refits."
+}

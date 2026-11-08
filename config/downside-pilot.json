@@ -1,0 +1,79 @@
+{
+  "version": "20261102-downside-pilot-v1",
+  "status": "research_prototype_no_established_ML_advantage",
+  "active_branch": "daryl",
+  "source_commit": "8227f1e03b7ea5befe3e1461d1353122bec3fac7",
+  "run_id": "downside-20261102-v1",
+  "target": {
+    "type": "post_entry_closing_price_loss_event",
+    "loss_threshold": 0.05,
+    "observed_sessions": 20,
+    "reference": "entry_session_open",
+    "include_entry_session_close": true,
+    "require_complete_consecutive_horizon": true,
+    "exclude_from_predictors": [
+      "entry_session_open",
+      "future_closes",
+      "downside_label",
+      "label_end_date"
+    ],
+    "overnight_loss_from_previous_holding_mark_included": false
+  },
+  "features": {
+    "small": [
+      "raw_move_5",
+      "raw_move_20",
+      "sigma_20",
+      "downside_deviation_20",
+      "drawdown_60",
+      "log_relative_volume_20",
+      "daily_range",
+      "history_event_frequency_60"
+    ],
+    "expanded": [
+      "raw_move_5",
+      "raw_move_20",
+      "sigma_20",
+      "downside_deviation_20",
+      "drawdown_60",
+      "log_relative_volume_20",
+      "daily_range",
+      "history_event_frequency_60",
+      "raw_move_60",
+      "relative_move_5",
+      "relative_move_20",
+      "negative_day_fraction_20",
+      "intraday_log_move",
+      "overnight_gap"
+    ]
+  },
+  "selection": {
+    "model": "D1_logistic8",
+    "heuristic": "historical_sigma"
+  },
+  "primary_metric": "Mean weekly non-interpolated average precision; no-event weeks excluded and counted",
+  "alert_policy": "Top ceil(10% * cutoff names) per week, score descending then ticker; select before outcome filtering",
+  "selection_years": [
+    2014,
+    2015
+  ],
+  "development_comparison_year": 2016,
+  "new_2017_evaluation": false,
+  "selected_checkpoint": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside/downside-20261102-v1/develop/models/D1_logistic8",
+  "task_module": "scripts/recovery/downside_features.py",
+  "training_module": "scripts/recovery/run_downside.py",
+  "execution_notebook": "notebooks/Downside_Pilot_Executed.ipynb",
+  "input_inventory_plan": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/downside/8227f1e03b7ea5befe3e1461d1353122bec3fac7/improvement-plan.json",
+  "inventory_plan_role": "Immutable input guard and source locations; downside task settings are frozen in the source modules",
+  "watchlist": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside/downside-20261102-v1/develop/risk_watchlist",
+  "watchlist_weight_role": "Normalized research attention, not investment capital",
+  "pilot_assessment": {
+    "beats_best_2016_heuristic_ap": false,
+    "matches_or_beats_heuristic_recall": false,
+    "brier_no_worse_than_global": false,
+    "positive_ap_interval": false,
+    "scope": "Conditional new-target development; no independent holdout or verified portfolio benefit",
+    "credible_advantage": false
+  },
+  "prior_direction_archive": "projectguideline-continuation-archive-20261102.md"
+}

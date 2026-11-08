@@ -1,0 +1,21 @@
+{
+  "experiment": "F001",
+  "cohort_checks": "passed",
+  "exactly_one_feature_added": "passed",
+  "fit_count": 12,
+  "notebook_code_cells": 3,
+  "notebook_errors": 0,
+  "fresh_reload_models": 4,
+  "ci_run": 41408145509,
+  "ci_job": 125154786199,
+  "tests_passed": 55,
+  "compute_cleanup": "passed",
+  "test_2017_evaluated": false,
+  "full_s3_evidence": {
+    "key": "evidence/feature-ablation/feature-F001-20261102-v1/develop.json",
+    "version_id": "DouxQPiQG9U.gkMr3Hg0.dO1iIeySdK1",
+    "etag": "\"3bf46229ba212f38c4ec82c6ac5b728b\"",
+    "weekly_rows": 1078,
+    "exported_files": 72
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "started_utc": "2026-11-01T01:47:11.969403+00:00",
+  "application_id": "application_1793497047030_0003",
+  "training_application_id": "application_1793497047030_0001",
+  "evaluation_application_id": "application_1793497047030_0002",
+  "different_application_from_training": true,
+  "source_commit": "df9385351b5a2e043da9c78dd0ead23ba5377d3d",
+  "model_fitting_performed": false,
+  "tolerance": {
+    "absolute": 1e-10,
+    "relative": 1e-8
+  },
+  "checks": [
+    {
+      "arm": "a_price",
+      "family": "linear",
+      "model_id": "a_price__ridge_001",
+      "rows": 25531,
+      "max_absolute_difference": 0,
+      "outside_tolerance": 0
+    },
+    {
+      "arm": "a_price",
+      "family": "forest",
+      "model_id": "a_price__forest_d5",
+      "rows": 25531,
+      "max_absolute_difference": 0,
+      "outside_tolerance": 0
+    },
+    {
+      "arm": "b_price",
+      "family": "linear",
+      "model_id": "b_price__ridge_010",
+      "rows": 12980,
+      "max_absolute_difference": 0,
+      "outside_tolerance": 0
+    },
+    {
+      "arm": "b_price",
+      "family": "forest",
+      "model_id": "b_price__forest_d3",
+      "rows": 12980,
+      "max_absolute_difference": 0,
+      "outside_tolerance": 0
+    },
+    {
+      "arm": "b_context",
+      "family": "linear",
+      "model_id": "b_context__ridge_010",
+      "rows": 12980,
+      "max_absolute_difference": 0,
+      "outside_tolerance": 0
+    },
+    {
+      "arm": "b_context",
+      "family": "forest",
+      "model_id": "b_context__forest_d5",
+      "rows": 12980,
+      "max_absolute_difference": 0,
+      "outside_tolerance": 0
+    }
+  ],
+  "passed": true,
+  "completed_utc": "2026-11-01T01:47:11.970133+00:00",
+  "elapsed_seconds": 62.12453837999999
+}

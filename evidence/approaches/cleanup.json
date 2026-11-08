@@ -1,0 +1,54 @@
+{
+  "checked_utc": "2026-11-02T14:33:05.165871+00:00",
+  "cluster_id": "j-06592481UR3YX227I8PE",
+  "cluster_status": {
+    "State": "TERMINATED",
+    "StateChangeReason": {
+      "Code": "ALL_STEPS_COMPLETED",
+      "Message": "Steps completed"
+    },
+    "Timeline": {
+      "CreationDateTime": "2026-11-02T14:08:49.940000+00:00",
+      "ReadyDateTime": "2026-11-02T14:16:38.361000+00:00",
+      "EndDateTime": "2026-11-02T14:29:53.400000+00:00"
+    }
+  },
+  "steps": [
+    {
+      "id": "s-087427416TDUXWKSYJA8",
+      "status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-11-02T14:08:49.981000+00:00",
+          "StartDateTime": "2026-11-02T14:16:42.953000+00:00",
+          "EndDateTime": "2026-11-02T14:28:35.318000+00:00"
+        }
+      }
+    }
+  ],
+  "instances": [
+    {
+      "id": "i-03c87f4a55ce3d256",
+      "state": "terminated"
+    },
+    {
+      "id": "i-0056f85bf51ce0ec5",
+      "state": "terminated"
+    },
+    {
+      "id": "i-0740d71798fcb5645",
+      "state": "terminated"
+    }
+  ],
+  "checked_volume_ids": [
+    "vol-0c5f83b91da98a208",
+    "vol-07a40ca4731770e99",
+    "vol-0fd9f74b7a2f55358",
+    "vol-01216e8d06e55ea64",
+    "vol-0769ba222b00908a0",
+    "vol-09d2abe879e9b7af5",
+    "vol-0a719a07c71d9716e"
+  ],
+  "remaining_volume_ids": []
+}

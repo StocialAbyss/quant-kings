@@ -1,0 +1,1088 @@
+{
+  "registered_utc": "2026-11-02T13:56:52Z",
+  "source_commit": "81f798e214b083412a4401061ab09ce08f48005a",
+  "run_id": "approaches-20261102-v1",
+  "approaches": [
+    {
+      "id": "A1",
+      "name": "Smaller feature sets",
+      "started_utc": "2026-11-02T14:18:34.606339+00:00",
+      "selected": "A1_rank6_boost",
+      "gate": {
+        "id": "A1_rank6_boost",
+        "positive_folds_vs_reversal20": 1,
+        "paired_2016_vs_reversal20": {
+          "balanced_accuracy": {
+            "weeks": 52,
+            "mean": -0.015539959978809387,
+            "lower": -0.0334485525899324,
+            "upper": 0.004056734131660053,
+            "block_weeks": 4,
+            "replicates": 2000,
+            "seed": 1234,
+            "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+          },
+          "accuracy": {
+            "weeks": 52,
+            "mean": -0.015952872744847333,
+            "lower": -0.036151350469071024,
+            "upper": 0.004538027673616239,
+            "block_weeks": 4,
+            "replicates": 2000,
+            "seed": 1234,
+            "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+          },
+          "ic": {
+            "weeks": 52,
+            "mean": -0.043653395594331505,
+            "lower": -0.09061953314683499,
+            "upper": 0.004556491184114708,
+            "block_weeks": 4,
+            "replicates": 2000,
+            "seed": 1234,
+            "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+          }
+        },
+        "passed": false
+      },
+      "selection_candidates": [
+        "A1_small3_logistic",
+        "A1_small3_boost",
+        "A1_raw6_logistic",
+        "A1_raw6_boost",
+        "A1_rank6_logistic",
+        "A1_rank6_boost",
+        "A1_compact6_logistic",
+        "A1_compact6_boost"
+      ],
+      "completed_utc": "2026-11-02T14:22:16.167741+00:00"
+    },
+    {
+      "id": "A2",
+      "name": "Training and validation diagnostics",
+      "started_utc": "2026-11-02T14:22:23.935296+00:00",
+      "curves": [
+        {
+          "fraction": 0.33,
+          "id": "A2_prefix33",
+          "train_rows": 12818,
+          "train_metrics": {
+            "rows": 12818,
+            "weeks": 27,
+            "valid_ic_weeks": 27,
+            "mean_ic": 0.10695026194305218,
+            "accuracy": 0.5383835231705414,
+            "balanced_accuracy": 0.5378868731957275,
+            "mean_weekly_auc": 0.5618507902109591,
+            "macro_f1": 0.5356860300638651,
+            "brier": 0.24729604100391778,
+            "top_decile_precision": 0.5833333333333333,
+            "top_decile_relative_target": 0.0043239893835266404,
+            "gross_price_excess": 0.004499711416517826,
+            "gross_price_excess_excluding_flagged_weeks": 0.004499711416517826,
+            "tp": 2962,
+            "tn": 3939,
+            "fp": 2520,
+            "fn": 3397
+          },
+          "validation_metrics": {
+            "rows": 24841,
+            "weeks": 51,
+            "valid_ic_weeks": 51,
+            "mean_ic": 0.031663174878928245,
+            "accuracy": 0.5108489996376957,
+            "balanced_accuracy": 0.510655017240567,
+            "mean_weekly_auc": 0.5119857468630803,
+            "macro_f1": 0.5066859014112097,
+            "brier": 0.2503832062569501,
+            "top_decile_precision": 0.5212725090036014,
+            "top_decile_relative_target": 0.00042084153279662066,
+            "gross_price_excess": 0.0007153481846002067,
+            "gross_price_excess_excluding_flagged_weeks": 0.0010362003379526552,
+            "tp": 5204,
+            "tn": 7486,
+            "fp": 5001,
+            "fn": 7150
+          },
+          "latest_training_label": "2013-11-15"
+        },
+        {
+          "fraction": 0.66,
+          "id": "A2_prefix66",
+          "train_rows": 26314,
+          "train_metrics": {
+            "rows": 26314,
+            "weeks": 55,
+            "valid_ic_weeks": 55,
+            "mean_ic": 0.07872629622137149,
+            "accuracy": 0.5325682146385954,
+            "balanced_accuracy": 0.5307907712184652,
+            "mean_weekly_auc": 0.5461475312708495,
+            "macro_f1": 0.5266105293306618,
+            "brier": 0.2483952664549695,
+            "top_decile_precision": 0.5682282003710574,
+            "top_decile_relative_target": 0.0033360644791151557,
+            "gross_price_excess": 0.003514872467403829,
+            "gross_price_excess_excluding_flagged_weeks": 0.003514872467403829,
+            "tp": 5531,
+            "tn": 8483,
+            "fp": 4815,
+            "fn": 7485
+          },
+          "validation_metrics": {
+            "rows": 24841,
+            "weeks": 51,
+            "valid_ic_weeks": 51,
+            "mean_ic": 0.0013083658209107802,
+            "accuracy": 0.5016303691477799,
+            "balanced_accuracy": 0.5009277642314381,
+            "mean_weekly_auc": 0.49801635057119725,
+            "macro_f1": 0.49382354992590205,
+            "brier": 0.2509479464370671,
+            "top_decile_precision": 0.49186074429771903,
+            "top_decile_relative_target": -0.001653822695168359,
+            "gross_price_excess": -0.0009435392634221352,
+            "gross_price_excess_excluding_flagged_weeks": -0.00035870559448264824,
+            "tp": 4688,
+            "tn": 7773,
+            "fp": 4714,
+            "fn": 7666
+          },
+          "latest_training_label": "2014-05-30"
+        },
+        {
+          "fraction": 1,
+          "id": "A1_rank6_boost",
+          "train_rows": 40755,
+          "train_metrics": {
+            "rows": 40755,
+            "weeks": 85,
+            "valid_ic_weeks": 85,
+            "mean_ic": 0.05825658975900932,
+            "accuracy": 0.5253097779413569,
+            "balanced_accuracy": 0.5250628149500826,
+            "mean_weekly_auc": 0.535116144120463,
+            "macro_f1": 0.5232466527407382,
+            "brier": 0.2492540116144332,
+            "top_decile_precision": 0.5415366146458587,
+            "top_decile_relative_target": 0.002031727480937636,
+            "gross_price_excess": 0.00216622518221061,
+            "gross_price_excess_excluding_flagged_weeks": 0.0019749109288258013,
+            "tp": 9364,
+            "tn": 12045,
+            "fp": 8402,
+            "fn": 10944
+          },
+          "validation_metrics": {
+            "rows": 24841,
+            "weeks": 51,
+            "valid_ic_weeks": 51,
+            "mean_ic": -0.0011313052413630801,
+            "accuracy": 0.5020329294311823,
+            "balanced_accuracy": 0.5015005576218668,
+            "mean_weekly_auc": 0.5021639658766003,
+            "macro_f1": 0.499093274938201,
+            "brier": 0.25014519966038,
+            "top_decile_precision": 0.5123489395758303,
+            "top_decile_relative_target": -0.0004112158008341293,
+            "gross_price_excess": -9.915460595688178e-05,
+            "gross_price_excess_excluding_flagged_weeks": 0.00030248567369840236,
+            "tp": 5284,
+            "tn": 7187,
+            "fp": 5300,
+            "fn": 7070
+          },
+          "latest_training_label": "2014-12-26"
+        }
+      ],
+      "gate": {
+        "passed": false,
+        "reason": "Diagnostic only; no candidate promoted and no data-driven hyperparameter changes"
+      },
+      "completed_utc": "2026-11-02T14:22:58.450959+00:00"
+    },
+    {
+      "id": "A3",
+      "name": "Rolling training windows",
+      "started_utc": "2026-11-02T14:23:05.400980+00:00",
+      "reused_fits": [
+        {
+          "year": 2014,
+          "id": "A3_rolling12",
+          "source": "A1_rank6_boost"
+        },
+        {
+          "year": 2014,
+          "id": "A3_rolling24",
+          "source": "A1_rank6_boost"
+        },
+        {
+          "year": 2015,
+          "id": "A3_rolling24",
+          "source": "A1_rank6_boost"
+        }
+      ],
+      "selected": "A3_rolling24",
+      "gate": {
+        "id": "A3_rolling24",
+        "positive_folds_vs_reversal20": 1,
+        "paired_2016_vs_reversal20": {
+          "balanced_accuracy": {
+            "weeks": 52,
+            "mean": -0.01106992641522041,
+            "lower": -0.027205522245267316,
+            "upper": 0.00451762871784724,
+            "block_weeks": 4,
+            "replicates": 2000,
+            "seed": 1234,
+            "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+          },
+          "accuracy": {
+            "weeks": 52,
+            "mean": -0.012530133482603208,
+            "lower": -0.030448427085361208,
+            "upper": 0.0048318683560912064,
+            "block_weeks": 4,
+            "replicates": 2000,
+            "seed": 1234,
+            "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+          },
+          "ic": {
+            "weeks": 52,
+            "mean": -0.045937406189109915,
+            "lower": -0.08744763978546673,
+            "upper": -0.003929512149233616,
+            "block_weeks": 4,
+            "replicates": 2000,
+            "seed": 1234,
+            "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+          }
+        },
+        "passed": false
+      },
+      "completed_utc": "2026-11-02T14:23:41.864373+00:00"
+    },
+    {
+      "id": "A4",
+      "name": "Targeted interactions",
+      "started_utc": "2026-11-02T14:23:49.938994+00:00",
+      "selected": "A4_trend55_intraday20",
+      "gate": {
+        "id": "A4_trend55_intraday20",
+        "positive_folds_vs_reversal20": 1,
+        "paired_2016_vs_reversal20": {
+          "balanced_accuracy": {
+            "weeks": 52,
+            "mean": -0.014957798606870172,
+            "lower": -0.03212013406505688,
+            "upper": 0.0009200646896087167,
+            "block_weeks": 4,
+            "replicates": 2000,
+            "seed": 1234,
+            "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+          },
+          "accuracy": {
+            "weeks": 52,
+            "mean": -0.01614356604837696,
+            "lower": -0.03559781716553686,
+            "upper": 0.0018299758704566345,
+            "block_weeks": 4,
+            "replicates": 2000,
+            "seed": 1234,
+            "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+          },
+          "ic": {
+            "weeks": 52,
+            "mean": -0.045175595064982116,
+            "lower": -0.08692334365109257,
+            "upper": -0.0033550117439740887,
+            "block_weeks": 4,
+            "replicates": 2000,
+            "seed": 1234,
+            "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+          }
+        },
+        "passed": false
+      },
+      "completed_utc": "2026-11-02T14:25:02.571038+00:00"
+    },
+    {
+      "id": "A5",
+      "name": "Blend with reversal baseline",
+      "started_utc": "2026-11-02T14:25:11.537738+00:00",
+      "selected": "A5_weight75",
+      "underlying_model": "A4_trend55_intraday20",
+      "alpha": 0.75,
+      "gate": {
+        "id": "A5_weight75",
+        "positive_folds_vs_reversal20": 1,
+        "paired_2016_vs_reversal20": {
+          "balanced_accuracy": {
+            "weeks": 52,
+            "mean": -0.013241867743096911,
+            "lower": -0.026513082535293355,
+            "upper": -0.00016083936780337768,
+            "block_weeks": 4,
+            "replicates": 2000,
+            "seed": 1234,
+            "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+          },
+          "accuracy": {
+            "weeks": 52,
+            "mean": -0.013885515812923584,
+            "lower": -0.02945730380950048,
+            "upper": 0.0007395975038989307,
+            "block_weeks": 4,
+            "replicates": 2000,
+            "seed": 1234,
+            "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+          },
+          "ic": {
+            "weeks": 52,
+            "mean": -0.035201410499143646,
+            "lower": -0.0643503537210753,
+            "upper": -0.00611042266005815,
+            "block_weeks": 4,
+            "replicates": 2000,
+            "seed": 1234,
+            "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+          }
+        },
+        "passed": false
+      },
+      "completed_utc": "2026-11-02T14:26:22.309980+00:00"
+    }
+  ],
+  "fits": [
+    {
+      "id": "A1_small3_logistic",
+      "year": 2014,
+      "features": [
+        "relative_move_20",
+        "log_relative_volume_20",
+        "daily_range"
+      ],
+      "family": "logistic",
+      "train_rows": 15698,
+      "started_utc": "2026-11-02T14:18:35.220840+00:00",
+      "fit_seconds": 8.176196633000018,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2014/A1_small3_logistic",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2014/A1_small3_logistic",
+      "completed_utc": "2026-11-02T14:18:49.914573+00:00"
+    },
+    {
+      "id": "A1_small3_logistic",
+      "year": 2015,
+      "features": [
+        "relative_move_20",
+        "log_relative_volume_20",
+        "daily_range"
+      ],
+      "family": "logistic",
+      "train_rows": 40755,
+      "started_utc": "2026-11-02T14:18:50.693945+00:00",
+      "fit_seconds": 2.240269818999991,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A1_small3_logistic",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A1_small3_logistic",
+      "completed_utc": "2026-11-02T14:18:57.062510+00:00"
+    },
+    {
+      "id": "A1_small3_boost",
+      "year": 2014,
+      "features": [
+        "relative_move_20",
+        "log_relative_volume_20",
+        "daily_range"
+      ],
+      "family": "boost",
+      "train_rows": 15698,
+      "started_utc": "2026-11-02T14:18:57.884108+00:00",
+      "fit_seconds": 8.923064694000004,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2014/A1_small3_boost",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2014/A1_small3_boost",
+      "completed_utc": "2026-11-02T14:19:11.085108+00:00"
+    },
+    {
+      "id": "A1_small3_boost",
+      "year": 2015,
+      "features": [
+        "relative_move_20",
+        "log_relative_volume_20",
+        "daily_range"
+      ],
+      "family": "boost",
+      "train_rows": 40755,
+      "started_utc": "2026-11-02T14:19:11.762130+00:00",
+      "fit_seconds": 7.316157126999997,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A1_small3_boost",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A1_small3_boost",
+      "completed_utc": "2026-11-02T14:19:22.762205+00:00"
+    },
+    {
+      "id": "A1_raw6_logistic",
+      "year": 2014,
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range"
+      ],
+      "family": "logistic",
+      "train_rows": 15698,
+      "started_utc": "2026-11-02T14:19:23.335762+00:00",
+      "fit_seconds": 2.0780342119999204,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2014/A1_raw6_logistic",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2014/A1_raw6_logistic",
+      "completed_utc": "2026-11-02T14:19:29.168581+00:00"
+    },
+    {
+      "id": "A1_raw6_logistic",
+      "year": 2015,
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range"
+      ],
+      "family": "logistic",
+      "train_rows": 40755,
+      "started_utc": "2026-11-02T14:19:29.803048+00:00",
+      "fit_seconds": 3.4594154109998954,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A1_raw6_logistic",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A1_raw6_logistic",
+      "completed_utc": "2026-11-02T14:19:36.992284+00:00"
+    },
+    {
+      "id": "A1_raw6_boost",
+      "year": 2014,
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range"
+      ],
+      "family": "boost",
+      "train_rows": 15698,
+      "started_utc": "2026-11-02T14:19:37.581905+00:00",
+      "fit_seconds": 6.803845389999992,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2014/A1_raw6_boost",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2014/A1_raw6_boost",
+      "completed_utc": "2026-11-02T14:19:48.234389+00:00"
+    },
+    {
+      "id": "A1_raw6_boost",
+      "year": 2015,
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range"
+      ],
+      "family": "boost",
+      "train_rows": 40755,
+      "started_utc": "2026-11-02T14:19:48.866540+00:00",
+      "fit_seconds": 7.0176628540000365,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A1_raw6_boost",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A1_raw6_boost",
+      "completed_utc": "2026-11-02T14:19:59.219432+00:00"
+    },
+    {
+      "id": "A1_rank6_logistic",
+      "year": 2014,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range"
+      ],
+      "family": "logistic",
+      "train_rows": 15698,
+      "started_utc": "2026-11-02T14:19:59.777461+00:00",
+      "fit_seconds": 2.1370592040000247,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2014/A1_rank6_logistic",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2014/A1_rank6_logistic",
+      "completed_utc": "2026-11-02T14:20:05.753372+00:00"
+    },
+    {
+      "id": "A1_rank6_logistic",
+      "year": 2015,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range"
+      ],
+      "family": "logistic",
+      "train_rows": 40755,
+      "started_utc": "2026-11-02T14:20:06.550580+00:00",
+      "fit_seconds": 2.105356095999923,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A1_rank6_logistic",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A1_rank6_logistic",
+      "completed_utc": "2026-11-02T14:20:12.003191+00:00"
+    },
+    {
+      "id": "A1_rank6_boost",
+      "year": 2014,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range"
+      ],
+      "family": "boost",
+      "train_rows": 15698,
+      "started_utc": "2026-11-02T14:20:12.584294+00:00",
+      "fit_seconds": 6.548757959,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2014/A1_rank6_boost",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2014/A1_rank6_boost",
+      "completed_utc": "2026-11-02T14:20:22.486645+00:00"
+    },
+    {
+      "id": "A1_rank6_boost",
+      "year": 2015,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range"
+      ],
+      "family": "boost",
+      "train_rows": 40755,
+      "started_utc": "2026-11-02T14:20:23.091743+00:00",
+      "fit_seconds": 6.839253935999977,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A1_rank6_boost",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A1_rank6_boost",
+      "completed_utc": "2026-11-02T14:20:33.651529+00:00"
+    },
+    {
+      "id": "A1_compact6_logistic",
+      "year": 2014,
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60_skip_5",
+        "overnight_log_move_20",
+        "intraday_log_move_20",
+        "range_position_60"
+      ],
+      "family": "logistic",
+      "train_rows": 15698,
+      "started_utc": "2026-11-02T14:20:34.229026+00:00",
+      "fit_seconds": 2.0397669699999597,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2014/A1_compact6_logistic",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2014/A1_compact6_logistic",
+      "completed_utc": "2026-11-02T14:20:40.330139+00:00"
+    },
+    {
+      "id": "A1_compact6_logistic",
+      "year": 2015,
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60_skip_5",
+        "overnight_log_move_20",
+        "intraday_log_move_20",
+        "range_position_60"
+      ],
+      "family": "logistic",
+      "train_rows": 40755,
+      "started_utc": "2026-11-02T14:20:41.068376+00:00",
+      "fit_seconds": 2.31847687100003,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A1_compact6_logistic",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A1_compact6_logistic",
+      "completed_utc": "2026-11-02T14:20:47.320316+00:00"
+    },
+    {
+      "id": "A1_compact6_boost",
+      "year": 2014,
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60_skip_5",
+        "overnight_log_move_20",
+        "intraday_log_move_20",
+        "range_position_60"
+      ],
+      "family": "boost",
+      "train_rows": 15698,
+      "started_utc": "2026-11-02T14:20:47.925961+00:00",
+      "fit_seconds": 6.746214168000051,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2014/A1_compact6_boost",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2014/A1_compact6_boost",
+      "completed_utc": "2026-11-02T14:20:58.270610+00:00"
+    },
+    {
+      "id": "A1_compact6_boost",
+      "year": 2015,
+      "features": [
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60_skip_5",
+        "overnight_log_move_20",
+        "intraday_log_move_20",
+        "range_position_60"
+      ],
+      "family": "boost",
+      "train_rows": 40755,
+      "started_utc": "2026-11-02T14:20:58.867827+00:00",
+      "fit_seconds": 6.498263685999973,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A1_compact6_boost",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A1_compact6_boost",
+      "completed_utc": "2026-11-02T14:21:08.511902+00:00"
+    },
+    {
+      "id": "A1_reference20_logistic",
+      "year": 2014,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range",
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range",
+        "relative_move_1",
+        "relative_move_10",
+        "sigma_20",
+        "scaled_move_5",
+        "scaled_move_20",
+        "intraday_log_move",
+        "close_location",
+        "move5_volume"
+      ],
+      "family": "logistic",
+      "train_rows": 15698,
+      "started_utc": "2026-11-02T14:21:09.059662+00:00",
+      "fit_seconds": 3.196416890000023,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2014/A1_reference20_logistic",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2014/A1_reference20_logistic",
+      "completed_utc": "2026-11-02T14:21:16.084198+00:00"
+    },
+    {
+      "id": "A1_reference20_logistic",
+      "year": 2015,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range",
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range",
+        "relative_move_1",
+        "relative_move_10",
+        "sigma_20",
+        "scaled_move_5",
+        "scaled_move_20",
+        "intraday_log_move",
+        "close_location",
+        "move5_volume"
+      ],
+      "family": "logistic",
+      "train_rows": 40755,
+      "started_utc": "2026-11-02T14:21:16.776700+00:00",
+      "fit_seconds": 3.0820280800001,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A1_reference20_logistic",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A1_reference20_logistic",
+      "completed_utc": "2026-11-02T14:21:23.522990+00:00"
+    },
+    {
+      "id": "A1_reference20_boost",
+      "year": 2014,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range",
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range",
+        "relative_move_1",
+        "relative_move_10",
+        "sigma_20",
+        "scaled_move_5",
+        "scaled_move_20",
+        "intraday_log_move",
+        "close_location",
+        "move5_volume"
+      ],
+      "family": "boost",
+      "train_rows": 15698,
+      "started_utc": "2026-11-02T14:21:24.121017+00:00",
+      "fit_seconds": 6.360897035999983,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2014/A1_reference20_boost",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2014/A1_reference20_boost",
+      "completed_utc": "2026-11-02T14:21:34.686355+00:00"
+    },
+    {
+      "id": "A1_reference20_boost",
+      "year": 2015,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range",
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range",
+        "relative_move_1",
+        "relative_move_10",
+        "sigma_20",
+        "scaled_move_5",
+        "scaled_move_20",
+        "intraday_log_move",
+        "close_location",
+        "move5_volume"
+      ],
+      "family": "boost",
+      "train_rows": 40755,
+      "started_utc": "2026-11-02T14:21:35.374323+00:00",
+      "fit_seconds": 7.207018624999932,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A1_reference20_boost",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A1_reference20_boost",
+      "completed_utc": "2026-11-02T14:21:46.000570+00:00"
+    },
+    {
+      "id": "A1_rank6_boost",
+      "year": 2016,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range"
+      ],
+      "family": "boost",
+      "train_rows": 66082,
+      "started_utc": "2026-11-02T14:21:46.718257+00:00",
+      "fit_seconds": 7.329988675999971,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2016/A1_rank6_boost",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2016/A1_rank6_boost",
+      "completed_utc": "2026-11-02T14:21:57.358830+00:00"
+    },
+    {
+      "id": "A1_reference20_logistic",
+      "year": 2016,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range",
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range",
+        "relative_move_1",
+        "relative_move_10",
+        "sigma_20",
+        "scaled_move_5",
+        "scaled_move_20",
+        "intraday_log_move",
+        "close_location",
+        "move5_volume"
+      ],
+      "family": "logistic",
+      "train_rows": 66082,
+      "started_utc": "2026-11-02T14:21:57.996562+00:00",
+      "fit_seconds": 3.205356337000012,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2016/A1_reference20_logistic",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2016/A1_reference20_logistic",
+      "completed_utc": "2026-11-02T14:22:04.482405+00:00"
+    },
+    {
+      "id": "A1_reference20_boost",
+      "year": 2016,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range",
+        "relative_move_5",
+        "relative_move_20",
+        "relative_move_60",
+        "relative_move_60_skip_5",
+        "log_relative_volume_20",
+        "daily_range",
+        "relative_move_1",
+        "relative_move_10",
+        "sigma_20",
+        "scaled_move_5",
+        "scaled_move_20",
+        "intraday_log_move",
+        "close_location",
+        "move5_volume"
+      ],
+      "family": "boost",
+      "train_rows": 66082,
+      "started_utc": "2026-11-02T14:22:05.184118+00:00",
+      "fit_seconds": 7.148780466000062,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2016/A1_reference20_boost",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2016/A1_reference20_boost",
+      "completed_utc": "2026-11-02T14:22:15.944414+00:00"
+    },
+    {
+      "id": "A2_prefix33",
+      "year": 2015,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range"
+      ],
+      "family": "boost",
+      "train_rows": 12818,
+      "started_utc": "2026-11-02T14:22:25.658878+00:00",
+      "fit_seconds": 7.446285535000015,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A2_prefix33",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A2_prefix33",
+      "completed_utc": "2026-11-02T14:22:36.370036+00:00"
+    },
+    {
+      "id": "A2_prefix66",
+      "year": 2015,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range"
+      ],
+      "family": "boost",
+      "train_rows": 26314,
+      "started_utc": "2026-11-02T14:22:40.563883+00:00",
+      "fit_seconds": 6.675880982999956,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A2_prefix66",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A2_prefix66",
+      "completed_utc": "2026-11-02T14:22:50.874080+00:00"
+    },
+    {
+      "id": "A3_rolling12",
+      "year": 2015,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range"
+      ],
+      "family": "boost",
+      "train_rows": 24575,
+      "started_utc": "2026-11-02T14:23:11.570572+00:00",
+      "fit_seconds": 6.238428498999951,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A3_rolling12",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A3_rolling12",
+      "completed_utc": "2026-11-02T14:23:21.327473+00:00"
+    },
+    {
+      "id": "A3_rolling24",
+      "year": 2016,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range"
+      ],
+      "family": "boost",
+      "train_rows": 49902,
+      "started_utc": "2026-11-02T14:23:31.478293+00:00",
+      "fit_seconds": 6.791867660999969,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2016/A3_rolling24",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2016/A3_rolling24",
+      "completed_utc": "2026-11-02T14:23:41.659744+00:00"
+    },
+    {
+      "id": "A4_trend20_range60",
+      "year": 2014,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range",
+        "trend20_range60"
+      ],
+      "family": "boost",
+      "train_rows": 15698,
+      "started_utc": "2026-11-02T14:23:50.471626+00:00",
+      "fit_seconds": 6.102574568000023,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2014/A4_trend20_range60",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2014/A4_trend20_range60",
+      "completed_utc": "2026-11-02T14:24:00.062273+00:00"
+    },
+    {
+      "id": "A4_trend20_range60",
+      "year": 2015,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range",
+        "trend20_range60"
+      ],
+      "family": "boost",
+      "train_rows": 40755,
+      "started_utc": "2026-11-02T14:24:00.757656+00:00",
+      "fit_seconds": 6.749918292000075,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A4_trend20_range60",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A4_trend20_range60",
+      "completed_utc": "2026-11-02T14:24:10.834227+00:00"
+    },
+    {
+      "id": "A4_trend5_volume_persistence",
+      "year": 2014,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range",
+        "trend5_volume_persistence"
+      ],
+      "family": "boost",
+      "train_rows": 15698,
+      "started_utc": "2026-11-02T14:24:11.396078+00:00",
+      "fit_seconds": 5.977426477999984,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2014/A4_trend5_volume_persistence",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2014/A4_trend5_volume_persistence",
+      "completed_utc": "2026-11-02T14:24:20.648899+00:00"
+    },
+    {
+      "id": "A4_trend5_volume_persistence",
+      "year": 2015,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range",
+        "trend5_volume_persistence"
+      ],
+      "family": "boost",
+      "train_rows": 40755,
+      "started_utc": "2026-11-02T14:24:21.236304+00:00",
+      "fit_seconds": 6.752667028000019,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A4_trend5_volume_persistence",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A4_trend5_volume_persistence",
+      "completed_utc": "2026-11-02T14:24:31.250674+00:00"
+    },
+    {
+      "id": "A4_trend55_intraday20",
+      "year": 2014,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range",
+        "trend55_intraday20"
+      ],
+      "family": "boost",
+      "train_rows": 15698,
+      "started_utc": "2026-11-02T14:24:31.808481+00:00",
+      "fit_seconds": 6.297349922999956,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2014/A4_trend55_intraday20",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2014/A4_trend55_intraday20",
+      "completed_utc": "2026-11-02T14:24:41.610339+00:00"
+    },
+    {
+      "id": "A4_trend55_intraday20",
+      "year": 2015,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range",
+        "trend55_intraday20"
+      ],
+      "family": "boost",
+      "train_rows": 40755,
+      "started_utc": "2026-11-02T14:24:42.265862+00:00",
+      "fit_seconds": 6.306702130000076,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2015/A4_trend55_intraday20",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2015/A4_trend55_intraday20",
+      "completed_utc": "2026-11-02T14:24:51.796046+00:00"
+    },
+    {
+      "id": "A4_trend55_intraday20",
+      "year": 2016,
+      "features": [
+        "rank_relative_move_5",
+        "rank_relative_move_20",
+        "rank_relative_move_60",
+        "rank_relative_move_60_skip_5",
+        "rank_log_relative_volume_20",
+        "rank_daily_range",
+        "trend55_intraday20"
+      ],
+      "family": "boost",
+      "train_rows": 66082,
+      "started_utc": "2026-11-02T14:24:52.514507+00:00",
+      "fit_seconds": 6.616933352000046,
+      "path": "/user/hadoop/quant-kings/approaches/approaches-20261102-v1/develop/models/2016/A4_trend55_intraday20",
+      "uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/approaches/approaches-20261102-v1/develop/models/2016/A4_trend55_intraday20",
+      "completed_utc": "2026-11-02T14:25:02.358575+00:00"
+    }
+  ],
+  "selection_policy": "Mean 2014/2015 weekly balanced accuracy, then IC, then ID; never select using 2016",
+  "gate_policy": "2016 balanced accuracy and IC beat reversal20; balanced accuracy beats reversal20 in >=2 folds; paired 2016 weekly balanced-accuracy interval lower >0; blends also beat rank-only reversal control",
+  "stopped_early": false,
+  "not_run": [],
+  "eligible_for_tuning": []
+}

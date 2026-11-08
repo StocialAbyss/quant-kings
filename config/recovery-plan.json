@@ -1,0 +1,321 @@
+{
+  "version": "20261101-continuation-v1",
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "region": "ap-southeast-2",
+  "development_cutoff": "2016-12-31",
+  "price_prefix": "outputs/task2/full-20261031-v1/prepared/study_a",
+  "input_sets": [
+    {
+      "prefix": "outputs/task2/full-20261031-v1/audit/weekly_candidates/",
+      "objects": [
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00000-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 407736,
+          "etag": "\"746f6a1ee85cf90ed41c23d21ab57233\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00001-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 268515,
+          "etag": "\"98377da54acb0acfad2a6618cc8e54b9\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00002-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 265709,
+          "etag": "\"3eb1b1fc73e4af5be6b2769b5865590b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00003-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 462118,
+          "etag": "\"35c031f6111cdb75e3b89052c17c7aa9\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00004-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 248014,
+          "etag": "\"b1f69b693cacc69c1e1982786d803736\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00005-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 265764,
+          "etag": "\"6e2b5c281aa225b93890cbc6765c8d28\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00006-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 234942,
+          "etag": "\"87755ba99bc4f9eeebeb843e9e5f5eb8\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00007-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 282681,
+          "etag": "\"a728c183a2fa377796d0f617dc39a251\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00008-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 203868,
+          "etag": "\"fa9a5a567b05a2fc2e7080b8e81cb49d\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00009-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 184708,
+          "etag": "\"8b37420a56ca2b966db3203e0482b31e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00010-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 184429,
+          "etag": "\"ca9ad637fbc787ffff553f455015203e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00011-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 202730,
+          "etag": "\"bb1967d3cd49e2fe605032d856ed3e4a\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00012-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 317066,
+          "etag": "\"c2de56624e18474dd68fd193afea09f8\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00013-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 183156,
+          "etag": "\"66c2932cc781ce96f91f88a5c1c864c1\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00014-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 86418,
+          "etag": "\"d91daaa4e99578278f35150c060c69a1\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00015-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 280748,
+          "etag": "\"3d33ce330d7a97e590b2fca05fc8e253\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00016-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 203590,
+          "etag": "\"8de8113fbccaee2d7ed714fea859d1d7\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00017-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 332927,
+          "etag": "\"8a59254db280d1ba0bb8d2be40137436\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00018-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 234891,
+          "etag": "\"aa5749a8c834ab1621c3fb80e4230aec\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00019-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 302000,
+          "etag": "\"a585601bb3fbc424b9b3875a29e9a6c0\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00020-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 248404,
+          "etag": "\"d707dd17b1335ff18cc0d1c6a548378a\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00021-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 108048,
+          "etag": "\"fe32caf10f7b6e3902126a8577b51e43\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00022-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 299219,
+          "etag": "\"5f4e138d221cc887052f6109b54a6669\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00023-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 236027,
+          "etag": "\"cf2b7707ab54911873d894cf7e0fba34\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00024-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 299451,
+          "etag": "\"0707a2990949e3896457e68db30d2505\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00025-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 332848,
+          "etag": "\"eae369235f5156ed025c7b4938946bce\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00026-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 334859,
+          "etag": "\"f1e6ac0497164d16f1c54842ba6dd35d\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00027-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 333966,
+          "etag": "\"420a8cedff7937d3573a723daef820c4\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00028-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 99696,
+          "etag": "\"5391de3ef2227b37734bd413cdc4fa06\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00029-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 202746,
+          "etag": "\"c913da11c4fb7ec0e4aad1a1586733f5\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00030-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 355796,
+          "etag": "\"85b72cb01a8a4dcf28de912526edf7cb\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00031-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 300181,
+          "etag": "\"84467870f49b13e86cdc1b98b79e75a4\""
+        }
+      ]
+    }
+  ],
+  "folds": [
+    {
+      "train_end": 2013,
+      "validation_year": 2014
+    },
+    {
+      "train_end": 2014,
+      "validation_year": 2015
+    },
+    {
+      "train_end": 2015,
+      "validation_year": 2016
+    }
+  ],
+  "price_features": [
+    "relative_move_5",
+    "relative_move_20",
+    "relative_move_60",
+    "relative_move_60_skip_5",
+    "log_relative_volume_20",
+    "daily_range"
+  ],
+  "candidates": [
+    {
+      "id": "logistic_000",
+      "kind": "classifier",
+      "family": "linear",
+      "regParam": 0
+    },
+    {
+      "id": "logistic_001",
+      "kind": "classifier",
+      "family": "linear",
+      "regParam": 0.01
+    },
+    {
+      "id": "class_forest_d3",
+      "kind": "classifier",
+      "family": "forest",
+      "maxDepth": 3,
+      "numTrees": 40
+    },
+    {
+      "id": "class_forest_d5",
+      "kind": "classifier",
+      "family": "forest",
+      "maxDepth": 5,
+      "numTrees": 40
+    },
+    {
+      "id": "class_boost_d2",
+      "kind": "classifier",
+      "family": "boost",
+      "maxDepth": 2,
+      "maxIter": 30
+    },
+    {
+      "id": "class_boost_d3",
+      "kind": "classifier",
+      "family": "boost",
+      "maxDepth": 3,
+      "maxIter": 30
+    },
+    {
+      "id": "rank_ridge",
+      "kind": "rank",
+      "family": "linear",
+      "regParam": 0.01
+    },
+    {
+      "id": "rank_forest",
+      "kind": "rank",
+      "family": "forest",
+      "maxDepth": 3,
+      "numTrees": 40
+    },
+    {
+      "id": "rank_boost",
+      "kind": "rank",
+      "family": "boost",
+      "maxDepth": 2,
+      "maxIter": 30
+    }
+  ],
+  "price_baselines": [
+    "momentum55",
+    "reversal5",
+    "reversal20"
+  ],
+  "selection": "Primary business comparison: greatest 2016 mean weekly Spearman of implied future-outperformance score versus realized relative target. Tie: higher top-decile precision, then lexical ID. Also identify best classifier by 2016 mean weekly balanced accuracy, then AUC. Baselines can win. No 2017 selection.",
+  "price_gate": "Report validation-selected model versus strongest 2016 baseline, paired four-week block-bootstrap development interval, and fold consistency. Do not promote a model just because it is learned or has better classification accuracy. A positive development interval is conditional on the model search, not independent confirmation.",
+  "bootstrap": {
+    "block_weeks": 4,
+    "replicates": 2000,
+    "seed": 1234
+  },
+  "seed": 1234,
+  "test_policy": "Fit/compare forward-year 2014/2015 and final 2016 validation first. Save every final model and freeze validation selections before a separate 2017 exploratory re-test application. The 2017 market period and price results have already been seen: new 2017 comparisons are reused-period exploratory evidence, not an untouched confirmation. Do not tune from them.",
+  "rank_target": "Within-week average percentile rank of observed relative source-price outcomes. Feature ranks use every history-eligible audit row before outcome availability is filtered; only label construction uses accepted outcomes.",
+  "spark": {
+    "executors": 2,
+    "cores_per_executor": 2,
+    "heap_per_executor": "6g",
+    "shuffle_partitions": 8
+  },
+  "corpus_only": true,
+  "preserve_original_experiments": true,
+  "automatic_project_overwrite": false,
+  "price_audit_prefix": "outputs/task2/full-20261031-v1/audit/weekly_candidates",
+  "no_pivot": true,
+  "business_goal": "Compare forecasts of continuation/reversal of recent stock-relative price movement and evaluate their usefulness for analysts' stock shortlists. No claim of verified economic portfolio returns.",
+  "classification_target": "Continuation=1 when sign(relative_move_5 at cutoff) equals sign(next-week relative source-price target); reversal=0 otherwise. Exclude exactly flat past movement or future target and report counts.",
+  "baselines": [
+    "always_continue",
+    "always_reverse",
+    "training_majority",
+    "momentum55",
+    "reversal5",
+    "reversal20"
+  ],
+  "primary_metric": "Mean within-week Spearman for the stock-prioritisation question",
+  "classification_metrics": [
+    "accuracy",
+    "balanced accuracy",
+    "macro F1",
+    "mean weekly ROC-AUC",
+    "Brier score where probability forecasts exist"
+  ],
+  "business_diagnostics": [
+    "top-decile precision for relative outperformance",
+    "top-decile mean relative log source-price target",
+    "gross arithmetic source-price-ratio excess versus same observed trend cohort; not total returns or executable P&L"
+  ],
+  "source_action_dates": [
+    "2013-04-19",
+    "2014-06-24",
+    "2014-08-07",
+    "2015-07-01",
+    "2015-07-02",
+    "2015-07-20"
+  ],
+  "shortlist_fraction": 0.1
+}

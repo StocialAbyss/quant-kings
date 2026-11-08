@@ -1,0 +1,166 @@
+{
+  "run_id": "continuation-review-20261101-v2",
+  "cluster_id": "j-069969410YPRC0GZE7VK",
+  "source_commit": "53ff7ed0be978d285ad3b8d2a26ce050e03a9d9f",
+  "configuration": {
+    "Name": "QuantKings-Continuation-Review-20261101",
+    "ReleaseLabel": "emr-7.10.0",
+    "Applications": [
+      {
+        "Name": "Hadoop"
+      },
+      {
+        "Name": "Hive"
+      },
+      {
+        "Name": "Tez"
+      },
+      {
+        "Name": "Spark"
+      },
+      {
+        "Name": "JupyterHub"
+      }
+    ],
+    "EbsRootVolumeSize": 30,
+    "Instances": {
+      "KeepJobFlowAliveWhenNoSteps": true,
+      "InstanceGroups": [
+        {
+          "Name": "Primary",
+          "InstanceRole": "MASTER",
+          "InstanceType": "m5.xlarge",
+          "InstanceCount": 1,
+          "Market": "ON_DEMAND"
+        },
+        {
+          "Name": "Core",
+          "InstanceRole": "CORE",
+          "InstanceType": "m5.xlarge",
+          "InstanceCount": 2,
+          "Market": "ON_DEMAND",
+          "EbsConfiguration": {
+            "EbsBlockDeviceConfigs": [
+              {
+                "VolumeSpecification": {
+                  "VolumeType": "gp3",
+                  "SizeInGB": 200,
+                  "Iops": 3000,
+                  "Throughput": 125
+                },
+                "VolumesPerInstance": 1
+              }
+            ]
+          }
+        }
+      ],
+      "Ec2SubnetId": "subnet-0c710209fa848d525"
+    },
+    "Configurations": [
+      {
+        "Classification": "hdfs-site",
+        "Properties": {
+          "dfs.replication": "2"
+        }
+      },
+      {
+        "Classification": "spark-defaults",
+        "Properties": {
+          "spark.dynamicAllocation.enabled": "false",
+          "spark.executor.instances": "2",
+          "spark.executor.cores": "2",
+          "spark.executor.memory": "6g"
+        }
+      },
+      {
+        "Classification": "hive-site",
+        "Properties": {
+          "hive.execution.engine": "tez"
+        }
+      }
+    ],
+    "ServiceRole": "EMR_DefaultRole_V2",
+    "JobFlowRole": "EMR_EC2_DefaultRole",
+    "LogUri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/logs/emr/",
+    "VisibleToAllUsers": true,
+    "Tags": [
+      {
+        "Key": "Project",
+        "Value": "QuantKings-INF2006"
+      },
+      {
+        "Key": "for-use-with-amazon-emr-managed-policies",
+        "Value": "true"
+      }
+    ],
+    "BootstrapActions": [
+      {
+        "Name": "System NumPy and Session Manager",
+        "ScriptBootstrapAction": {
+          "Path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/53ff7ed0be978d285ad3b8d2a26ce050e03a9d9f/bootstrap.sh"
+        }
+      }
+    ],
+    "AutoTerminationPolicy": {
+      "IdleTimeout": 1800
+    },
+    "StepConcurrencyLevel": 1,
+    "Steps": [
+      {
+        "Name": "Continuation-Development-Freeze-FreshReload-ExploratoryRetest",
+        "ActionOnFailure": "CANCEL_AND_WAIT",
+        "HadoopJarStep": {
+          "Jar": "command-runner.jar",
+          "Args": [
+            "bash",
+            "-lc",
+            "set -euo pipefail; mkdir -p /home/hadoop/quant-kings-review; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/53ff7ed0be978d285ad3b8d2a26ce050e03a9d9f/ /home/hadoop/quant-kings-review/ --recursive; python3 -m pip install --user --quiet nbformat==5.10.4 nbclient==0.10.2 ipykernel==6.29.5; python3 -m ipykernel install --user --name python3; python3 /home/hadoop/quant-kings-review/execute_notebook.py --plan /home/hadoop/quant-kings-review/recovery-plan.json --run-id continuation-review-20261101-v2 --source-commit 53ff7ed0be978d285ad3b8d2a26ce050e03a9d9f; python3 /home/hadoop/quant-kings-review/collect_runtime.py --plan /home/hadoop/quant-kings-review/recovery-plan.json --run-id continuation-review-20261101-v2 --source-commit 53ff7ed0be978d285ad3b8d2a26ce050e03a9d9f"
+          ]
+        }
+      }
+    ]
+  },
+  "status": {
+    "State": "TERMINATED_WITH_ERRORS",
+    "StateChangeReason": {
+      "Code": "BOOTSTRAP_FAILURE",
+      "Message": "On the master instance (i-0b42c5938aa5f4ab3), bootstrap action 1 returned a non-zero return code"
+    },
+    "Timeline": {
+      "CreationDateTime": "2026-11-01T05:06:12.253000+00:00",
+      "EndDateTime": "2026-11-01T05:10:19.030000+00:00"
+    },
+    "ErrorDetails": [
+      {
+        "ErrorCode": "BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE",
+        "ErrorData": [
+          {
+            "amazon-s3-path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/model-review/53ff7ed0be978d285ad3b8d2a26ce050e03a9d9f/bootstrap.sh",
+            "bootstrap-action": "1",
+            "primary-instance-id": "i-0b42c5938aa5f4ab3",
+            "public-doc": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE.html",
+            "return-code": "1"
+          }
+        ],
+        "ErrorMessage": "Your cluster has terminated because a bootstrap action failed on the primary instance. Revise the bootstrap script and launch a new cluster. Learn more at https://docs.aws.amazon.com/emr/latest/ManagementGuide/BOOTSTRAP_FAILURE_PRIMARY_WITH_NON_ZERO_CODE.html"
+      }
+    ]
+  },
+  "instances": [
+    {
+      "id": "i-0b42c5938aa5f4ab3",
+      "state": "terminated"
+    },
+    {
+      "id": "i-0838f96bd40c59373",
+      "state": "terminated"
+    },
+    {
+      "id": "i-033e6174ac85badad",
+      "state": "terminated"
+    }
+  ],
+  "remaining_volumes": [],
+  "model_fitting_started": false,
+  "cause": "Explicit pip repair made Python imports work but the AWS CLI still failed importing dateutil. Removed pandas dependency from model scoring for the next attempt."
+}

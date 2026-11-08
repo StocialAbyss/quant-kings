@@ -1,218 +1,39 @@
-# Quant Kings: When Do Stock Trends Continue or Reverse?
+# Quant Kings: project guideline
 
-INF2006 group project.
+Agreed direction, 3 November 2026. Start from `main`. [projectpipeline.md](projectpipeline.md#handoff-start-here) is the handoff guide: file map, private access checklist, execution flow and next steps. [evaluations.md](evaluations.md) records experiment results.
 
-**Status:** Updated proposal for team discussion, 31 October 2026. Task 2 remains paused.
-**Authority:** The revised guidance here incorporates the subsequent feedback discussion. Where it differs from the [initial proposal](docs/project-direction-proposal-20261031.md), use this updated guideline for discussion. Final implementation choices still require team agreement.
+## Objective
 
-## Business problem and research questions
+Identify stocks with elevated near-term downside risk so analysts can prioritise research. The event is **a closing price at least 5% below the entry-session opening reference within 20 consecutive observed sessions**, including the entry session. This is a price-based risk alert; better portfolio returns have not been demonstrated.
 
-A financial research team reviewing roughly 500 supplied stock series needs a systematic way to prioritise weekly research. Recent winners may continue outperforming or reverse, while recent losers may recover or keep falling. We will investigate which combinations of historical price movements and unusual volume help distinguish these outcomes, and whether lagged event context changes the usefulness of those signals.
+## Agreed benchmark and watchlist
 
-**Core question:** Can historical price and volume signals predict next-week stock performance relative to a basket derived from the supplied stock snapshot?
+- **Benchmark:** risk-only logistic regression using `log_sigma_20`, the log of recent historical price variability. The saved pipeline includes its transformation and training-fitted scaling.
+- **Comparison setting:** retain the top-10% watchlist when comparing models with previous experiments.
+- **Optional operating point:** top 15% when analysts can review roughly 50% more names. It passed the declared recall/precision guardrails in 2014, 2015 and 2016.
+- Rank cutoff-eligible stocks by risk score, breaking ties by ticker. Choose alerts before checking future outcome availability. Alert flags allocate review attention, not investment capital.
 
-**Event-extension question:** Does lagged news-event context change whether recent stock-price movements continue or reverse, improving within-week stock rankings?
+| 2016 risk-only results | Top 10% | Optional top 15% |
+| --- | ---: | ---: |
+| Mean weekly AP | 0.4094 | 0.4094 |
+| Precision | 44.94% | 43.01% |
+| Recall | 15.12% | 21.57% |
+| Alert-decision accuracy | 68.90% | 67.81% |
 
-The proposed outputs are weekly relative-performance predictions, rankings, predefined normalized research weights, and an explanation of where the signals succeed or fail. This is research on source-price ratios, not evidence of live trading profitability.
+The 15% setting improves coverage; it does not improve ranking or accuracy. Added predictors, regularisation and the latest shallow-tree grid did not establish a consistent advantage over risk-only. Earlier experiment selections remain historical records; they do not override this agreed benchmark.
 
-The Simons-inspired element is disciplined discovery and validation of small statistical signals. We do not claim to reproduce proprietary Renaissance Technologies methods or know which strategy Jim Simons would personally select.
+## What we completed
 
-## Data boundary: use the existing Task 1 corpus only
+- Acquired and verified all four corpus sources: prices, GDELT, the official 311 SEC filings and Wikinews; 1,045 originals in total.
+- Executed actual Hadoop Streaming for GDELT, Hive on Tez for event tables/audits, and distributed Spark for price cleaning and preparation.
+- Built corpus-only downside labels/features with chronological, fully matured training outcomes. The current benchmark uses prices only; the other sources remain preserved.
+- Compared models, features, regularisation, training histories and alert budgets. Saved predictions and verified final models after fresh Spark reloads.
+- Preserved the earlier continuation/reversal work in the archives. Completed study compute/storage resources were removed.
 
-All predictive inputs, labels and empirical model analyses must come from the professor-supplied datasets already included in the completed corpus, at their recorded source versions.
+## Rules and remaining work
 
-| Corpus source | Permitted project role |
-|---|---|
-| Stock OHLCV | Core features, future source-price labels and internal basket |
-| GDELT Events | Lagged broad event context and interactions with stock-specific features |
-| Official 311 SEC filings | Optional features only with defensible issuer/ticker relationships and historical acceptance timing |
-| Wikinews history dumps | Optional features only with supported relevance and historical revision timing |
+Use only the existing corpus. Features must precede the forecast cutoff; fit learned preprocessing on training data only. Never fill incomplete outcome windows as safe or use future availability to select alerts. Previously examined 2014-2016 are development evidence; no new 2017 evaluation was performed in the downside studies. Source-price adjustment and survivor-universe limitations remain.
 
-Later modelling does not have to use all four sources. All four remain documented Task 1 corpus assets.
+The next person should first reproduce the saved risk-only benchmark, then integrate the completed stages. Still required: one combined fresh-session notebook/helper bundle for the current direction; the full raw-to-output runtime/resource comparison and workload-growth experiment, reporting medians of three runs; and the final report/submission package. Existing preparation timings and separate model notebooks do not complete these requirements.
 
-Derived features are permitted: historical price ratios, relative momentum, unusual volume, aggregated tone/event counts, an internal basket, and interaction features. Derivation does not introduce an external dataset. Use only values available by the prediction cutoff, and fit learned transformations on training data.
-
-External papers and documentation can support methods, source interpretation and quality verification. They are references, not extra predictive inputs. For example, an official Apple announcement can help check the interpretation of a split; it does not authorize adding external price histories, corporate-action factors or dividend series to the model.
-
-Live news, macroeconomic series, external index prices, replacement price histories and other new analytical data require separate lecturer approval and a documented scope/provenance update. Do not quietly supplement the corpus. The internal basket must not be labelled an external index or assumed to reproduce the S&P 500.
-
-## Proposed target and basket
-
-Use a next-week stock log source-price ratio minus a common weekly basket benchmark:
-
-- stock ratio = log(endpoint source price / starting source price);
-- basket benchmark = equal-weighted mean of eligible stocks' log ratios over that same outcome;
-- relative target = stock ratio minus basket benchmark.
-
-The basket is a centering benchmark. A mean of log ratios is not the log return of an equal-weighted investment portfolio.
-
-Eligibility must use information available at the prediction cutoff. Define the handling of missing outcomes and minimum benchmark coverage before modelling; preserve missing labels and report exclusions rather than silently selecting stocks with convenient future observations. Use matching benchmark/sample rules across compared models.
-
-Subtracting the same basket value from all realized outcomes in a week preserves their ordering, so realized target ranks do not depend on that common subtraction. However, redefining training targets can change the fitted model; this does not guarantee identical rankings from separately trained models. The benchmark also affects error magnitudes and interpretation.
-
-A Friday-before-open forecast with an opening-price outcome is a brief-compatible proposal. The team must confirm the price field, exact endpoint, prediction cutoff, holiday rules and missing-session policy. Friday-to-Friday outcomes and exactly five trading-session outcomes are not automatically interchangeable. Features must be available before prediction; no future filling of prices or labels.
-
-## Make the GDELT mechanism explicit
-
-GDELT features are market-wide: all stocks receive the same context value in a given week. A shared additive term cannot directly distinguish stocks.
-
-For an additive linear score:
-
-```text
-prediction(i, w) = intercept + beta * stock_features(i, w) + gamma * news_context(w)
-prediction(i, w) - prediction(j, w) = beta * (stock_features(i, w) - stock_features(j, w))
-```
-
-Holding stock-feature coefficients fixed, the news term cancels and cannot change within-week rankings or Spearman correlation. Separately refitting models can change beta, so exact equality across every independently fitted pair of models is not guaranteed. Such coefficient changes do not by themselves establish the intended news-conditioning mechanism.
-
-The event study must therefore model interactions explicitly. Predefine a small set, for example:
-
-| Interaction | Hypothesis |
-|---|---|
-| Recent relative price movement x lagged tone | Does event tone change whether a recent move persists or reverses? |
-| Longer-lookback relative movement x event intensity | Does event activity change the usefulness of the longer historical signal? |
-| Unusual volume x lagged tone | Does the meaning of unusual trading activity depend on event context? |
-
-In a linear model, interactions allow stock-feature slopes to vary with weekly context. A random forest can learn interactions, but reliable discovery is not guaranteed, especially with few independent weeks.
-
-Broad event context is not company-specific news. Do not infer a stock/company event link that the corpus does not support.
-
-## Features and controlled experiments
-
-Start with historical price-movement windows of **5, 20 and 60 trading sessions**, plus a small set of stock-relative volume features. Consider one longer-lookback feature excluding the most recent few sessions to separate longer movement from immediate reversal. Fix its precise definition before test evaluation.
-
-These are candidate predictors, not guarantees that one horizon represents momentum and another reversal. Require complete relevant history and preserve genuine session gaps. A 60-session lookback needs approximately three months of prior sessions; record actual warm-up exclusions by stock and split. Price history before GDELT's start can support price-feature warm-up, so do not automatically impose a second 60-session GDELT warm-up.
-
-**Study A: core price/volume research.** Use eligible training (2013-2015), validation (2016) and test (2017) observations. Compare simple momentum and reversal baselines with a manageable model set: linear regression and a small random forest.
-
-**Study B: event context as a modifier.** On identical eligible anchors within GDELT coverage, compare:
-1. A fresh price/volume-only linear model.
-2. The corresponding linear model with lagged context main effects and the predefined stock-feature/context interactions.
-3. If the experiment budget allows, matched price-only and context-augmented random forests as a secondary comparison.
-
-Keep shared feature definitions, labels, split keys and comparable tuning budgets. Do not compare Study A's longer training history directly with Study B and attribute the difference to events. An additive-news-only linear model can illustrate the cancellation mechanism; it is not the main test of event usefulness.
-
-GDELT covers July 2015-June 2017. Establish conservative publication/availability timing rather than treating event occurrence dates as availability. Count actual eligible weeks after lag, event-feature warm-up and quality exclusions. Missing or corrupt archives are missing coverage, not zero activity.
-
-## Evaluation plan and statistical power
-
-Write and freeze the evaluation plan before modelling and before inspecting test results.
-
-- Candidate primary ranking metric: within-week Spearman correlation, averaged across eligible weeks with weekly sample sizes.
-- Supporting regression metrics: MAE and RMSE on matching relative targets.
-- Compare Study B using paired weekly metric differences on exactly matching observations.
-- Report unique weeks as well as stock rows. Hundreds of stocks sharing the same context are not hundreds of independent news histories.
-- Assess uncertainty at the time/week level, accounting for temporal dependence, for example with a justified week-block bootstrap. Few weeks also limit the reliability of uncertainty estimates.
-- The full 2017 sample offers roughly a year of weekly outcomes; Study B has only part of 2015 for training and roughly half of 2017 for testing. These are approximate calendar bounds, not measured eligible counts.
-- Do not assume a universal expected rank correlation such as 0.01-0.03 or an uncertainty level based only on the number of weeks. Estimate uncertainty from actual results and explain the limited power.
-- An estimate not distinguishable from zero is a valid, potentially inconclusive result; it does not prove the absence of an effect.
-- Fit preprocessing on training data only. Select features/settings on validation, freeze, then evaluate the test set once for the declared comparisons.
-- Keep a training/validation target only if its full outcome is known inside that split.
-- Predefine rank-group sizes and the conversion from predictions to normalized research weights. Report missing predictions and any caps.
-
-Treat top/bottom predicted-group source-price differences as descriptive diagnostics, not demonstrated investment profits. Avoid a broad search across many interactions or test-selected subgroups.
-
-## Price quality, corporate actions and limitations
-
-**Extreme moves:** In Task 2, propose flagging absolute overnight simple moves greater than 40%, measured as open(t) / close(t-1) - 1 across consecutive observed market sessions. This is a review trigger, not automatic evidence of a split or an instruction to delete/adjust a row. Also inspect large close-to-close moves, source gaps and the actual target interval. Smaller splits and genuine market moves require separate judgement.
-
-**Apple spot check, 31 October 2026:** A bounded read-only inspection of the existing S3 CSV found:
-
-| Observation | Source value |
-|---|---:|
-| AAPL open, 8 February 2013 | 67.7142 |
-| AAPL close, 6 June 2014 | 92.2242 |
-| AAPL open, 9 June 2014 | 92.70 |
-| June 6 close to June 9 open change | approximately +0.516% |
-
-The official [Apple split announcement](https://www.apple.com/sg/newsroom/2014/04/23Apple-Expands-Capital-Return-Program-to-Over-130-Billion/) identifies 9 June 2014 as the start of split-adjusted trading. The source values are consistent with adjustment across this event, without an artificial seven-for-one collapse. This is one spot check, not verification of every series or the complete adjustment convention. No raw data was modified and no new model-input source was introduced.
-
-**Dividends:** The project does not add a cash-dividend series or construct total returns. Report source-price ratios and avoid claiming a verified total-return adjustment convention.
-
-**Snapshot-selection/survivorship risk:** The supplied 505-series snapshot is not established as a point-in-time investable universe and may omit delisted/failed companies. Do not assert that every series survived to 2018 without verification. Relative targets and basket subtraction do not remove this selection problem.
-
-## Team decisions and implementation status
-
-Before Task 2 resumes, agree on:
-- Adoption of the revised question and the scope of Studies A/B.
-- Forecast cutoff, price field, weekly endpoint, holiday/session rules and basket/missing-outcome definitions.
-- Exact 5/20/60-session features, limited interactions and event-availability lag.
-- Baselines, primary metric, tuning budget and uncertainty method.
-- Output-weight rule, member responsibilities and integration plan.
-
-The [initial proposal](docs/project-direction-proposal-20261031.md) remains a dated record; this guideline incorporates the subsequent feedback and corpus-only clarification. The earlier scope and `config/project.json` still contain historical volatility definitions. They must be updated together with implementation after the team confirms the new design. This documentation update does not create features, labels, models or new measured results.
-
-## Task 1 completed: four-source corpus
-
-The official corpus was staged and audited on EMR on **30 October 2026**: **1,045 files / 13,080,675,994 bytes**, with originals preserved unchanged in S3.
-
-| Source | Verified inventory |
-|---|---|
-| Prices | 1 CSV; 619,040 bars / 505 stocks; 605,887 candidate usable in-scope bars after 23 quality flags |
-| GDELT | 731 ZIPs; 144,207,180 rows / 58 fields; 689 core-field flags; zero duplicate event IDs |
-| SEC | Official 311 submissions / 303 inventory issuers; 156 10-K and 155 10-Q; all final checks passed |
-| Wikinews | 2 history dumps; 265,900 pages / 1,954,230 revisions; 90,053 namespace-0 revisions dated 2013-2017 |
-
-HDFS SHA-256 matched 1,044 acquisition receipts. The price CSV hash is a measured baseline without an original acquisition receipt. Final fsck was healthy. Read the [quality audit](docs/task1-quality-audit-20261030.md) for limitations and superseded checks.
-
-- [Task 1 status and corpus locations](docs/task1-corpus.md)
-- [Reproduction and recovery](docs/task1-runbook.md)
-- [Verified summaries, manifest and job records](evidence/task1/)
-- [Professor reference configuration](config/emr-task1-reference.json)
-
-The cluster auto-terminated after 1,800 idle seconds. HDFS was ephemeral; S3 inputs and evidence persist. **Task 2 remains paused.** No prepared modelling dataset, features, trained models or assessed full processing benchmark are claimed.
-
-## Structure
-| Path | Purpose |
-|---|---|
-| scripts/ | Distributed inspection and subsequent processing |
-| sql/ | Hive tables and queries |
-| notebooks/ | Development notes and actual final EMR notebook export |
-| config/ | Shared settings without credentials |
-| docs/ | Setup, scope and data definitions |
-| data/ | Acquisition instructions; bulk data excluded from Git |
-| evidence/ | Small verified run records and aggregated results |
-| tests/ | Synthetic checks, not project-data evidence |
-
-## Member branches
-| Member | Branch |
-|---|---|
-| Daryl | daryl |
-| Russell | russell |
-| Mowli | mowli |
-| Derrick | derrick |
-
-Clone the repository, then switch to your branch before editing:
-~~~bash
-git clone https://github.com/StocialAbyss/quant-kings.git
-cd quant-kings
-git switch daryl
-~~~
-Replace daryl with your assigned branch. For a fresh clone, git switch finds the matching remote branch.
-
-Before work, save/commit your changes, fetch and merge the latest main into your own branch:
-~~~bash
-git fetch origin
-git merge origin/main
-~~~
-Commit selected files and push to your branch, then open a pull request with base main and your branch as the compare branch:
-~~~bash
-git add scripts/inspect_stocks.py
-git commit -m "Describe the actual change"
-git push -u origin daryl
-~~~
-The commands are examples; stage the files you actually changed. Have a teammate review and resolve conflicts before merging. Avoid force-pushing shared history. If a member branch is reused after a PR, prefer a normal merge commit rather than squash/rebase, or synchronise it carefully before starting the next PR.
-
-Branches organise work; they do not restrict who can push. Teammates must separately accept collaborator invitations. No invitations or branch-protection rules are created by this starter.
-
-Agree on schemas and keys before dividing tasks. Avoid simultaneous edits to one notebook; keep reusable processing in scripts. Record actual contributions and AI assistance as work progresses.
-
-## Architecture and runtime
-HDFS stores raw/prepared data; Hadoop Streaming will parse/audit event archives; Hive performs SQL processing; PySpark builds features and labels; Spark ML trains complete pipelines. The stock inspector alone does not fulfil every engine requirement.
-
-Use the lecturer-issued EMR settings and bundled Spark installation. Record actual EMR/Python/Spark versions. Local checks do not replace assessed EMR execution. The synthetic CI job uses Spark 3.5.6, Python 3.11 and Java 17 on Linux.
-
-Keep raw data, row-level audits, PEM files and credentials out of Git. Preserve model checkpoints separately for final submission.
-
-## Implementation reference
-https://spark.apache.org/docs/3.5.6/sql-data-sources-csv.html
+Use the authorised paid AWS account within the project budget and the professor's EMR 7.10.0 reference configuration detailed in [the pipeline](projectpipeline.md#resources-and-the-assessed-runtime). Preserve outputs before terminating compute. Detailed operational identifiers and executed originals remain in private project storage.

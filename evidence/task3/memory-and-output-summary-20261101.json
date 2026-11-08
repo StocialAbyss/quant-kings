@@ -1,0 +1,52 @@
+{
+  "scope": "Five-second MemTotal-minus-MemAvailable host samples; includes OS/services/monitoring; sampled peaks are lower bounds. Sample objects use first-attempt run ID on the same unchanged cluster.",
+  "run_id": "task3-20261101-v2",
+  "execution_started_utc": "2026-11-01T01:43:01.629016+00:00",
+  "execution_completed_utc": "2026-11-01T01:47:13.514197+00:00",
+  "nodes": [
+    {
+      "node": "ip-172-31-3-0.ap-southeast-2.compute.internal",
+      "total_samples": 192,
+      "execution_samples": 50,
+      "first_sample": "2026-11-01T01:32:57.080834+00:00",
+      "last_sample": "2026-11-01T01:48:54.078189+00:00",
+      "execution_peak_used_gib": 7.813434600830078,
+      "whole_sample_peak_used_gib": 7.813434600830078
+    },
+    {
+      "node": "ip-172-31-4-42.ap-southeast-2.compute.internal",
+      "total_samples": 191,
+      "execution_samples": 50,
+      "first_sample": "2026-11-01T01:32:58.341543+00:00",
+      "last_sample": "2026-11-01T01:48:50.364075+00:00",
+      "execution_peak_used_gib": 4.5894012451171875,
+      "whole_sample_peak_used_gib": 4.5894012451171875
+    },
+    {
+      "node": "ip-172-31-9-88.ap-southeast-2.compute.internal",
+      "total_samples": 192,
+      "execution_samples": 51,
+      "first_sample": "2026-11-01T01:32:55.380945+00:00",
+      "last_sample": "2026-11-01T01:48:52.377401+00:00",
+      "execution_peak_used_gib": 4.7997589111328125,
+      "whole_sample_peak_used_gib": 4.7997589111328125
+    }
+  ],
+  "sampler_stop": [
+    {
+      "instance": "i-0d7f397dbdc8bef50",
+      "status": "Success"
+    },
+    {
+      "instance": "i-0d3396cacd319ae88",
+      "status": "Success"
+    },
+    {
+      "instance": "i-0322fc51992890855",
+      "status": "Success"
+    }
+  ],
+  "s3_output_inventory_matches": true,
+  "output_files": 144,
+  "output_bytes": 5207175
+}

@@ -1,0 +1,16 @@
+{
+  "selected": "W0_expanding8",
+  "window_months": null,
+  "features": [
+    "raw_move_5",
+    "raw_move_20",
+    "sigma_20",
+    "downside_deviation_20",
+    "drawdown_60",
+    "log_relative_volume_20",
+    "daily_range",
+    "history_event_frequency_60"
+  ],
+  "frozen_utc": "2026-11-03T04:06:47.916076+00:00",
+  "scope": "Choose history using 2014/2015 only; frozen before all 2016 fits; annual refit frequency unchanged"
+}

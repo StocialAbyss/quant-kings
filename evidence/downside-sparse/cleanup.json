@@ -1,0 +1,41 @@
+{
+  "checked_utc": "2026-11-03T07:05:53.106441+00:00",
+  "cluster_id": "j-0267028NNJDT27X9HNN",
+  "cluster_status": {
+    "State": "TERMINATED",
+    "StateChangeReason": {
+      "Code": "ALL_STEPS_COMPLETED",
+      "Message": "Steps completed"
+    },
+    "Timeline": {
+      "CreationDateTime": "2026-11-03T06:48:58.958000+00:00",
+      "ReadyDateTime": "2026-11-03T06:56:17.915000+00:00",
+      "EndDateTime": "2026-11-03T07:05:03.056000+00:00"
+    }
+  },
+  "instances": [
+    {
+      "id": "i-0a2c5839a88d7a9fb",
+      "state": "terminated"
+    },
+    {
+      "id": "i-07f0c6b66e945a416",
+      "state": "terminated"
+    },
+    {
+      "id": "i-0df8b174c3ad83e47",
+      "state": "terminated"
+    }
+  ],
+  "checked_volume_ids": [
+    "vol-0f575c53c1d28ba58",
+    "vol-0fab838cc27acbccd",
+    "vol-031fe8fe2c7975286",
+    "vol-0351cd75c636c3bf0",
+    "vol-066185b92b08c64fa",
+    "vol-0a6595ae9dd76313d",
+    "vol-066f5e1c09c33984c"
+  ],
+  "remaining_volumes": [],
+  "active_emr_clusters": []
+}

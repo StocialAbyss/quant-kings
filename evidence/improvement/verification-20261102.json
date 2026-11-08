@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-02",
+  "run_id": "improvement-20261102-v1",
+  "checks": [
+    {
+      "name": "Fresh model reload",
+      "expected": "Four new complete pipelines; max score error <=1e-10; identical selective flags",
+      "actual": [
+        {
+          "id": "N1_logistic_direct",
+          "max_absolute_difference": 0,
+          "different_selections": 0
+        },
+        {
+          "id": "N2_boost_direct",
+          "max_absolute_difference": 0,
+          "different_selections": 0
+        },
+        {
+          "id": "N3_logistic_enhanced",
+          "max_absolute_difference": 2.220446049250313e-16,
+          "different_selections": 0
+        },
+        {
+          "id": "N4_boost_enhanced",
+          "max_absolute_difference": 0,
+          "different_selections": 0
+        }
+      ],
+      "evidence": "evidence/improvement/reload-20261102.json",
+      "result": "PASS"
+    },
+    {
+      "name": "Original 2016 controls",
+      "expected": "Identical keys and reference predictions within 1e-10",
+      "actual": [
+        {
+          "id": "C1_logistic_cont",
+          "max_absolute_difference": 0
+        },
+        {
+          "id": "C2_boost_cont",
+          "max_absolute_difference": 0
+        }
+      ],
+      "evidence": "evidence/improvement/development-20261102.json",
+      "result": "PASS"
+    },
+    {
+      "name": "Assumed cost summary arithmetic",
+      "steps": "For each model and 0/5/10/25 bp case, average (gross - cost*gross_traded_notional) - (benchmark_gross - cost*benchmark_traded_notional) over the 49 listed common priced dates.",
+      "expected": "48 summaries reproduced within 1e-12",
+      "actual_max_absolute_difference": 3.903127820947816e-18,
+      "evidence": "evidence/improvement/price-diagnostics-20261102.json",
+      "result": "PASS"
+    },
+    {
+      "name": "Notebook execution and schema",
+      "expected": "Three executed code cells, no error outputs, valid nbformat schema",
+      "actual": "Three code cells executed; no error output; nbformat.validate passed",
+      "evidence": "notebooks/Improvement_Development_Executed.ipynb",
+      "result": "PASS"
+    },
+    {
+      "name": "Input preservation",
+      "expected": "Frozen names/sizes/ETags unchanged",
+      "actual": [
+        {
+          "prefix": "outputs/task2/full-20261031-v1/audit/weekly_candidates/",
+          "objects": 33,
+          "bytes": 8303251,
+          "unchanged": true
+        },
+        {
+          "prefix": "outputs/task2/full-20261031-v1/cleaned/prices/",
+          "objects": 33,
+          "bytes": 17009745,
+          "unchanged": true
+        },
+        {
+          "prefix": "outputs/model-review/continuation-review-20261101-v3/develop/",
+          "objects": 165,
+          "bytes": 2594549,
+          "unchanged": true
+        }
+      ],
+      "evidence": "evidence/improvement/cleanup-20261102.json",
+      "result": "PASS"
+    },
+    {
+      "name": "2017 scope",
+      "expected": "No new 2017 evaluation",
+      "actual": {
+        "development": false,
+        "reload": false,
+        "price_diagnostic": false
+      },
+      "result": "PASS"
+    },
+    {
+      "name": "CI",
+      "expected": "Successful synthetic checks",
+      "actual": "51 tests passed",
+      "run_id": 41402008843,
+      "job_id": 125135646335,
+      "result": "PASS"
+    }
+  ]
+}

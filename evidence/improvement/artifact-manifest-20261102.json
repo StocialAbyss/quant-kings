@@ -1,0 +1,861 @@
+{
+  "run_id": "improvement-20261102-v1",
+  "input_checks": [
+    {
+      "prefix": "outputs/task2/full-20261031-v1/audit/weekly_candidates/",
+      "objects": 33,
+      "bytes": 8303251,
+      "unchanged": true
+    },
+    {
+      "prefix": "outputs/task2/full-20261031-v1/cleaned/prices/",
+      "objects": 33,
+      "bytes": 17009745,
+      "unchanged": true
+    },
+    {
+      "prefix": "outputs/model-review/continuation-review-20261101-v3/develop/",
+      "objects": 165,
+      "bytes": 2594549,
+      "unchanged": true
+    }
+  ],
+  "artifacts": [
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N1_logistic_direct/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N1_logistic_direct/metadata/part-00000",
+      "bytes": 280,
+      "etag": "\"86d1a4af2fb2022e52db126899993fd4\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N1_logistic_direct/stages/0_VectorAssembler_616f4ad99aba/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N1_logistic_direct/stages/0_VectorAssembler_616f4ad99aba/metadata/part-00000",
+      "bytes": 470,
+      "etag": "\"02aa007c25644771cadf09098277666e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N1_logistic_direct/stages/1_StandardScaler_fa8028a1ba9b/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N1_logistic_direct/stages/1_StandardScaler_fa8028a1ba9b/data/part-00000-10af4c35-4466-4998-930c-497d3cade98e-c000.snappy.parquet",
+      "bytes": 2919,
+      "etag": "\"ef1c401990a175906b0e1c87d84cc284\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N1_logistic_direct/stages/1_StandardScaler_fa8028a1ba9b/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N1_logistic_direct/stages/1_StandardScaler_fa8028a1ba9b/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"e7c13a3802ddcbd41b75483d989cb18e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N1_logistic_direct/stages/2_LogisticRegression_1d57cf80cb37/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N1_logistic_direct/stages/2_LogisticRegression_1d57cf80cb37/data/part-00000-bf7cdb2b-cd17-4f54-b62b-caaa74957189-c000.snappy.parquet",
+      "bytes": 4592,
+      "etag": "\"a44e935b66b5457ed4872ff5bbba442f\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N1_logistic_direct/stages/2_LogisticRegression_1d57cf80cb37/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N1_logistic_direct/stages/2_LogisticRegression_1d57cf80cb37/metadata/part-00000",
+      "bytes": 658,
+      "etag": "\"1d24c3f88af3736a048670e08c66a18a\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/metadata/part-00000",
+      "bytes": 275,
+      "etag": "\"b138753a3c98069567e84d751c86eb17\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/stages/0_VectorAssembler_cbdd43066b1d/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/stages/0_VectorAssembler_cbdd43066b1d/metadata/part-00000",
+      "bytes": 470,
+      "etag": "\"842989a834728d3691e1aa16b99979b9\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/stages/1_StandardScaler_f110a76a1dd1/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/stages/1_StandardScaler_f110a76a1dd1/data/part-00000-21330b1b-2516-4f7b-acf2-311b26b3dc74-c000.snappy.parquet",
+      "bytes": 2919,
+      "etag": "\"ef1c401990a175906b0e1c87d84cc284\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/stages/1_StandardScaler_f110a76a1dd1/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/stages/1_StandardScaler_f110a76a1dd1/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"c5ad18f60b9eb47eb06773d1c242b212\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/stages/2_GBTClassifier_df7fb124422e/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/stages/2_GBTClassifier_df7fb124422e/data/part-00000-c1e9ae4c-7b95-4fa2-9c1f-1f42fed0f89b-c000.snappy.parquet",
+      "bytes": 14864,
+      "etag": "\"148422413b240d5194c54ec378c043ca\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/stages/2_GBTClassifier_df7fb124422e/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/stages/2_GBTClassifier_df7fb124422e/metadata/part-00000",
+      "bytes": 872,
+      "etag": "\"bce3c92b415b896f78d52c986814c9dd\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/stages/2_GBTClassifier_df7fb124422e/treesMetadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N2_boost_direct/stages/2_GBTClassifier_df7fb124422e/treesMetadata/part-00000-d25208c7-a20f-490f-9bc6-422066215fcd-c000.snappy.parquet",
+      "bytes": 5517,
+      "etag": "\"21ffcc687380551e463f945ebcd997f5\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N3_logistic_enhanced/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N3_logistic_enhanced/metadata/part-00000",
+      "bytes": 280,
+      "etag": "\"9bc9cdfb2bdc43cccbe4249fc4c2e61e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N3_logistic_enhanced/stages/0_VectorAssembler_4bd8c837cf42/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N3_logistic_enhanced/stages/0_VectorAssembler_4bd8c837cf42/metadata/part-00000",
+      "bytes": 724,
+      "etag": "\"13b575abada51d8de4d4e5ba17d6f92b\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N3_logistic_enhanced/stages/1_StandardScaler_7440d651c554/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N3_logistic_enhanced/stages/1_StandardScaler_7440d651c554/data/part-00000-852159d1-2363-4d0a-a5ed-1dc55b48ff1e-c000.snappy.parquet",
+      "bytes": 3155,
+      "etag": "\"8a2cef96a13f55f16b784ce4e5b276d6\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N3_logistic_enhanced/stages/1_StandardScaler_7440d651c554/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N3_logistic_enhanced/stages/1_StandardScaler_7440d651c554/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"85b516659bdee85cdb614d219aba158f\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N3_logistic_enhanced/stages/2_LogisticRegression_129eb6f297c1/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N3_logistic_enhanced/stages/2_LogisticRegression_129eb6f297c1/data/part-00000-abc9dcd6-3604-42ea-8f94-cd98519b8a61-c000.snappy.parquet",
+      "bytes": 4710,
+      "etag": "\"afa8e2e65b5c49e0451cb14d47d55c51\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N3_logistic_enhanced/stages/2_LogisticRegression_129eb6f297c1/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N3_logistic_enhanced/stages/2_LogisticRegression_129eb6f297c1/metadata/part-00000",
+      "bytes": 658,
+      "etag": "\"014f8d8639b1a3cbf8d6113d02475914\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/metadata/part-00000",
+      "bytes": 275,
+      "etag": "\"a535f179dd1aeb3267ee570c92b49692\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/stages/0_VectorAssembler_8731e0820671/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/stages/0_VectorAssembler_8731e0820671/metadata/part-00000",
+      "bytes": 724,
+      "etag": "\"66c73e26138ae74a9c5e608191a1b893\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/stages/1_StandardScaler_2788729c0c7f/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/stages/1_StandardScaler_2788729c0c7f/data/part-00000-d2079d3d-5d82-48ca-9f4c-80249a855f90-c000.snappy.parquet",
+      "bytes": 3155,
+      "etag": "\"5e404ef5059238f77ff68f75e300e2df\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/stages/1_StandardScaler_2788729c0c7f/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/stages/1_StandardScaler_2788729c0c7f/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"cfb6a3f9cae71b3ea89ddbd9f712b022\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/stages/2_GBTClassifier_f3ff6fc3c5d9/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/stages/2_GBTClassifier_f3ff6fc3c5d9/data/part-00000-7c72dba1-e99e-43a9-b864-6dad369b4ec0-c000.snappy.parquet",
+      "bytes": 14915,
+      "etag": "\"2091b89fbaf05ea074557800934cfeda\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/stages/2_GBTClassifier_f3ff6fc3c5d9/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/stages/2_GBTClassifier_f3ff6fc3c5d9/metadata/part-00000",
+      "bytes": 873,
+      "etag": "\"1091e05812694307d0863ee130dd40ff\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/stages/2_GBTClassifier_f3ff6fc3c5d9/treesMetadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/models/N4_boost_enhanced/stages/2_GBTClassifier_f3ff6fc3c5d9/treesMetadata/part-00000-fe9b3d42-f3a9-4f25-a875-2a49bf5d71ef-c000.snappy.parquet",
+      "bytes": 5587,
+      "etag": "\"69c7864bb1e585e632b7e921ab1a5f07\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C1_logistic_cont/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C1_logistic_cont/part-00000-68fc3ff2-4653-4662-bb8f-25466ac1ea79-c000.snappy.parquet",
+      "bytes": 64215,
+      "etag": "\"850af43c98e086f2dc98d5f975a1644f\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C1_logistic_cont/part-00001-68fc3ff2-4653-4662-bb8f-25466ac1ea79-c000.snappy.parquet",
+      "bytes": 98269,
+      "etag": "\"9f7c7278fc17ccc104b5ee74af9d3aea\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C1_logistic_cont/part-00002-68fc3ff2-4653-4662-bb8f-25466ac1ea79-c000.snappy.parquet",
+      "bytes": 64415,
+      "etag": "\"aad6b7c3c56d7c0ff9e4998642857e6d\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C1_logistic_cont/part-00003-68fc3ff2-4653-4662-bb8f-25466ac1ea79-c000.snappy.parquet",
+      "bytes": 72838,
+      "etag": "\"bc40baf57a03e549dc85076b11663e47\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C1_logistic_cont/part-00004-68fc3ff2-4653-4662-bb8f-25466ac1ea79-c000.snappy.parquet",
+      "bytes": 38512,
+      "etag": "\"bb6572cc431e04420d9f9fc00a9a52d1\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C1_logistic_cont/part-00005-68fc3ff2-4653-4662-bb8f-25466ac1ea79-c000.snappy.parquet",
+      "bytes": 21418,
+      "etag": "\"f2678dedfb2f178c14200463762d6302\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C1_logistic_cont/part-00006-68fc3ff2-4653-4662-bb8f-25466ac1ea79-c000.snappy.parquet",
+      "bytes": 47326,
+      "etag": "\"0b8922431894e275fddee4313442470b\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C1_logistic_cont/part-00007-68fc3ff2-4653-4662-bb8f-25466ac1ea79-c000.snappy.parquet",
+      "bytes": 81403,
+      "etag": "\"3ada28a026f5d79dc34d5fa5008b8ca4\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C2_boost_cont/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C2_boost_cont/part-00000-f11d5382-e4f2-45ba-aedb-e3f2061a2802-c000.snappy.parquet",
+      "bytes": 64184,
+      "etag": "\"206825e9298514b8dc590645b8139aad\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C2_boost_cont/part-00001-f11d5382-e4f2-45ba-aedb-e3f2061a2802-c000.snappy.parquet",
+      "bytes": 95324,
+      "etag": "\"d4c0c6dc9da800de79eb1667fc0cdd01\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C2_boost_cont/part-00002-f11d5382-e4f2-45ba-aedb-e3f2061a2802-c000.snappy.parquet",
+      "bytes": 63413,
+      "etag": "\"3d1edc65c4238f67062b3f5ce2d144b1\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C2_boost_cont/part-00003-f11d5382-e4f2-45ba-aedb-e3f2061a2802-c000.snappy.parquet",
+      "bytes": 71198,
+      "etag": "\"5696e8936d18ed19d5fc39b4d6e17bb1\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C2_boost_cont/part-00004-f11d5382-e4f2-45ba-aedb-e3f2061a2802-c000.snappy.parquet",
+      "bytes": 38550,
+      "etag": "\"135f88039d24c6dfd272bc97f41c2c6d\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C2_boost_cont/part-00005-f11d5382-e4f2-45ba-aedb-e3f2061a2802-c000.snappy.parquet",
+      "bytes": 21445,
+      "etag": "\"7f87641db04316e8d2e641f12f4b8e08\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C2_boost_cont/part-00006-f11d5382-e4f2-45ba-aedb-e3f2061a2802-c000.snappy.parquet",
+      "bytes": 47187,
+      "etag": "\"42d1f05b53827818ba75ad459cc04bab\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/C2_boost_cont/part-00007-f11d5382-e4f2-45ba-aedb-e3f2061a2802-c000.snappy.parquet",
+      "bytes": 78593,
+      "etag": "\"53e5b36d31b61b5bcd19072fbc8d7b63\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N1_logistic_direct/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N1_logistic_direct/part-00000-e3c0160c-aa3a-46a3-8e25-f1ff2f561848-c000.snappy.parquet",
+      "bytes": 64230,
+      "etag": "\"ea45d3f70efa98dc95a801cc0bdcf035\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N1_logistic_direct/part-00001-e3c0160c-aa3a-46a3-8e25-f1ff2f561848-c000.snappy.parquet",
+      "bytes": 98240,
+      "etag": "\"284ba24f31438249e44ce1adacf0d1cc\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N1_logistic_direct/part-00002-e3c0160c-aa3a-46a3-8e25-f1ff2f561848-c000.snappy.parquet",
+      "bytes": 64423,
+      "etag": "\"df02360cab69ae4c2f272e5b3b19e922\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N1_logistic_direct/part-00003-e3c0160c-aa3a-46a3-8e25-f1ff2f561848-c000.snappy.parquet",
+      "bytes": 72840,
+      "etag": "\"858e76881379397325b355c0b8eddc9e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N1_logistic_direct/part-00004-e3c0160c-aa3a-46a3-8e25-f1ff2f561848-c000.snappy.parquet",
+      "bytes": 38516,
+      "etag": "\"b23b654c8f4efb727b2990320937fcd6\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N1_logistic_direct/part-00005-e3c0160c-aa3a-46a3-8e25-f1ff2f561848-c000.snappy.parquet",
+      "bytes": 21436,
+      "etag": "\"d6a2ef9586b3eefaccf9a98f2dc0c7b2\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N1_logistic_direct/part-00006-e3c0160c-aa3a-46a3-8e25-f1ff2f561848-c000.snappy.parquet",
+      "bytes": 47342,
+      "etag": "\"5dfa076e2a3a1443bfd4a1d766a17ad5\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N1_logistic_direct/part-00007-e3c0160c-aa3a-46a3-8e25-f1ff2f561848-c000.snappy.parquet",
+      "bytes": 81402,
+      "etag": "\"8e8521517639874e084917fdd5e358df\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N2_boost_direct/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N2_boost_direct/part-00000-c3ec04f5-cbec-4a0d-b13e-2bff3f57d050-c000.snappy.parquet",
+      "bytes": 59046,
+      "etag": "\"3d4e6206716938d924cb4227ab39bda1\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N2_boost_direct/part-00001-c3ec04f5-cbec-4a0d-b13e-2bff3f57d050-c000.snappy.parquet",
+      "bytes": 83483,
+      "etag": "\"9153cb7c09b14d780645d2243050d657\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N2_boost_direct/part-00002-c3ec04f5-cbec-4a0d-b13e-2bff3f57d050-c000.snappy.parquet",
+      "bytes": 57538,
+      "etag": "\"4196fe7d568c92c513963750cd51fef1\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N2_boost_direct/part-00003-c3ec04f5-cbec-4a0d-b13e-2bff3f57d050-c000.snappy.parquet",
+      "bytes": 63710,
+      "etag": "\"29bd19427b30b5629acc5527e5fa7aee\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N2_boost_direct/part-00004-c3ec04f5-cbec-4a0d-b13e-2bff3f57d050-c000.snappy.parquet",
+      "bytes": 36878,
+      "etag": "\"7d9caf333fed814b414dba9dfc9e45ac\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N2_boost_direct/part-00005-c3ec04f5-cbec-4a0d-b13e-2bff3f57d050-c000.snappy.parquet",
+      "bytes": 21422,
+      "etag": "\"86aa03861e72abae8aee8f99c7d031bf\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N2_boost_direct/part-00006-c3ec04f5-cbec-4a0d-b13e-2bff3f57d050-c000.snappy.parquet",
+      "bytes": 43435,
+      "etag": "\"8776e3988127c67cf21b4675e80a293c\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N2_boost_direct/part-00007-c3ec04f5-cbec-4a0d-b13e-2bff3f57d050-c000.snappy.parquet",
+      "bytes": 70743,
+      "etag": "\"8160a7ccbace04e1d742765a98e870ad\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N3_logistic_enhanced/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N3_logistic_enhanced/part-00000-6b54c155-4ffd-4e13-a23b-aa6367e561f9-c000.snappy.parquet",
+      "bytes": 64233,
+      "etag": "\"062304f83494f74e2b90fecee7f3632e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N3_logistic_enhanced/part-00001-6b54c155-4ffd-4e13-a23b-aa6367e561f9-c000.snappy.parquet",
+      "bytes": 98232,
+      "etag": "\"586433c9328740e80cbc1bc3d709a56e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N3_logistic_enhanced/part-00002-6b54c155-4ffd-4e13-a23b-aa6367e561f9-c000.snappy.parquet",
+      "bytes": 64425,
+      "etag": "\"fa13587e7e8b118ea128c2b3116d0a6a\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N3_logistic_enhanced/part-00003-6b54c155-4ffd-4e13-a23b-aa6367e561f9-c000.snappy.parquet",
+      "bytes": 72835,
+      "etag": "\"0cefc824410797abe27c0a5b739b84bc\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N3_logistic_enhanced/part-00004-6b54c155-4ffd-4e13-a23b-aa6367e561f9-c000.snappy.parquet",
+      "bytes": 38528,
+      "etag": "\"6a0c4a3f1f511c4a29ae335deedc1972\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N3_logistic_enhanced/part-00005-6b54c155-4ffd-4e13-a23b-aa6367e561f9-c000.snappy.parquet",
+      "bytes": 21427,
+      "etag": "\"cefc1fb26b28ea3164b8a7c26b4b36fb\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N3_logistic_enhanced/part-00006-6b54c155-4ffd-4e13-a23b-aa6367e561f9-c000.snappy.parquet",
+      "bytes": 47307,
+      "etag": "\"6b55d531be7dfe50f3a303ec3800dde2\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N3_logistic_enhanced/part-00007-6b54c155-4ffd-4e13-a23b-aa6367e561f9-c000.snappy.parquet",
+      "bytes": 81434,
+      "etag": "\"0327ab3d64cc2832f6d2561a5ca41a2e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N4_boost_enhanced/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N4_boost_enhanced/part-00000-98e10fa0-df49-436a-88d6-1141556a0c92-c000.snappy.parquet",
+      "bytes": 64217,
+      "etag": "\"a5c9788e2d784ba39bfc3881cc55e299\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N4_boost_enhanced/part-00001-98e10fa0-df49-436a-88d6-1141556a0c92-c000.snappy.parquet",
+      "bytes": 98227,
+      "etag": "\"fe0b9b438ba811676ac02f20488664e7\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N4_boost_enhanced/part-00002-98e10fa0-df49-436a-88d6-1141556a0c92-c000.snappy.parquet",
+      "bytes": 64405,
+      "etag": "\"d1c9a1b02a150f72c044f1e5ce288e4e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N4_boost_enhanced/part-00003-98e10fa0-df49-436a-88d6-1141556a0c92-c000.snappy.parquet",
+      "bytes": 72855,
+      "etag": "\"9d4b00c7532611e6d2f6940864668c16\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N4_boost_enhanced/part-00004-98e10fa0-df49-436a-88d6-1141556a0c92-c000.snappy.parquet",
+      "bytes": 38532,
+      "etag": "\"6dda7533bba71ce1f00d6e6dce078041\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N4_boost_enhanced/part-00005-98e10fa0-df49-436a-88d6-1141556a0c92-c000.snappy.parquet",
+      "bytes": 21449,
+      "etag": "\"ebfa26d5664413e2becd39ee05b296b2\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N4_boost_enhanced/part-00006-98e10fa0-df49-436a-88d6-1141556a0c92-c000.snappy.parquet",
+      "bytes": 47323,
+      "etag": "\"31db9cf84c94b63767df3d776923b414\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/N4_boost_enhanced/part-00007-98e10fa0-df49-436a-88d6-1141556a0c92-c000.snappy.parquet",
+      "bytes": 81363,
+      "etag": "\"1c039439ca405d14859f9af234a8ae95\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_continue/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_continue/part-00000-3e294591-4bed-4b64-a0b6-c7d49f524245-c000.snappy.parquet",
+      "bytes": 8733,
+      "etag": "\"23a1a342a2af7017877c02bfa61f3763\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_continue/part-00001-3e294591-4bed-4b64-a0b6-c7d49f524245-c000.snappy.parquet",
+      "bytes": 8986,
+      "etag": "\"c909f3265f2fb4237dd830b46f558093\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_continue/part-00002-3e294591-4bed-4b64-a0b6-c7d49f524245-c000.snappy.parquet",
+      "bytes": 8752,
+      "etag": "\"9b44b397a61724e296482a34d8cb99ac\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_continue/part-00003-3e294591-4bed-4b64-a0b6-c7d49f524245-c000.snappy.parquet",
+      "bytes": 8552,
+      "etag": "\"53fae1591ff5719a3186ab546d680772\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_continue/part-00004-3e294591-4bed-4b64-a0b6-c7d49f524245-c000.snappy.parquet",
+      "bytes": 6823,
+      "etag": "\"2a5dfd92b13b09d7de3e2eb12e712208\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_continue/part-00005-3e294591-4bed-4b64-a0b6-c7d49f524245-c000.snappy.parquet",
+      "bytes": 5546,
+      "etag": "\"efb5b91a98e75482fbeee14b074ae721\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_continue/part-00006-3e294591-4bed-4b64-a0b6-c7d49f524245-c000.snappy.parquet",
+      "bytes": 7087,
+      "etag": "\"8e7ebacc7f36a0227bd15d2a75c1942f\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_continue/part-00007-3e294591-4bed-4b64-a0b6-c7d49f524245-c000.snappy.parquet",
+      "bytes": 8820,
+      "etag": "\"8054c5969e720dc4c1e7a417befabe54\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_reverse/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_reverse/part-00000-7aab38ff-ebbc-4f9b-b98d-a51914c96e9c-c000.snappy.parquet",
+      "bytes": 8732,
+      "etag": "\"47f46c727e11543b62570a68c888c133\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_reverse/part-00001-7aab38ff-ebbc-4f9b-b98d-a51914c96e9c-c000.snappy.parquet",
+      "bytes": 8987,
+      "etag": "\"39926c535ae9d446b5c85e65168d9272\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_reverse/part-00002-7aab38ff-ebbc-4f9b-b98d-a51914c96e9c-c000.snappy.parquet",
+      "bytes": 8751,
+      "etag": "\"5e0317a19b4edb253f1226f693240a11\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_reverse/part-00003-7aab38ff-ebbc-4f9b-b98d-a51914c96e9c-c000.snappy.parquet",
+      "bytes": 8553,
+      "etag": "\"6b17b5c95bc6682776eb573dccc8b977\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_reverse/part-00004-7aab38ff-ebbc-4f9b-b98d-a51914c96e9c-c000.snappy.parquet",
+      "bytes": 6822,
+      "etag": "\"014668d13d4cd6c85a1c53860fb7bd61\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_reverse/part-00005-7aab38ff-ebbc-4f9b-b98d-a51914c96e9c-c000.snappy.parquet",
+      "bytes": 5547,
+      "etag": "\"ddd98b91575445cb3b42cee1413b9080\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_reverse/part-00006-7aab38ff-ebbc-4f9b-b98d-a51914c96e9c-c000.snappy.parquet",
+      "bytes": 7086,
+      "etag": "\"67292a1ebeac062e8be88a4fa436477d\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/always_reverse/part-00007-7aab38ff-ebbc-4f9b-b98d-a51914c96e9c-c000.snappy.parquet",
+      "bytes": 8821,
+      "etag": "\"b3670ea0d68776c0a1db0c19817e14e6\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/momentum55/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/momentum55/part-00000-57756999-2ade-45a6-b46b-2978d0cd107f-c000.snappy.parquet",
+      "bytes": 36457,
+      "etag": "\"8ad462f68d794306496d83e7d717645a\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/momentum55/part-00001-57756999-2ade-45a6-b46b-2978d0cd107f-c000.snappy.parquet",
+      "bytes": 54719,
+      "etag": "\"5e0b6e563f1b6b9430e7d3c7b2ed2838\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/momentum55/part-00002-57756999-2ade-45a6-b46b-2978d0cd107f-c000.snappy.parquet",
+      "bytes": 36574,
+      "etag": "\"75e61131e340983e3fa7d7ba6e8f00c4\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/momentum55/part-00003-57756999-2ade-45a6-b46b-2978d0cd107f-c000.snappy.parquet",
+      "bytes": 41103,
+      "etag": "\"ed7b51630f701fad274a28f3dfe039d1\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/momentum55/part-00004-57756999-2ade-45a6-b46b-2978d0cd107f-c000.snappy.parquet",
+      "bytes": 22668,
+      "etag": "\"a456d2ac6015be87b214c5cace9655be\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/momentum55/part-00005-57756999-2ade-45a6-b46b-2978d0cd107f-c000.snappy.parquet",
+      "bytes": 13474,
+      "etag": "\"e25318567cc6903ff9710f96057c7b0d\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/momentum55/part-00006-57756999-2ade-45a6-b46b-2978d0cd107f-c000.snappy.parquet",
+      "bytes": 27405,
+      "etag": "\"2df098e0ea90948662ec3b77001e0edb\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/momentum55/part-00007-57756999-2ade-45a6-b46b-2978d0cd107f-c000.snappy.parquet",
+      "bytes": 45711,
+      "etag": "\"2cf731c9da9f89022df9b88550d64b1b\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal20/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal20/part-00000-69b508c4-9e2b-4148-b3ea-365147ddfdb9-c000.snappy.parquet",
+      "bytes": 36456,
+      "etag": "\"cdf3c3789d84af52f3d4c4a03ddc79c0\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal20/part-00001-69b508c4-9e2b-4148-b3ea-365147ddfdb9-c000.snappy.parquet",
+      "bytes": 54754,
+      "etag": "\"d16aa7f57d1e2387671566a187d9189f\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal20/part-00002-69b508c4-9e2b-4148-b3ea-365147ddfdb9-c000.snappy.parquet",
+      "bytes": 36595,
+      "etag": "\"989deb297cb49aea4529487998cf5e4e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal20/part-00003-69b508c4-9e2b-4148-b3ea-365147ddfdb9-c000.snappy.parquet",
+      "bytes": 41121,
+      "etag": "\"0e26ad007720f017c0a169619b23ea61\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal20/part-00004-69b508c4-9e2b-4148-b3ea-365147ddfdb9-c000.snappy.parquet",
+      "bytes": 22668,
+      "etag": "\"33cc1394ffd873e33980bd21932996b5\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal20/part-00005-69b508c4-9e2b-4148-b3ea-365147ddfdb9-c000.snappy.parquet",
+      "bytes": 13489,
+      "etag": "\"48b2408dd78f0dee56ef768b9bce0caa\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal20/part-00006-69b508c4-9e2b-4148-b3ea-365147ddfdb9-c000.snappy.parquet",
+      "bytes": 27416,
+      "etag": "\"24611256231436adb07bb02bed4b1fc0\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal20/part-00007-69b508c4-9e2b-4148-b3ea-365147ddfdb9-c000.snappy.parquet",
+      "bytes": 45694,
+      "etag": "\"26b6a74b89aa062a79e11d537fc5f07e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal5/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal5/part-00000-66aed729-3465-4bbf-86a1-7ebb41a796a7-c000.snappy.parquet",
+      "bytes": 35998,
+      "etag": "\"f42840b0bca8b79f92037aa6579e8171\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal5/part-00001-66aed729-3465-4bbf-86a1-7ebb41a796a7-c000.snappy.parquet",
+      "bytes": 54040,
+      "etag": "\"fa96a68ebe85a1d519e6d29cf5a27273\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal5/part-00002-66aed729-3465-4bbf-86a1-7ebb41a796a7-c000.snappy.parquet",
+      "bytes": 36108,
+      "etag": "\"d93d5b256c5f8f9aa601e9bddab08ba4\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal5/part-00003-66aed729-3465-4bbf-86a1-7ebb41a796a7-c000.snappy.parquet",
+      "bytes": 40554,
+      "etag": "\"d3e977da736ac70b631e327a53c503f5\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal5/part-00004-66aed729-3465-4bbf-86a1-7ebb41a796a7-c000.snappy.parquet",
+      "bytes": 22396,
+      "etag": "\"73d7a8ddaa4ace72cfa6a80587f36a2a\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal5/part-00005-66aed729-3465-4bbf-86a1-7ebb41a796a7-c000.snappy.parquet",
+      "bytes": 13322,
+      "etag": "\"8310ce28590309a2845e8cb1353724bb\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal5/part-00006-66aed729-3465-4bbf-86a1-7ebb41a796a7-c000.snappy.parquet",
+      "bytes": 27075,
+      "etag": "\"33d10748bc278d5155434bac243f5105\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/reversal5/part-00007-66aed729-3465-4bbf-86a1-7ebb41a796a7-c000.snappy.parquet",
+      "bytes": 45087,
+      "etag": "\"38876b20d21015278f8edc20d4c2da74\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/training_majority/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/training_majority/part-00000-4341449b-2dec-4313-910c-28e3180e606e-c000.snappy.parquet",
+      "bytes": 8733,
+      "etag": "\"ae1f5cd860bf620c5974c935251d5bb3\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/training_majority/part-00001-4341449b-2dec-4313-910c-28e3180e606e-c000.snappy.parquet",
+      "bytes": 8987,
+      "etag": "\"45de9e6d429c6e425b5792a8e992dc73\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/training_majority/part-00002-4341449b-2dec-4313-910c-28e3180e606e-c000.snappy.parquet",
+      "bytes": 8752,
+      "etag": "\"b5a72704b5e0312dcfc6dcd98d3c68f3\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/training_majority/part-00003-4341449b-2dec-4313-910c-28e3180e606e-c000.snappy.parquet",
+      "bytes": 8553,
+      "etag": "\"204f06fa67dd9e3a502667012a1d8c61\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/training_majority/part-00004-4341449b-2dec-4313-910c-28e3180e606e-c000.snappy.parquet",
+      "bytes": 6823,
+      "etag": "\"bc60463b496635b49a3e44e0bf35895d\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/training_majority/part-00005-4341449b-2dec-4313-910c-28e3180e606e-c000.snappy.parquet",
+      "bytes": 5547,
+      "etag": "\"db0592a7f5c1d8b0879f61263362a527\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/training_majority/part-00006-4341449b-2dec-4313-910c-28e3180e606e-c000.snappy.parquet",
+      "bytes": 7087,
+      "etag": "\"c34850fd99bf73b854b8c99acd5fa99a\""
+    },
+    {
+      "key": "outputs/improvement/improvement-20261102-v1/develop/reference/training_majority/part-00007-4341449b-2dec-4313-910c-28e3180e606e-c000.snappy.parquet",
+      "bytes": 8821,
+      "etag": "\"b32f203760c0ec6515b1a16771b39a6e\""
+    }
+  ],
+  "evidence_versions": [
+    {
+      "key": "evidence/improvement/improvement-20261102-v1/retest.json",
+      "etag": "\"0bd419da844623b794214d485589851b\"",
+      "version_id": "VgyTXltB38Gds0KK28wX3_yt0ECgOZw.",
+      "bytes": 68612
+    },
+    {
+      "key": "evidence/improvement/improvement-20261102-v1/runtime-evidence.json",
+      "etag": "\"3c518503bbfde63f0397a626fefe0095\"",
+      "version_id": "CB9Ra2SVhTT2.rDFJEFNb_.stOo3JChQ",
+      "bytes": 5042
+    },
+    {
+      "key": "evidence/improvement/improvement-20261102-v1/notebook-status.json",
+      "etag": "\"81669820ea14184d1c5149aa31361ea2\"",
+      "version_id": "fh4dGXp5xRC8hy9b.xpHdXBIzPjE4pfq",
+      "bytes": 265
+    },
+    {
+      "key": "evidence/improvement/improvement-20261102-v1/Improvement_Development_Executed.ipynb",
+      "etag": "\"f6c287b3987de8edd5b4c5e04442d25a\"",
+      "version_id": "f70dreBhn6vbQ80jSrM2FWgCadlAf7Ev",
+      "bytes": 14367
+    }
+  ],
+  "development_source": {
+    "key": "evidence/improvement/improvement-20261102-v1/develop.json",
+    "version_id": "USlA3nCWo5cYoy9e4InBZyZsgP4HU5uA",
+    "etag": "\"11d1992d96849ab5b5b05772ea93f7c7\""
+  },
+  "price_source": {
+    "key": "evidence/improvement/improvement-20261102-v1/price-diagnostics.json",
+    "version_id": "IWuQgePgPCiyWrHfQJ6dsZEnRwBvUTnq",
+    "etag": "\"c71a48e1a4477890f58453c468be14fa\""
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "completed_utc": "2026-11-02T12:54:53.470936+00:00",
+  "source_commit": "0124f5cdd2f88d8075a516f6ba1c70eb0dfcfbfe",
+  "python_version": "3.9.25",
+  "applications": [
+    {
+      "argv": [
+        "yarn",
+        "application",
+        "-status",
+        "application_1793623473340_0001"
+      ],
+      "output": "Application Report : \n\tApplication-Id : application_1793623473340_0001\n\tApplication-Name : QuantKings-F002-F006-develop\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793623608314\n\tFinish-Time : 1793623967269\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-13-21.ap-southeast-2.compute.internal:18080/history/application_1793623473340_0001/1\n\tRPC Port : -1\n\tAM Host : 172.31.2.101\n\tAggregate Resource Allocation : 5444822 MB-seconds, 1060 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "yarn",
+        "application",
+        "-status",
+        "application_1793623473340_0002"
+      ],
+      "output": "Application Report : \n\tApplication-Id : application_1793623473340_0002\n\tApplication-Name : QuantKings-F002-F006-retest\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793623978291\n\tFinish-Time : 1793624084436\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-13-21.ap-southeast-2.compute.internal:18080/history/application_1793623473340_0002/1\n\tRPC Port : -1\n\tAM Host : 172.31.9.172\n\tAggregate Resource Allocation : 1567337 MB-seconds, 306 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n",
+      "exit_code": 0
+    }
+  ],
+  "hdfs_fsck": {
+    "argv": [
+      "hdfs",
+      "fsck",
+      "/user/hadoop/quant-kings/feature-ablation/feature-F002-F006-20261102-v1"
+    ],
+    "output": "Connecting to namenode via http://ip-172-31-13-21.ap-southeast-2.compute.internal:9870/fsck?ugi=hadoop&path=%2Fuser%2Fhadoop%2Fquant-kings%2Ffeature-ablation%2Ffeature-F002-F006-20261102-v1\nFSCK started by hadoop (auth:SIMPLE) from /172.31.13.21 for path /user/hadoop/quant-kings/feature-ablation/feature-F002-F006-20261102-v1 at Mon Nov 02 12:54:53 UTC 2026\n\n..\nStatus: HEALTHY\n Number of data-nodes:\t2\n Number of racks:\t\t1\n Total dirs:\t\t\t154\n Total symlinks:\t\t0\n\nReplicated Blocks:\n Total size:\t2688309 B\n Total files:\t216\n Total blocks (validated):\t126 (avg. block size 21335 B)\n Minimally replicated blocks:\t126 (100.0 %)\n Over-replicated blocks:\t0 (0.0 %)\n Under-replicated blocks:\t0 (0.0 %)\n Mis-replicated blocks:\t\t0 (0.0 %)\n Default replication factor:\t2\n Average block replication:\t2.0\n Missing blocks:\t\t0\n Corrupt blocks:\t\t0\n Missing replicas:\t\t0 (0.0 %)\n Blocks queued for replication:\t0\n\nErasure Coded Block Groups:\n Total size:\t0 B\n Total files:\t0\n Total block groups (validated):\t0\n Minimally erasure-coded block groups:\t0\n Over-erasure-coded block groups:\t0\n Under-erasure-coded block groups:\t0\n Unsatisfactory placement block groups:\t0\n Average block group size:\t0.0\n Missing block groups:\t\t0\n Corrupt block groups:\t\t0\n Missing internal blocks:\t0\n Blocks queued for replication:\t0\nFSCK ended at Mon Nov 02 12:54:53 UTC 2026 in 46 milliseconds\n\n\nThe filesystem under path '/user/hadoop/quant-kings/feature-ablation/feature-F002-F006-20261102-v1' is HEALTHY\n",
+    "exit_code": 0
+  },
+  "hdfs_usage": {
+    "argv": [
+      "hdfs",
+      "dfs",
+      "-du",
+      "-s",
+      "/user/hadoop/quant-kings/feature-ablation/feature-F002-F006-20261102-v1"
+    ],
+    "output": "2688309  5376618  /user/hadoop/quant-kings/feature-ablation/feature-F002-F006-20261102-v1\n",
+    "exit_code": 0
+  },
+  "replication": {
+    "argv": [
+      "hdfs",
+      "getconf",
+      "-confKey",
+      "dfs.replication"
+    ],
+    "output": "2\n",
+    "exit_code": 0
+  },
+  "reload_checks": [
+    {
+      "id": "logistic_base20",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "logistic_plus_F002",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "logistic_plus_F003",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "logistic_plus_F004",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "logistic_plus_F005",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "logistic_plus_F006",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "id": "boost_base20",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "boost_plus_F002",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "boost_plus_F003",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "boost_plus_F004",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "boost_plus_F005",
+      "max_absolute_difference": 0
+    },
+    {
+      "id": "boost_plus_F006",
+      "max_absolute_difference": 0
+    }
+  ],
+  "test_2017_evaluated": false
+}

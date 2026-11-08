@@ -1,0 +1,66 @@
+{
+  "source_commit": "4fc79037e95a5f83e7ea7fb307aec97452ef45b1",
+  "prefix": "scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/",
+  "objects": [
+    {
+      "key": "scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/collect_action_policy_supplement.py",
+      "bytes": 1943,
+      "etag": "\"88f554eb6f64d62229fe025858df4166\""
+    },
+    {
+      "key": "scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/collect_downside_actions.py",
+      "bytes": 2135,
+      "etag": "\"e95faa183001770f7427dca68333eddb\""
+    },
+    {
+      "key": "scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/downside-actions-plan.json",
+      "bytes": 14899,
+      "etag": "\"d0d9db31539b608265f94370d20df73b\""
+    },
+    {
+      "key": "scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/downside-policy-supplement.json",
+      "bytes": 652,
+      "etag": "\"cacb1417048f1aaf5addbc646d903895\""
+    },
+    {
+      "key": "scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/downside-policy-yearwise.json",
+      "bytes": 795,
+      "etag": "\"68b9c803de2b9f32534e5a0b8422ab06\""
+    },
+    {
+      "key": "scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/downside_actions.py",
+      "bytes": 9600,
+      "etag": "\"146cd72a775faed5e8e825d1d722bb41\""
+    },
+    {
+      "key": "scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/downside_delayed_policy.py",
+      "bytes": 1290,
+      "etag": "\"55a04f4102c82d6d10fc10cb50c8fe1e\""
+    },
+    {
+      "key": "scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/downside_features.py",
+      "bytes": 4777,
+      "etag": "\"d7b68e2443e36e342d6d5710f3c4d71c\""
+    },
+    {
+      "key": "scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/downside_refinement.py",
+      "bytes": 2211,
+      "etag": "\"fc50b01bf48e5f0a96ccef38e060548f\""
+    },
+    {
+      "key": "scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/execute_action_policy_supplement.py",
+      "bytes": 2898,
+      "etag": "\"5dc8f479256ca1b80c28cc375f98a798\""
+    },
+    {
+      "key": "scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/review_io.py",
+      "bytes": 2786,
+      "etag": "\"888e76fccbe3b1b29b936a8ef49b3ac1\""
+    },
+    {
+      "key": "scripts/downside-policy/4fc79037e95a5f83e7ea7fb307aec97452ef45b1/run_action_policy_supplement.py",
+      "bytes": 9574,
+      "etag": "\"f22ce96e9c4aa22cab419358d0f4e6d8\""
+    }
+  ]
+}

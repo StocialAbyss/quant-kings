@@ -1,0 +1,48 @@
+{
+  "validation_2016_ic": {
+    "weeks": 52,
+    "mean": -0.03987680428116422,
+    "lower": -0.08974632159449118,
+    "upper": 0.009857182017943477,
+    "block_weeks": 4,
+    "replicates": 2000,
+    "seed": 1234,
+    "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+  },
+  "validation_2016_balanced_accuracy": {
+    "weeks": 52,
+    "mean": -0.011693961784089739,
+    "lower": -0.02974819907697876,
+    "upper": 0.006125958818302397,
+    "block_weeks": 4,
+    "replicates": 2000,
+    "seed": 1234,
+    "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+  },
+  "exploratory_2017_ic": {
+    "weeks": 51,
+    "mean": 0.010827960401662954,
+    "lower": -0.017668132275831874,
+    "upper": 0.04215120543927303,
+    "block_weeks": 4,
+    "replicates": 2000,
+    "seed": 1234,
+    "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+  },
+  "exploratory_2017_balanced_accuracy": {
+    "weeks": 51,
+    "mean": 0.00559257424700514,
+    "lower": -0.0074588316731107945,
+    "upper": 0.01752082433408048,
+    "block_weeks": 4,
+    "replicates": 2000,
+    "seed": 1234,
+    "scope": "Conditional comparison interval; not independent confirmation after model search or prior test exposure"
+  },
+  "development_interval_reproduced": true,
+  "comparison": {
+    "model": "class_boost_d3",
+    "baseline": "reversal20"
+  },
+  "scope": "Conditional aggregate diagnostics. 2017 is a reused period. Selection/search uncertainty is not included."
+}

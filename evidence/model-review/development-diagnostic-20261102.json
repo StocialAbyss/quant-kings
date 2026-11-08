@@ -1,0 +1,345 @@
+{
+  "date": "2026-11-02",
+  "purpose": "Development-only diagnosis before a new bounded improvement experiment; no new model fitted",
+  "source": "evidence/model-review/metrics-20261101.json",
+  "source_sha256": "c08eae84f4fa809511b1b0601c39128c368f8264d23f18e7dd6daeb433a7b2c1",
+  "years_used": [
+    2014,
+    2015,
+    2016
+  ],
+  "weighting": "The summary is an equal mean of yearly IC means, not a pooled stock-row correlation",
+  "rows": [
+    {
+      "id": "logistic_000",
+      "category": "classifier",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.01213653029427421
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.001785856706990935
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": -0.0053396362962437344
+        }
+      ],
+      "equal_year_mean_ic": -0.006420674432502961
+    },
+    {
+      "id": "logistic_001",
+      "category": "classifier",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.012237060951735634
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.004887205594277275
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": -0.012823271218983032
+        }
+      ],
+      "equal_year_mean_ic": -0.00998251258833198
+    },
+    {
+      "id": "class_forest_d3",
+      "category": "classifier",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.013162533305703805
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.010645418681794482
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": -0.01906576514915023
+        }
+      ],
+      "equal_year_mean_ic": -0.014291239045549506
+    },
+    {
+      "id": "class_forest_d5",
+      "category": "classifier",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.007974076570377258
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.012454534635488426
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": -0.012779743405177287
+        }
+      ],
+      "equal_year_mean_ic": -0.011069451537014325
+    },
+    {
+      "id": "class_boost_d2",
+      "category": "classifier",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.004830847948008758
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.008288654804458598
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": -0.007058164220450431
+        }
+      ],
+      "equal_year_mean_ic": -0.006725888990972596
+    },
+    {
+      "id": "class_boost_d3",
+      "category": "classifier",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.003280645124883437
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.0010145852280392578
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": -0.00394313833918419
+        }
+      ],
+      "equal_year_mean_ic": -0.002746122897368962
+    },
+    {
+      "id": "rank_ridge",
+      "category": "rank",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.0036878584085890277
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.00474496131522994
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": -0.024991497322456972
+        }
+      ],
+      "equal_year_mean_ic": -0.011141439015425312
+    },
+    {
+      "id": "rank_forest",
+      "category": "rank",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.00834040400542958
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.010505715877863097
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": -0.02448870967282554
+        }
+      ],
+      "equal_year_mean_ic": -0.014444943185372738
+    },
+    {
+      "id": "rank_boost",
+      "category": "rank",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.00450200862753404
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.005533203184882522
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": -0.005220449572209857
+        }
+      ],
+      "equal_year_mean_ic": -0.00508522046154214
+    },
+    {
+      "id": "always_continue",
+      "category": "baseline",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.009836140480888558
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.004481768004175533
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": -0.0034454075299982204
+        }
+      ],
+      "equal_year_mean_ic": -0.005921105338354104
+    },
+    {
+      "id": "always_reverse",
+      "category": "baseline",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": 0.009836140480888537
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": 0.004481768004175575
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": 0.003445407529998154
+        }
+      ],
+      "equal_year_mean_ic": 0.005921105338354088
+    },
+    {
+      "id": "training_majority",
+      "category": "baseline",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.009836140480888558
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": 0.004481768004175575
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": 0.003445407529998154
+        }
+      ],
+      "equal_year_mean_ic": -0.0006363216489049429
+    },
+    {
+      "id": "momentum55",
+      "category": "baseline",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.01345271754712436
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": 0.0311921610600513
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": -0.041224043047146955
+        }
+      ],
+      "equal_year_mean_ic": -0.007828199844740005
+    },
+    {
+      "id": "reversal5",
+      "category": "baseline",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": 0.004791031709908579
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": 0.003999041520533887
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": 0.007992605599376621
+        }
+      ],
+      "equal_year_mean_ic": 0.005594226276606363
+    },
+    {
+      "id": "reversal20",
+      "category": "baseline",
+      "fold_ic": [
+        {
+          "year": 2014,
+          "weeks": 51,
+          "mean_weekly_spearman": 0.011307164804350749
+        },
+        {
+          "year": 2015,
+          "weeks": 51,
+          "mean_weekly_spearman": -0.0013334364182838818
+        },
+        {
+          "year": 2016,
+          "weeks": 52,
+          "mean_weekly_spearman": 0.035933665941980025
+        }
+      ],
+      "equal_year_mean_ic": 0.01530246477601563
+    }
+  ],
+  "interpretation": "All nine learned candidates have negative IC in all three development folds. Models share inputs and are correlated; this is not 27 independent statistical tests. Diagnose timing, labels and feature generalisation before further search."
+}

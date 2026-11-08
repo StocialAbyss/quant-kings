@@ -1,0 +1,677 @@
+{
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "prefix": "outputs/downside-refinement/refinement-20261103-v1/",
+  "complete": true,
+  "objects": [
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/metadata/part-00000",
+      "bytes": 310,
+      "etag": "\"928b5189b7a9d8eba718923a9d6bb08d\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/stages/0_SQLTransformer_6d6ed517191e/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/stages/0_SQLTransformer_6d6ed517191e/metadata/part-00000",
+      "bytes": 265,
+      "etag": "\"f86a4e409b74c5952a7ccbeeac7c6a72\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/stages/1_VectorAssembler_97cd3fd86ebf/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/stages/1_VectorAssembler_97cd3fd86ebf/metadata/part-00000",
+      "bytes": 334,
+      "etag": "\"f329da2c7193f25479c390db0eaddae2\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/stages/2_StandardScaler_22e246d06da2/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/stages/2_StandardScaler_22e246d06da2/data/part-00000-4ae0ef99-6c53-433e-b38b-f58e2033a1d1-c000.snappy.parquet",
+      "bytes": 2835,
+      "etag": "\"1e1c623dbfdbaa6e233aa2bfd1692ee0\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/stages/2_StandardScaler_22e246d06da2/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/stages/2_StandardScaler_22e246d06da2/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"a1f2b115f73012b2aba868b82010cbe5\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/stages/3_LogisticRegression_7f6b44ae891b/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/stages/3_LogisticRegression_7f6b44ae891b/data/part-00000-2f5b0cc6-b288-4dbc-b757-3601bdae0aae-c000.snappy.parquet",
+      "bytes": 4550,
+      "etag": "\"f2895eddeb6f952186ab1b40c2ba1f4f\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/stages/3_LogisticRegression_7f6b44ae891b/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/B1_log_sigma_only/stages/3_LogisticRegression_7f6b44ae891b/metadata/part-00000",
+      "bytes": 664,
+      "etag": "\"def87afa7ff8c8247bd069c7f4722674\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/R0_original8/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/R0_original8/metadata/part-00000",
+      "bytes": 280,
+      "etag": "\"6739a36b21a4a9fd95594c313136bb49\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/R0_original8/stages/0_VectorAssembler_4d1399496fc2/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/R0_original8/stages/0_VectorAssembler_4d1399496fc2/metadata/part-00000",
+      "bytes": 463,
+      "etag": "\"bf289f4a90852d87149e2e7e5a7d313e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/R0_original8/stages/1_StandardScaler_51953708abae/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/R0_original8/stages/1_StandardScaler_51953708abae/data/part-00000-917f67c8-ac23-4301-baa2-948d7b78add9-c000.snappy.parquet",
+      "bytes": 2955,
+      "etag": "\"81ce79d5bd3a82a0e7bb52cbc5a8401f\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/R0_original8/stages/1_StandardScaler_51953708abae/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/R0_original8/stages/1_StandardScaler_51953708abae/metadata/part-00000",
+      "bytes": 344,
+      "etag": "\"0fc0da6feae7f29f3910e6a9934e05b2\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/R0_original8/stages/2_LogisticRegression_2a08d09c2b8e/data/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/R0_original8/stages/2_LogisticRegression_2a08d09c2b8e/data/part-00000-a711e43f-9b9a-430d-b1df-b579839d6566-c000.snappy.parquet",
+      "bytes": 4610,
+      "etag": "\"8b0a15e4273b92db940028c20b4e1071\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/R0_original8/stages/2_LogisticRegression_2a08d09c2b8e/metadata/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/models/R0_original8/stages/2_LogisticRegression_2a08d09c2b8e/metadata/part-00000",
+      "bytes": 664,
+      "etag": "\"c1958182ed39622104a7e94d3f6690df\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/B1_log_sigma_only/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00000-59747e16-0db7-4aae-beae-db6855c27f65-c000.snappy.parquet",
+      "bytes": 128195,
+      "etag": "\"5d1544ce8ec57cb971b1b13db1546bde\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00001-59747e16-0db7-4aae-beae-db6855c27f65-c000.snappy.parquet",
+      "bytes": 20589,
+      "etag": "\"dc0e1819dbc8a72234c417bee0c279b1\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00002-59747e16-0db7-4aae-beae-db6855c27f65-c000.snappy.parquet",
+      "bytes": 28741,
+      "etag": "\"6264571a193ec264f4766865be2034bb\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00003-59747e16-0db7-4aae-beae-db6855c27f65-c000.snappy.parquet",
+      "bytes": 69967,
+      "etag": "\"47bba56008d4308e601917ea6378639d\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00004-59747e16-0db7-4aae-beae-db6855c27f65-c000.snappy.parquet",
+      "bytes": 86747,
+      "etag": "\"ae4b65e5ae1ff4a4a4a63913afea1b64\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00005-59747e16-0db7-4aae-beae-db6855c27f65-c000.snappy.parquet",
+      "bytes": 37217,
+      "etag": "\"fe6915b3c970a61eb97d8c01d02bbe77\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00006-59747e16-0db7-4aae-beae-db6855c27f65-c000.snappy.parquet",
+      "bytes": 45355,
+      "etag": "\"d97669ecedf8d59f3a24b6e7113068b5\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/B1_log_sigma_only/part-00007-59747e16-0db7-4aae-beae-db6855c27f65-c000.snappy.parquet",
+      "bytes": 45487,
+      "etag": "\"abe025907909bf4a7725d6e666ad4bc1\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R0_original8/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R0_original8/part-00000-99ee7f69-d248-4899-b1f0-32d36c5fc3c4-c000.snappy.parquet",
+      "bytes": 128186,
+      "etag": "\"66a40007aeb419ec06150703c7f7b6a6\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R0_original8/part-00001-99ee7f69-d248-4899-b1f0-32d36c5fc3c4-c000.snappy.parquet",
+      "bytes": 20572,
+      "etag": "\"c4d86b12588fa62a54cec675b7a48de5\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R0_original8/part-00002-99ee7f69-d248-4899-b1f0-32d36c5fc3c4-c000.snappy.parquet",
+      "bytes": 28718,
+      "etag": "\"2b412d7e16f03e06a35fddc3b699b367\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R0_original8/part-00003-99ee7f69-d248-4899-b1f0-32d36c5fc3c4-c000.snappy.parquet",
+      "bytes": 69969,
+      "etag": "\"484dc765022e60bd1632b76c1f2b0a8f\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R0_original8/part-00004-99ee7f69-d248-4899-b1f0-32d36c5fc3c4-c000.snappy.parquet",
+      "bytes": 86751,
+      "etag": "\"b2700a0d4a0b2a80b5d70ca0a9bfe9c8\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R0_original8/part-00005-99ee7f69-d248-4899-b1f0-32d36c5fc3c4-c000.snappy.parquet",
+      "bytes": 37244,
+      "etag": "\"5844969de80892db09f40b6cf5713e33\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R0_original8/part-00006-99ee7f69-d248-4899-b1f0-32d36c5fc3c4-c000.snappy.parquet",
+      "bytes": 45383,
+      "etag": "\"3014387d489c2da97fff7c7b778bdbfb\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R0_original8/part-00007-99ee7f69-d248-4899-b1f0-32d36c5fc3c4-c000.snappy.parquet",
+      "bytes": 45452,
+      "etag": "\"5fe0bca2c58efd2f76e71c439a224d22\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R1_log_sigma/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R1_log_sigma/part-00000-2e987639-aded-4ba6-b998-4188587fffda-c000.snappy.parquet",
+      "bytes": 128204,
+      "etag": "\"1b2014e3ac1eac4f1fd3d52d49137ac8\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R1_log_sigma/part-00001-2e987639-aded-4ba6-b998-4188587fffda-c000.snappy.parquet",
+      "bytes": 20581,
+      "etag": "\"5c4983f300c5b462bfad9b5a0746eeec\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R1_log_sigma/part-00002-2e987639-aded-4ba6-b998-4188587fffda-c000.snappy.parquet",
+      "bytes": 28729,
+      "etag": "\"ab857b3119e60f90a75228c228cd701d\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R1_log_sigma/part-00003-2e987639-aded-4ba6-b998-4188587fffda-c000.snappy.parquet",
+      "bytes": 69987,
+      "etag": "\"fb6797f8272a91b7665d3f04fd7ae11b\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R1_log_sigma/part-00004-2e987639-aded-4ba6-b998-4188587fffda-c000.snappy.parquet",
+      "bytes": 86751,
+      "etag": "\"d88aa400c62d97b2182fc4820dc2a362\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R1_log_sigma/part-00005-2e987639-aded-4ba6-b998-4188587fffda-c000.snappy.parquet",
+      "bytes": 37238,
+      "etag": "\"6e7094c63caafec2de6aa8e1446420a6\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R1_log_sigma/part-00006-2e987639-aded-4ba6-b998-4188587fffda-c000.snappy.parquet",
+      "bytes": 45362,
+      "etag": "\"0cabeb62582c8afc153f56499c678aa3\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R1_log_sigma/part-00007-2e987639-aded-4ba6-b998-4188587fffda-c000.snappy.parquet",
+      "bytes": 45461,
+      "etag": "\"f61a5c2150061fce12e646fac11decb3\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R2_downside_asymmetry/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R2_downside_asymmetry/part-00000-0baa0cad-68c7-4260-8b3f-f849040418f9-c000.snappy.parquet",
+      "bytes": 128194,
+      "etag": "\"3eb7ca7848fcb139775b0c3fd7ac14c8\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R2_downside_asymmetry/part-00001-0baa0cad-68c7-4260-8b3f-f849040418f9-c000.snappy.parquet",
+      "bytes": 20585,
+      "etag": "\"d0742c667488af7c35edce2eac4fe451\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R2_downside_asymmetry/part-00002-0baa0cad-68c7-4260-8b3f-f849040418f9-c000.snappy.parquet",
+      "bytes": 28718,
+      "etag": "\"c9f0f2d696c9106edd110390ab7a9602\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R2_downside_asymmetry/part-00003-0baa0cad-68c7-4260-8b3f-f849040418f9-c000.snappy.parquet",
+      "bytes": 69981,
+      "etag": "\"67836a2dc56b6836440d64a6715f7ed7\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R2_downside_asymmetry/part-00004-0baa0cad-68c7-4260-8b3f-f849040418f9-c000.snappy.parquet",
+      "bytes": 86760,
+      "etag": "\"a4814565eb4f71397140ec9db31aa1e6\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R2_downside_asymmetry/part-00005-0baa0cad-68c7-4260-8b3f-f849040418f9-c000.snappy.parquet",
+      "bytes": 37244,
+      "etag": "\"3eed2703057e599c2499802fbe2de58c\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R2_downside_asymmetry/part-00006-0baa0cad-68c7-4260-8b3f-f849040418f9-c000.snappy.parquet",
+      "bytes": 45369,
+      "etag": "\"070af87daf9708385ab33c907463e19e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R2_downside_asymmetry/part-00007-0baa0cad-68c7-4260-8b3f-f849040418f9-c000.snappy.parquet",
+      "bytes": 45451,
+      "etag": "\"d18d00c205647ff4c15eb6f7ddccf4df\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R3_trend_risk/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R3_trend_risk/part-00000-c37a94e2-9071-4137-9e93-a544cabcd95f-c000.snappy.parquet",
+      "bytes": 128207,
+      "etag": "\"d8acbf16239883e210a13fc76a76faaf\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R3_trend_risk/part-00001-c37a94e2-9071-4137-9e93-a544cabcd95f-c000.snappy.parquet",
+      "bytes": 20583,
+      "etag": "\"26cab614c5612de203c01d7b9ccb8f8c\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R3_trend_risk/part-00002-c37a94e2-9071-4137-9e93-a544cabcd95f-c000.snappy.parquet",
+      "bytes": 28719,
+      "etag": "\"4131a93674bf889e9f2ddcf60977aaa4\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R3_trend_risk/part-00003-c37a94e2-9071-4137-9e93-a544cabcd95f-c000.snappy.parquet",
+      "bytes": 69996,
+      "etag": "\"39898a367af2c58a6910a4cfa3a47e84\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R3_trend_risk/part-00004-c37a94e2-9071-4137-9e93-a544cabcd95f-c000.snappy.parquet",
+      "bytes": 86772,
+      "etag": "\"337ab8f955258a4a527f6cef73b5d56d\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R3_trend_risk/part-00005-c37a94e2-9071-4137-9e93-a544cabcd95f-c000.snappy.parquet",
+      "bytes": 37238,
+      "etag": "\"e83a772226630fc845e3f828da7793bb\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R3_trend_risk/part-00006-c37a94e2-9071-4137-9e93-a544cabcd95f-c000.snappy.parquet",
+      "bytes": 45366,
+      "etag": "\"77a975b5ab693dbaa051a4a5520288ab\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2014/R3_trend_risk/part-00007-c37a94e2-9071-4137-9e93-a544cabcd95f-c000.snappy.parquet",
+      "bytes": 45472,
+      "etag": "\"adf8fef7f9e50c2e0aaf1db42aa611b6\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/B1_log_sigma_only/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00000-f9b4dad9-4c7d-496f-b6d2-46a65e79a657-c000.snappy.parquet",
+      "bytes": 45850,
+      "etag": "\"d1603c5f724ca97b05add14e686f7be6\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00001-f9b4dad9-4c7d-496f-b6d2-46a65e79a657-c000.snappy.parquet",
+      "bytes": 79486,
+      "etag": "\"74d4f27eff66c896dc122055550f36c5\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00002-f9b4dad9-4c7d-496f-b6d2-46a65e79a657-c000.snappy.parquet",
+      "bytes": 70987,
+      "etag": "\"ede866408d7832344dcf93461e7b894a\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00003-f9b4dad9-4c7d-496f-b6d2-46a65e79a657-c000.snappy.parquet",
+      "bytes": 70734,
+      "etag": "\"74684ebf18b03a9fd753996042bfa318\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00004-f9b4dad9-4c7d-496f-b6d2-46a65e79a657-c000.snappy.parquet",
+      "bytes": 37476,
+      "etag": "\"48e529328118313d2741750abfbf16bb\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00005-f9b4dad9-4c7d-496f-b6d2-46a65e79a657-c000.snappy.parquet",
+      "bytes": 20852,
+      "etag": "\"d8a70b120e384361040efe39735dd19d\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00006-f9b4dad9-4c7d-496f-b6d2-46a65e79a657-c000.snappy.parquet",
+      "bytes": 87677,
+      "etag": "\"be2846544b11a397de2db40de52baaaf\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/B1_log_sigma_only/part-00007-f9b4dad9-4c7d-496f-b6d2-46a65e79a657-c000.snappy.parquet",
+      "bytes": 54270,
+      "etag": "\"50b7abcb99ea7d6507716a1ad9245b0a\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R0_original8/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R0_original8/part-00000-0d93ff3c-7f17-4fa0-86a1-4063ad307f8e-c000.snappy.parquet",
+      "bytes": 45838,
+      "etag": "\"9d8302bd3794d310c69eb53dfd95089c\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R0_original8/part-00001-0d93ff3c-7f17-4fa0-86a1-4063ad307f8e-c000.snappy.parquet",
+      "bytes": 79489,
+      "etag": "\"7273aa38a2423b8f7c095e78f823439e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R0_original8/part-00002-0d93ff3c-7f17-4fa0-86a1-4063ad307f8e-c000.snappy.parquet",
+      "bytes": 70992,
+      "etag": "\"233c916435269d79eb833a2ffbd2fb69\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R0_original8/part-00003-0d93ff3c-7f17-4fa0-86a1-4063ad307f8e-c000.snappy.parquet",
+      "bytes": 70713,
+      "etag": "\"6e88bd8ef1e74366faef44a100955ff2\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R0_original8/part-00004-0d93ff3c-7f17-4fa0-86a1-4063ad307f8e-c000.snappy.parquet",
+      "bytes": 37480,
+      "etag": "\"54b3d4f8192883b87caa7ec1605ba29f\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R0_original8/part-00005-0d93ff3c-7f17-4fa0-86a1-4063ad307f8e-c000.snappy.parquet",
+      "bytes": 20857,
+      "etag": "\"ac8d5bd9ff6b837c82ea887ac94f89f7\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R0_original8/part-00006-0d93ff3c-7f17-4fa0-86a1-4063ad307f8e-c000.snappy.parquet",
+      "bytes": 87666,
+      "etag": "\"440eeda2afb89d415087c8ca6dd6a0d2\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R0_original8/part-00007-0d93ff3c-7f17-4fa0-86a1-4063ad307f8e-c000.snappy.parquet",
+      "bytes": 54280,
+      "etag": "\"92853ed7c5a5f8426ccc766f221190b2\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R1_log_sigma/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R1_log_sigma/part-00000-439670df-aaae-40da-b035-dfe4c4d71449-c000.snappy.parquet",
+      "bytes": 45839,
+      "etag": "\"0e20682f6947f7578b3bad7cc9c49fb4\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R1_log_sigma/part-00001-439670df-aaae-40da-b035-dfe4c4d71449-c000.snappy.parquet",
+      "bytes": 79490,
+      "etag": "\"b871035e5458145bb18873525a85e9ed\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R1_log_sigma/part-00002-439670df-aaae-40da-b035-dfe4c4d71449-c000.snappy.parquet",
+      "bytes": 70989,
+      "etag": "\"d261bc13e1d1262195923b88eae3dafe\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R1_log_sigma/part-00003-439670df-aaae-40da-b035-dfe4c4d71449-c000.snappy.parquet",
+      "bytes": 70715,
+      "etag": "\"3b820f86601690853ea74b68e8b4828d\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R1_log_sigma/part-00004-439670df-aaae-40da-b035-dfe4c4d71449-c000.snappy.parquet",
+      "bytes": 37482,
+      "etag": "\"306469df575ab03a764188e47bf9c1d8\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R1_log_sigma/part-00005-439670df-aaae-40da-b035-dfe4c4d71449-c000.snappy.parquet",
+      "bytes": 20852,
+      "etag": "\"c8ea960ebf8b29cc111681f350292a3a\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R1_log_sigma/part-00006-439670df-aaae-40da-b035-dfe4c4d71449-c000.snappy.parquet",
+      "bytes": 87697,
+      "etag": "\"9998194f414cedf42053d5a70fa8210a\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R1_log_sigma/part-00007-439670df-aaae-40da-b035-dfe4c4d71449-c000.snappy.parquet",
+      "bytes": 54273,
+      "etag": "\"06792766b2d6d63fce91831aee1f0d56\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R2_downside_asymmetry/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R2_downside_asymmetry/part-00000-1c0351a4-b5eb-47eb-84db-829dfb59268f-c000.snappy.parquet",
+      "bytes": 45859,
+      "etag": "\"eef8c0adf273c0e892adc352fe8ec022\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R2_downside_asymmetry/part-00001-1c0351a4-b5eb-47eb-84db-829dfb59268f-c000.snappy.parquet",
+      "bytes": 79488,
+      "etag": "\"43caa79bdfd986cc7150c64b017d5bd4\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R2_downside_asymmetry/part-00002-1c0351a4-b5eb-47eb-84db-829dfb59268f-c000.snappy.parquet",
+      "bytes": 70996,
+      "etag": "\"c25b94ca815a0d7ed3c82a95c0de322b\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R2_downside_asymmetry/part-00003-1c0351a4-b5eb-47eb-84db-829dfb59268f-c000.snappy.parquet",
+      "bytes": 70728,
+      "etag": "\"804a56ea2acfd32d7011f5f9e440e91e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R2_downside_asymmetry/part-00004-1c0351a4-b5eb-47eb-84db-829dfb59268f-c000.snappy.parquet",
+      "bytes": 37468,
+      "etag": "\"e1af8ca14435f4ecfab920c32e2a2826\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R2_downside_asymmetry/part-00005-1c0351a4-b5eb-47eb-84db-829dfb59268f-c000.snappy.parquet",
+      "bytes": 20850,
+      "etag": "\"648cfcc0a2d8269e233f628d7dd653c4\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R2_downside_asymmetry/part-00006-1c0351a4-b5eb-47eb-84db-829dfb59268f-c000.snappy.parquet",
+      "bytes": 87676,
+      "etag": "\"e87043eefe6ceebd37b282d435cc90df\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R2_downside_asymmetry/part-00007-1c0351a4-b5eb-47eb-84db-829dfb59268f-c000.snappy.parquet",
+      "bytes": 54290,
+      "etag": "\"75a54bd894bed29e259b125c1327ed27\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R3_trend_risk/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R3_trend_risk/part-00000-892998ba-72d4-4c3e-8bcf-b8ffd39a7e2b-c000.snappy.parquet",
+      "bytes": 45848,
+      "etag": "\"b27b9ee7c4355e9f5179a2edee12e8ab\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R3_trend_risk/part-00001-892998ba-72d4-4c3e-8bcf-b8ffd39a7e2b-c000.snappy.parquet",
+      "bytes": 79472,
+      "etag": "\"d476c0d9acee66acadfb1fb9e1e908e0\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R3_trend_risk/part-00002-892998ba-72d4-4c3e-8bcf-b8ffd39a7e2b-c000.snappy.parquet",
+      "bytes": 70994,
+      "etag": "\"77a4f14d9891e1284976b3a05d049aae\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R3_trend_risk/part-00003-892998ba-72d4-4c3e-8bcf-b8ffd39a7e2b-c000.snappy.parquet",
+      "bytes": 70710,
+      "etag": "\"5994b47a0522db3650f0f1d3720e4841\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R3_trend_risk/part-00004-892998ba-72d4-4c3e-8bcf-b8ffd39a7e2b-c000.snappy.parquet",
+      "bytes": 37470,
+      "etag": "\"602f436443adac04c497b6ecd86ad09d\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R3_trend_risk/part-00005-892998ba-72d4-4c3e-8bcf-b8ffd39a7e2b-c000.snappy.parquet",
+      "bytes": 20832,
+      "etag": "\"8e3d8e7f7868fa542c0a704ef2ae9f54\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R3_trend_risk/part-00006-892998ba-72d4-4c3e-8bcf-b8ffd39a7e2b-c000.snappy.parquet",
+      "bytes": 87681,
+      "etag": "\"5be7296056a2f3e3baa9eb1266dcd7cf\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2015/R3_trend_risk/part-00007-892998ba-72d4-4c3e-8bcf-b8ffd39a7e2b-c000.snappy.parquet",
+      "bytes": 54273,
+      "etag": "\"27c43907becd5b6c21fc250500c400d3\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/B1_log_sigma_only/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00000-0a5bf00e-5e3f-4db0-a2d6-0847e7012b10-c000.snappy.parquet",
+      "bytes": 63468,
+      "etag": "\"ea420f6974eca9e0e1bba6e1ed3f4653\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00001-0a5bf00e-5e3f-4db0-a2d6-0847e7012b10-c000.snappy.parquet",
+      "bytes": 97250,
+      "etag": "\"786ade14be3643d2090271b3e7d2bc1e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00002-0a5bf00e-5e3f-4db0-a2d6-0847e7012b10-c000.snappy.parquet",
+      "bytes": 63668,
+      "etag": "\"96f004c345bc8e17797e3376aa13deae\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00003-0a5bf00e-5e3f-4db0-a2d6-0847e7012b10-c000.snappy.parquet",
+      "bytes": 72007,
+      "etag": "\"849ca9f084baf19d84cf0fa053dec6c7\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00004-0a5bf00e-5e3f-4db0-a2d6-0847e7012b10-c000.snappy.parquet",
+      "bytes": 37982,
+      "etag": "\"4409fa20ec1d74f46db68c1f1bfd4ab5\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00005-0a5bf00e-5e3f-4db0-a2d6-0847e7012b10-c000.snappy.parquet",
+      "bytes": 21017,
+      "etag": "\"33cdcb82cad9745d8c2b39feb3579358\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00006-0a5bf00e-5e3f-4db0-a2d6-0847e7012b10-c000.snappy.parquet",
+      "bytes": 46744,
+      "etag": "\"db93efddcfc61738067a306f89a0dd18\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/B1_log_sigma_only/part-00007-0a5bf00e-5e3f-4db0-a2d6-0847e7012b10-c000.snappy.parquet",
+      "bytes": 80550,
+      "etag": "\"401af30086492ae309ff6787f0588be0\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/R0_original8/_SUCCESS",
+      "bytes": 0,
+      "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/R0_original8/part-00000-a21912e2-a7ba-4750-8788-dc2af2dc6b0d-c000.snappy.parquet",
+      "bytes": 63461,
+      "etag": "\"b6ab0de4db044bcea58f4295c74929a5\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/R0_original8/part-00001-a21912e2-a7ba-4750-8788-dc2af2dc6b0d-c000.snappy.parquet",
+      "bytes": 97255,
+      "etag": "\"1bc4e1574e94797f31d2691e58e54d98\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/R0_original8/part-00002-a21912e2-a7ba-4750-8788-dc2af2dc6b0d-c000.snappy.parquet",
+      "bytes": 63673,
+      "etag": "\"6c9834722a9c1e49a26a52c8bbceccdb\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/R0_original8/part-00003-a21912e2-a7ba-4750-8788-dc2af2dc6b0d-c000.snappy.parquet",
+      "bytes": 72027,
+      "etag": "\"8410510098b5ffd4ceb76160efa4dc1b\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/R0_original8/part-00004-a21912e2-a7ba-4750-8788-dc2af2dc6b0d-c000.snappy.parquet",
+      "bytes": 37980,
+      "etag": "\"e08eae158af1f96798fcc2d1671fdff6\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/R0_original8/part-00005-a21912e2-a7ba-4750-8788-dc2af2dc6b0d-c000.snappy.parquet",
+      "bytes": 21003,
+      "etag": "\"559f394e102fee7af8a3f14beb2f13d2\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/R0_original8/part-00006-a21912e2-a7ba-4750-8788-dc2af2dc6b0d-c000.snappy.parquet",
+      "bytes": 46696,
+      "etag": "\"8ec668176f298ae3d44b8b439eecbec9\""
+    },
+    {
+      "key": "outputs/downside-refinement/refinement-20261103-v1/develop/reference/2016/R0_original8/part-00007-a21912e2-a7ba-4750-8788-dc2af2dc6b0d-c000.snappy.parquet",
+      "bytes": 80533,
+      "etag": "\"9333c2928757bbdcba43a168536a43b3\""
+    }
+  ]
+}

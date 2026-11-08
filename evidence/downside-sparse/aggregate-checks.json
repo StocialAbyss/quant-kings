@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "actual_fits": 70,
+  "model_cases": 74,
+  "selected": "T_screened_l1000_a00",
+  "screened_features": [
+    "log_sigma_20",
+    "history_event_frequency_60"
+  ],
+  "reloads": 3,
+  "checks": "independent gates, grid, chronological selection, fit reuse, coefficients, cohorts, references, fresh reloads, notebook, YARN/HDFS, paginated export totals"
+}

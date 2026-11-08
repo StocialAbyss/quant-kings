@@ -1,0 +1,46 @@
+{
+  "application_id": "application_1793683267383_0003",
+  "checked_utc": "2026-11-03T05:31:21.353565+00:00",
+  "required_missing_quote_keys": 6,
+  "still_missing_open": 6,
+  "still_missing_close": 3,
+  "keys": [
+    {
+      "Name": "DHR",
+      "date": "2015-03-13",
+      "open_null": true,
+      "close_null": true
+    },
+    {
+      "Name": "O",
+      "date": "2015-07-17",
+      "open_null": true,
+      "close_null": false
+    },
+    {
+      "Name": "O",
+      "date": "2015-03-13",
+      "open_null": true,
+      "close_null": true
+    },
+    {
+      "Name": "ES",
+      "date": "2015-07-17",
+      "open_null": true,
+      "close_null": false
+    },
+    {
+      "Name": "ES",
+      "date": "2015-03-13",
+      "open_null": true,
+      "close_null": true
+    },
+    {
+      "Name": "DHR",
+      "date": "2015-07-17",
+      "open_null": true,
+      "close_null": false
+    }
+  ],
+  "scope": "Availability audit only; no portfolio returns inspected"
+}

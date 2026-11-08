@@ -1,0 +1,1786 @@
+{
+  "started_utc": "2026-11-01T01:43:32.016637+00:00",
+  "run_id": "task3-20261101-v2",
+  "source_commit": "df9385351b5a2e043da9c78dd0ead23ba5377d3d",
+  "application_id": "application_1793497047030_0001",
+  "spark_version": "3.5.5-amzn-1",
+  "plan": {
+    "plan_version": "20261101-v1",
+    "task": "Weekly relative source-price regression and ranking",
+    "input_prefix": "outputs/task2/full-20261031-v1",
+    "task2_commit": "2a10ec7b48055650d51f1998a3eadd9db4ecd7ee",
+    "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+    "region": "ap-southeast-2",
+    "seed": 1234,
+    "arms": {
+      "a_price": {
+        "table": "study_a",
+        "features": [
+          "relative_move_5",
+          "relative_move_20",
+          "relative_move_60",
+          "relative_move_60_skip_5",
+          "log_relative_volume_20",
+          "daily_range"
+        ]
+      },
+      "b_price": {
+        "table": "study_b",
+        "features": [
+          "relative_move_5",
+          "relative_move_20",
+          "relative_move_60",
+          "relative_move_60_skip_5",
+          "log_relative_volume_20",
+          "daily_range"
+        ]
+      },
+      "b_context": {
+        "table": "study_b",
+        "features": [
+          "relative_move_5",
+          "relative_move_20",
+          "relative_move_60",
+          "relative_move_60_skip_5",
+          "log_relative_volume_20",
+          "daily_range",
+          "tone_7",
+          "event_intensity",
+          "conflict_share_7",
+          "move5_x_tone",
+          "move60_x_intensity",
+          "volume_x_tone"
+        ]
+      }
+    },
+    "expected_rows": {
+      "study_a": {
+        "train": 66082,
+        "validation": 25720,
+        "test": 25531
+      },
+      "study_b": {
+        "train": 9782,
+        "validation": 25720,
+        "test": 12980
+      }
+    },
+    "candidates": [
+      {
+        "id": "ridge_001",
+        "family": "linear",
+        "regParam": 0.01
+      },
+      {
+        "id": "ridge_010",
+        "family": "linear",
+        "regParam": 0.1
+      },
+      {
+        "id": "forest_d3",
+        "family": "forest",
+        "maxDepth": 3,
+        "numTrees": 40
+      },
+      {
+        "id": "forest_d5",
+        "family": "forest",
+        "maxDepth": 5,
+        "numTrees": 40
+      }
+    ],
+    "preprocessing": "VectorAssembler then StandardScaler(withMean=true,withStd=true), fitted on training only; reject unexpected nonfinite/missing features",
+    "linear": {
+      "elasticNetParam": 0,
+      "maxIter": 100,
+      "tol": 1e-8,
+      "standardization": false
+    },
+    "forest": {
+      "minInstancesPerNode": 50,
+      "featureSubsetStrategy": "sqrt",
+      "subsamplingRate": 0.8,
+      "maxBins": 32
+    },
+    "selection": "Highest validation mean weekly Spearman; tie: lower weekly mean MAE, then lexical candidate ID. Save each family winner and declare overall winner per arm before test reading. No train+validation refit.",
+    "baseline_definitions": {
+      "zero": "prediction=0; Spearman undefined for a constant score",
+      "momentum": "prediction=relative_move_60_skip_5/11; fixed nominal five-session scaling of a 55-session signal, not a learned forecast calibration",
+      "reversal": "prediction=-relative_move_5; heuristic source-price score"
+    },
+    "primary_metric": "Equal-weighted mean of within-week Spearman correlations using average ranks for ties; report valid/undefined weeks",
+    "supporting_metrics": [
+      "pooled MAE",
+      "pooled RMSE",
+      "mean weekly MAE",
+      "mean weekly RMSE"
+    ],
+    "uncertainty": {
+      "primary_comparison": "b_context linear versus b_price linear",
+      "secondary_comparison": "b_context forest versus b_price forest",
+      "method": "Paired weekly Spearman differences, circular moving-block percentile bootstrap",
+      "block_weeks": 4,
+      "replicates": 2000,
+      "confidence": 0.95,
+      "interpretation": "Exploratory uncertainty; few weeks and model selection limit inference"
+    },
+    "sensitivity": "Descriptive metrics excluding entire outcome weeks spanning any of the seven Task 2 extreme-overnight flags; no model refit or selection from this diagnostic. All rows retained for primary results.",
+    "weights": {
+      "fraction": 0.1,
+      "rule": "For each arm overall winner, equal positive weights on ceil(0.1*N) highest test predictions; zero elsewhere; ties resolved by Name ascending; sum=1 per week",
+      "interpretation": "Research prioritisation weights, not demonstrated investment returns"
+    },
+    "reload_tolerance": {
+      "absolute": 1e-10,
+      "relative": 1e-8
+    },
+    "spark": {
+      "executors": 2,
+      "cores_per_executor": 2,
+      "heap_per_executor": "6g",
+      "shuffle_partitions": 8
+    },
+    "test_policy": "A separate Spark application reads test partitions only after selection.json and all complete PipelineModel checkpoints have been persisted. No test-based tuning. Fresh-session verification loads models without calling fit.",
+    "corpus_only": true,
+    "formal_full_project_benchmark": false,
+    "input_objects": [
+      {
+        "key": "outputs/task2/full-20261031-v1/prepared/study_a/_SUCCESS",
+        "bytes": 0,
+        "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+      },
+      {
+        "key": "outputs/task2/full-20261031-v1/prepared/study_a/split=test/part-00004-cbcbb9ab-ae2d-4844-b469-aea3c3d77448.c000.snappy.parquet",
+        "bytes": 1676654,
+        "etag": "\"f53f65d66822dc374a2474c7bf4f3fce\""
+      },
+      {
+        "key": "outputs/task2/full-20261031-v1/prepared/study_a/split=train/part-00001-cbcbb9ab-ae2d-4844-b469-aea3c3d77448.c000.snappy.parquet",
+        "bytes": 4326298,
+        "etag": "\"d4b5061e937170b2a931c41c474b4caa\""
+      },
+      {
+        "key": "outputs/task2/full-20261031-v1/prepared/study_a/split=validation/part-00000-cbcbb9ab-ae2d-4844-b469-aea3c3d77448.c000.snappy.parquet",
+        "bytes": 1688979,
+        "etag": "\"f0e7927bfd7061aa87bda3fa492f34b8\""
+      },
+      {
+        "key": "outputs/task2/full-20261031-v1/prepared/study_b/_SUCCESS",
+        "bytes": 0,
+        "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+      },
+      {
+        "key": "outputs/task2/full-20261031-v1/prepared/study_b/split=test/part-00004-3f56fcf4-4fa6-4733-a0e5-f4884daf7216.c000.snappy.parquet",
+        "bytes": 1172635,
+        "etag": "\"c9275ca3ef2c1381e96d3210bad60fd3\""
+      },
+      {
+        "key": "outputs/task2/full-20261031-v1/prepared/study_b/split=train/part-00001-3f56fcf4-4fa6-4733-a0e5-f4884daf7216.c000.snappy.parquet",
+        "bytes": 886977,
+        "etag": "\"7bc8a0c197ed24d7b269594f5349baeb\""
+      },
+      {
+        "key": "outputs/task2/full-20261031-v1/prepared/study_b/split=validation/part-00000-3f56fcf4-4fa6-4733-a0e5-f4884daf7216.c000.snappy.parquet",
+        "bytes": 2313366,
+        "etag": "\"ee4f3e4e780a52c38a982edb3db2bb88\""
+      }
+    ]
+  },
+  "test_read": false,
+  "experiments": [
+    {
+      "arm": "a_price",
+      "candidate_id": "ridge_001",
+      "family": "linear",
+      "parameters": {
+        "id": "ridge_001",
+        "family": "linear",
+        "regParam": 0.01
+      },
+      "validation": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": -0.02700946493299501,
+        "pooled_mae": 0.02327667162221648,
+        "pooled_rmse": 0.034465220803246724,
+        "mean_weekly_mae": 0.023280496470283376,
+        "mean_weekly_rmse": 0.033170127965518374
+      },
+      "fit_and_validation_seconds": 5.467158100999995,
+      "model_id": "a_price__ridge_001",
+      "model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001",
+      "model_details": {
+        "features": [
+          "relative_move_5",
+          "relative_move_20",
+          "relative_move_60",
+          "relative_move_60_skip_5",
+          "log_relative_volume_20",
+          "daily_range"
+        ],
+        "scaler_mean": [
+          -0.0000012172656737909624,
+          -3.484102046093183e-7,
+          3.004697994785018e-7,
+          0.000001517735473268634,
+          -0.08357427713498398,
+          0.019336450627067667
+        ],
+        "scaler_std": [
+          0.029409436054606032,
+          0.05785851536735297,
+          0.0994265232833405,
+          0.09504914936725269,
+          0.42415549216396387,
+          0.011308030070162414
+        ],
+        "stages": [
+          "VectorAssembler",
+          "StandardScalerModel",
+          "LinearRegressionModel"
+        ],
+        "coefficients": {
+          "relative_move_5": -0.00006530765125194556,
+          "relative_move_20": -0.00026427897617031006,
+          "relative_move_60": 0.00022329696622896947,
+          "relative_move_60_skip_5": 0.00025378767054538143,
+          "log_relative_volume_20": 0.0000016456402694489084,
+          "daily_range": -0.000027255898832976407
+        },
+        "intercept": 7.239051466339761e-19
+      }
+    },
+    {
+      "arm": "a_price",
+      "candidate_id": "ridge_010",
+      "family": "linear",
+      "parameters": {
+        "id": "ridge_010",
+        "family": "linear",
+        "regParam": 0.1
+      },
+      "validation": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": -0.03567867738097866,
+        "pooled_mae": 0.023268222331294962,
+        "pooled_rmse": 0.03445927810603913,
+        "mean_weekly_mae": 0.02327203119906896,
+        "mean_weekly_rmse": 0.033163663189467445
+      },
+      "fit_and_validation_seconds": 1.5761056019999842
+    },
+    {
+      "arm": "a_price",
+      "candidate_id": "forest_d3",
+      "family": "forest",
+      "parameters": {
+        "id": "forest_d3",
+        "family": "forest",
+        "maxDepth": 3,
+        "numTrees": 40
+      },
+      "validation": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": -0.018090645370676454,
+        "pooled_mae": 0.023277505570235904,
+        "pooled_rmse": 0.034469873581763365,
+        "mean_weekly_mae": 0.02328127122002626,
+        "mean_weekly_rmse": 0.03317391020686182
+      },
+      "fit_and_validation_seconds": 3.5600620559999925
+    },
+    {
+      "arm": "a_price",
+      "candidate_id": "forest_d5",
+      "family": "forest",
+      "parameters": {
+        "id": "forest_d5",
+        "family": "forest",
+        "maxDepth": 5,
+        "numTrees": 40
+      },
+      "validation": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": -0.014259626527397373,
+        "pooled_mae": 0.02329348347909253,
+        "pooled_rmse": 0.034489503703253856,
+        "mean_weekly_mae": 0.02329721813500455,
+        "mean_weekly_rmse": 0.0331931803472546
+      },
+      "fit_and_validation_seconds": 2.877918169000054,
+      "model_id": "a_price__forest_d5",
+      "model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5",
+      "model_details": {
+        "features": [
+          "relative_move_5",
+          "relative_move_20",
+          "relative_move_60",
+          "relative_move_60_skip_5",
+          "log_relative_volume_20",
+          "daily_range"
+        ],
+        "scaler_mean": [
+          -0.0000012172656737909624,
+          -3.484102046093183e-7,
+          3.004697994785018e-7,
+          0.000001517735473268634,
+          -0.08357427713498398,
+          0.019336450627067667
+        ],
+        "scaler_std": [
+          0.029409436054606032,
+          0.05785851536735297,
+          0.0994265232833405,
+          0.09504914936725269,
+          0.42415549216396387,
+          0.011308030070162414
+        ],
+        "stages": [
+          "VectorAssembler",
+          "StandardScalerModel",
+          "RandomForestRegressionModel"
+        ],
+        "feature_importances": {
+          "relative_move_5": 0.1959315349640528,
+          "relative_move_20": 0.154068852272872,
+          "relative_move_60": 0.14062724056649245,
+          "relative_move_60_skip_5": 0.15993110303358976,
+          "log_relative_volume_20": 0.1749699220912834,
+          "daily_range": 0.17447134707170947
+        }
+      }
+    },
+    {
+      "arm": "b_price",
+      "candidate_id": "ridge_001",
+      "family": "linear",
+      "parameters": {
+        "id": "ridge_001",
+        "family": "linear",
+        "regParam": 0.01
+      },
+      "validation": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": -0.009002489761828304,
+        "pooled_mae": 0.023296514110262245,
+        "pooled_rmse": 0.034479680409051354,
+        "mean_weekly_mae": 0.023300361358323755,
+        "mean_weekly_rmse": 0.033183309378773666
+      },
+      "fit_and_validation_seconds": 1.1916373919999614
+    },
+    {
+      "arm": "b_price",
+      "candidate_id": "ridge_010",
+      "family": "linear",
+      "parameters": {
+        "id": "ridge_010",
+        "family": "linear",
+        "regParam": 0.1
+      },
+      "validation": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": -0.004420002770342906,
+        "pooled_mae": 0.023265931415348145,
+        "pooled_rmse": 0.03445390198031064,
+        "mean_weekly_mae": 0.023269746395408894,
+        "mean_weekly_rmse": 0.033156448816489735
+      },
+      "fit_and_validation_seconds": 1.1411055280000255,
+      "model_id": "b_price__ridge_010",
+      "model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010",
+      "model_details": {
+        "features": [
+          "relative_move_5",
+          "relative_move_20",
+          "relative_move_60",
+          "relative_move_60_skip_5",
+          "log_relative_volume_20",
+          "daily_range"
+        ],
+        "scaler_mean": [
+          5.421010862427522e-19,
+          3.415236843329339e-18,
+          1.81603863891322e-18,
+          5.515878552520004e-18,
+          -0.056147547787491196,
+          0.02414569964301185
+        ],
+        "scaler_std": [
+          0.03437977497628374,
+          0.06769280927836485,
+          0.12196920072006798,
+          0.11639189440071888,
+          0.3903642459004372,
+          0.013754666415595961
+        ],
+        "stages": [
+          "VectorAssembler",
+          "StandardScalerModel",
+          "LinearRegressionModel"
+        ],
+        "coefficients": {
+          "relative_move_5": -0.00037102183502285384,
+          "relative_move_20": -0.00020584134998142455,
+          "relative_move_60": 0.00006727597366469474,
+          "relative_move_60_skip_5": 0.00018009195608376704,
+          "log_relative_volume_20": 0.00015376066636858148,
+          "daily_range": 0.00004594453792099889
+        },
+        "intercept": 8.781530654217112e-19
+      }
+    },
+    {
+      "arm": "b_price",
+      "candidate_id": "forest_d3",
+      "family": "forest",
+      "parameters": {
+        "id": "forest_d3",
+        "family": "forest",
+        "maxDepth": 3,
+        "numTrees": 40
+      },
+      "validation": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": 0.008005447386339857,
+        "pooled_mae": 0.02328629071848694,
+        "pooled_rmse": 0.03448366207301586,
+        "mean_weekly_mae": 0.023290114106636114,
+        "mean_weekly_rmse": 0.03318125152672257
+      },
+      "fit_and_validation_seconds": 2.065349040000001,
+      "model_id": "b_price__forest_d3",
+      "model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3",
+      "model_details": {
+        "features": [
+          "relative_move_5",
+          "relative_move_20",
+          "relative_move_60",
+          "relative_move_60_skip_5",
+          "log_relative_volume_20",
+          "daily_range"
+        ],
+        "scaler_mean": [
+          5.421010862427522e-19,
+          3.415236843329339e-18,
+          1.81603863891322e-18,
+          5.515878552520004e-18,
+          -0.056147547787491196,
+          0.02414569964301185
+        ],
+        "scaler_std": [
+          0.03437977497628374,
+          0.06769280927836485,
+          0.12196920072006798,
+          0.11639189440071888,
+          0.3903642459004372,
+          0.013754666415595961
+        ],
+        "stages": [
+          "VectorAssembler",
+          "StandardScalerModel",
+          "RandomForestRegressionModel"
+        ],
+        "feature_importances": {
+          "relative_move_5": 0.1456059293979372,
+          "relative_move_20": 0.2280961407009044,
+          "relative_move_60": 0.14453745352794126,
+          "relative_move_60_skip_5": 0.15836347938832218,
+          "log_relative_volume_20": 0.11874925700746175,
+          "daily_range": 0.20464773997743319
+        }
+      }
+    },
+    {
+      "arm": "b_price",
+      "candidate_id": "forest_d5",
+      "family": "forest",
+      "parameters": {
+        "id": "forest_d5",
+        "family": "forest",
+        "maxDepth": 5,
+        "numTrees": 40
+      },
+      "validation": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": 0.006022450297958692,
+        "pooled_mae": 0.023325866729011838,
+        "pooled_rmse": 0.03452869000770023,
+        "mean_weekly_mae": 0.02332971457376487,
+        "mean_weekly_rmse": 0.033224449332466766
+      },
+      "fit_and_validation_seconds": 2.1903088110000226
+    },
+    {
+      "arm": "b_context",
+      "candidate_id": "ridge_001",
+      "family": "linear",
+      "parameters": {
+        "id": "ridge_001",
+        "family": "linear",
+        "regParam": 0.01
+      },
+      "validation": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": -0.006422193376991247,
+        "pooled_mae": 0.023362825635615057,
+        "pooled_rmse": 0.03461748553013038,
+        "mean_weekly_mae": 0.023366878995474724,
+        "mean_weekly_rmse": 0.033298900613361174
+      },
+      "fit_and_validation_seconds": 1.3208100890000196
+    },
+    {
+      "arm": "b_context",
+      "candidate_id": "ridge_010",
+      "family": "linear",
+      "parameters": {
+        "id": "ridge_010",
+        "family": "linear",
+        "regParam": 0.1
+      },
+      "validation": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": -0.0032120108833501447,
+        "pooled_mae": 0.023281550994051443,
+        "pooled_rmse": 0.03449127320040739,
+        "mean_weekly_mae": 0.023285409993376725,
+        "mean_weekly_rmse": 0.0331883825676108
+      },
+      "fit_and_validation_seconds": 0.8095157120000067,
+      "model_id": "b_context__ridge_010",
+      "model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010",
+      "model_details": {
+        "features": [
+          "relative_move_5",
+          "relative_move_20",
+          "relative_move_60",
+          "relative_move_60_skip_5",
+          "log_relative_volume_20",
+          "daily_range",
+          "tone_7",
+          "event_intensity",
+          "conflict_share_7",
+          "move5_x_tone",
+          "move60_x_intensity",
+          "volume_x_tone"
+        ],
+        "scaler_mean": [
+          5.421010862427522e-19,
+          3.415236843329339e-18,
+          1.81603863891322e-18,
+          5.515878552520004e-18,
+          -0.056147547787491196,
+          0.02414569964301185,
+          -2.1498896146526745,
+          0.0029848540039958474,
+          0.2689866127349245,
+          -2.710505431213761e-18,
+          3.3881317890172014e-20,
+          0.13177785663057168
+        ],
+        "scaler_std": [
+          0.03437977497628374,
+          0.06769280927836485,
+          0.12196920072006798,
+          0.11639189440071888,
+          0.3903642459004372,
+          0.013754666415595961,
+          0.1593049614286185,
+          0.06041707501904114,
+          0.01067855655260411,
+          0.07320989680400211,
+          0.006344140095426223,
+          0.8502556413064638
+        ],
+        "stages": [
+          "VectorAssembler",
+          "StandardScalerModel",
+          "LinearRegressionModel"
+        ],
+        "coefficients": {
+          "relative_move_5": -0.00030167987726930175,
+          "relative_move_20": -0.0001751047975446267,
+          "relative_move_60": 0.0000728708834111788,
+          "relative_move_60_skip_5": 0.00016547277454313216,
+          "log_relative_volume_20": 0.0001242397181501173,
+          "daily_range": 0.00003112063133370884,
+          "tone_7": -0.000011441483635197594,
+          "event_intensity": 0.000013595766693002725,
+          "conflict_share_7": 0.0000029475758525260774,
+          "move5_x_tone": 0.0002784726967419772,
+          "move60_x_intensity": 0.00045753507927871637,
+          "volume_x_tone": -0.00011931839077970593
+        },
+        "intercept": 9.53556577821705e-19
+      }
+    },
+    {
+      "arm": "b_context",
+      "candidate_id": "forest_d3",
+      "family": "forest",
+      "parameters": {
+        "id": "forest_d3",
+        "family": "forest",
+        "maxDepth": 3,
+        "numTrees": 40
+      },
+      "validation": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": 0.01502481460523396,
+        "pooled_mae": 0.023299305901736234,
+        "pooled_rmse": 0.03451165492674503,
+        "mean_weekly_mae": 0.023303186234278236,
+        "mean_weekly_rmse": 0.03321027653487939
+      },
+      "fit_and_validation_seconds": 1.5425101099999665
+    },
+    {
+      "arm": "b_context",
+      "candidate_id": "forest_d5",
+      "family": "forest",
+      "parameters": {
+        "id": "forest_d5",
+        "family": "forest",
+        "maxDepth": 5,
+        "numTrees": 40
+      },
+      "validation": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": 0.020401374242282624,
+        "pooled_mae": 0.023334957933806133,
+        "pooled_rmse": 0.034537388389037915,
+        "mean_weekly_mae": 0.02333865861536761,
+        "mean_weekly_rmse": 0.033241399415178244
+      },
+      "fit_and_validation_seconds": 1.90170364100004,
+      "model_id": "b_context__forest_d5",
+      "model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5",
+      "model_details": {
+        "features": [
+          "relative_move_5",
+          "relative_move_20",
+          "relative_move_60",
+          "relative_move_60_skip_5",
+          "log_relative_volume_20",
+          "daily_range",
+          "tone_7",
+          "event_intensity",
+          "conflict_share_7",
+          "move5_x_tone",
+          "move60_x_intensity",
+          "volume_x_tone"
+        ],
+        "scaler_mean": [
+          5.421010862427522e-19,
+          3.415236843329339e-18,
+          1.81603863891322e-18,
+          5.515878552520004e-18,
+          -0.056147547787491196,
+          0.02414569964301185,
+          -2.1498896146526745,
+          0.0029848540039958474,
+          0.2689866127349245,
+          -2.710505431213761e-18,
+          3.3881317890172014e-20,
+          0.13177785663057168
+        ],
+        "scaler_std": [
+          0.03437977497628374,
+          0.06769280927836485,
+          0.12196920072006798,
+          0.11639189440071888,
+          0.3903642459004372,
+          0.013754666415595961,
+          0.1593049614286185,
+          0.06041707501904114,
+          0.01067855655260411,
+          0.07320989680400211,
+          0.006344140095426223,
+          0.8502556413064638
+        ],
+        "stages": [
+          "VectorAssembler",
+          "StandardScalerModel",
+          "RandomForestRegressionModel"
+        ],
+        "feature_importances": {
+          "relative_move_5": 0.05484376056611856,
+          "relative_move_20": 0.07210621004008874,
+          "relative_move_60": 0.08220004611811012,
+          "relative_move_60_skip_5": 0.09392929954397289,
+          "log_relative_volume_20": 0.026294557788650953,
+          "daily_range": 0.09143558370227599,
+          "tone_7": 0.1346401808629803,
+          "event_intensity": 0.05451179539681278,
+          "conflict_share_7": 0.1781514659576977,
+          "move5_x_tone": 0.0580413507142863,
+          "move60_x_intensity": 0.12462027384896761,
+          "volume_x_tone": 0.029225475460038085
+        }
+      }
+    }
+  ],
+  "baselines": [
+    {
+      "arm": "a_price",
+      "baseline": "zero",
+      "split": "validation",
+      "metrics": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 0,
+        "undefined_rank_weeks": 52,
+        "pooled_mae": 0.023263890433698316,
+        "pooled_rmse": 0.034455347241525706,
+        "mean_weekly_mae": 0.023267688752548928,
+        "mean_weekly_rmse": 0.033158788056489835
+      }
+    },
+    {
+      "arm": "a_price",
+      "baseline": "momentum",
+      "split": "validation",
+      "metrics": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": -0.04122404304714699,
+        "pooled_mae": 0.02488582650512205,
+        "pooled_rmse": 0.03623809473793725,
+        "mean_weekly_mae": 0.024890105269240608,
+        "mean_weekly_rmse": 0.03509201360714663
+      }
+    },
+    {
+      "arm": "a_price",
+      "baseline": "reversal",
+      "split": "validation",
+      "metrics": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": 0.007992605599376697,
+        "pooled_mae": 0.0344042567458783,
+        "pooled_rmse": 0.04922618758672842,
+        "mean_weekly_mae": 0.034409605407605764,
+        "mean_weekly_rmse": 0.047768884902235034
+      }
+    },
+    {
+      "arm": "b_price",
+      "baseline": "zero",
+      "split": "validation",
+      "metrics": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 0,
+        "undefined_rank_weeks": 52,
+        "pooled_mae": 0.023263890433698316,
+        "pooled_rmse": 0.034455347241525706,
+        "mean_weekly_mae": 0.023267688752548928,
+        "mean_weekly_rmse": 0.033158788056489835
+      }
+    },
+    {
+      "arm": "b_price",
+      "baseline": "momentum",
+      "split": "validation",
+      "metrics": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": -0.04122404304714699,
+        "pooled_mae": 0.02488582650512205,
+        "pooled_rmse": 0.03623809473793725,
+        "mean_weekly_mae": 0.024890105269240608,
+        "mean_weekly_rmse": 0.03509201360714663
+      }
+    },
+    {
+      "arm": "b_price",
+      "baseline": "reversal",
+      "split": "validation",
+      "metrics": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": 0.007992605599376697,
+        "pooled_mae": 0.0344042567458783,
+        "pooled_rmse": 0.04922618758672842,
+        "mean_weekly_mae": 0.034409605407605764,
+        "mean_weekly_rmse": 0.047768884902235034
+      }
+    },
+    {
+      "arm": "b_context",
+      "baseline": "zero",
+      "split": "validation",
+      "metrics": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 0,
+        "undefined_rank_weeks": 52,
+        "pooled_mae": 0.023263890433698316,
+        "pooled_rmse": 0.034455347241525706,
+        "mean_weekly_mae": 0.023267688752548928,
+        "mean_weekly_rmse": 0.033158788056489835
+      }
+    },
+    {
+      "arm": "b_context",
+      "baseline": "momentum",
+      "split": "validation",
+      "metrics": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": -0.04122404304714699,
+        "pooled_mae": 0.02488582650512205,
+        "pooled_rmse": 0.03623809473793725,
+        "mean_weekly_mae": 0.024890105269240608,
+        "mean_weekly_rmse": 0.03509201360714663
+      }
+    },
+    {
+      "arm": "b_context",
+      "baseline": "reversal",
+      "split": "validation",
+      "metrics": {
+        "rows": 25720,
+        "weeks": 52,
+        "valid_rank_weeks": 52,
+        "undefined_rank_weeks": 0,
+        "mean_weekly_spearman": 0.007992605599376697,
+        "pooled_mae": 0.0344042567458783,
+        "pooled_rmse": 0.04922618758672842,
+        "mean_weekly_mae": 0.034409605407605764,
+        "mean_weekly_rmse": 0.047768884902235034
+      }
+    }
+  ],
+  "selected": {
+    "a_price": "a_price__forest_d5",
+    "b_price": "b_price__forest_d3",
+    "b_context": "b_context__forest_d5"
+  },
+  "family_winners": {
+    "a_price": {
+      "linear": {
+        "arm": "a_price",
+        "candidate_id": "ridge_001",
+        "family": "linear",
+        "parameters": {
+          "id": "ridge_001",
+          "family": "linear",
+          "regParam": 0.01
+        },
+        "validation": {
+          "rows": 25720,
+          "weeks": 52,
+          "valid_rank_weeks": 52,
+          "undefined_rank_weeks": 0,
+          "mean_weekly_spearman": -0.02700946493299501,
+          "pooled_mae": 0.02327667162221648,
+          "pooled_rmse": 0.034465220803246724,
+          "mean_weekly_mae": 0.023280496470283376,
+          "mean_weekly_rmse": 0.033170127965518374
+        },
+        "fit_and_validation_seconds": 5.467158100999995,
+        "model_id": "a_price__ridge_001",
+        "model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001",
+        "model_details": {
+          "features": [
+            "relative_move_5",
+            "relative_move_20",
+            "relative_move_60",
+            "relative_move_60_skip_5",
+            "log_relative_volume_20",
+            "daily_range"
+          ],
+          "scaler_mean": [
+            -0.0000012172656737909624,
+            -3.484102046093183e-7,
+            3.004697994785018e-7,
+            0.000001517735473268634,
+            -0.08357427713498398,
+            0.019336450627067667
+          ],
+          "scaler_std": [
+            0.029409436054606032,
+            0.05785851536735297,
+            0.0994265232833405,
+            0.09504914936725269,
+            0.42415549216396387,
+            0.011308030070162414
+          ],
+          "stages": [
+            "VectorAssembler",
+            "StandardScalerModel",
+            "LinearRegressionModel"
+          ],
+          "coefficients": {
+            "relative_move_5": -0.00006530765125194556,
+            "relative_move_20": -0.00026427897617031006,
+            "relative_move_60": 0.00022329696622896947,
+            "relative_move_60_skip_5": 0.00025378767054538143,
+            "log_relative_volume_20": 0.0000016456402694489084,
+            "daily_range": -0.000027255898832976407
+          },
+          "intercept": 7.239051466339761e-19
+        }
+      },
+      "forest": {
+        "arm": "a_price",
+        "candidate_id": "forest_d5",
+        "family": "forest",
+        "parameters": {
+          "id": "forest_d5",
+          "family": "forest",
+          "maxDepth": 5,
+          "numTrees": 40
+        },
+        "validation": {
+          "rows": 25720,
+          "weeks": 52,
+          "valid_rank_weeks": 52,
+          "undefined_rank_weeks": 0,
+          "mean_weekly_spearman": -0.014259626527397373,
+          "pooled_mae": 0.02329348347909253,
+          "pooled_rmse": 0.034489503703253856,
+          "mean_weekly_mae": 0.02329721813500455,
+          "mean_weekly_rmse": 0.0331931803472546
+        },
+        "fit_and_validation_seconds": 2.877918169000054,
+        "model_id": "a_price__forest_d5",
+        "model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5",
+        "model_details": {
+          "features": [
+            "relative_move_5",
+            "relative_move_20",
+            "relative_move_60",
+            "relative_move_60_skip_5",
+            "log_relative_volume_20",
+            "daily_range"
+          ],
+          "scaler_mean": [
+            -0.0000012172656737909624,
+            -3.484102046093183e-7,
+            3.004697994785018e-7,
+            0.000001517735473268634,
+            -0.08357427713498398,
+            0.019336450627067667
+          ],
+          "scaler_std": [
+            0.029409436054606032,
+            0.05785851536735297,
+            0.0994265232833405,
+            0.09504914936725269,
+            0.42415549216396387,
+            0.011308030070162414
+          ],
+          "stages": [
+            "VectorAssembler",
+            "StandardScalerModel",
+            "RandomForestRegressionModel"
+          ],
+          "feature_importances": {
+            "relative_move_5": 0.1959315349640528,
+            "relative_move_20": 0.154068852272872,
+            "relative_move_60": 0.14062724056649245,
+            "relative_move_60_skip_5": 0.15993110303358976,
+            "log_relative_volume_20": 0.1749699220912834,
+            "daily_range": 0.17447134707170947
+          }
+        }
+      }
+    },
+    "b_price": {
+      "linear": {
+        "arm": "b_price",
+        "candidate_id": "ridge_010",
+        "family": "linear",
+        "parameters": {
+          "id": "ridge_010",
+          "family": "linear",
+          "regParam": 0.1
+        },
+        "validation": {
+          "rows": 25720,
+          "weeks": 52,
+          "valid_rank_weeks": 52,
+          "undefined_rank_weeks": 0,
+          "mean_weekly_spearman": -0.004420002770342906,
+          "pooled_mae": 0.023265931415348145,
+          "pooled_rmse": 0.03445390198031064,
+          "mean_weekly_mae": 0.023269746395408894,
+          "mean_weekly_rmse": 0.033156448816489735
+        },
+        "fit_and_validation_seconds": 1.1411055280000255,
+        "model_id": "b_price__ridge_010",
+        "model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010",
+        "model_details": {
+          "features": [
+            "relative_move_5",
+            "relative_move_20",
+            "relative_move_60",
+            "relative_move_60_skip_5",
+            "log_relative_volume_20",
+            "daily_range"
+          ],
+          "scaler_mean": [
+            5.421010862427522e-19,
+            3.415236843329339e-18,
+            1.81603863891322e-18,
+            5.515878552520004e-18,
+            -0.056147547787491196,
+            0.02414569964301185
+          ],
+          "scaler_std": [
+            0.03437977497628374,
+            0.06769280927836485,
+            0.12196920072006798,
+            0.11639189440071888,
+            0.3903642459004372,
+            0.013754666415595961
+          ],
+          "stages": [
+            "VectorAssembler",
+            "StandardScalerModel",
+            "LinearRegressionModel"
+          ],
+          "coefficients": {
+            "relative_move_5": -0.00037102183502285384,
+            "relative_move_20": -0.00020584134998142455,
+            "relative_move_60": 0.00006727597366469474,
+            "relative_move_60_skip_5": 0.00018009195608376704,
+            "log_relative_volume_20": 0.00015376066636858148,
+            "daily_range": 0.00004594453792099889
+          },
+          "intercept": 8.781530654217112e-19
+        }
+      },
+      "forest": {
+        "arm": "b_price",
+        "candidate_id": "forest_d3",
+        "family": "forest",
+        "parameters": {
+          "id": "forest_d3",
+          "family": "forest",
+          "maxDepth": 3,
+          "numTrees": 40
+        },
+        "validation": {
+          "rows": 25720,
+          "weeks": 52,
+          "valid_rank_weeks": 52,
+          "undefined_rank_weeks": 0,
+          "mean_weekly_spearman": 0.008005447386339857,
+          "pooled_mae": 0.02328629071848694,
+          "pooled_rmse": 0.03448366207301586,
+          "mean_weekly_mae": 0.023290114106636114,
+          "mean_weekly_rmse": 0.03318125152672257
+        },
+        "fit_and_validation_seconds": 2.065349040000001,
+        "model_id": "b_price__forest_d3",
+        "model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3",
+        "model_details": {
+          "features": [
+            "relative_move_5",
+            "relative_move_20",
+            "relative_move_60",
+            "relative_move_60_skip_5",
+            "log_relative_volume_20",
+            "daily_range"
+          ],
+          "scaler_mean": [
+            5.421010862427522e-19,
+            3.415236843329339e-18,
+            1.81603863891322e-18,
+            5.515878552520004e-18,
+            -0.056147547787491196,
+            0.02414569964301185
+          ],
+          "scaler_std": [
+            0.03437977497628374,
+            0.06769280927836485,
+            0.12196920072006798,
+            0.11639189440071888,
+            0.3903642459004372,
+            0.013754666415595961
+          ],
+          "stages": [
+            "VectorAssembler",
+            "StandardScalerModel",
+            "RandomForestRegressionModel"
+          ],
+          "feature_importances": {
+            "relative_move_5": 0.1456059293979372,
+            "relative_move_20": 0.2280961407009044,
+            "relative_move_60": 0.14453745352794126,
+            "relative_move_60_skip_5": 0.15836347938832218,
+            "log_relative_volume_20": 0.11874925700746175,
+            "daily_range": 0.20464773997743319
+          }
+        }
+      }
+    },
+    "b_context": {
+      "linear": {
+        "arm": "b_context",
+        "candidate_id": "ridge_010",
+        "family": "linear",
+        "parameters": {
+          "id": "ridge_010",
+          "family": "linear",
+          "regParam": 0.1
+        },
+        "validation": {
+          "rows": 25720,
+          "weeks": 52,
+          "valid_rank_weeks": 52,
+          "undefined_rank_weeks": 0,
+          "mean_weekly_spearman": -0.0032120108833501447,
+          "pooled_mae": 0.023281550994051443,
+          "pooled_rmse": 0.03449127320040739,
+          "mean_weekly_mae": 0.023285409993376725,
+          "mean_weekly_rmse": 0.0331883825676108
+        },
+        "fit_and_validation_seconds": 0.8095157120000067,
+        "model_id": "b_context__ridge_010",
+        "model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010",
+        "model_details": {
+          "features": [
+            "relative_move_5",
+            "relative_move_20",
+            "relative_move_60",
+            "relative_move_60_skip_5",
+            "log_relative_volume_20",
+            "daily_range",
+            "tone_7",
+            "event_intensity",
+            "conflict_share_7",
+            "move5_x_tone",
+            "move60_x_intensity",
+            "volume_x_tone"
+          ],
+          "scaler_mean": [
+            5.421010862427522e-19,
+            3.415236843329339e-18,
+            1.81603863891322e-18,
+            5.515878552520004e-18,
+            -0.056147547787491196,
+            0.02414569964301185,
+            -2.1498896146526745,
+            0.0029848540039958474,
+            0.2689866127349245,
+            -2.710505431213761e-18,
+            3.3881317890172014e-20,
+            0.13177785663057168
+          ],
+          "scaler_std": [
+            0.03437977497628374,
+            0.06769280927836485,
+            0.12196920072006798,
+            0.11639189440071888,
+            0.3903642459004372,
+            0.013754666415595961,
+            0.1593049614286185,
+            0.06041707501904114,
+            0.01067855655260411,
+            0.07320989680400211,
+            0.006344140095426223,
+            0.8502556413064638
+          ],
+          "stages": [
+            "VectorAssembler",
+            "StandardScalerModel",
+            "LinearRegressionModel"
+          ],
+          "coefficients": {
+            "relative_move_5": -0.00030167987726930175,
+            "relative_move_20": -0.0001751047975446267,
+            "relative_move_60": 0.0000728708834111788,
+            "relative_move_60_skip_5": 0.00016547277454313216,
+            "log_relative_volume_20": 0.0001242397181501173,
+            "daily_range": 0.00003112063133370884,
+            "tone_7": -0.000011441483635197594,
+            "event_intensity": 0.000013595766693002725,
+            "conflict_share_7": 0.0000029475758525260774,
+            "move5_x_tone": 0.0002784726967419772,
+            "move60_x_intensity": 0.00045753507927871637,
+            "volume_x_tone": -0.00011931839077970593
+          },
+          "intercept": 9.53556577821705e-19
+        }
+      },
+      "forest": {
+        "arm": "b_context",
+        "candidate_id": "forest_d5",
+        "family": "forest",
+        "parameters": {
+          "id": "forest_d5",
+          "family": "forest",
+          "maxDepth": 5,
+          "numTrees": 40
+        },
+        "validation": {
+          "rows": 25720,
+          "weeks": 52,
+          "valid_rank_weeks": 52,
+          "undefined_rank_weeks": 0,
+          "mean_weekly_spearman": 0.020401374242282624,
+          "pooled_mae": 0.023334957933806133,
+          "pooled_rmse": 0.034537388389037915,
+          "mean_weekly_mae": 0.02333865861536761,
+          "mean_weekly_rmse": 0.033241399415178244
+        },
+        "fit_and_validation_seconds": 1.90170364100004,
+        "model_id": "b_context__forest_d5",
+        "model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5",
+        "model_details": {
+          "features": [
+            "relative_move_5",
+            "relative_move_20",
+            "relative_move_60",
+            "relative_move_60_skip_5",
+            "log_relative_volume_20",
+            "daily_range",
+            "tone_7",
+            "event_intensity",
+            "conflict_share_7",
+            "move5_x_tone",
+            "move60_x_intensity",
+            "volume_x_tone"
+          ],
+          "scaler_mean": [
+            5.421010862427522e-19,
+            3.415236843329339e-18,
+            1.81603863891322e-18,
+            5.515878552520004e-18,
+            -0.056147547787491196,
+            0.02414569964301185,
+            -2.1498896146526745,
+            0.0029848540039958474,
+            0.2689866127349245,
+            -2.710505431213761e-18,
+            3.3881317890172014e-20,
+            0.13177785663057168
+          ],
+          "scaler_std": [
+            0.03437977497628374,
+            0.06769280927836485,
+            0.12196920072006798,
+            0.11639189440071888,
+            0.3903642459004372,
+            0.013754666415595961,
+            0.1593049614286185,
+            0.06041707501904114,
+            0.01067855655260411,
+            0.07320989680400211,
+            0.006344140095426223,
+            0.8502556413064638
+          ],
+          "stages": [
+            "VectorAssembler",
+            "StandardScalerModel",
+            "RandomForestRegressionModel"
+          ],
+          "feature_importances": {
+            "relative_move_5": 0.05484376056611856,
+            "relative_move_20": 0.07210621004008874,
+            "relative_move_60": 0.08220004611811012,
+            "relative_move_60_skip_5": 0.09392929954397289,
+            "log_relative_volume_20": 0.026294557788650953,
+            "daily_range": 0.09143558370227599,
+            "tone_7": 0.1346401808629803,
+            "event_intensity": 0.05451179539681278,
+            "conflict_share_7": 0.1781514659576977,
+            "move5_x_tone": 0.0580413507142863,
+            "move60_x_intensity": 0.12462027384896761,
+            "volume_x_tone": 0.029225475460038085
+          }
+        }
+      }
+    }
+  },
+  "status": "frozen_before_test",
+  "current_arm": "b_context",
+  "current_candidate": "forest_d5",
+  "exported_files": [
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/metadata/part-00000",
+      "bytes": 283
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/0_VectorAssembler_f87c8ca8d93b/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/0_VectorAssembler_f87c8ca8d93b/metadata/part-00000",
+      "bytes": 440
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/1_StandardScaler_f0d0c46fb787/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/1_StandardScaler_f0d0c46fb787/data/part-00000-306dec0f-3a02-40ef-9af0-309f048a996d-c000.snappy.parquet",
+      "bytes": 2919
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/1_StandardScaler_f0d0c46fb787/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/1_StandardScaler_f0d0c46fb787/metadata/part-00000",
+      "bytes": 344
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/data/part-00000-3e541fa4-4fa6-4580-b89d-78ceff1fddfe-c000.snappy.parquet",
+      "bytes": 99427
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/metadata/part-00000",
+      "bytes": 791
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/treesMetadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__forest_d5/stages/2_RandomForestRegressor_693146770331/treesMetadata/part-00000-92440f3f-c4fc-4873-8c47-623cbfbeec79-c000.snappy.parquet",
+      "bytes": 6583
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/metadata/part-00000",
+      "bytes": 278
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/0_VectorAssembler_110babad61d2/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/0_VectorAssembler_110babad61d2/metadata/part-00000",
+      "bytes": 440
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/1_StandardScaler_44231c8ce533/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/1_StandardScaler_44231c8ce533/data/part-00000-983db1b6-6861-4c38-961d-4dda0b592f44-c000.snappy.parquet",
+      "bytes": 2919
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/1_StandardScaler_44231c8ce533/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/1_StandardScaler_44231c8ce533/metadata/part-00000",
+      "bytes": 344
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/2_LinearRegression_5ef4668fe6e7/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/2_LinearRegression_5ef4668fe6e7/data/part-00000-1c245471-5243-4ee2-b0ce-b02fa4dff7a4-c000.snappy.parquet",
+      "bytes": 2136
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/2_LinearRegression_5ef4668fe6e7/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/a_price__ridge_001/stages/2_LinearRegression_5ef4668fe6e7/metadata/part-00000",
+      "bytes": 603
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/metadata/part-00000",
+      "bytes": 283
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/0_VectorAssembler_d8a77eab3ca1/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/0_VectorAssembler_d8a77eab3ca1/metadata/part-00000",
+      "bytes": 538
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/1_StandardScaler_6ed8ac62bf90/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/1_StandardScaler_6ed8ac62bf90/data/part-00000-35281633-98cf-4fc6-b828-1530771825d9-c000.snappy.parquet",
+      "bytes": 3011
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/1_StandardScaler_6ed8ac62bf90/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/1_StandardScaler_6ed8ac62bf90/metadata/part-00000",
+      "bytes": 344
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/data/part-00000-171c83fe-e12f-4e1b-8af0-1cca306beedb-c000.snappy.parquet",
+      "bytes": 80266
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/metadata/part-00000",
+      "bytes": 792
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/treesMetadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__forest_d5/stages/2_RandomForestRegressor_90610ec9033f/treesMetadata/part-00000-b4e39654-d980-40ae-b51f-c6ffdc10b42d-c000.snappy.parquet",
+      "bytes": 6512
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/metadata/part-00000",
+      "bytes": 278
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/0_VectorAssembler_537b7d39eb01/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/0_VectorAssembler_537b7d39eb01/metadata/part-00000",
+      "bytes": 538
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/1_StandardScaler_063305b5c01a/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/1_StandardScaler_063305b5c01a/data/part-00000-a0d873e2-344b-491d-8f5a-ade96a62e2d0-c000.snappy.parquet",
+      "bytes": 3011
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/1_StandardScaler_063305b5c01a/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/1_StandardScaler_063305b5c01a/metadata/part-00000",
+      "bytes": 344
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/2_LinearRegression_4a4fea2a086b/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/2_LinearRegression_4a4fea2a086b/data/part-00000-ce2f5896-99f1-42c1-9641-dc2304866589-c000.snappy.parquet",
+      "bytes": 2188
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/2_LinearRegression_4a4fea2a086b/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_context__ridge_010/stages/2_LinearRegression_4a4fea2a086b/metadata/part-00000",
+      "bytes": 602
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/metadata/part-00000",
+      "bytes": 283
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/0_VectorAssembler_9f385fa85abe/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/0_VectorAssembler_9f385fa85abe/metadata/part-00000",
+      "bytes": 440
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/1_StandardScaler_32544ab51371/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/1_StandardScaler_32544ab51371/data/part-00000-10220ee2-219a-4ba7-a800-3790a4e3e2a8-c000.snappy.parquet",
+      "bytes": 2909
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/1_StandardScaler_32544ab51371/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/1_StandardScaler_32544ab51371/metadata/part-00000",
+      "bytes": 344
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/data/part-00000-6711f18c-a2e3-4f4e-89a5-99304ed2ff44-c000.snappy.parquet",
+      "bytes": 32254
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/metadata/part-00000",
+      "bytes": 791
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/treesMetadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__forest_d3/stages/2_RandomForestRegressor_9f8d2749d5b2/treesMetadata/part-00000-c0a1fccc-f748-43c8-bd92-a5c87736f66a-c000.snappy.parquet",
+      "bytes": 6588
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/metadata/part-00000",
+      "bytes": 278
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/0_VectorAssembler_ab27513c16b7/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/0_VectorAssembler_ab27513c16b7/metadata/part-00000",
+      "bytes": 440
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/1_StandardScaler_8935e1e7576a/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/1_StandardScaler_8935e1e7576a/data/part-00000-2d81c5b9-b022-4dca-9ba3-643916e6c91b-c000.snappy.parquet",
+      "bytes": 2909
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/1_StandardScaler_8935e1e7576a/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/1_StandardScaler_8935e1e7576a/metadata/part-00000",
+      "bytes": 344
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/2_LinearRegression_4921b0c687cd/data/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/2_LinearRegression_4921b0c687cd/data/part-00000-8392d5fc-bcc0-47a6-ae43-e65e7f867da0-c000.snappy.parquet",
+      "bytes": 2136
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/2_LinearRegression_4921b0c687cd/metadata/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/models/b_price__ridge_010/stages/2_LinearRegression_4921b0c687cd/metadata/part-00000",
+      "bytes": 602
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__forest_d5/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__forest_d5/part-00000-ce4e559b-7cf3-4e34-8fc3-cc1be62e2b8e-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__forest_d5/part-00001-ce4e559b-7cf3-4e34-8fc3-cc1be62e2b8e-c000.snappy.parquet",
+      "bytes": 67336
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__forest_d5/part-00002-ce4e559b-7cf3-4e34-8fc3-cc1be62e2b8e-c000.snappy.parquet",
+      "bytes": 67348
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__forest_d5/part-00003-ce4e559b-7cf3-4e34-8fc3-cc1be62e2b8e-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__ridge_001/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__ridge_001/part-00000-433d86fc-0904-4558-bfb1-07b324a8f83d-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__ridge_001/part-00001-433d86fc-0904-4558-bfb1-07b324a8f83d-c000.snappy.parquet",
+      "bytes": 67336
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__ridge_001/part-00002-433d86fc-0904-4558-bfb1-07b324a8f83d-c000.snappy.parquet",
+      "bytes": 67348
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/a_price__ridge_001/part-00003-433d86fc-0904-4558-bfb1-07b324a8f83d-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__forest_d5/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__forest_d5/part-00000-e25b7fa6-b1be-4952-8466-f1f48733b126-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__forest_d5/part-00001-e25b7fa6-b1be-4952-8466-f1f48733b126-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__forest_d5/part-00002-e25b7fa6-b1be-4952-8466-f1f48733b126-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__forest_d5/part-00003-e25b7fa6-b1be-4952-8466-f1f48733b126-c000.snappy.parquet",
+      "bytes": 67327
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__ridge_010/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__ridge_010/part-00000-f39060f5-ac7b-4324-acd3-9e6fda508d89-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__ridge_010/part-00001-f39060f5-ac7b-4324-acd3-9e6fda508d89-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__ridge_010/part-00002-f39060f5-ac7b-4324-acd3-9e6fda508d89-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_context__ridge_010/part-00003-f39060f5-ac7b-4324-acd3-9e6fda508d89-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__forest_d3/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__forest_d3/part-00000-288f4e60-7ecf-48b5-8215-ea63530eab64-c000.snappy.parquet",
+      "bytes": 54486
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__forest_d3/part-00001-288f4e60-7ecf-48b5-8215-ea63530eab64-c000.snappy.parquet",
+      "bytes": 55126
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__forest_d3/part-00002-288f4e60-7ecf-48b5-8215-ea63530eab64-c000.snappy.parquet",
+      "bytes": 55053
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__forest_d3/part-00003-288f4e60-7ecf-48b5-8215-ea63530eab64-c000.snappy.parquet",
+      "bytes": 55438
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__ridge_010/_SUCCESS",
+      "bytes": 0
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__ridge_010/part-00000-ec2e26a8-8eca-47f8-a180-3611d0596481-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__ridge_010/part-00001-ec2e26a8-8eca-47f8-a180-3611d0596481-c000.snappy.parquet",
+      "bytes": 67328
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__ridge_010/part-00002-ec2e26a8-8eca-47f8-a180-3611d0596481-c000.snappy.parquet",
+      "bytes": 67343
+    },
+    {
+      "key": "outputs/task3/task3-20261101-v2/training/validation_predictions/b_price__ridge_010/part-00003-ec2e26a8-8eca-47f8-a180-3611d0596481-c000.snappy.parquet",
+      "bytes": 67328
+    }
+  ],
+  "completed_utc": "2026-11-01T01:44:39.120825+00:00",
+  "elapsed_seconds": 93.53142265999998
+}

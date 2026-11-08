@@ -1,0 +1,341 @@
+{
+  "run_id": "improvement-20261102-v1",
+  "cluster_id": "j-0305777MEI2M8GUIA3X",
+  "model_source_commit": "d75686f7b70921560279cb8b5fc8f1b73a1bbd7c",
+  "price_diagnostic_source_commit": "ccbe04fe6e19d68a8e71d73d37d87ec37ce21c7d",
+  "configuration": {
+    "Name": "QuantKings-Improvement-20261102",
+    "ReleaseLabel": "emr-7.10.0",
+    "Applications": [
+      {
+        "Name": "Hadoop"
+      },
+      {
+        "Name": "Hive"
+      },
+      {
+        "Name": "Tez"
+      },
+      {
+        "Name": "Spark"
+      },
+      {
+        "Name": "JupyterHub"
+      }
+    ],
+    "EbsRootVolumeSize": 30,
+    "Instances": {
+      "KeepJobFlowAliveWhenNoSteps": true,
+      "InstanceGroups": [
+        {
+          "Name": "Primary",
+          "InstanceRole": "MASTER",
+          "InstanceType": "m5.xlarge",
+          "InstanceCount": 1,
+          "Market": "ON_DEMAND"
+        },
+        {
+          "Name": "Core",
+          "InstanceRole": "CORE",
+          "InstanceType": "m5.xlarge",
+          "InstanceCount": 2,
+          "Market": "ON_DEMAND",
+          "EbsConfiguration": {
+            "EbsBlockDeviceConfigs": [
+              {
+                "VolumeSpecification": {
+                  "VolumeType": "gp3",
+                  "SizeInGB": 200,
+                  "Iops": 3000,
+                  "Throughput": 125
+                },
+                "VolumesPerInstance": 1
+              }
+            ]
+          }
+        }
+      ],
+      "Ec2SubnetId": "subnet-0c710209fa848d525"
+    },
+    "Configurations": [
+      {
+        "Classification": "hdfs-site",
+        "Properties": {
+          "dfs.replication": "2"
+        }
+      },
+      {
+        "Classification": "spark-defaults",
+        "Properties": {
+          "spark.dynamicAllocation.enabled": "false",
+          "spark.executor.instances": "2",
+          "spark.executor.cores": "2",
+          "spark.executor.memory": "6g"
+        }
+      },
+      {
+        "Classification": "hive-site",
+        "Properties": {
+          "hive.execution.engine": "tez"
+        }
+      }
+    ],
+    "ServiceRole": "EMR_DefaultRole_V2",
+    "JobFlowRole": "EMR_EC2_DefaultRole",
+    "LogUri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/logs/emr/",
+    "VisibleToAllUsers": true,
+    "Tags": [
+      {
+        "Key": "Project",
+        "Value": "QuantKings-INF2006"
+      },
+      {
+        "Key": "for-use-with-amazon-emr-managed-policies",
+        "Value": "true"
+      }
+    ],
+    "BootstrapActions": [
+      {
+        "Name": "Verified lightweight NumPy and Session Manager",
+        "ScriptBootstrapAction": {
+          "Path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/improvement/d75686f7b70921560279cb8b5fc8f1b73a1bbd7c/bootstrap.sh"
+        }
+      }
+    ],
+    "AutoTerminationPolicy": {
+      "IdleTimeout": 1800
+    },
+    "StepConcurrencyLevel": 1,
+    "Steps": [
+      {
+        "Name": "Improvement-Development-And-Fresh-Reload",
+        "ActionOnFailure": "CANCEL_AND_WAIT",
+        "HadoopJarStep": {
+          "Jar": "command-runner.jar",
+          "Args": [
+            "bash",
+            "-lc",
+            "set -euo pipefail; mkdir -p /home/hadoop/quant-kings-improvement; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/improvement/d75686f7b70921560279cb8b5fc8f1b73a1bbd7c/ /home/hadoop/quant-kings-improvement/ --recursive; python3 -m pip install --user --quiet nbformat==5.10.4 nbclient==0.10.2 ipykernel==6.29.5 python-dateutil==2.8.2; python3 -m ipykernel install --user --name python3; python3 /home/hadoop/quant-kings-improvement/execute_improvement.py --plan /home/hadoop/quant-kings-improvement/improvement-plan.json --run-id improvement-20261102-v1 --source-commit d75686f7b70921560279cb8b5fc8f1b73a1bbd7c; python3 /home/hadoop/quant-kings-improvement/collect_improvement.py --plan /home/hadoop/quant-kings-improvement/improvement-plan.json --run-id improvement-20261102-v1 --source-commit d75686f7b70921560279cb8b5fc8f1b73a1bbd7c"
+          ]
+        }
+      }
+    ]
+  },
+  "additional_step": {
+    "Name": "SourcePrice-Drift-And-Cost-Sensitivity-2016-Only",
+    "ActionOnFailure": "CANCEL_AND_WAIT",
+    "HadoopJarStep": {
+      "Jar": "command-runner.jar",
+      "Args": [
+        "bash",
+        "-lc",
+        "set -euo pipefail; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/improvement/ccbe04fe6e19d68a8e71d73d37d87ec37ce21c7d/price_diagnostics.py /home/hadoop/quant-kings-improvement/price_diagnostics.py; spark-submit --master yarn --deploy-mode client --num-executors 2 --executor-cores 2 --executor-memory 6g /home/hadoop/quant-kings-improvement/price_diagnostics.py --plan /home/hadoop/quant-kings-improvement/improvement-plan.json --run-id improvement-20261102-v1 --source-commit ccbe04fe6e19d68a8e71d73d37d87ec37ce21c7d"
+      ]
+    }
+  },
+  "source_assets": [
+    {
+      "key": "scripts/improvement/d75686f7b70921560279cb8b5fc8f1b73a1bbd7c/features.py",
+      "version_id": "OC8ICkdZHVRf2msmwdcF7e2vPGFKzKpu",
+      "etag": "\"4a6d33bd66b8b4da45b300374cbd8954\""
+    },
+    {
+      "key": "scripts/improvement/d75686f7b70921560279cb8b5fc8f1b73a1bbd7c/metrics.py",
+      "version_id": "JwWCTFY9yrmVmk2wdahEfM1vefNWGUEL",
+      "etag": "\"d33d63ec9c931dd45ebef125ac1e03a1\""
+    },
+    {
+      "key": "scripts/improvement/d75686f7b70921560279cb8b5fc8f1b73a1bbd7c/review_models.py",
+      "version_id": "vqxH9GFwZe1ni7O_UJ_ys9u2CIgm6rvl",
+      "etag": "\"f367a58a94af3acbf35c96ebcb1cc68b\""
+    },
+    {
+      "key": "scripts/improvement/d75686f7b70921560279cb8b5fc8f1b73a1bbd7c/review_io.py",
+      "version_id": "a30pBh0JX0_5.haIPmbK5zIAK3prsnoJ",
+      "etag": "\"888e76fccbe3b1b29b936a8ef49b3ac1\""
+    },
+    {
+      "key": "scripts/improvement/d75686f7b70921560279cb8b5fc8f1b73a1bbd7c/bootstrap.sh",
+      "version_id": "qAhj575TkzExh6CCSFqHBwZXnwjL1c8A",
+      "etag": "\"32bc72ab05ed495759de1cee0155efec\""
+    },
+    {
+      "key": "scripts/improvement/d75686f7b70921560279cb8b5fc8f1b73a1bbd7c/improve_features.py",
+      "version_id": "s3SiaMwj.yD_88J8BJvO5H8Dn7hfP7Y2",
+      "etag": "\"474f6d572194cf7e3baf7ebcc82e6d2f\""
+    },
+    {
+      "key": "scripts/improvement/d75686f7b70921560279cb8b5fc8f1b73a1bbd7c/run_improvement.py",
+      "version_id": "aRVtOEL0QbnN7nX66hV8YASiDOrpMbkr",
+      "etag": "\"90da9940e1f7117dd82ef9e166dbd16b\""
+    },
+    {
+      "key": "scripts/improvement/d75686f7b70921560279cb8b5fc8f1b73a1bbd7c/execute_improvement.py",
+      "version_id": "GchGcUSl2i8JcfQuqXhaFV.pZb5ItvAL",
+      "etag": "\"c73604079cec4076c1a53af243fba306\""
+    },
+    {
+      "key": "scripts/improvement/d75686f7b70921560279cb8b5fc8f1b73a1bbd7c/collect_improvement.py",
+      "version_id": "m3Z5vsDkd0GOlfIaePpww0BFGZvEE46Y",
+      "etag": "\"a2bdb1ad48b27e1bad013b78db1ef076\""
+    }
+  ],
+  "plan_asset": {
+    "ETag": "\"3452d929c6e7406d6d57a94b399a4981\"",
+    "ChecksumCRC32": "BUA6Cw==",
+    "ChecksumType": "FULL_OBJECT",
+    "ServerSideEncryption": "AES256",
+    "VersionId": "6FwiwuyAxLPrHq5iNU0y.JSatuGVctti"
+  },
+  "actual_resources": {
+    "instances": [
+      {
+        "id": "i-0ec58615067926ca3",
+        "type": "m5.xlarge",
+        "private_dns": "ip-172-31-5-190.ap-southeast-2.compute.internal",
+        "volumes": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "AttachTime": "2026-11-02T06:42:48+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-087edc3eacc806cf9",
+              "EbsCardIndex": 0
+            }
+          },
+          {
+            "DeviceName": "/dev/sdb",
+            "Ebs": {
+              "AttachTime": "2026-11-02T06:42:47.667000+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-0a8cad784af108633",
+              "EbsCardIndex": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "i-0b495701e19115bf9",
+        "type": "m5.xlarge",
+        "private_dns": "ip-172-31-5-76.ap-southeast-2.compute.internal",
+        "volumes": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "AttachTime": "2026-11-02T06:42:48+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-0297807cb189c403f",
+              "EbsCardIndex": 0
+            }
+          },
+          {
+            "DeviceName": "/dev/sdb",
+            "Ebs": {
+              "AttachTime": "2026-11-02T06:42:47.667000+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-0adeb83d50830538f",
+              "EbsCardIndex": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "i-0ebe210f8d3fa1c71",
+        "type": "m5.xlarge",
+        "private_dns": "ip-172-31-1-83.ap-southeast-2.compute.internal",
+        "volumes": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "AttachTime": "2026-11-02T06:42:48+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-0560e0be258644d3d",
+              "EbsCardIndex": 0
+            }
+          },
+          {
+            "DeviceName": "/dev/sdb",
+            "Ebs": {
+              "AttachTime": "2026-11-02T06:42:47.620000+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-01aadaef5ac99da57",
+              "EbsCardIndex": 0
+            }
+          },
+          {
+            "DeviceName": "/dev/sdc",
+            "Ebs": {
+              "AttachTime": "2026-11-02T06:42:47.620000+00:00",
+              "DeleteOnTermination": true,
+              "Status": "attached",
+              "VolumeId": "vol-01a0abb07c4e6740f",
+              "EbsCardIndex": 0
+            }
+          }
+        ]
+      }
+    ],
+    "volumes": [
+      {
+        "id": "vol-0297807cb189c403f",
+        "gib": 30,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-01a0abb07c4e6740f",
+        "gib": 32,
+        "type": "gp2",
+        "iops": 100
+      },
+      {
+        "id": "vol-01aadaef5ac99da57",
+        "gib": 32,
+        "type": "gp2",
+        "iops": 100
+      },
+      {
+        "id": "vol-0adeb83d50830538f",
+        "gib": 200,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-0560e0be258644d3d",
+        "gib": 30,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-087edc3eacc806cf9",
+        "gib": 30,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      },
+      {
+        "id": "vol-0a8cad784af108633",
+        "gib": 200,
+        "type": "gp3",
+        "iops": 3000,
+        "throughput": 125
+      }
+    ]
+  },
+  "test_2017_evaluated": false,
+  "ci": {
+    "model_run": 41401157200,
+    "price_diagnostic_run": 41402008843,
+    "conclusions": "success"
+  },
+  "fit_budget": "12 new fits plus four earlier-fold control refits; two final controls loaded from original checkpoints"
+}

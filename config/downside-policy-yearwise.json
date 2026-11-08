@@ -1,0 +1,17 @@
+{
+  "registered_utc": "2026-11-03T05:43:16.249172+00:00",
+  "model_source_commit": "5e5cfe2f9f7302aed35e4eba1a17d5f064243142",
+  "reason": "Opening quote gaps affect only 2015. Common-delay availability audit also failed, without computing returns. Original protocol defines separate yearly ledgers; global quote gate was too broad.",
+  "fixed_rule": "Apply original recorded-open policy separately to each 2014/2015/2016 ledger. Report only complete yearly ledgers, explicitly mark 2015 unavailable; do not remove stocks or intervals within any reported year; no pooled all-years return.",
+  "primary_year": 2016,
+  "cost_bps": [
+    0,
+    5,
+    10,
+    25
+  ],
+  "primary_cost_bps": 10,
+  "no_policy_returns_inspected": true,
+  "no_model_refits": true,
+  "delayed_alternative_used": false
+}

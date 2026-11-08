@@ -1,0 +1,198 @@
+{
+  "completed_utc": "2026-10-31T09:09:47.913457+00:00",
+  "application_id": "application_1793434956365_0012",
+  "tables": {
+    "study_a": {
+      "hdfs": {
+        "rows": 117333,
+        "row_hash_sum": "3173441342253429241775",
+        "columns": [
+          "Name",
+          "anchor_date",
+          "anchor_session_id",
+          "basket_coverage",
+          "basket_expected_stocks",
+          "basket_log_mean",
+          "basket_observed_stocks",
+          "daily_range",
+          "end_date",
+          "end_session_id",
+          "extreme_history_flag",
+          "history_date",
+          "log_relative_volume_20",
+          "nominal_friday",
+          "preparation_status",
+          "relative_move_20",
+          "relative_move_5",
+          "relative_move_60",
+          "relative_move_60_skip_5",
+          "source_log_ratio",
+          "split",
+          "target"
+        ]
+      },
+      "s3": {
+        "rows": 117333,
+        "row_hash_sum": "3173441342253429241775",
+        "columns": [
+          "Name",
+          "anchor_date",
+          "anchor_session_id",
+          "basket_coverage",
+          "basket_expected_stocks",
+          "basket_log_mean",
+          "basket_observed_stocks",
+          "daily_range",
+          "end_date",
+          "end_session_id",
+          "extreme_history_flag",
+          "history_date",
+          "log_relative_volume_20",
+          "nominal_friday",
+          "preparation_status",
+          "relative_move_20",
+          "relative_move_5",
+          "relative_move_60",
+          "relative_move_60_skip_5",
+          "source_log_ratio",
+          "split",
+          "target"
+        ]
+      },
+      "match": true
+    },
+    "study_b": {
+      "hdfs": {
+        "rows": 48482,
+        "row_hash_sum": "514110965461720394391",
+        "columns": [
+          "Name",
+          "anchor_date",
+          "anchor_session_id",
+          "available_date",
+          "basket_coverage",
+          "basket_expected_stocks",
+          "basket_log_mean",
+          "basket_observed_stocks",
+          "conflict_share_7",
+          "daily_range",
+          "end_date",
+          "end_session_id",
+          "event_intensity",
+          "extreme_history_flag",
+          "first_archive_date",
+          "history_date",
+          "last_archive_date",
+          "log_relative_volume_20",
+          "move5_x_tone",
+          "move60_x_intensity",
+          "nominal_friday",
+          "preparation_status",
+          "recent_days",
+          "reference_days",
+          "relative_move_20",
+          "relative_move_5",
+          "relative_move_60",
+          "relative_move_60_skip_5",
+          "source_log_ratio",
+          "split",
+          "target",
+          "tone_7",
+          "volume_x_tone"
+        ]
+      },
+      "s3": {
+        "rows": 48482,
+        "row_hash_sum": "514110965461720394391",
+        "columns": [
+          "Name",
+          "anchor_date",
+          "anchor_session_id",
+          "available_date",
+          "basket_coverage",
+          "basket_expected_stocks",
+          "basket_log_mean",
+          "basket_observed_stocks",
+          "conflict_share_7",
+          "daily_range",
+          "end_date",
+          "end_session_id",
+          "event_intensity",
+          "extreme_history_flag",
+          "first_archive_date",
+          "history_date",
+          "last_archive_date",
+          "log_relative_volume_20",
+          "move5_x_tone",
+          "move60_x_intensity",
+          "nominal_friday",
+          "preparation_status",
+          "recent_days",
+          "reference_days",
+          "relative_move_20",
+          "relative_move_5",
+          "relative_move_60",
+          "relative_move_60_skip_5",
+          "source_log_ratio",
+          "split",
+          "target",
+          "tone_7",
+          "volume_x_tone"
+        ]
+      },
+      "match": true
+    }
+  },
+  "overnight_review_flags": [
+    {
+      "Name": "VRTX",
+      "date": "2013-04-19",
+      "open": 81.55,
+      "close_lag_1": 52.87,
+      "overnight_move": 0.5424626442216758
+    },
+    {
+      "Name": "VRTX",
+      "date": "2014-06-24",
+      "open": 98.02,
+      "close_lag_1": 66.61,
+      "overnight_move": 0.4715508181954662
+    },
+    {
+      "Name": "DISCA",
+      "date": "2014-08-07",
+      "open": 43.25,
+      "close_lag_1": 83.02,
+      "overnight_move": -0.47904119489279684
+    },
+    {
+      "Name": "DISCK",
+      "date": "2014-08-07",
+      "open": 41.17,
+      "close_lag_1": 81.22,
+      "overnight_move": -0.4931051465156365
+    },
+    {
+      "Name": "BAX",
+      "date": "2015-07-01",
+      "open": 37.55,
+      "close_lag_1": 69.93,
+      "overnight_move": -0.46303446303446316
+    },
+    {
+      "Name": "NI",
+      "date": "2015-07-02",
+      "open": 17.61,
+      "close_lag_1": 45.45,
+      "overnight_move": -0.6125412541254126
+    },
+    {
+      "Name": "EBAY",
+      "date": "2015-07-20",
+      "open": 26.89,
+      "close_lag_1": 66.29,
+      "overnight_move": -0.5943581233971942
+    }
+  ],
+  "review_policy": "Retained as audit flags, not automatically deleted or externally adjusted. Not model features."
+}

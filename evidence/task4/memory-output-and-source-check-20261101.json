@@ -1,0 +1,51 @@
+{
+  "run_id": "task4-20261101-v1",
+  "notebook_started_utc": "2026-11-01T03:40:17.140994+00:00",
+  "notebook_completed_utc": "2026-11-01T03:42:23.226340+00:00",
+  "nodes": [
+    {
+      "node": "ip-172-31-8-103.ap-southeast-2.compute.internal",
+      "total_samples": 113,
+      "execution_samples": 25,
+      "last_sample": "2026-11-01T03:44:10.886244+00:00",
+      "execution_peak_used_gib": 6.184085845947266,
+      "whole_peak_used_gib": 6.184085845947266
+    },
+    {
+      "node": "ip-172-31-5-255.ap-southeast-2.compute.internal",
+      "total_samples": 113,
+      "execution_samples": 25,
+      "last_sample": "2026-11-01T03:44:10.410601+00:00",
+      "execution_peak_used_gib": 5.693584442138672,
+      "whole_peak_used_gib": 5.693584442138672
+    },
+    {
+      "node": "ip-172-31-15-1.ap-southeast-2.compute.internal",
+      "total_samples": 113,
+      "execution_samples": 25,
+      "last_sample": "2026-11-01T03:44:10.669380+00:00",
+      "execution_peak_used_gib": 8.649486541748047,
+      "whole_peak_used_gib": 8.649486541748047
+    }
+  ],
+  "scope": "Five-second host MemTotal-minus-MemAvailable; includes OS/services/monitoring; peaks are lower bounds, not executor heaps.",
+  "sampler_stop": [
+    {
+      "id": "i-0f3fe83d706298717",
+      "status": "Success"
+    },
+    {
+      "id": "i-08da4416d389534ff",
+      "status": "Success"
+    },
+    {
+      "id": "i-01037bd9b80e9aec2",
+      "status": "Success"
+    }
+  ],
+  "outputs_match": true,
+  "output_files": 115,
+  "output_bytes": 282035,
+  "task2_prepared_unchanged": true,
+  "all_task3_outputs_unchanged": true
+}

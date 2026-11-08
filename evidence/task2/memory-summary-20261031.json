@@ -1,0 +1,37 @@
+{
+  "method": "Five-second host-memory samples; includes services and monitoring. Sampled peaks are lower bounds; RSS sums can double-count shared pages.",
+  "full_run_started_utc": "2026-10-31T08:39:33.356393+00:00",
+  "full_run_completed_utc": "2026-10-31T09:09:25.908991+00:00",
+  "nodes": [
+    {
+      "node": "ip-172-31-2-119.ap-southeast-2.compute.internal",
+      "total_samples": 545,
+      "full_run_samples": 357,
+      "first_utc": "2026-10-31T08:27:26.877684+00:00",
+      "last_utc": "2026-10-31T09:12:58.028406+00:00",
+      "full_run_peak_used_gib": 5.326484680175781,
+      "full_run_peak_java_rss_sum_gib": 4.669826507568359,
+      "whole_sample_peak_used_gib": 6.618865966796875
+    },
+    {
+      "node": "ip-172-31-8-204.ap-southeast-2.compute.internal",
+      "total_samples": 545,
+      "full_run_samples": 357,
+      "first_utc": "2026-10-31T08:27:27.130162+00:00",
+      "last_utc": "2026-10-31T09:12:58.655729+00:00",
+      "full_run_peak_used_gib": 5.896205902099609,
+      "full_run_peak_java_rss_sum_gib": 5.2263031005859375,
+      "whole_sample_peak_used_gib": 7.9454498291015625
+    },
+    {
+      "node": "ip-172-31-9-46.ap-southeast-2.compute.internal",
+      "total_samples": 546,
+      "full_run_samples": 357,
+      "first_utc": "2026-10-31T08:27:22.330568+00:00",
+      "last_utc": "2026-10-31T09:12:58.623760+00:00",
+      "full_run_peak_used_gib": 8.387042999267578,
+      "full_run_peak_java_rss_sum_gib": 7.451423645019531,
+      "whole_sample_peak_used_gib": 8.67313003540039
+    }
+  ]
+}

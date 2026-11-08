@@ -1,0 +1,75 @@
+{
+  "completed_utc": "2026-11-03T07:03:38.292379+00:00",
+  "source_commit": "6a68a71f663af1f1d4e2b8e4bb0e0a7a5023075c",
+  "python_version": "3.9.25",
+  "applications": [
+    {
+      "argv": [
+        "yarn",
+        "application",
+        "-status",
+        "application_1793688894607_0001"
+      ],
+      "output": "Application Report : \n\tApplication-Id : application_1793688894607_0001\n\tApplication-Name : QuantKings-RiskFirst-develop\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793689006263\n\tFinish-Time : 1793689350014\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-5-142.ap-southeast-2.compute.internal:18080/history/application_1793688894607_0001/1\n\tRPC Port : -1\n\tAM Host : 172.31.1.214\n\tAggregate Resource Allocation : 5225048 MB-seconds, 1015 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "yarn",
+        "application",
+        "-status",
+        "application_1793688894607_0002"
+      ],
+      "output": "Application Report : \n\tApplication-Id : application_1793688894607_0002\n\tApplication-Name : QuantKings-RiskFirst-retest\n\tApplication-Type : SPARK\n\tUser : hadoop\n\tQueue : root.default\n\tApplication Priority : 0\n\tStart-Time : 1793689360280\n\tFinish-Time : 1793689408739\n\tProgress : 100%\n\tState : FINISHED\n\tFinal-State : SUCCEEDED\n\tTracking-URL : ip-172-31-5-142.ap-southeast-2.compute.internal:18080/history/application_1793688894607_0002/1\n\tRPC Port : -1\n\tAM Host : 172.31.1.214\n\tAggregate Resource Allocation : 675960 MB-seconds, 134 vcore-seconds\n\tAggregate Resource Preempted : 0 MB-seconds, 0 vcore-seconds\n\tLog Aggregation Status : SUCCEEDED\n\tDiagnostics : \n\tUnmanaged Application : false\n\tApplication Node Label Expression : <Not set>\n\tAM container Node Label Expression : <DEFAULT_PARTITION>\n\tTimeoutType : LIFETIME\tExpiryTime : UNLIMITED\tRemainingTime : -1seconds\n\n",
+      "exit_code": 0
+    }
+  ],
+  "hdfs_fsck": {
+    "argv": [
+      "hdfs",
+      "fsck",
+      "/user/hadoop/quant-kings/downside-sparse/sparse-20261103-v1"
+    ],
+    "output": "Connecting to namenode via http://ip-172-31-5-142.ap-southeast-2.compute.internal:9870/fsck?ugi=hadoop&path=%2Fuser%2Fhadoop%2Fquant-kings%2Fdownside-sparse%2Fsparse-20261103-v1\nFSCK started by hadoop (auth:SIMPLE) from /172.31.5.142 for path /user/hadoop/quant-kings/downside-sparse/sparse-20261103-v1 at Tue Nov 03 07:03:37 UTC 2026\n\n......\nStatus: HEALTHY\n Number of data-nodes:\t2\n Number of racks:\t\t1\n Total dirs:\t\t\t104\n Total symlinks:\t\t0\n\nReplicated Blocks:\n Total size:\t28216574 B\n Total files:\t667\n Total blocks (validated):\t582 (avg. block size 48482 B)\n Minimally replicated blocks:\t582 (100.0 %)\n Over-replicated blocks:\t0 (0.0 %)\n Under-replicated blocks:\t0 (0.0 %)\n Mis-replicated blocks:\t\t0 (0.0 %)\n Default replication factor:\t2\n Average block replication:\t2.0\n Missing blocks:\t\t0\n Corrupt blocks:\t\t0\n Missing replicas:\t\t0 (0.0 %)\n Blocks queued for replication:\t0\n\nErasure Coded Block Groups:\n Total size:\t0 B\n Total files:\t0\n Total block groups (validated):\t0\n Minimally erasure-coded block groups:\t0\n Over-erasure-coded block groups:\t0\n Under-erasure-coded block groups:\t0\n Unsatisfactory placement block groups:\t0\n Average block group size:\t0.0\n Missing block groups:\t\t0\n Corrupt block groups:\t\t0\n Missing internal blocks:\t0\n Blocks queued for replication:\t0\nFSCK ended at Tue Nov 03 07:03:37 UTC 2026 in 55 milliseconds\n\n\nThe filesystem under path '/user/hadoop/quant-kings/downside-sparse/sparse-20261103-v1' is HEALTHY\n",
+    "exit_code": 0
+  },
+  "hdfs_usage": {
+    "argv": [
+      "hdfs",
+      "dfs",
+      "-du",
+      "-s",
+      "/user/hadoop/quant-kings/downside-sparse/sparse-20261103-v1"
+    ],
+    "output": "28216574  56433148  /user/hadoop/quant-kings/downside-sparse/sparse-20261103-v1\n",
+    "exit_code": 0
+  },
+  "replication": {
+    "argv": [
+      "hdfs",
+      "getconf",
+      "-confKey",
+      "dfs.replication"
+    ],
+    "output": "2\n",
+    "exit_code": 0
+  },
+  "reload_checks": [
+    {
+      "id": "S0_risk_only",
+      "max_probability_error": 0,
+      "different_alerts": 0
+    },
+    {
+      "id": "T_screened_l1000_a00",
+      "max_probability_error": 0,
+      "different_alerts": 0
+    },
+    {
+      "id": "C0_original8",
+      "max_probability_error": 0,
+      "different_alerts": 0
+    }
+  ],
+  "test_2017_evaluated": false
+}

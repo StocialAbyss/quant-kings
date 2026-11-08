@@ -1,0 +1,65 @@
+{
+  "checked_utc": "2026-11-03T01:42:32.187454+00:00",
+  "cluster_id": "j-0341762161EEJ628V10I",
+  "cluster_status": {
+    "State": "TERMINATED",
+    "StateChangeReason": {
+      "Code": "ALL_STEPS_COMPLETED",
+      "Message": "Steps completed"
+    },
+    "Timeline": {
+      "CreationDateTime": "2026-11-03T01:21:07.892000+00:00",
+      "ReadyDateTime": "2026-11-03T01:30:00.027000+00:00",
+      "EndDateTime": "2026-11-03T01:42:03.436000+00:00"
+    }
+  },
+  "instances": [
+    {
+      "id": "i-086a28a92f88bd124",
+      "state": "terminated"
+    },
+    {
+      "id": "i-0cb94eb85cce5e4f3",
+      "state": "terminated"
+    },
+    {
+      "id": "i-05698e75aa66f623b",
+      "state": "terminated"
+    }
+  ],
+  "checked_volume_ids": [
+    "vol-0fb6d3cb1b99cfa6f",
+    "vol-074dc18fa868c6ac3",
+    "vol-0e26a2cae39add64e",
+    "vol-0b9579cff56df32ce",
+    "vol-048532306b1d0b67c",
+    "vol-0634cb226580fab4c",
+    "vol-082b6624cd6834f05"
+  ],
+  "remaining_volume_ids": [],
+  "steps": [
+    {
+      "Id": "s-06151931WD7NOU2CM37P",
+      "Name": "Accuracy-Seed-Stability-and-Fresh-Reload",
+      "Config": {
+        "Jar": "command-runner.jar",
+        "Properties": {},
+        "Args": [
+          "bash",
+          "-lc",
+          "set -euo pipefail; mkdir -p /home/hadoop/quant-kings-accuracy; aws s3 cp s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/accuracy-benchmark/4fbe850c67e6d9d50d98262f7da7afd3aaf8239e/ /home/hadoop/quant-kings-accuracy/ --recursive; python3 -m pip install --user --quiet nbformat==5.10.4 nbclient==0.10.2 ipykernel==6.29.5 python-dateutil==2.8.2; python3 -m ipykernel install --user --name python3; python3 /home/hadoop/quant-kings-accuracy/execute_accuracy_benchmark.py --plan /home/hadoop/quant-kings-accuracy/accuracy-benchmark-plan.json --run-id accuracy-20261103-v1 --source-commit 4fbe850c67e6d9d50d98262f7da7afd3aaf8239e; python3 /home/hadoop/quant-kings-accuracy/collect_accuracy_benchmark.py --plan /home/hadoop/quant-kings-accuracy/accuracy-benchmark-plan.json --run-id accuracy-20261103-v1 --source-commit 4fbe850c67e6d9d50d98262f7da7afd3aaf8239e"
+        ]
+      },
+      "ActionOnFailure": "TERMINATE_CLUSTER",
+      "Status": {
+        "State": "COMPLETED",
+        "StateChangeReason": {},
+        "Timeline": {
+          "CreationDateTime": "2026-11-03T01:21:07.928000+00:00",
+          "StartDateTime": "2026-11-03T01:30:05.359000+00:00",
+          "EndDateTime": "2026-11-03T01:40:39.635000+00:00"
+        }
+      }
+    }
+  ]
+}
