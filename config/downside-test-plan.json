@@ -1,0 +1,472 @@
+{
+  "version": "20261108-downside-test-v1",
+  "region": "ap-southeast-2",
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "purpose": "Single held-out 2017 test of the agreed, already-frozen risk-only downside benchmark. No fitting, no selection, no tuning.",
+  "registered_before_2017_read": "2026-11-08",
+  "price_audit_prefix": "outputs/task2/full-20261031-v1/audit/weekly_candidates",
+  "cleaned_prices_prefix": "outputs/task2/full-20261031-v1/cleaned/prices",
+  "frozen_prepared_prefix": "outputs/downside/downside-20261102-v1/develop/prepared/downside",
+  "expected_frozen_rows": 92803,
+  "risk_model_uri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/downside-sparse/sparse-20261103-v1/develop/models/S0_risk_only",
+  "risk_reference_2016": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only",
+  "cohort_2016": {
+    "year": 2016,
+    "cutoff_forecasts": 26220,
+    "unavailable_horizon_or_split_boundary": 2008,
+    "rows": 24212,
+    "events": 7283
+  },
+  "training_through_2015": {
+    "year": 2016,
+    "rows": 64528,
+    "events": 18497,
+    "prior": 0.286650756260848
+  },
+  "expected_2016_mean_weekly_ap": 0.40938,
+  "test_year": 2017,
+  "primary_fraction": 0.1,
+  "optional_fraction": 0.15,
+  "baselines": [
+    "never_event",
+    "global_frequency",
+    "history_frequency",
+    "historical_sigma",
+    "recent_loss"
+  ],
+  "bootstrap": {
+    "block_weeks": 8,
+    "replicates": 2000,
+    "seed": 1234
+  },
+  "tolerance": 1e-10,
+  "feature_match_tolerance": 1e-12,
+  "assessment_rules": {
+    "ranking_beats_chance": "Paired weekly AP difference versus global_frequency (AP equals weekly prevalence) has a 95% block-bootstrap lower bound above 0",
+    "beats_stock_history_rule": "Paired weekly AP difference versus history_frequency has a lower bound above 0",
+    "equivalent_to_historical_sigma": "Mean weekly AP equals historical_sigma within 1e-12 (one monotone feature)",
+    "accuracy_context": "Alert-decision accuracy is reported beside never_event accuracy; it is not a success criterion"
+  },
+  "input_sets": [
+    {
+      "prefix": "outputs/task2/full-20261031-v1/audit/weekly_candidates/",
+      "objects": [
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00000-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 407736,
+          "etag": "\"746f6a1ee85cf90ed41c23d21ab57233\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00001-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 268515,
+          "etag": "\"98377da54acb0acfad2a6618cc8e54b9\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00002-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 265709,
+          "etag": "\"3eb1b1fc73e4af5be6b2769b5865590b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00003-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 462118,
+          "etag": "\"35c031f6111cdb75e3b89052c17c7aa9\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00004-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 248014,
+          "etag": "\"b1f69b693cacc69c1e1982786d803736\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00005-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 265764,
+          "etag": "\"6e2b5c281aa225b93890cbc6765c8d28\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00006-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 234942,
+          "etag": "\"87755ba99bc4f9eeebeb843e9e5f5eb8\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00007-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 282681,
+          "etag": "\"a728c183a2fa377796d0f617dc39a251\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00008-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 203868,
+          "etag": "\"fa9a5a567b05a2fc2e7080b8e81cb49d\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00009-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 184708,
+          "etag": "\"8b37420a56ca2b966db3203e0482b31e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00010-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 184429,
+          "etag": "\"ca9ad637fbc787ffff553f455015203e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00011-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 202730,
+          "etag": "\"bb1967d3cd49e2fe605032d856ed3e4a\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00012-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 317066,
+          "etag": "\"c2de56624e18474dd68fd193afea09f8\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00013-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 183156,
+          "etag": "\"66c2932cc781ce96f91f88a5c1c864c1\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00014-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 86418,
+          "etag": "\"d91daaa4e99578278f35150c060c69a1\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00015-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 280748,
+          "etag": "\"3d33ce330d7a97e590b2fca05fc8e253\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00016-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 203590,
+          "etag": "\"8de8113fbccaee2d7ed714fea859d1d7\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00017-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 332927,
+          "etag": "\"8a59254db280d1ba0bb8d2be40137436\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00018-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 234891,
+          "etag": "\"aa5749a8c834ab1621c3fb80e4230aec\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00019-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 302000,
+          "etag": "\"a585601bb3fbc424b9b3875a29e9a6c0\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00020-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 248404,
+          "etag": "\"d707dd17b1335ff18cc0d1c6a548378a\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00021-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 108048,
+          "etag": "\"fe32caf10f7b6e3902126a8577b51e43\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00022-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 299219,
+          "etag": "\"5f4e138d221cc887052f6109b54a6669\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00023-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 236027,
+          "etag": "\"cf2b7707ab54911873d894cf7e0fba34\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00024-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 299451,
+          "etag": "\"0707a2990949e3896457e68db30d2505\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00025-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 332848,
+          "etag": "\"eae369235f5156ed025c7b4938946bce\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00026-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 334859,
+          "etag": "\"f1e6ac0497164d16f1c54842ba6dd35d\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00027-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 333966,
+          "etag": "\"420a8cedff7937d3573a723daef820c4\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00028-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 99696,
+          "etag": "\"5391de3ef2227b37734bd413cdc4fa06\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00029-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 202746,
+          "etag": "\"c913da11c4fb7ec0e4aad1a1586733f5\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00030-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 355796,
+          "etag": "\"85b72cb01a8a4dcf28de912526edf7cb\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/audit/weekly_candidates/part-00031-4927f18e-5dcc-4a06-addd-6eeb102ca838-c000.snappy.parquet",
+          "bytes": 300181,
+          "etag": "\"84467870f49b13e86cdc1b98b79e75a4\""
+        }
+      ]
+    },
+    {
+      "prefix": "outputs/task2/full-20261031-v1/cleaned/prices/",
+      "objects": [
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00000-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 536624,
+          "etag": "\"e828461c05a19c9b2ab7cb56412f340b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00001-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 528948,
+          "etag": "\"e68bc9f48f5733f43dc30ad65de8ae92\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00002-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 531716,
+          "etag": "\"614a08873c7c18b4f61a7740272a56ab\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00003-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 531968,
+          "etag": "\"83d811d94bfe4615fe0bf3c9cfd30d00\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00004-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 535715,
+          "etag": "\"565016849e775e8328d2b69b595fa769\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00005-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 534405,
+          "etag": "\"74b1277dc15c8bdf4060a9b5c5c4ed3c\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00006-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 531573,
+          "etag": "\"3afb9fb4efa4e6b91b674b07d94dbdea\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00007-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 525863,
+          "etag": "\"ce5305503482e2f26cf8a6832a5df065\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00008-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 527550,
+          "etag": "\"c217e1541d96144b42fa1ec9f23c136e\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00009-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 534849,
+          "etag": "\"ddd042b192d83a3acb0f690fefcf2c51\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00010-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530357,
+          "etag": "\"327622fc9cc2da3977376e1cc1332f4b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00011-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 533064,
+          "etag": "\"81ec835879d79c6e3524f7f077e0dc77\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00012-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 534530,
+          "etag": "\"f8c9aa266beaf5bf2dcdcf648f70507c\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00013-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 526742,
+          "etag": "\"8fe3fc2e17fba064c04a09b035f33b9f\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00014-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 529658,
+          "etag": "\"8179c2e64b84b5b321a998ec835c714b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00015-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530313,
+          "etag": "\"377e8faea8a8883589ee6ec84c5d09a5\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00016-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 529847,
+          "etag": "\"bbe8e8ed44b3fcd7e09b7cff2db710b4\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00017-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 535108,
+          "etag": "\"3cac1607cf9942d2cf4d0928713ea001\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00018-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 533339,
+          "etag": "\"175c1efd709b64bf56decc1236c4f443\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00019-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 533289,
+          "etag": "\"42ed61d65dffa73c75301a70e12c8290\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00020-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530202,
+          "etag": "\"2f7a0ffeda337074019e12858b300e27\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00021-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 532260,
+          "etag": "\"1eb78c5f20c8a9c1dca9924ab2f27a27\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00022-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 528607,
+          "etag": "\"b8b92fbeb3c2beee4f0cafb4218911f1\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00023-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 532354,
+          "etag": "\"0ed3a60c479db3c467d1f183bd17786b\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00024-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 534140,
+          "etag": "\"48724e947c5915f5a665f7444f19c824\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00025-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530997,
+          "etag": "\"556bfe8c429ba4ad4b824fe4ef57a1b3\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00026-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 532202,
+          "etag": "\"4c1a1c027d125d1697df696ace8c504d\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00027-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 532231,
+          "etag": "\"f108ff3d2ba1dd9df9c001ff5cb05639\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00028-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 533434,
+          "etag": "\"46cf0a479de2a2063ef413cb10d1e0c0\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00029-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530204,
+          "etag": "\"b19a0dac56d50ad5104db81dbcd808b4\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00030-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 527297,
+          "etag": "\"a7ba9c528c523e5aa66a1c4d59bed93f\""
+        },
+        {
+          "key": "outputs/task2/full-20261031-v1/cleaned/prices/part-00031-973e4e9d-a667-4e7a-85f6-bfe553f6543a-c000.snappy.parquet",
+          "bytes": 530359,
+          "etag": "\"5454a1f1f6d48301c10dcaa108eb6f37\""
+        }
+      ]
+    },
+    {
+      "prefix": "outputs/downside/downside-20261102-v1/develop/prepared/downside/",
+      "objects": [
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00000-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2215783,
+          "etag": "\"df99d3e9a2eef7053382222c7f3009bd\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00001-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2566949,
+          "etag": "\"c8215c4229384ac2f841363676d3deac\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00002-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2600149,
+          "etag": "\"70b85c6ed9f6195562a1b1b0d316f19d\""
+        },
+        {
+          "key": "outputs/downside/downside-20261102-v1/develop/prepared/downside/part-00003-459ce07b-3a52-46ed-bab2-f2868758fe64-c000.snappy.parquet",
+          "bytes": 2435222,
+          "etag": "\"09ac64c0fb9d5129737736cdb0734439\""
+        }
+      ]
+    },
+    {
+      "prefix": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/",
+      "objects": [
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/_SUCCESS",
+          "bytes": 0,
+          "etag": "\"d41d8cd98f00b204e9800998ecf8427e\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00000-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 63468,
+          "etag": "\"ed9093549b45aed93783f332ce373ab6\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00001-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 97250,
+          "etag": "\"c73bb0eb931471da39a94084d19252be\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00002-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 63668,
+          "etag": "\"6491ac42e8090401ea8fb8359d00d10d\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00003-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 72007,
+          "etag": "\"3ca58c009bb78c91be813f8c0364038b\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00004-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 37982,
+          "etag": "\"e5024543e7e665656c84bfe702cafba5\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00005-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 21017,
+          "etag": "\"e1e0d5d641656f517afa396e3a928f5d\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00006-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 46744,
+          "etag": "\"ef6da780ee82e93a6fd41a9348271a7e\""
+        },
+        {
+          "key": "outputs/downside-sparse/sparse-20261103-v1/develop/reference/2016/S0_risk_only/part-00007-5b0826bb-ef51-4037-a8ad-1ddea0188fcf-c000.snappy.parquet",
+          "bytes": 80550,
+          "etag": "\"49bf88fb09c369e50fa1ac69f49a33a6\""
+        }
+      ]
+    }
+  ]
+}
