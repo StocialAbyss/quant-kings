@@ -49,3 +49,40 @@ spark-submit --deploy-mode client --num-executors 2 --executor-cores 2 --executo
 The final log line starts `DOWNSIDE_2017`.
 
 Tests: `tests/test_downside_test.py`. They cover the plan and the single-use guard, the claim that extending prices leaves earlier rows unchanged, and that the JVM probability read matches the earlier Python UDF exactly.
+
+## Results: run downside-test-20261108 (8 November 2026)
+
+**Run.** The run took 1 min 59 s on the reference cluster. It used one fresh application with no fitting; the evidence is in `evidence/downside-test/downside-test-20261108/test.json` and in S3. All 12 pre-test checks passed:
+- The rebuilt table has 118,838 rows. The 92,803 earlier rows are identical to the frozen table: same keys, same features, same matured labels, and only open horizons were completed.
+- The training prior was reproduced.
+- The 2016 AP matches the frozen record.
+
+The saved pipeline reproduced its 2016 scores with a maximum error of 0.0 and 0 different alerts. 2017 had 26,035 cutoff forecasts and 24,019 matured outcomes, of which 5,015 were events (prevalence 20.9%, against 30.1% in 2016).
+
+| 2017 | Mean weekly AP | Precision | Recall | Accuracy | Brier |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **S0_risk_only, top 10% (agreed benchmark)** | **0.3130** | 36.8% | 17.8% | 76.5% | **0.1643** |
+| S0_risk_only, optional top 15% | 0.3130 | 35.1% | 25.4% | 74.6% | 0.1643 |
+| history_frequency | 0.3388 | 42.0% | 20.3% | 77.5% | 0.1760 |
+| historical_sigma | 0.3130 | 36.8% | 17.8% | 76.5% | n/a |
+| recent_loss | 0.2600 | 31.5% | 15.2% | 75.4% | n/a |
+| global_frequency | 0.2088 | n/a | 0.0% | 79.1% | 0.1713 |
+| never_event | 0.2088 | n/a | 0.0% | 79.1% | 0.2088 |
+
+Paired weekly AP differences for the benchmark, 2017, 8-week block bootstrap:
+
+| Benchmark minus | Mean | 95% interval |
+| --- | ---: | --- |
+| global_frequency (chance) | +0.104 | [+0.088, +0.121] |
+| recent_loss | +0.053 | [+0.038, +0.069] |
+| history_frequency | -0.026 | [-0.046, -0.006] |
+
+**Pre-registered assessment:**
+- Ranking beats chance: **yes**.
+- Beats the stock-history rule: **no**.
+- Equivalent to historical_sigma: **yes**.
+
+**Interpretation:**
+- The frozen benchmark generalised to the held-out year. Flagged stocks were 1.76 times as likely as average to suffer a 5% drop (precision 36.8% against prevalence 20.9%). Its probabilities had the best Brier score of all rules (0.164).
+- On ranking, each stock's own recent event frequency did better in 2017, and the interval excludes zero. In 2016 the order was reversed (0.409 against 0.375). This was not selected in advance and does not replace the benchmark. Like Task 3B, it shows that which simple risk rule ranks best changes from year to year.
+- Accuracy remained below the never-event rule (76.5% against 79.1%), confirming that accuracy is not a suitable success measure for this rare-event watchlist.
