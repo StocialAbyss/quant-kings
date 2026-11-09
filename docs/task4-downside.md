@@ -49,4 +49,24 @@ The dev profile has no GDELT coverage in 2016-2017, so its Q3 chart says so and 
 
 ## Results
 
-To be filled in from the first full timed run.
+**Preliminary check (9 November 2026, commit `3d3ce88`).** These come from SQL run on the saved `combined-full-01` outputs. The timed runs will produce the same tables.
+
+Hive's counts reconcile exactly with the Spark evaluation:
+- 2016: 49 weeks, 24,212 rows, 7,283 events, 2,450 alerts, 1,101 alert events.
+- 2017: 48 weeks, 24,019 rows, 5,015 events, 2,423 alerts, 891 alert events.
+
+| | 2016 | 2017 |
+| --- | --- | --- |
+| Watchlist precision vs all-name event rate | 44.9% vs 30.1% (lift 1.49) | 36.8% vs 20.9% (lift 1.76) |
+| Recall at the 10% budget | 15.1% | 17.8% |
+| Best / worst quarter by lift | Q1 1.70 / Q3 1.30 | Q2 1.91 / Q4 1.67 |
+| Alerts in the high-volatility tercile | 100% (precision 44.9% vs tercile base 34.8%) | 98.5% (36.8% vs 34.1%) |
+| Event rate, lowest vs highest relative-volume fifth | 29.8% vs 32.3% | 20.7% vs 22.6% |
+| High-minus-low volume gap within high volatility | +8.3 pts | +5.9 pts |
+| Event rate by GDELT tone (negative / middle / positive) | 35.2% / 30.2% / 23.8% (18/16/15 weeks) | 20.2% / 18.9% / 20.6% (2/7/17 weeks) |
+| GDELT coverage of realised forecasts | 100% | 54% (coverage ends mid-2017) |
+
+**Reading these results:**
+- **Q1, reliability.** The watchlist beat the base rate in every quarter of both years, but almost all of that lift comes from choosing high-volatility names. Within the high-volatility tercile its precision is only slightly above that tercile's own event rate: lift about 1.08 in 2017 and 1.29 in 2016. This is what a risk-only model built on `log_sigma_20` should do. Its business value is concentrating attention on volatile names, not finding risk among calm ones.
+- **Q2, volume.** Unusual volume adds a little information beyond volatility, and only for already-volatile stocks: +8.3 and +5.9 points. It adds almost nothing in the low and medium terciles.
+- **Q3, news.** In 2016, weeks with negative GDELT tone had clearly more downside events than positive-tone weeks: 35.2% vs 23.8%, about 16–18 weeks per group. 2017 can't confirm this. Only 26 weeks have coverage, and under the 2016 cut points they are mostly positive-tone (17 weeks, against only 2 negative). This is descriptive, with weeks as the unit.

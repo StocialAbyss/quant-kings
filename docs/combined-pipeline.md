@@ -87,3 +87,35 @@ Staging on the fresh cluster took 321 s (copies plus distributed SHA-256 check) 
 The selected rule and the conclusions are unchanged: rules led on 2016; the selected 20-session reversal was at chance in 2017 (IC 0.0032, p = 0.30); learned models beat chance in 2017 but were not selected.
 
 **Later runs** are checked against this deterministic reference. Since 9 November, `evidence/project/combined-full-01/task3b` is the default `--task3b-reference`.
+
+## Assessed timing series (9-10 November 2026, commit `3d3ce88`, one reference cluster)
+
+Twelve runs from `scripts/pipeline/timed_runs.sh`: 3 repeats × dev/full × reference/alternative. Reference and alternative runs alternate within each repeat. The only difference in the alternative is Hadoop Streaming map concurrency, 8 instead of 4. Each stage is timed with `/usr/bin/time -v`, and processing time excludes staging. `scripts/pipeline/timing_summary.py` builds the tables, stored at `s3://<bucket>/evidence/project/timing-summary-t4/`.
+
+| Profile / config | Runs | Processing median | Range | Streaming median | Speed-up (ref ÷ alt) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| dev, reference | 3 | 890 s (14.8 min) | 889-904 s | 104 s | |
+| dev, alternative | 3 | 896 s (14.9 min) | 879-900 s | 100 s | processing ×0.99, streaming ×1.04 (no material change) |
+| full, reference | 3 | 2,086 s (34.8 min) | 2,056-2,147 s | 1,272 s | |
+| full, alternative | 3 | 1,889 s (31.5 min) | 1,849-1,949 s | 1,069 s | processing ×1.10 (−9.4%), streaming ×1.19 (−16%) |
+
+| Stage | Dev | Full |
+| --- | ---: | ---: |
+| Hive events | 25 s | 25-27 s |
+| Spark features | 84-87 s | 87-93 s |
+| Downside train + reload | 163-170 s | 167-175 s |
+| Task 3B prepare + train + evaluate | 388-398 s | 397-410 s |
+| Hive Task 3B | 41-51 s | 41-53 s |
+| Task 4 Hive + report | 41-44 s | 40-47 s |
+| Export | 28-31 s | 29-32 s |
+
+**What the timings show:**
+- **The alternative helps only where there is work for it.** Streaming is the only stage whose cost grows with the GDELT corpus, rising from about 100 s on dev to about 1,270 s on full. Doubling its map concurrency cut full-profile Streaming by 16% and total processing by 9.4%. Every repeat of the alternative was faster than every repeat of the reference: 1,849-1,949 s against 2,056-2,147 s. On dev, 42 archives are too few to fill the extra slots, so there is no material change.
+- **The remaining stages are fixed costs.** They don't depend on the GDELT profile, and together they take about 13 min in every run.
+- **Memory is the limit.** All 12 runs reached the 12,288 MB YARN capacity of at least one m5.xlarge core node.
+- **Reproduction held in every run.** All 12 runs passed every check:
+  - all stages exited 0;
+  - Task 2 checks passed;
+  - the downside model rebuilt identically and matched the recorded 2017 test;
+  - Task 3B reproduced `combined-full-01` exactly, GBTs included, confirming the determinism fix;
+  - Task 4's Hive counts reconciled with the Spark evaluation.
