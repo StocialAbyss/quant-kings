@@ -1,0 +1,391 @@
+"""Stages of the combined Quant Kings pipeline on one EMR cluster.
+
+The combined notebook (`notebooks/QuantKings_Combined_Pipeline.ipynb`) calls one method per cell:
+
+  stage_raw -> start_processing -> streaming -> hive_events -> spark_features -> downside_train
+  -> downside_reload -> task3b_prepare -> task3b_train -> task3b_evaluate -> hive_task3b
+  -> reproduction -> export -> finish
+
+Each command runs under `/usr/bin/time -v`; its log, exit code and wall time are recorded and the
+state is saved locally and to S3 after every stage. Staging (restoring the selected originals into
+HDFS) is timed separately and excluded from processing time, as the Q&A allows. Processing time is the
+sum of the processing stages; wall time runs from `start_processing` to the end of `export`.
+A background sampler records YARN node memory/vcores (ResourceManager REST API) and primary-host
+memory every 10 seconds. Nothing here creates or deletes AWS resources.
+"""
+from datetime import datetime, timezone
+import glob
+import json
+from pathlib import Path
+import re
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import urllib.request
+
+REPO = Path(__file__).resolve().parents[2]
+BUCKET = 'quant-kings-corpus-043472819396-ap-southeast-2-an'
+REGION = 'ap-southeast-2'
+RAW_ROOT = '/user/hadoop/quant-kings/raw'
+RAW_FILES = 1045
+PROFILES = {'dev': 42, 'full': 731}
+DEFAULT_RESOURCES = {'num_executors': 2, 'executor_cores': 2, 'executor_memory': '6g',
+                     'shuffle_partitions': 32, 'streaming_map_limit': 4}
+PROCESSING_STAGES = ['streaming', 'hive_events', 'spark_features', 'downside_train', 'downside_reload',
+                     'task3b_prepare', 'task3b_train', 'task3b_evaluate', 'hive_task3b', 'export']
+RECORDED = {'downside_test': 'evidence/downside-test/downside-test-20261108/test.json',
+            'task3b_selection': 'evidence/task3b/t3b-dev-20261108/selection.json',
+            'task3b_evaluation': 'evidence/task3b/t3b-dev-20261108/evaluation.json',
+            'task2_preparation': REPO / 'evidence' / 'task2' / 'preparation-summary-20261031.json'}
+RECOVERY = REPO / 'scripts' / 'recovery'
+DOWNSIDE_PY_FILES = [RECOVERY / n for n in ['downside_features.py', 'downside_metrics.py', 'downside_refinement.py',
+                                            'downside_sparse.py', 'metrics.py', 'review_io.py', 'run_downside_test.py',
+                                            'downside_test_rules.py']]
+
+
+def utc():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def validate_run(run_id, profile, resources):
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{2,40}', run_id):
+        raise ValueError('Run ID: 3-41 lowercase letters, digits and hyphens')
+    if profile not in PROFILES:
+        raise ValueError('Profile must be one of ' + str(sorted(PROFILES)))
+    unknown = set(resources) - set(DEFAULT_RESOURCES)
+    if unknown:
+        raise ValueError('Unknown resource settings: ' + str(sorted(unknown)))
+    merged = dict(DEFAULT_RESOURCES, **resources)
+    if not re.fullmatch(r'\d+[gm]', str(merged['executor_memory'])):
+        raise ValueError('executor_memory like 6g or 4096m')
+    for k in ['num_executors', 'executor_cores', 'shuffle_partitions', 'streaming_map_limit']:
+        if int(merged[k]) < 1:
+            raise ValueError(k + ' must be positive')
+    return merged
+
+
+def spark_argv(script, args, resources, py_files=()):
+    """Pure: the spark-submit command used for every Spark stage."""
+    argv = ['spark-submit', '--master', 'yarn', '--deploy-mode', 'client',
+            '--num-executors', str(resources['num_executors']), '--executor-cores', str(resources['executor_cores']),
+            '--executor-memory', str(resources['executor_memory']), '--conf', 'spark.dynamicAllocation.enabled=false']
+    if py_files:
+        argv += ['--py-files', ','.join(str(p) for p in py_files)]
+    return argv + [str(script)] + [str(a) for a in args]
+
+
+def streaming_argv(jar, run_id, task2_root, map_limit):
+    """Pure: identical Hadoop Streaming settings to scripts/task2/run_pipeline.py except the map limit."""
+    return ['hadoop', 'jar', jar,
+            '-D', 'mapreduce.job.name=QuantKings-Combined-' + run_id,
+            '-D', 'mapreduce.input.lineinputformat.linespermap=10',
+            '-D', 'mapreduce.job.running.map.limit=' + str(map_limit),
+            '-D', 'mapreduce.map.memory.mb=2048', '-D', 'mapreduce.map.java.opts=-Xmx512m',
+            '-D', 'mapreduce.reduce.memory.mb=2048', '-D', 'mapreduce.reduce.java.opts=-Xmx512m',
+            '-D', 'mapreduce.job.reduces=1', '-D', 'mapreduce.output.textoutputformat.separator=',
+            '-files', str(REPO / 'scripts' / 'task2' / 'gdelt_stream.py'),
+            '-inputformat', 'org.apache.hadoop.mapred.lib.NLineInputFormat',
+            '-input', task2_root + '/archives.txt', '-output', task2_root + '/streaming',
+            '-mapper', 'python3 gdelt_stream.py mapper', '-reducer', 'python3 gdelt_stream.py reducer']
+
+
+def summarize_stages(stages):
+    """Pure: processing total and per-stage table from recorded stages."""
+    timed = [s for s in stages if s['name'] in PROCESSING_STAGES]
+    return {'processing_seconds': sum(s['seconds'] for s in timed),
+            'excluded_seconds': sum(s['seconds'] for s in stages if s['name'] not in PROCESSING_STAGES),
+            'stages': [{'name': s['name'], 'seconds': round(s['seconds'], 2), 'processing': s['name'] in PROCESSING_STAGES,
+                        'max_rss_kb': s.get('max_rss_kb')} for s in stages]}
+
+
+def compare_task3b(new_selection, old_selection, new_eval, old_eval, tol=1e-9):
+    """Pure: does this run reproduce the recorded Task 3B selection and results?"""
+    out = {'same_selected': new_selection['selected'] == old_selection['selected'],
+           'same_validation_order': new_selection['validation_order'] == old_selection['validation_order'], 'differences': []}
+    for i, m in old_selection['validation_metrics'].items():
+        for k in ['mean_weekly_ic', 'mean_weekly_spread', 'mean_weekly_half_accuracy']:
+            a, b = new_selection['validation_metrics'][i][k], m[k]
+            if (a is None) != (b is None) or (a is not None and abs(a - b) > tol):
+                out['differences'].append(['validation', i, k, a, b])
+    if new_eval is not None and old_eval is not None:
+        for i, c in old_eval['test_2017']['permutation']['candidates'].items():
+            for k in ['ic', 'spread', 'half_accuracy']:
+                a, b = new_eval['test_2017']['permutation']['candidates'][i][k]['observed'], c[k]['observed']
+                if abs(a - b) > tol:
+                    out['differences'].append(['test_2017', i, k, a, b])
+    out['reproduced'] = out['same_selected'] and out['same_validation_order'] and not out['differences']
+    return out
+
+
+class Sampler(threading.Thread):
+    def __init__(self, interval=10):
+        super().__init__(daemon=True)
+        self.interval, self.samples, self.stop_event = interval, [], threading.Event()
+        self.rm = 'http://' + socket.getfqdn() + ':8088/ws/v1/cluster/nodes'
+
+    def run(self):
+        while not self.stop_event.is_set():
+            point = {'utc': utc()}
+            try:
+                with urllib.request.urlopen(self.rm, timeout=5) as resp:
+                    nodes = json.loads(resp.read())['nodes']['node']
+                point['nodes'] = [{'host': n['nodeHostName'], 'used_mb': n.get('usedMemoryMB'),
+                                   'available_mb': n.get('availMemoryMB'), 'used_vcores': n.get('usedVirtualCores')} for n in nodes]
+            except Exception as e:  # sampling must never break the pipeline
+                point['rm_error'] = type(e).__name__
+            try:
+                mem = {k: int(v.split()[0]) for k, v in (l.split(':', 1) for l in Path('/proc/meminfo').read_text().splitlines())}
+                point['primary_used_mb'] = (mem['MemTotal'] - mem['MemAvailable']) // 1024
+            except Exception as e:
+                point['meminfo_error'] = type(e).__name__
+            self.samples.append(point)
+            self.stop_event.wait(self.interval)
+
+    def summary(self):
+        peaks = {}
+        for p in self.samples:
+            for n in p.get('nodes', []):
+                peaks[n['host']] = max(peaks.get(n['host'], 0), n['used_mb'] or 0)
+        used = [p['primary_used_mb'] for p in self.samples if 'primary_used_mb' in p]
+        return {'interval_seconds': self.interval, 'samples': len(self.samples), 'yarn_peak_used_mb_by_node': peaks,
+                'primary_host_peak_used_mb': max(used) if used else None,
+                'scope': 'YARN container allocations and primary host memory, sampled; peaks are lower bounds between samples.'}
+
+
+class Run:
+    def __init__(self, run_id, profile, source_commit, resources=None, work=None):
+        import boto3
+        self.resources = validate_run(run_id, profile, resources or {})
+        self.run_id, self.profile, self.source_commit = run_id, profile, source_commit
+        self.archive_limit = PROFILES[profile]
+        self.root = '/user/hadoop/quant-kings/project/' + run_id
+        self.task2_root = self.root + '/task2'
+        self.database = 'qk_' + run_id.replace('-', '_')
+        self.work = Path(work or (REPO / 'runs' / run_id))
+        self.logs, self.evidence = self.work / 'logs', self.work / 'evidence'
+        self.logs.mkdir(parents=True, exist_ok=True)
+        self.evidence.mkdir(parents=True, exist_ok=True)
+        self.prefix = 'evidence/project/' + run_id
+        self.s3 = boto3.client('s3', region_name=REGION)
+        self.sampler, self.processing_started = None, None
+        self.state = {'run_id': run_id, 'profile': profile, 'archive_limit': self.archive_limit,
+                      'source_commit': source_commit, 'resources': self.resources, 'hdfs_root': self.root,
+                      'hive_database': self.database, 'started_utc': utc(), 'stages': [], 'status': 'running'}
+        self.save()
+
+    # ---- infrastructure -------------------------------------------------
+    def save(self):
+        (self.evidence / 'run.json').write_text(json.dumps(self.state, indent=2, default=str))
+        self.s3.put_object(Bucket=BUCKET, Key=self.prefix + '/run.json', ContentType='application/json',
+                           Body=json.dumps(self.state, indent=2, default=str).encode(), ServerSideEncryption='AES256')
+
+    def command(self, name, argv):
+        print('START', name, flush=True)
+        log = self.logs / (name + '.log')
+        started, tick = utc(), time.monotonic()
+        with log.open('w') as out:
+            out.write('$ ' + ' '.join(argv) + '\n')
+            out.flush()
+            proc = subprocess.run(['/usr/bin/time', '-v', *argv], stdout=out, stderr=subprocess.STDOUT, cwd=str(REPO))
+        text = log.read_text(errors='replace')
+        rss = re.findall(r'Maximum resident set size \(kbytes\): (\d+)', text)
+        stage = {'name': name, 'started_utc': started, 'completed_utc': utc(), 'seconds': time.monotonic() - tick,
+                 'exit_code': proc.returncode, 'max_rss_kb': int(rss[-1]) if rss else None}
+        self.state['stages'].append(stage)
+        self.s3.upload_file(str(log), BUCKET, self.prefix + '/logs/' + log.name, ExtraArgs={'ServerSideEncryption': 'AES256'})
+        self.save()
+        print(json.dumps(stage), flush=True)
+        if proc.returncode:
+            self.state['status'] = 'failed at ' + name
+            self.save()
+            raise RuntimeError(name + ' failed; last log lines:\n' + text[-4000:])
+        return text
+
+    def hdfs(self, *args):
+        return subprocess.check_output(['hdfs', 'dfs', *args], text=True)
+
+    def spark(self, name, script, args, py_files=()):
+        return self.command(name, spark_argv(script, args, self.resources, py_files))
+
+    # ---- stages ---------------------------------------------------------
+    def environment(self):
+        def out(argv):
+            try:
+                return subprocess.run(argv, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120).stdout[-3000:]
+            except Exception as e:
+                return type(e).__name__
+        env = {'python': sys.version, 'host': socket.getfqdn(),
+               'spark': out(['spark-submit', '--version']), 'hadoop': out(['hadoop', 'version']),
+               'hive': out(['hive', '--version']), 'yarn_nodes': out(['yarn', 'node', '-list']),
+               'hdfs_report': out(['hdfs', 'dfsadmin', '-report'])[:3000],
+               'numpy': out([sys.executable, '-c', 'import numpy; print(numpy.__version__)']).strip()}
+        for path in ['/mnt/var/lib/info/extraInstanceData.json', '/mnt/var/lib/info/job-flow.json']:
+            if Path(path).exists():
+                env[Path(path).name] = Path(path).read_text()[:3000]
+        self.state['environment'] = env
+        self.save()
+        return env
+
+    def stage_raw(self):
+        """Restore the 1,045 selected originals into HDFS (excluded from processing time)."""
+        try:
+            listing = [l.split() for l in self.hdfs('-ls', '-R', RAW_ROOT).splitlines()]
+            files = [p for p in listing if len(p) >= 8 and p[0].startswith('-')]
+        except subprocess.CalledProcessError:
+            files = []
+        if len(files) == RAW_FILES:
+            self.state['staging'] = {'skipped': 'already staged on this cluster', 'files': len(files)}
+            self.save()
+            return self.state['staging']
+        sys.path.insert(0, str(REPO / 'scripts' / 'task2'))
+        import run_pipeline
+        tick = time.monotonic()
+        staging = run_pipeline.restore(self.s3, self.command)
+        summary = self.evidence / 'integrity-summary.json'
+        self.spark('verify_staged', REPO / 'scripts' / 'task2' / 'verify_staged.py', ['--summary', summary])
+        staging['integrity'] = json.loads(summary.read_text()) if summary.exists() else None
+        staging['seconds_including_integrity'] = time.monotonic() - tick
+        self.state['staging'] = staging
+        self.save()
+        return staging
+
+    def start_processing(self):
+        self.hdfs('-mkdir', '-p', self.task2_root)
+        self.sampler = Sampler()
+        self.sampler.start()
+        self.processing_started = time.monotonic()
+        self.state['processing_started_utc'] = utc()
+        self.save()
+
+    def streaming(self):
+        listing = sorted(p.split()[-1] for p in self.hdfs('-ls', RAW_ROOT + '/gdelt/archives/*.zip').splitlines()
+                         if p.startswith('-'))
+        if len(listing) != 731:
+            raise ValueError('All 731 selected GDELT archives must be staged first')
+        selected = listing[:self.archive_limit]
+        with tempfile.NamedTemporaryFile(mode='w') as handle:
+            handle.write('\n'.join(selected) + '\n')
+            handle.flush()
+            self.hdfs('-put', '-f', handle.name, self.task2_root + '/archives.txt')
+        jars = glob.glob('/usr/lib/hadoop-mapreduce/hadoop-streaming*.jar') + glob.glob('/usr/lib/hadoop/hadoop-streaming*.jar')
+        if not jars:
+            raise FileNotFoundError('Hadoop Streaming JAR not found')
+        self.state['streaming_input_archives'] = len(selected)
+        return self.command('streaming', streaming_argv(jars[0], self.run_id, self.task2_root,
+                                                        self.resources['streaming_map_limit']))
+
+    def hive_events(self):
+        return self.command('hive_events', ['hive', '--hivevar', 'database=' + self.database, '--hivevar',
+                                            'run_root=' + self.task2_root, '-f', str(REPO / 'sql' / '02_task2_events.sql')])
+
+    def spark_features(self):
+        summary = self.evidence / 'preparation-summary.json'
+        self.spark('spark_features', REPO / 'scripts' / 'task2' / 'prepare_features.py',
+                   ['--root', self.task2_root, '--database', self.database, '--config', REPO / 'config' / 'project.json',
+                    '--expected-archives', self.archive_limit, '--summary', summary])
+        self.state['preparation'] = json.loads(summary.read_text())
+        self.save()
+        return {k: self.state['preparation'][k] for k in ['study_a', 'checks']}
+
+    def _downside(self, phase):
+        self.spark('downside_' + phase, REPO / 'scripts' / 'pipeline' / 'run_downside_pipeline.py',
+                   ['--phase', phase, '--task2-root', self.task2_root, '--output-root', self.root + '/downside',
+                    '--plan', REPO / 'config' / 'downside-test-plan.json', '--recorded-test', RECORDED['downside_test'],
+                    '--evidence-dir', self.evidence, '--shuffle-partitions', 8], DOWNSIDE_PY_FILES)
+        return json.loads((self.evidence / ('downside-' + phase + '.json')).read_text())
+
+    def downside_train(self):
+        r = self._downside('train')
+        return {'reproduction_from_raw': r['reproduction_from_raw'], 'refit_equivalent': r['refit_vs_frozen']['equivalent'],
+                'matches_recorded_test': r['matches_recorded_test']['all_equal'], 'assessment': r['assessment']}
+
+    def downside_reload(self):
+        return self._downside('reload')['reload']
+
+    def _task3b(self, name, script, args):
+        plan = REPO / 'config' / 'task3b-peer-plan.json'
+        return self.spark(name, REPO / 'scripts' / 'task3b' / script, list(args) + ['--plan', plan],
+                          [REPO / 'scripts' / 'task3b' / 'peer_common.py'])
+
+    def task3b_prepare(self):
+        self._task3b('task3b_prepare', 'peer_prepare.py', ['--task2-root', self.task2_root, '--output-root',
+                                                           self.root + '/task3b', '--summary', self.evidence / 'task3b' / 'prepare.json'])
+        return json.loads((self.evidence / 'task3b' / 'prepare.json').read_text())['checks']
+
+    def task3b_train(self):
+        self._task3b('task3b_train', 'peer_train.py', ['--output-root', self.root + '/task3b', '--evidence-dir',
+                                                       self.evidence / 'task3b', '--run-id', self.run_id,
+                                                       '--source-commit', self.source_commit])
+        s = json.loads((self.evidence / 'task3b' / 'selection.json').read_text())
+        return {'selected': s['selected'], 'best_learned': s['best_learned'], 'order': s['validation_order']}
+
+    def task3b_evaluate(self):
+        self._task3b('task3b_evaluate', 'peer_evaluate.py', ['--output-root', self.root + '/task3b', '--evidence-dir',
+                                                             self.evidence / 'task3b'])
+        e = json.loads((self.evidence / 'task3b' / 'evaluation.json').read_text())
+        return {'reload': {k: v['passed'] for k, v in e['reload'].items()},
+                'test_2017_selected': e['test_2017']['permutation']['candidates'][e['selected']]['ic']}
+
+    def hive_task3b(self):
+        selected = json.loads((self.evidence / 'task3b' / 'selection.json').read_text())['selected']
+        return self.command('hive_task3b', ['hive', '--hivevar', 'database=' + self.database, '--hivevar',
+                                            'root=' + self.root + '/task3b', '--hivevar', 'selected=' + selected,
+                                            '-f', str(REPO / 'sql' / '04_task3b_peers.sql')])[-3000:]
+
+    def _recorded(self, key):
+        with self.s3.get_object(Bucket=BUCKET, Key=key)['Body'] as body:
+            return json.loads(body.read())
+
+    def reproduction(self):
+        out = {}
+        old = json.loads(Path(RECORDED['task2_preparation']).read_text())
+        new = self.state['preparation']
+        out['task2'] = {'checks_all_true': all(new['checks'].values()),
+                        'study_a_matches_recorded': self.profile == 'full' and new['study_a'] == old['study_a'],
+                        'note': 'Recorded counts come from the full 31 October run; the dev profile changes GDELT coverage only.'}
+        d = json.loads((self.evidence / 'downside-train.json').read_text())
+        out['downside'] = {'rebuilt_from_raw_identical_to_frozen': d['reproduction_from_raw']['identical'],
+                           'refit_equivalent_to_frozen': d['refit_vs_frozen']['equivalent'],
+                           'metrics_match_recorded_2017_test': d['matches_recorded_test']['all_equal']}
+        new_sel = json.loads((self.evidence / 'task3b' / 'selection.json').read_text())
+        new_eval = json.loads((self.evidence / 'task3b' / 'evaluation.json').read_text())
+        out['task3b'] = compare_task3b(new_sel, self._recorded(RECORDED['task3b_selection']), new_eval,
+                                       self._recorded(RECORDED['task3b_evaluation']))
+        self.state['reproduction'] = out
+        (self.evidence / 'reproduction.json').write_text(json.dumps(out, indent=2, default=str))
+        self.save()
+        return out
+
+    def export(self):
+        return self.command('export', ['s3-dist-cp', '--src', 'hdfs://' + self.root,
+                                       '--dest', 's3://' + BUCKET + '/outputs/project/' + self.run_id])[-1500:]
+
+    def finish(self):
+        if self.sampler:
+            self.sampler.stop_event.set()
+            self.sampler.join(timeout=30)
+            (self.evidence / 'resources.json').write_text(json.dumps({'summary': self.sampler.summary(),
+                                                                       'samples': self.sampler.samples}, default=str))
+            self.state['resources_observed'] = self.sampler.summary()
+        if self.processing_started is not None:
+            self.state['wall_seconds_from_processing_start'] = time.monotonic() - self.processing_started
+        self.state['timing'] = summarize_stages(self.state['stages'])
+        text = '\n'.join(p.read_text(errors='replace') for p in self.logs.glob('*.log'))
+        self.state['mapreduce_job_ids'] = sorted(set(re.findall(r'job_\d+_\d+', text)))
+        self.state['application_ids'] = sorted(set(re.findall(r'application_\d+_\d+', text)))
+        self.state['hive_query_ids'] = sorted(set(re.findall(r'hive_\d+_[A-Za-z0-9_-]+', text)))
+        try:
+            self.state['hdfs_usage'] = self.hdfs('-du', '-s', '-h', self.root).strip()
+        except subprocess.CalledProcessError:
+            self.state['hdfs_usage'] = None
+        self.state['status'] = 'completed'
+        self.state['completed_utc'] = utc()
+        self.save()
+        for path in sorted(self.evidence.rglob('*')):
+            if path.is_file():
+                self.s3.upload_file(str(path), BUCKET, self.prefix + '/' + path.relative_to(self.evidence).as_posix(),
+                                    ExtraArgs={'ServerSideEncryption': 'AES256'})
+        return self.state['timing']

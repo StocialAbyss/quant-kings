@@ -12,6 +12,7 @@ Start with [the project handoff](../projectpipeline.md#handoff-start-here) and [
 | `recovery/downside_metrics.py` | Tie-aware AP/AUC, alert selection and evaluation metrics. |
 | `recovery/run_downside_decisions.py` | Recorded 5/10/15/20% budget evaluation and reduced-input tree experiment. |
 | Other `recovery/` executors and collectors | Historical, bounded experiment entry points and their evidence collection. They are not one combined project launcher. |
+| `pipeline/` | Combined raw-to-output pipeline used by `notebooks/QuantKings_Combined_Pipeline.ipynb`. See docs/combined-pipeline.md. |
 | `task3b/` | Task 3B peer-relative ranking: correlation peers, peer-relative features/targets, frozen selection, single 2017 evaluation and within-week permutation tests. See docs/task3b-peer-relative.md. |
 | `task3/` and `task4/` | Earlier continuation/reversal training and analytics; preserve them as historical work. |
 | `corpus.py`, `inspect_stocks.py` | Original acquisition/inspection utilities, separate from the captured four-source corpus audit. |

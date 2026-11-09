@@ -1,0 +1,62 @@
+# Combined pipeline: one fresh EMR session, raw corpus to final outputs
+
+Created 8 November 2026. This is the project's single entry point for the assessed run and for Appendix A. It reuses the existing, tested stage code and does not reimplement it.
+
+| Piece | Role |
+| --- | --- |
+| `notebooks/QuantKings_Combined_Pipeline.ipynb` | The submitted notebook. One cell per stage, with markdown explaining each. |
+| `scripts/pipeline/project_stages.py` | Stage functions: timing (`/usr/bin/time -v`), logs, YARN/primary memory sampling and S3 evidence after every stage. |
+| `scripts/pipeline/run_downside_pipeline.py` | Downside rebuild, retrain, verify and score, plus a fresh-session reload. |
+| `scripts/pipeline/execute_project.py` | Runs the notebook headless on the primary node and keeps the executed copy, even on failure. |
+| `scripts/pipeline/bootstrap.sh` | Bootstrap action for every node: SSM agent, boto3, numpy 1.26.4 and the notebook tools. |
+| `tests/test_combined_pipeline.py` | Checks the notebook's stage order, injected parameters, commands, timing split and reproduction comparisons. |
+
+## Stage order
+
+| # | Stage | Engine | Counted in processing time? |
+| --- | --- | --- | --- |
+| 1 | Restore 1,045 selected originals, then distributed SHA-256 check (`stage_raw`) | DistCp, Spark | No (staging, per Q&A) |
+| 2 | GDELT parse/aggregate (`streaming`) | Hadoop Streaming | Yes |
+| 3 | Event tables, rolling features, audits (`hive_events`) | Hive on Tez | Yes |
+| 4 | Price cleaning, cutoff audit, weekly candidates, splits (`spark_features`) | PySpark | Yes |
+| 5 | Downside: rebuild 2013-2017, refit risk-only on ≤2015, verify against frozen, score 2016/2017 (`downside_train`) | PySpark / Spark ML | Yes |
+| 6 | Downside: fresh-session reload of the saved PipelineModel (`downside_reload`) | Spark ML | Yes |
+| 7-9 | Task 3B: prepare, train (freeze on 2016), evaluate (2017 once per run; 1,000 permutations) | PySpark / Spark ML | Yes |
+| 10 | Task 3B registration and analytics (`hive_task3b`) | Hive on Tez | Yes |
+| 11 | Reproduction checks against the recorded runs | Python | No (seconds) |
+| 12 | Copy every HDFS output to S3 (`export`) | s3-dist-cp | Yes |
+
+**Reproduction mode.** The downside model and Task 3B are refitted from this run's own Task 2 output with the frozen specifications, then compared with the recorded runs:
+- the frozen downside table and model;
+- the single 2017 downside test (`evidence/downside-test/downside-test-20261108/test.json`);
+- Task 3B run `t3b-dev-20261108`.
+
+Nothing is selected or tuned. Any difference is reported in `reproduction.json`; nothing is silently replaced.
+
+## Run (Appendix A, step 4)
+
+1. **Launch the cluster.** Use the reference configuration (`config/emr-task1-reference.json`), with `scripts/pipeline/bootstrap.sh` uploaded to S3 as the bootstrap action and an idle timeout of at least 1 hour. Do not include any steps.
+2. **Connect** to the primary node through Session Manager, then `sudo su - hadoop`.
+3. **Get the code.** Download the code bundle (`git archive` zip) from S3 and unzip it. If you used `git archive`, read the commit from the zip comment: `export COMMIT=$(unzip -z qk-code.zip | tail -1)`.
+4. **Register the Python kernel** once: `python3 -m ipykernel install --user`.
+5. **Run the development profile** (42 GDELT archives) end to end first:
+   ```bash
+   nohup python3 scripts/pipeline/execute_project.py --run-id combined-dev-01 --profile dev --source-commit $COMMIT > combined-dev-01.out 2>&1 &
+   tail -f combined-dev-01.out
+   ```
+6. **Run the full profile** (all 731 archives) with a new run ID, e.g. `--run-id combined-full-01 --profile full`.
+
+**Alternative configuration.** Pass resource overrides, for example `--resources '{"streaming_map_limit": 8}'`. The allowed keys are `num_executors`, `executor_cores`, `executor_memory`, `shuffle_partitions` and `streaming_map_limit`. Streaming dominated earlier Task 2 runs (22.6 of 24.5 processing minutes), so its map concurrency is the natural first alternative.
+
+## Outputs and evidence
+
+| Location | Contents |
+| --- | --- |
+| `s3://<bucket>/evidence/project/<run-id>/` | `run.json` (stages, seconds, exit codes, peak RSS, YARN/MapReduce/Hive IDs, timing summary), `logs/` (one log per stage), `resources.json` (10-second YARN/primary memory samples), the preparation summary, downside train/reload, Task 3B prepare/selection/evaluation, `reproduction.json`, and the executed notebook |
+| `s3://<bucket>/outputs/project/<run-id>/` | Every HDFS output: Task 2 tables, downside model, scores and watchlists, and the Task 3B peers, models and scores |
+
+**Expected runtimes**, from the separate recorded runs: Streaming about 22.6 min for the full profile and about 3 min for dev; Hive about 0.5 min; Spark features about 1.5 min; downside about 3-4 min; Task 3B about 7 min; export a few minutes. Expect roughly 40 minutes of processing for the full profile. These are estimates until the first combined run is recorded.
+
+## Status
+
+The code and tests are written; the plain-Python tests pass. The combined run has **not yet been executed on EMR**: the first run should be the development profile.
