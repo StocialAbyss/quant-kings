@@ -52,7 +52,9 @@ def main():
     import boto3
     import nbformat
     from nbclient import NotebookClient
-    nb = nbformat.from_dict(inject(json.loads(TEMPLATE.read_text()), a.run_id, a.profile, a.source_commit, resources))
+    # reads() (unlike from_dict) joins each cell's list-of-lines source into the string nbclient expects.
+    nb = nbformat.reads(json.dumps(inject(json.loads(TEMPLATE.read_text()), a.run_id, a.profile, a.source_commit, resources)),
+                        as_version=4)
     out_dir = REPO / 'runs' / a.run_id
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / ('QuantKings_Combined_Pipeline_' + a.run_id + '.ipynb')

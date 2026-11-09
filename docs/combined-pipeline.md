@@ -8,7 +8,7 @@ Created 8 November 2026. This is the project's single entry point for the assess
 | `scripts/pipeline/project_stages.py` | Stage functions: timing (`/usr/bin/time -v`), logs, YARN/primary memory sampling and S3 evidence after every stage. |
 | `scripts/pipeline/run_downside_pipeline.py` | Downside rebuild, retrain, verify and score, plus a fresh-session reload. |
 | `scripts/pipeline/execute_project.py` | Runs the notebook headless on the primary node and keeps the executed copy, even on failure. |
-| `scripts/pipeline/bootstrap.sh` | Bootstrap action for every node: SSM agent, boto3, numpy 1.26.4 and the notebook tools. |
+| `scripts/pipeline/bootstrap.sh` | Bootstrap action for every node: SSM agent, boto3 and numpy 1.26.4 in the system Python; the notebook tools in an isolated environment, `/opt/qk-nb`. Installing them system-wide replaces Amazon Linux's python-dateutil and breaks the AWS CLI. |
 | `tests/test_combined_pipeline.py` | Checks the notebook's stage order, injected parameters, commands, timing split and reproduction comparisons. |
 
 ## Stage order
@@ -38,10 +38,10 @@ Nothing is selected or tuned. Any difference is reported in `reproduction.json`;
 1. **Launch the cluster.** Use the reference configuration (`config/emr-task1-reference.json`), with `scripts/pipeline/bootstrap.sh` uploaded to S3 as the bootstrap action and an idle timeout of at least 1 hour. Do not include any steps.
 2. **Connect** to the primary node through Session Manager, then `sudo su - hadoop`.
 3. **Get the code.** Download the code bundle (`git archive` zip) from S3 and unzip it. If you used `git archive`, read the commit from the zip comment: `export COMMIT=$(unzip -z qk-code.zip | tail -1)`.
-4. **Register the Python kernel** once: `python3 -m ipykernel install --user`.
+4. **Register the Python kernel** once: `/opt/qk-nb/bin/python -m ipykernel install --user`.
 5. **Run the development profile** (42 GDELT archives) end to end first:
    ```bash
-   nohup python3 scripts/pipeline/execute_project.py --run-id combined-dev-01 --profile dev --source-commit $COMMIT > combined-dev-01.out 2>&1 &
+   nohup /opt/qk-nb/bin/python scripts/pipeline/execute_project.py --run-id combined-dev-01 --profile dev --source-commit $COMMIT > combined-dev-01.out 2>&1 &
    tail -f combined-dev-01.out
    ```
 6. **Run the full profile** (all 731 archives) with a new run ID, e.g. `--run-id combined-full-01 --profile full`.
