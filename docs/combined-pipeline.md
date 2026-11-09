@@ -57,6 +57,27 @@ Nothing is selected or tuned. Any difference is reported in `reproduction.json`;
 
 **Expected runtimes**, from the separate recorded runs: Streaming about 22.6 min for the full profile and about 3 min for dev; Hive about 0.5 min; Spark features about 1.5 min; downside about 3-4 min; Task 3B about 7 min; export a few minutes. Expect roughly 40 minutes of processing for the full profile. These are estimates until the first combined run is recorded.
 
-## Status
+## Results (9 November 2026, reference cluster, one fresh session per run)
 
-The code and tests are written; the plain-Python tests pass. The combined run has **not yet been executed on EMR**: the first run should be the development profile.
+| Run | Profile | Commit | Streaming | Hive | Spark features | Downside | Task 3B | Hive 3B | Export | **Processing** |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `combined-dev-01` (shakedown) | dev, 42 archives | before determinism fix | 93 s | 28 s | 86 s | 167 s | 387 s | 50 s | 29 s | **840 s (14.0 min)** |
+| `combined-full-01` | full, 731 archives | `a0cb9e4` | 1,325 s | 27 s | 88 s | 170 s | 392 s | 48 s | 29 s | **2,079 s (34.7 min)** |
+
+Staging on the fresh cluster took 321 s (copies plus distributed SHA-256 check) and is excluded. For `combined-full-01`, sampled peaks were 12,288 MB and 9,216 MB of YARN container memory on the two core nodes; the first is the full 12,288 MB YARN capacity of an m5.xlarge core. Primary-host peak was 9.6 GiB. Streaming is 64% of full-profile processing.
+
+**Reproduction from raw (`combined-full-01`).**
+- Task 2 Study A counts equal the 31 October full run exactly, and all checks passed.
+- Downside: the rebuilt 2013-2016 table is identical to the frozen table (92,803 rows; 0 key, feature or matured-label differences). The refit equals the frozen model (maximum coefficient difference 5.6e-17; maximum 2016 probability difference 2.2e-16; 0 alert differences). All 14 2016/2017 metric sets equal the recorded single 2017 test, and the fresh reload reproduced 2016 and 2017 exactly.
+- Task 3B: the same selection (`basket_reversal20`), with identical rule, ridge and logistic results. Only the two GBTs differed from `t3b-dev-20261108`.
+
+**Determinism fix.** `peer_train.py` used a round-robin `repartition(8)`, so Spark's sampled GBT split candidates depended on row order and GBT results changed between runs. From commit `a0cb9e4`, training data is hash-partitioned by stock and sorted. `combined-full-01` is the first deterministic Task 3B run, and **its GBT figures replace those of 8 November**:
+
+| Candidate | 2016 IC | 2017 IC | 2017 p |
+| --- | ---: | ---: | ---: |
+| gbt_d2 | 0.0104 | 0.0226 | 0.001 |
+| gbt_d3 (best learned) | 0.0133 | 0.0150 | 0.008 |
+
+The selected rule and the conclusions are unchanged: rules led on 2016; the selected 20-session reversal was at chance in 2017 (IC 0.0032, p = 0.30); learned models beat chance in 2017 but were not selected.
+
+**Later runs** should pass `--task3b-reference evidence/project/combined-full-01/task3b`, so each run is checked against the deterministic reference.

@@ -129,6 +129,8 @@ Hive on Tez analytics (`sql/04_task3b_peers.sql`, `logs/hive.log`):
 - **Peer cohesion and stability.** There were 17 quarterly formations (2013 Q4 to 2017 Q4), covering 476-501 stocks with 10 peers each. Mean chosen-peer correlation ranged from 0.52 to 0.70. It peaked in 2015 Q4 and 2016 Q1 (0.70) and fell steadily through 2017 to 0.52. Only 35-58% of a stock's peers carried over from the previous quarter, so correlation peers are unstable stand-ins for industries.
 - **2017 watchlist reliability (selected rule).** The analysis split 2017 by quarter and by recent daily-range tercile, with cut points from training data. The top-minus-bottom decile spread was positive in 7 of 12 cells and negative in 5, ranging from -0.68% to +0.35% per week. Top-decile hit rates were 45.9-52.2%. There is no stable subgroup where the rule worked, which is consistent with its near-zero 2017 IC. The rule's top decile leans towards high-range (more volatile) stocks: 313-359 top rows per quarter in the high group, against 88-156 in the low group.
 
+> **Update, 9 November 2026.** The two GBT rows above came from non-deterministic training: a round-robin repartition made GBT split sampling depend on row order. This was fixed in commit `a0cb9e4`. The first deterministic run, `combined-full-01`, gives: gbt_d2 2016 IC 0.0104, 2017 IC 0.0226 (p = 0.001); gbt_d3 2016 IC 0.0133, 2017 IC 0.0150 (p = 0.008); best learned is now gbt_d3. The rule, ridge and logistic results, the selection and the conclusions are unchanged. See docs/combined-pipeline.md.
+
 ## References
 
 - Da, Z., Liu, Q. and Schaumburg, E. (2014). A closer look at the short-term return reversal. *Management Science*. Earlier version: FRB New York Staff Report 513 (2011).
