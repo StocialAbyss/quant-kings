@@ -4,7 +4,7 @@ The combined notebook (`notebooks/QuantKings_Combined_Pipeline.ipynb`) calls one
 
   stage_raw -> start_processing -> streaming -> hive_events -> spark_features -> downside_train
   -> downside_reload -> task3b_prepare -> task3b_train -> task3b_evaluate -> hive_task3b
-  -> reproduction -> export -> finish
+  -> task4_analytics -> task4_report -> reproduction -> export -> finish
 
 Each command runs under `/usr/bin/time -v`; its log, exit code and wall time are recorded and the
 state is saved locally and to S3 after every stage. Staging (restoring the selected originals into
@@ -35,11 +35,13 @@ PROFILES = {'dev': 42, 'full': 731}
 DEFAULT_RESOURCES = {'num_executors': 2, 'executor_cores': 2, 'executor_memory': '6g',
                      'shuffle_partitions': 32, 'streaming_map_limit': 4}
 PROCESSING_STAGES = ['streaming', 'hive_events', 'spark_features', 'downside_train', 'downside_reload',
-                     'task3b_prepare', 'task3b_train', 'task3b_evaluate', 'hive_task3b', 'export']
+                     'task3b_prepare', 'task3b_train', 'task3b_evaluate', 'hive_task3b', 'task4_analytics',
+                     'task4_report', 'export']
 RECORDED = {'downside_test': 'evidence/downside-test/downside-test-20261108/test.json',
             'task2_preparation': REPO / 'evidence' / 'task2' / 'preparation-summary-20261031.json'}
-# S3 prefix holding the reference Task 3B selection.json/evaluation.json for reproduction checks.
-DEFAULT_TASK3B_REFERENCE = 'evidence/task3b/t3b-dev-20261108'
+# S3 prefix holding the reference Task 3B selection.json/evaluation.json for reproduction checks:
+# combined-full-01, the first run after the GBT determinism fix.
+DEFAULT_TASK3B_REFERENCE = 'evidence/project/combined-full-01/task3b'
 RECOVERY = REPO / 'scripts' / 'recovery'
 DOWNSIDE_PY_FILES = [RECOVERY / n for n in ['downside_features.py', 'downside_metrics.py', 'downside_refinement.py',
                                             'downside_sparse.py', 'metrics.py', 'review_io.py', 'run_downside_test.py',
@@ -337,6 +339,33 @@ class Run:
                                             'root=' + self.root + '/task3b', '--hivevar', 'selected=' + selected,
                                             '-f', str(REPO / 'sql' / '04_task3b_peers.sql')])[-3000:]
 
+    def task4_analytics(self):
+        """Hive on Tez: Task 4's three business questions over this run's downside outputs."""
+        out = self.root + '/task4'
+        text = self.command('task4_analytics', ['hive', '--hivevar', 'database=' + self.database,
+                                                '--hivevar', 'downside=' + self.root + '/downside', '--hivevar', 'out=' + out,
+                                                '-f', str(REPO / 'sql' / '05_task4_downside.sql')])
+        folder = self.evidence / 'task4'
+        folder.mkdir(parents=True, exist_ok=True)
+        for name in ['summary', 'cuts']:
+            target = folder / (name + '.csv')
+            target.unlink(missing_ok=True)
+            subprocess.check_call(['hdfs', 'dfs', '-getmerge', out + '/' + name, str(target)])
+        return [line for line in text.splitlines() if line.startswith('T4_')]
+
+    def task4_report(self):
+        """Reconcile the Hive summary with the downside evaluation, state findings, draw the charts."""
+        folder = self.evidence / 'task4'
+        self.command('task4_report', [sys.executable, str(REPO / 'scripts' / 'task4' / 'downside_report.py'),
+                                      '--summary', str(folder / 'summary.csv'), '--cuts', str(folder / 'cuts.csv'),
+                                      '--downside-train', str(self.evidence / 'downside-train.json'),
+                                      '--out-dir', str(folder)])
+        r = json.loads((folder / 'task4-analytics.json').read_text())
+        self.state['task4'] = {'reconciled': r['reconciliation_with_downside_train']['all_match'],
+                               'figures': r['figures'], 'findings': r['findings']}
+        self.save()
+        return self.state['task4']
+
     def _recorded(self, key):
         with self.s3.get_object(Bucket=BUCKET, Key=key)['Body'] as body:
             return json.loads(body.read())
@@ -352,6 +381,8 @@ class Run:
         out['downside'] = {'rebuilt_from_raw_identical_to_frozen': d['reproduction_from_raw']['identical'],
                            'refit_equivalent_to_frozen': d['refit_vs_frozen']['equivalent'],
                            'metrics_match_recorded_2017_test': d['matches_recorded_test']['all_equal']}
+        t4 = json.loads((self.evidence / 'task4' / 'task4-analytics.json').read_text())
+        out['task4'] = {'hive_counts_match_spark_evaluation': t4['reconciliation_with_downside_train']['all_match']}
         new_sel = json.loads((self.evidence / 'task3b' / 'selection.json').read_text())
         new_eval = json.loads((self.evidence / 'task3b' / 'evaluation.json').read_text())
         out['task3b'] = compare_task3b(new_sel, self._recorded(self.task3b_reference + '/selection.json'), new_eval,

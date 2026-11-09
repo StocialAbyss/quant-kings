@@ -45,7 +45,7 @@ class NotebookTests(unittest.TestCase):
         calls = [m for src in code_cells(NOTEBOOK) for m in re.findall(r'run\.([a-z_0-9]+)\(', src)]
         expected = ['environment', 'stage_raw', 'start_processing', 'streaming', 'hive_events', 'spark_features',
                     'downside_train', 'downside_reload', 'task3b_prepare', 'task3b_train', 'task3b_evaluate',
-                    'hive_task3b', 'reproduction', 'export', 'finish']
+                    'hive_task3b', 'task4_analytics', 'task4_report', 'reproduction', 'export', 'finish']
         self.assertEqual(calls, expected)
         for name in calls:
             self.assertTrue(callable(getattr(ps.Run, name)), name)
@@ -55,7 +55,8 @@ class NotebookTests(unittest.TestCase):
     def test_referenced_repository_files_exist(self):
         for path in [ROOT / 'scripts' / 'task2' / 'prepare_features.py', ROOT / 'scripts' / 'task2' / 'gdelt_stream.py',
                      ROOT / 'scripts' / 'task2' / 'verify_staged.py', ROOT / 'sql' / '02_task2_events.sql',
-                     ROOT / 'sql' / '04_task3b_peers.sql', ROOT / 'config' / 'project.json',
+                     ROOT / 'sql' / '04_task3b_peers.sql', ROOT / 'sql' / '05_task4_downside.sql',
+                     ROOT / 'scripts' / 'task4' / 'downside_report.py', ROOT / 'config' / 'project.json',
                      ROOT / 'config' / 'downside-test-plan.json', ROOT / 'config' / 'task3b-peer-plan.json',
                      ps.RECORDED['task2_preparation'], *ps.DOWNSIDE_PY_FILES]:
             self.assertTrue(Path(path).exists(), path)

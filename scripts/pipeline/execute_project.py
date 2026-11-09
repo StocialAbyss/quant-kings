@@ -26,7 +26,7 @@ def parameter_source(run_id, profile, source_commit, resources, task3b_reference
             'TASK3B_REFERENCE = ' + repr(task3b_reference) + '\n')
 
 
-def inject(notebook, run_id, profile, source_commit, resources, task3b_reference='evidence/task3b/t3b-dev-20261108'):
+def inject(notebook, run_id, profile, source_commit, resources, task3b_reference='evidence/project/combined-full-01/task3b'):
     """Pure: return a copy with the single tagged parameters cell replaced."""
     nb = copy.deepcopy(notebook)
     tagged = [c for c in nb['cells'] if 'parameters' in c.get('metadata', {}).get('tags', [])]
@@ -45,7 +45,7 @@ def main():
     ap.add_argument('--source-commit', required=True)
     ap.add_argument('--resources', default='{}', help='JSON overrides, e.g. {"streaming_map_limit": 8}')
     ap.add_argument('--timeout', type=int, default=7200, help='Seconds allowed per cell')
-    ap.add_argument('--task3b-reference', default='evidence/task3b/t3b-dev-20261108',
+    ap.add_argument('--task3b-reference', default='evidence/project/combined-full-01/task3b',
                     help='S3 prefix of the reference Task 3B selection.json/evaluation.json')
     a = ap.parse_args()
     sys.path.insert(0, str(REPO / 'scripts' / 'pipeline'))

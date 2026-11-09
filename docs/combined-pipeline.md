@@ -8,8 +8,10 @@ Created 8 November 2026. This is the project's single entry point for the assess
 | `scripts/pipeline/project_stages.py` | Stage functions: timing (`/usr/bin/time -v`), logs, YARN/primary memory sampling and S3 evidence after every stage. |
 | `scripts/pipeline/run_downside_pipeline.py` | Downside rebuild, retrain, verify and score, plus a fresh-session reload. |
 | `scripts/pipeline/execute_project.py` | Runs the notebook headless on the primary node and keeps the executed copy, even on failure. |
-| `scripts/pipeline/bootstrap.sh` | Bootstrap action for every node: SSM agent, boto3 and numpy 1.26.4 in the system Python; the notebook tools in an isolated environment, `/opt/qk-nb`. Installing them system-wide replaces Amazon Linux's python-dateutil and breaks the AWS CLI. |
-| `tests/test_combined_pipeline.py` | Checks the notebook's stage order, injected parameters, commands, timing split and reproduction comparisons. |
+| `scripts/pipeline/bootstrap.sh` | Bootstrap action for every node: SSM agent, boto3 and numpy 1.26.4 in the system Python; the notebook tools and matplotlib in an isolated environment, `/opt/qk-nb`. Installing them system-wide replaces Amazon Linux's python-dateutil and breaks the AWS CLI. |
+| `sql/05_task4_downside.sql`, `scripts/task4/downside_report.py` | Task 4: three business questions over the run's downside outputs in Hive on Tez, then reconciliation, findings and charts. See docs/task4-downside.md. |
+| `scripts/pipeline/timed_runs.sh` | The assessed timing series: 3 repeats × dev/full × reference/alternative. |
+| `tests/test_combined_pipeline.py`, `tests/test_task4_downside.py` | Check the notebook's stage order, injected parameters, commands, timing split, reproduction comparisons, and the Task 4 SQL and report. |
 
 ## Stage order
 
@@ -23,13 +25,16 @@ Created 8 November 2026. This is the project's single entry point for the assess
 | 6 | Downside: fresh-session reload of the saved PipelineModel (`downside_reload`) | Spark ML | Yes |
 | 7-9 | Task 3B: prepare, train (freeze on 2016), evaluate (2017 once per run; 1,000 permutations) | PySpark / Spark ML | Yes |
 | 10 | Task 3B registration and analytics (`hive_task3b`) | Hive on Tez | Yes |
-| 11 | Reproduction checks against the recorded runs | Python | No (seconds) |
-| 12 | Copy every HDFS output to S3 (`export`) | s3-dist-cp | Yes |
+| 11 | Task 4: watchlist reliability, unusual volume and news conditions (`task4_analytics`) | Hive on Tez | Yes |
+| 12 | Task 4: reconcile with the Spark evaluation, findings, four charts (`task4_report`) | Python (matplotlib) | Yes |
+| 13 | Reproduction checks against the recorded runs | Python | No (seconds) |
+| 14 | Copy every HDFS output to S3 (`export`) | s3-dist-cp | Yes |
 
 **Reproduction mode.** The downside model and Task 3B are refitted from this run's own Task 2 output with the frozen specifications, then compared with the recorded runs:
 - the frozen downside table and model;
 - the single 2017 downside test (`evidence/downside-test/downside-test-20261108/test.json`);
-- Task 3B run `t3b-dev-20261108`.
+- Task 3B run `combined-full-01`, the first deterministic Task 3B run (before 9 November the reference was `t3b-dev-20261108`);
+- Task 4: Hive's overall counts against the Spark evaluation from step 5 of the same run.
 
 Nothing is selected or tuned. Any difference is reported in `reproduction.json`; nothing is silently replaced.
 
@@ -45,6 +50,7 @@ Nothing is selected or tuned. Any difference is reported in `reproduction.json`;
    tail -f combined-dev-01.out
    ```
 6. **Run the full profile** (all 731 archives) with a new run ID, e.g. `--run-id combined-full-01 --profile full`.
+7. **Run the assessed timing series** (12 runs, about 5.5 hours): `nohup bash scripts/pipeline/timed_runs.sh $COMMIT > timed-runs.out 2>&1 &`. Run IDs are `t4-<profile>-<ref|alt>-<1..3>`. Run IDs must be new: `02_task2_events.sql` creates its tables without `IF NOT EXISTS`.
 
 **Alternative configuration.** Pass resource overrides, for example `--resources '{"streaming_map_limit": 8}'`. The allowed keys are `num_executors`, `executor_cores`, `executor_memory`, `shuffle_partitions` and `streaming_map_limit`. Streaming dominated earlier Task 2 runs (22.6 of 24.5 processing minutes), so its map concurrency is the natural first alternative.
 
@@ -52,8 +58,8 @@ Nothing is selected or tuned. Any difference is reported in `reproduction.json`;
 
 | Location | Contents |
 | --- | --- |
-| `s3://<bucket>/evidence/project/<run-id>/` | `run.json` (stages, seconds, exit codes, peak RSS, YARN/MapReduce/Hive IDs, timing summary), `logs/` (one log per stage), `resources.json` (10-second YARN/primary memory samples), the preparation summary, downside train/reload, Task 3B prepare/selection/evaluation, `reproduction.json`, and the executed notebook |
-| `s3://<bucket>/outputs/project/<run-id>/` | Every HDFS output: Task 2 tables, downside model, scores and watchlists, and the Task 3B peers, models and scores |
+| `s3://<bucket>/evidence/project/<run-id>/` | `run.json` (stages, seconds, exit codes, peak RSS, YARN/MapReduce/Hive IDs, timing summary), `logs/` (one log per stage), `resources.json` (10-second YARN/primary memory samples), the preparation summary, downside train/reload, Task 3B prepare/selection/evaluation, `task4/` (Hive summary and cut points as CSV, `task4-analytics.json`, four charts as PNG and SVG), `reproduction.json`, and the executed notebook |
+| `s3://<bucket>/outputs/project/<run-id>/` | Every HDFS output: Task 2 tables, downside model, scores and watchlists, the Task 3B peers, models and scores, and the Task 4 CSV exports |
 
 **Expected runtimes**, from the separate recorded runs: Streaming about 22.6 min for the full profile and about 3 min for dev; Hive about 0.5 min; Spark features about 1.5 min; downside about 3-4 min; Task 3B about 7 min; export a few minutes. Expect roughly 40 minutes of processing for the full profile. These are estimates until the first combined run is recorded.
 
@@ -80,4 +86,4 @@ Staging on the fresh cluster took 321 s (copies plus distributed SHA-256 check) 
 
 The selected rule and the conclusions are unchanged: rules led on 2016; the selected 20-session reversal was at chance in 2017 (IC 0.0032, p = 0.30); learned models beat chance in 2017 but were not selected.
 
-**Later runs** should pass `--task3b-reference evidence/project/combined-full-01/task3b`, so each run is checked against the deterministic reference.
+**Later runs** are checked against this deterministic reference. Since 9 November, `evidence/project/combined-full-01/task3b` is the default `--task3b-reference`.
