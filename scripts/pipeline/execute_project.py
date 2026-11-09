@@ -17,23 +17,24 @@ REPO = Path(__file__).resolve().parents[2]
 TEMPLATE = REPO / 'notebooks' / 'QuantKings_Combined_Pipeline.ipynb'
 
 
-def parameter_source(run_id, profile, source_commit, resources):
+def parameter_source(run_id, profile, source_commit, resources, task3b_reference):
     return ('# Parameters injected by execute_project.py\n'
             'RUN_ID = ' + repr(run_id) + '\n'
             'PROFILE = ' + repr(profile) + '\n'
             'SOURCE_COMMIT = ' + repr(source_commit) + '\n'
-            'RESOURCES = ' + repr(resources) + '\n')
+            'RESOURCES = ' + repr(resources) + '\n'
+            'TASK3B_REFERENCE = ' + repr(task3b_reference) + '\n')
 
 
-def inject(notebook, run_id, profile, source_commit, resources):
+def inject(notebook, run_id, profile, source_commit, resources, task3b_reference='evidence/task3b/t3b-dev-20261108'):
     """Pure: return a copy with the single tagged parameters cell replaced."""
     nb = copy.deepcopy(notebook)
     tagged = [c for c in nb['cells'] if 'parameters' in c.get('metadata', {}).get('tags', [])]
     if len(tagged) != 1:
         raise ValueError('Template must contain exactly one parameters cell')
-    tagged[0]['source'] = parameter_source(run_id, profile, source_commit, resources)
+    tagged[0]['source'] = parameter_source(run_id, profile, source_commit, resources, task3b_reference)
     nb['metadata']['quant_kings'] = {'run_id': run_id, 'profile': profile, 'source_commit': source_commit,
-                                     'resources': resources}
+                                     'resources': resources, 'task3b_reference': task3b_reference}
     return nb
 
 
@@ -44,6 +45,8 @@ def main():
     ap.add_argument('--source-commit', required=True)
     ap.add_argument('--resources', default='{}', help='JSON overrides, e.g. {"streaming_map_limit": 8}')
     ap.add_argument('--timeout', type=int, default=7200, help='Seconds allowed per cell')
+    ap.add_argument('--task3b-reference', default='evidence/task3b/t3b-dev-20261108',
+                    help='S3 prefix of the reference Task 3B selection.json/evaluation.json')
     a = ap.parse_args()
     sys.path.insert(0, str(REPO / 'scripts' / 'pipeline'))
     import project_stages as ps
@@ -53,8 +56,8 @@ def main():
     import nbformat
     from nbclient import NotebookClient
     # reads() (unlike from_dict) joins each cell's list-of-lines source into the string nbclient expects.
-    nb = nbformat.reads(json.dumps(inject(json.loads(TEMPLATE.read_text()), a.run_id, a.profile, a.source_commit, resources)),
-                        as_version=4)
+    nb = nbformat.reads(json.dumps(inject(json.loads(TEMPLATE.read_text()), a.run_id, a.profile, a.source_commit, resources,
+                                          a.task3b_reference)), as_version=4)
     out_dir = REPO / 'runs' / a.run_id
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / ('QuantKings_Combined_Pipeline_' + a.run_id + '.ipynb')

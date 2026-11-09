@@ -41,8 +41,12 @@ def main():
               'plan': plan, 'test_read': False, 'status': 'training', 'learned': {}}
     columns = KEYS + ['peer_target', 'label'] + sorted(set(plan['model_features']) |
                                                       {r['column'] for r in plan['rules'].values()})
-    train = load_split(spark, args.output_root, 'train', True).select(*columns).repartition(8).cache()
-    validation = load_split(spark, args.output_root, 'validation', True).select(*columns).repartition(8).cache()
+    # Deterministic layout: hash-partition by stock and sort, so GBT split-candidate sampling sees the
+    # same rows in the same order on every run (round-robin repartition made GBT results run-dependent).
+    train = (load_split(spark, args.output_root, 'train', True).select(*columns)
+             .repartition(8, 'Name').sortWithinPartitions('Name', 'anchor_date').cache())
+    validation = (load_split(spark, args.output_root, 'validation', True).select(*columns)
+                  .repartition(8, 'Name').sortWithinPartitions('Name', 'anchor_date').cache())
     report['rows'] = {'train': train.count(), 'validation': validation.count(),
                       'train_outperform': train.agg(F.sum('label')).first()[0],
                       'train_first_anchor': str(train.agg(F.min('anchor_date')).first()[0]),

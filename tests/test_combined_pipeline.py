@@ -30,6 +30,16 @@ class NotebookTests(unittest.TestCase):
         self.assertEqual((namespace['RUN_ID'], namespace['PROFILE'], namespace['RESOURCES']),
                          ('combined-full-01', 'full', {'streaming_map_limit': 8}))
         self.assertNotIn('quant_kings', NOTEBOOK['metadata'])
+        nb = ex.inject(NOTEBOOK, 'combined-full-02', 'full', 'abc', {}, 'evidence/project/combined-full-01/task3b')
+        source = ''.join(c['source'] for c in nb['cells'] if 'parameters' in c['metadata'].get('tags', []))
+        namespace = {}
+        exec(source, namespace)
+        self.assertEqual(namespace['TASK3B_REFERENCE'], 'evidence/project/combined-full-01/task3b')
+
+    def test_task3b_training_layout_is_deterministic(self):
+        source = (ROOT / 'scripts' / 'task3b' / 'peer_train.py').read_text()
+        self.assertNotIn('.repartition(8).', source)
+        self.assertEqual(source.count("repartition(8, 'Name').sortWithinPartitions('Name', 'anchor_date')"), 2)
 
     def test_notebook_calls_every_stage_in_order(self):
         calls = [m for src in code_cells(NOTEBOOK) for m in re.findall(r'run\.([a-z_0-9]+)\(', src)]

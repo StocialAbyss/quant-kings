@@ -37,9 +37,9 @@ DEFAULT_RESOURCES = {'num_executors': 2, 'executor_cores': 2, 'executor_memory':
 PROCESSING_STAGES = ['streaming', 'hive_events', 'spark_features', 'downside_train', 'downside_reload',
                      'task3b_prepare', 'task3b_train', 'task3b_evaluate', 'hive_task3b', 'export']
 RECORDED = {'downside_test': 'evidence/downside-test/downside-test-20261108/test.json',
-            'task3b_selection': 'evidence/task3b/t3b-dev-20261108/selection.json',
-            'task3b_evaluation': 'evidence/task3b/t3b-dev-20261108/evaluation.json',
             'task2_preparation': REPO / 'evidence' / 'task2' / 'preparation-summary-20261031.json'}
+# S3 prefix holding the reference Task 3B selection.json/evaluation.json for reproduction checks.
+DEFAULT_TASK3B_REFERENCE = 'evidence/task3b/t3b-dev-20261108'
 RECOVERY = REPO / 'scripts' / 'recovery'
 DOWNSIDE_PY_FILES = [RECOVERY / n for n in ['downside_features.py', 'downside_metrics.py', 'downside_refinement.py',
                                             'downside_sparse.py', 'metrics.py', 'review_io.py', 'run_downside_test.py',
@@ -156,8 +156,9 @@ class Sampler(threading.Thread):
 
 
 class Run:
-    def __init__(self, run_id, profile, source_commit, resources=None, work=None):
+    def __init__(self, run_id, profile, source_commit, resources=None, work=None, task3b_reference=DEFAULT_TASK3B_REFERENCE):
         import boto3
+        self.task3b_reference = task3b_reference.rstrip('/')
         self.resources = validate_run(run_id, profile, resources or {})
         self.run_id, self.profile, self.source_commit = run_id, profile, source_commit
         self.archive_limit = PROFILES[profile]
@@ -173,7 +174,8 @@ class Run:
         self.sampler, self.processing_started = None, None
         self.state = {'run_id': run_id, 'profile': profile, 'archive_limit': self.archive_limit,
                       'source_commit': source_commit, 'resources': self.resources, 'hdfs_root': self.root,
-                      'hive_database': self.database, 'started_utc': utc(), 'stages': [], 'status': 'running'}
+                      'hive_database': self.database, 'task3b_reference': self.task3b_reference,
+                      'started_utc': utc(), 'stages': [], 'status': 'running'}
         self.save()
 
     # ---- infrastructure -------------------------------------------------
@@ -352,8 +354,9 @@ class Run:
                            'metrics_match_recorded_2017_test': d['matches_recorded_test']['all_equal']}
         new_sel = json.loads((self.evidence / 'task3b' / 'selection.json').read_text())
         new_eval = json.loads((self.evidence / 'task3b' / 'evaluation.json').read_text())
-        out['task3b'] = compare_task3b(new_sel, self._recorded(RECORDED['task3b_selection']), new_eval,
-                                       self._recorded(RECORDED['task3b_evaluation']))
+        out['task3b'] = compare_task3b(new_sel, self._recorded(self.task3b_reference + '/selection.json'), new_eval,
+                                       self._recorded(self.task3b_reference + '/evaluation.json'))
+        out['task3b']['reference'] = self.task3b_reference
         self.state['reproduction'] = out
         (self.evidence / 'reproduction.json').write_text(json.dumps(out, indent=2, default=str))
         self.save()
