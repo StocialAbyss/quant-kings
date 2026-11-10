@@ -118,3 +118,19 @@ class DownsideComparisonTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class DiskSummaryTests(unittest.TestCase):
+    def test_peaks_and_minimum_remaining_per_datanode(self):
+        sys.path.insert(0, str(ROOT / 'scripts' / 'pipeline'))
+        import project_stages as ps
+        g = 2 ** 30
+        samples = [{'datanodes': [{'host': 'a', 'capacity': 200 * g, 'dfs_used': 30 * g, 'non_dfs_used': 5 * g, 'remaining': 160 * g},
+                                  {'host': 'b', 'capacity': 200 * g, 'dfs_used': 31 * g, 'non_dfs_used': 2 * g, 'remaining': 162 * g}]},
+                   {'nn_error': 'URLError'},
+                   {'datanodes': [{'host': 'a', 'capacity': 200 * g, 'dfs_used': 32 * g, 'non_dfs_used': 9 * g, 'remaining': 154 * g}]}]
+        s = ps.disk_summary(samples)
+        self.assertEqual(s['a'], {'capacity': 200.0, 'peak_dfs_used': 32.0, 'peak_non_dfs_used': 9.0,
+                                  'peak_total_used': 41.0, 'min_remaining': 154.0})
+        self.assertEqual(s['b']['min_remaining'], 162.0)
+        self.assertEqual(ps.disk_summary([]), {})

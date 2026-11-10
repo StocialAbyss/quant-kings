@@ -7,12 +7,17 @@
 --   <downside>/frames/<year>   cutoff-time features and matured labels (2016 validation, 2017 test)
 --   <downside>/scores/<year>   S0_risk_only probabilities and top-10% alerts, chosen over every
 --                              cutoff-eligible stock before outcome availability was checked
+--   <downside>/baselines/history_frequency/<year>
+--                              the Task 3 comparison baseline (each stock's own 60-session event
+--                              frequency) with its top-10% alerts, chosen the same way on the same rows
 --   event_features             the run's GDELT daily context (Task 2 Hive table)
 -- No model is fitted or rescored here. Every group cut point comes from 2016 features only, so the
 -- 2017 groups are fixed before any 2017 outcome is read. All results are descriptive.
+-- Rerunnable on the same database: derived tables are dropped and rebuilt; inputs stay external.
 --
 -- Questions (from the brief's examples):
---   Q1  Where and when is the watchlist most and least reliable? (quarter, volatility tercile, week)
+--   Q1  Where and when is the watchlist most and least reliable, against the Task 3 baseline?
+--       (quarter, volatility tercile, week; confusion counts at the 10% alert budget)
 --   Q2  Do stocks with unusual trading volume carry more downside risk, beyond what volatility explains?
 --   Q3  Is downside risk, or the watchlist's precision, different under negative or busy news periods?
 SET hive.execution.engine=tez;
@@ -34,11 +39,22 @@ CREATE EXTERNAL TABLE IF NOT EXISTS t4_scores (
 ALTER TABLE t4_scores ADD IF NOT EXISTS PARTITION (score_year=2016) LOCATION '${hivevar:downside}/scores/2016';
 ALTER TABLE t4_scores ADD IF NOT EXISTS PARTITION (score_year=2017) LOCATION '${hivevar:downside}/scores/2017';
 
+CREATE EXTERNAL TABLE IF NOT EXISTS t4_baseline (
+ name STRING, anchor_date DATE, risk_score DOUBLE, alert BOOLEAN
+) PARTITIONED BY (score_year INT) STORED AS PARQUET LOCATION '${hivevar:downside}/baselines/history_frequency';
+ALTER TABLE t4_baseline ADD IF NOT EXISTS PARTITION (score_year=2016) LOCATION '${hivevar:downside}/baselines/history_frequency/2016';
+ALTER TABLE t4_baseline ADD IF NOT EXISTS PARTITION (score_year=2017) LOCATION '${hivevar:downside}/baselines/history_frequency/2017';
+
+-- Derived tables are rebuilt from scratch on every run (external inputs above are never dropped).
+DROP TABLE IF EXISTS t4_cuts;
+DROP TABLE IF EXISTS t4_rows;
+DROP TABLE IF EXISTS t4_summary;
+
 -- 1. Exact cut points from 2016 only (rank-based, so reruns give identical values).
 --    Volatility and volume: all 2016 cutoff-eligible stock rows. News: one value per 2016 weekly
 --    anchor, because GDELT context is market-wide and weeks, not stock rows, are the unit.
 --    Each branch aggregates without GROUP BY, so a measure with no data still yields one NULL row.
-CREATE TABLE IF NOT EXISTS t4_cuts (measure STRING, observations BIGINT, c1 DOUBLE, c2 DOUBLE, c3 DOUBLE, c4 DOUBLE)
+CREATE TABLE t4_cuts (measure STRING, observations BIGINT, c1 DOUBLE, c2 DOUBLE, c3 DOUBLE, c4 DOUBLE)
 STORED AS ORC;
 INSERT OVERWRITE TABLE t4_cuts
 SELECT * FROM (
@@ -70,10 +86,10 @@ SELECT * FROM (
 
 -- 2. One row per realised forecast (outcome matured by 31 December of its year, as in the
 --    recorded evaluation), with every grouping attached. Alerts keep their saved values.
-CREATE TABLE IF NOT EXISTS t4_rows (
+CREATE TABLE t4_rows (
  score_year INT, name STRING, anchor_date DATE, quarter_label STRING, volatility_group STRING,
  volume_group STRING, tone_group STRING, intensity_group STRING, news_covered BOOLEAN,
- risk_score DOUBLE, alert BOOLEAN, downside_label DOUBLE
+ risk_score DOUBLE, alert BOOLEAN, downside_label DOUBLE, base_alert BOOLEAN
 ) STORED AS ORC;
 INSERT OVERWRITE TABLE t4_rows
 SELECT f.score_year, f.name, f.anchor_date, CONCAT('Q', CAST(quarter(f.anchor_date) AS STRING)),
@@ -86,9 +102,10 @@ SELECT f.score_year, f.name, f.anchor_date, CONCAT('Q', CAST(quarter(f.anchor_da
        WHEN e.tone_7 <= t.c1 THEN 'negative' WHEN e.tone_7 <= t.c2 THEN 'middle' ELSE 'positive' END,
   CASE WHEN e.available_date IS NULL THEN 'no_coverage' WHEN i.c1 IS NULL THEN 'no_reference'
        WHEN e.event_intensity <= i.c1 THEN 'quiet' WHEN e.event_intensity <= i.c2 THEN 'normal' ELSE 'busy' END,
-  e.available_date IS NOT NULL, s.risk_score, s.alert, f.downside_label
+  e.available_date IS NOT NULL, s.risk_score, s.alert, f.downside_label, b.alert
 FROM t4_frames f
 JOIN t4_scores s ON s.score_year = f.score_year AND s.name = f.name AND s.anchor_date = f.anchor_date
+JOIN t4_baseline b ON b.score_year = f.score_year AND b.name = f.name AND b.anchor_date = f.anchor_date
 LEFT JOIN event_features e ON e.available_date = f.anchor_date
 CROSS JOIN (SELECT c1, c2 FROM t4_cuts WHERE measure = 'sigma_20') v
 CROSS JOIN (SELECT c1, c2, c3, c4 FROM t4_cuts WHERE measure = 'log_relative_volume_20') q
@@ -99,11 +116,15 @@ WHERE f.label_complete AND year(f.label_end_date) <= f.score_year AND f.downside
 -- 3. Every question's groups in one pass: each row is emitted once per grouping, then aggregated.
 --    precision = events among alerts / alerts; recall = events among alerts / events;
 --    lift = precision / the group's own event rate (1.0 means no better than picking at random
---    inside that group). 'overall' must reconcile with the recorded S0_risk_only evaluation.
-CREATE TABLE IF NOT EXISTS t4_summary (
+--    inside that group). base_* repeat the counts for the history_frequency baseline's alerts.
+--    Confusion counts follow: TP = alert_events, FP = alerts - alert_events,
+--    FN = events - alert_events, TN = forecast_rows - alerts - FN.
+--    'overall' must reconcile with the recorded evaluation of both the model and the baseline.
+CREATE TABLE t4_summary (
  question STRING, score_year INT, dim1 STRING, dim2 STRING, weeks BIGINT, forecast_rows BIGINT,
  events DOUBLE, alerts BIGINT, alert_events DOUBLE, event_rate DOUBLE, alert_share DOUBLE,
- precision_at_budget DOUBLE, recall_at_budget DOUBLE, lift DOUBLE, mean_risk_score DOUBLE
+ precision_at_budget DOUBLE, recall_at_budget DOUBLE, lift DOUBLE, mean_risk_score DOUBLE,
+ base_alerts BIGINT, base_alert_events DOUBLE, base_precision DOUBLE, base_lift DOUBLE
 ) STORED AS ORC;
 INSERT OVERWRITE TABLE t4_summary
 SELECT question, score_year, dim1, dim2,
@@ -113,7 +134,11 @@ SELECT question, score_year, dim1, dim2,
   IF(SUM(downside_label) > 0, SUM(IF(alert, downside_label, 0.0)) / SUM(downside_label), NULL),
   IF(SUM(IF(alert, 1, 0)) > 0 AND SUM(downside_label) > 0,
      (SUM(IF(alert, downside_label, 0.0)) / SUM(IF(alert, 1, 0))) / (SUM(downside_label) / COUNT(*)), NULL),
-  AVG(risk_score)
+  AVG(risk_score),
+  SUM(IF(base_alert, 1, 0)), SUM(IF(base_alert, downside_label, 0.0)),
+  IF(SUM(IF(base_alert, 1, 0)) > 0, SUM(IF(base_alert, downside_label, 0.0)) / SUM(IF(base_alert, 1, 0)), NULL),
+  IF(SUM(IF(base_alert, 1, 0)) > 0 AND SUM(downside_label) > 0,
+     (SUM(IF(base_alert, downside_label, 0.0)) / SUM(IF(base_alert, 1, 0))) / (SUM(downside_label) / COUNT(*)), NULL)
 FROM t4_rows r
 LATERAL VIEW inline(array(
   named_struct('question', 'overall', 'dim1', 'all', 'dim2', 'all'),
@@ -138,6 +163,7 @@ ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' STORED AS TEXTFILE
 SELECT * FROM t4_cuts;
 
 SELECT 'T4_CUTS', measure, observations, c1, c2, c3, c4 FROM t4_cuts ORDER BY measure;
-SELECT 'T4_OVERALL', score_year, weeks, forecast_rows, events, alerts, alert_events, precision_at_budget
+SELECT 'T4_OVERALL', score_year, weeks, forecast_rows, events, alerts, alert_events, precision_at_budget,
+       base_alerts, base_alert_events, base_precision
 FROM t4_summary WHERE question = 'overall' ORDER BY score_year;
 SELECT 'T4_NEWS_COVERAGE', score_year, SUM(IF(news_covered, 1, 0)), COUNT(*) FROM t4_rows GROUP BY score_year ORDER BY score_year;

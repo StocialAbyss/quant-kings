@@ -5,7 +5,7 @@ Created 8 November 2026. This is the project's single entry point for the assess
 | Piece | Role |
 | --- | --- |
 | `notebooks/QuantKings_Combined_Pipeline.ipynb` | The submitted notebook. One cell per stage, with markdown explaining each. |
-| `scripts/pipeline/project_stages.py` | Stage functions: timing (`/usr/bin/time -v`), logs, YARN/primary memory sampling and S3 evidence after every stage. |
+| `scripts/pipeline/project_stages.py` | Stage functions: timing (`/usr/bin/time -v`), logs, and S3 evidence after every stage. A sampler records, every 10 seconds, YARN memory per node and primary-host memory. It also records per-datanode DFS used, non-DFS used and remaining space from NameNode JMX, plus primary `/mnt` usage. Disk sampling was added after the timing series. |
 | `scripts/pipeline/run_downside_pipeline.py` | Downside rebuild, retrain, verify and score, plus a fresh-session reload. |
 | `scripts/pipeline/execute_project.py` | Runs the notebook headless on the primary node and keeps the executed copy, even on failure. |
 | `scripts/pipeline/bootstrap.sh` | Bootstrap action for every node: SSM agent, boto3 and numpy 1.26.4 in the system Python; the notebook tools and matplotlib in an isolated environment, `/opt/qk-nb`. Installing them system-wide replaces Amazon Linux's python-dateutil and breaks the AWS CLI. |
@@ -25,8 +25,8 @@ Created 8 November 2026. This is the project's single entry point for the assess
 | 6 | Downside: fresh-session reload of the saved PipelineModel (`downside_reload`) | Spark ML | Yes |
 | 7-9 | Task 3B: prepare, train (freeze on 2016), evaluate (2017 once per run; 1,000 permutations) | PySpark / Spark ML | Yes |
 | 10 | Task 3B registration and analytics (`hive_task3b`) | Hive on Tez | Yes |
-| 11 | Task 4: watchlist reliability, unusual volume and news conditions (`task4_analytics`) | Hive on Tez | Yes |
-| 12 | Task 4: reconcile with the Spark evaluation, findings, four charts (`task4_report`) | Python (matplotlib) | Yes |
+| 11 | Task 4: watchlist reliability against the Task 3 baseline, unusual volume and news conditions (`task4_analytics`) | Hive on Tez | Yes |
+| 12 | Task 4: reconcile model and baseline with the Spark evaluation, findings, five charts (`task4_report`) | Python (matplotlib) | Yes |
 | 13 | Reproduction checks against the recorded runs | Python | No (seconds) |
 | 14 | Copy every HDFS output to S3 (`export`) | s3-dist-cp | Yes |
 
@@ -58,7 +58,7 @@ Nothing is selected or tuned. Any difference is reported in `reproduction.json`;
 
 | Location | Contents |
 | --- | --- |
-| `s3://<bucket>/evidence/project/<run-id>/` | `run.json` (stages, seconds, exit codes, peak RSS, YARN/MapReduce/Hive IDs, timing summary), `logs/` (one log per stage), `resources.json` (10-second YARN/primary memory samples), the preparation summary, downside train/reload, Task 3B prepare/selection/evaluation, `task4/` (Hive summary and cut points as CSV, `task4-analytics.json`, four charts as PNG and SVG), `reproduction.json`, and the executed notebook |
+| `s3://<bucket>/evidence/project/<run-id>/` | `run.json` (stages, seconds, exit codes, peak RSS, YARN/MapReduce/Hive IDs, timing summary), `logs/` (one log per stage), `resources.json` (10-second samples of YARN and primary memory and, from the final runs, per-datanode disk), the preparation summary, downside train/reload, Task 3B prepare/selection/evaluation, `task4/` (Hive summary and cut points as CSV, `task4-analytics.json`, five charts as PNG and SVG), `reproduction.json`, and the executed notebook |
 | `s3://<bucket>/outputs/project/<run-id>/` | Every HDFS output: Task 2 tables, downside model, scores and watchlists, the Task 3B peers, models and scores, and the Task 4 CSV exports |
 
 **Expected runtimes**, from the separate recorded runs: Streaming about 22.6 min for the full profile and about 3 min for dev; Hive about 0.5 min; Spark features about 1.5 min; downside about 3-4 min; Task 3B about 7 min; export a few minutes. Expect roughly 40 minutes of processing for the full profile. These are estimates until the first combined run is recorded.
@@ -119,3 +119,17 @@ Twelve runs from `scripts/pipeline/timed_runs.sh`: 3 repeats × dev/full × refe
   - the downside model rebuilt identically and matched the recorded 2017 test;
   - Task 3B reproduced `combined-full-01` exactly, GBTs included, confirming the determinism fix;
   - Task 4's Hive counts reconciled with the Spark evaluation.
+
+## Final submission runs (planned)
+
+These run on a fresh cluster on the final commit:
+- `final-full-ref-1` and `final-full-alt-1`, with `timing_summary.py --prefix final`;
+- the same input manifest and output checks as the timing series.
+
+They provide:
+- the dated fresh-session rerun for Appendix A;
+- the exported notebook;
+- per-datanode peak disk use and minimum free space;
+- the Task 4 baseline comparison.
+
+The 12-run timing series above remains the assessed runtime comparison. Since `3d3ce88`, the code changes touch only the Task 4 stages (about 40 s), the sampler, and `downside_train`, which now also writes the baseline rows (a few seconds). The Streaming, Hive, feature and Task 3B stages are unchanged.

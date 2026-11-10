@@ -18,6 +18,7 @@ import glob
 import json
 from pathlib import Path
 import re
+import shutil
 import socket
 import subprocess
 import sys
@@ -122,11 +123,34 @@ def compare_task3b(new_selection, old_selection, new_eval, old_eval, tol=1e-9):
     return out
 
 
+def _gib(value):
+    return None if value is None else round(value / 2 ** 30, 2)
+
+
+def disk_summary(samples):
+    """Pure: per-datanode peak DFS/non-DFS use and minimum remaining space across samples (GiB)."""
+    out = {}
+    for p in samples:
+        for d in p.get('datanodes', []):
+            o = out.setdefault(d['host'], {'capacity': d['capacity'], 'peak_dfs_used': 0, 'peak_non_dfs_used': 0,
+                                           'peak_total_used': 0, 'min_remaining': None})
+            dfs, other = d['dfs_used'] or 0, d['non_dfs_used'] or 0
+            o['peak_dfs_used'] = max(o['peak_dfs_used'], dfs)
+            o['peak_non_dfs_used'] = max(o['peak_non_dfs_used'], other)
+            o['peak_total_used'] = max(o['peak_total_used'], dfs + other)
+            if d['remaining'] is not None:
+                o['min_remaining'] = d['remaining'] if o['min_remaining'] is None else min(o['min_remaining'], d['remaining'])
+    return {h: {k: _gib(v) for k, v in o.items()} for h, o in sorted(out.items())}
+
+
 class Sampler(threading.Thread):
     def __init__(self, interval=10):
         super().__init__(daemon=True)
         self.interval, self.samples, self.stop_event = interval, [], threading.Event()
         self.rm = 'http://' + socket.getfqdn() + ':8088/ws/v1/cluster/nodes'
+        # NameNode JMX: per-datanode DFS used, non-DFS used (YARN local dirs, shuffle and logs share
+        # the core data volume) and remaining bytes. No HDFS superuser rights needed, unlike dfsadmin.
+        self.nn = 'http://' + socket.getfqdn() + ':9870/jmx?qry=Hadoop:service=NameNode,name=NameNodeInfo'
 
     def run(self):
         while not self.stop_event.is_set():
@@ -138,6 +162,19 @@ class Sampler(threading.Thread):
                                    'available_mb': n.get('availMemoryMB'), 'used_vcores': n.get('usedVirtualCores')} for n in nodes]
             except Exception as e:  # sampling must never break the pipeline
                 point['rm_error'] = type(e).__name__
+            try:
+                with urllib.request.urlopen(self.nn, timeout=5) as resp:
+                    live = json.loads(json.loads(resp.read())['beans'][0]['LiveNodes'])
+                point['datanodes'] = [{'host': h.split(':')[0], 'capacity': d.get('capacity'), 'dfs_used': d.get('usedSpace'),
+                                       'non_dfs_used': d.get('nonDfsUsedSpace'), 'remaining': d.get('remaining')}
+                                      for h, d in live.items()]
+            except Exception as e:
+                point['nn_error'] = type(e).__name__
+            try:
+                usage = shutil.disk_usage('/mnt')
+                point['primary_mnt_used'], point['primary_mnt_free'] = usage.used, usage.free
+            except Exception as e:
+                point['disk_error'] = type(e).__name__
             try:
                 mem = {k: int(v.split()[0]) for k, v in (l.split(':', 1) for l in Path('/proc/meminfo').read_text().splitlines())}
                 point['primary_used_mb'] = (mem['MemTotal'] - mem['MemAvailable']) // 1024
@@ -154,7 +191,13 @@ class Sampler(threading.Thread):
         used = [p['primary_used_mb'] for p in self.samples if 'primary_used_mb' in p]
         return {'interval_seconds': self.interval, 'samples': len(self.samples), 'yarn_peak_used_mb_by_node': peaks,
                 'primary_host_peak_used_mb': max(used) if used else None,
-                'scope': 'YARN container allocations and primary host memory, sampled; peaks are lower bounds between samples.'}
+                'datanode_disk_gib': disk_summary(self.samples),
+                'primary_mnt_peak_used_gib': _gib(max((p['primary_mnt_used'] for p in self.samples if 'primary_mnt_used' in p),
+                                                      default=None)),
+                'primary_mnt_min_free_gib': _gib(min((p['primary_mnt_free'] for p in self.samples if 'primary_mnt_free' in p),
+                                                     default=None)),
+                'scope': 'YARN container allocations, primary host memory, per-datanode disk (NameNode JMX) and primary '
+                         '/mnt usage, sampled; peaks and minima are bounds between samples.'}
 
 
 class Run:

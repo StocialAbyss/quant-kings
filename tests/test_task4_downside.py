@@ -15,21 +15,25 @@ import downside_report as dr  # noqa: E402
 SQL = (ROOT / 'sql' / '05_task4_downside.sql').read_text()
 
 
-def cell(question, year, dim1, dim2, rows, events, alerts, alert_events, weeks=10):
+def cell(question, year, dim1, dim2, rows, events, alerts, alert_events, weeks=10, base_events=None):
     rate = events / rows
     precision = alert_events / alerts if alerts else None
+    base_events = alert_events - 1 if base_events is None and alert_events else (base_events or 0)
+    base_precision = base_events / alerts if alerts else None
     return {'question': question, 'score_year': year, 'dim1': dim1, 'dim2': dim2, 'weeks': weeks,
             'forecast_rows': rows, 'events': float(events), 'alerts': alerts, 'alert_events': float(alert_events),
             'event_rate': rate, 'alert_share': alerts / rows, 'precision_at_budget': precision,
             'recall_at_budget': alert_events / events if events else None,
-            'lift': precision / rate if precision is not None and rate else None, 'mean_risk_score': 0.3}
+            'lift': precision / rate if precision is not None and rate else None, 'mean_risk_score': 0.3,
+            'base_alerts': alerts, 'base_alert_events': float(base_events), 'base_precision': base_precision,
+            'base_lift': base_precision / rate if base_precision is not None and rate else None}
 
 
 def synthetic():
     rng = random.Random(7)
     out = []
     for year in dr.YEARS:
-        out.append(cell('overall', year, 'all', 'all', 20000, 5000, 2000, 700, 50))
+        out.append(cell('overall', year, 'all', 'all', 20000, 5000, 2000, 700, 50, base_events=760))
         for q in dr.ORDER['q1_quarter']:
             out.append(cell('q1_quarter', year, q, 'all', 5000, 1250, 500, rng.randint(120, 220)))
         for g in dr.ORDER['q1_volatility'] + ['missing']:
@@ -62,29 +66,38 @@ class SqlTests(unittest.TestCase):
             self.assertIn("'${hivevar:downside}/scores/" + year + "'", SQL)
 
     def test_rerunnable_and_read_only(self):
-        creates = re.findall(r'CREATE (?:EXTERNAL )?TABLE (IF NOT EXISTS )?', SQL)
-        self.assertTrue(creates and all(creates), 'every CREATE TABLE must use IF NOT EXISTS')
-        self.assertNotRegex(SQL, r'(?i)\bDROP\b|INSERT\s+(OVERWRITE|INTO)\s+TABLE\s+t4_(frames|scores)')
+        external = re.findall(r'CREATE EXTERNAL TABLE (IF NOT EXISTS )?(\w+)', SQL)
+        self.assertEqual({t for _, t in external}, {'t4_frames', 't4_scores', 't4_baseline'})
+        self.assertTrue(all(flag for flag, _ in external))
+        managed = re.findall(r'CREATE TABLE (\w+)', SQL)
+        dropped = re.findall(r'DROP TABLE IF EXISTS (\w+);', SQL)
+        self.assertEqual(sorted(managed), sorted(dropped))   # derived tables are rebuilt on every run
+        for name in dropped:
+            self.assertLess(SQL.index('DROP TABLE IF EXISTS ' + name), SQL.index('CREATE TABLE ' + name))
+        self.assertTrue(set(dropped).isdisjoint({'t4_frames', 't4_scores', 't4_baseline', 'event_features'}))
+        self.assertNotRegex(SQL, r'(?i)INSERT\s+(OVERWRITE|INTO)\s+TABLE\s+t4_(frames|scores|baseline)')
         self.assertNotRegex(SQL, r'(?i)event_features\s*\(|INSERT\s+\w+\s+TABLE\s+event_features')
 
     def test_cut_points_use_2016_only_and_outcomes_are_realised(self):
-        cuts = SQL[SQL.index('INSERT OVERWRITE TABLE t4_cuts'):SQL.index('CREATE TABLE IF NOT EXISTS t4_rows')]
+        cuts = SQL[SQL.index('INSERT OVERWRITE TABLE t4_cuts'):SQL.index('CREATE TABLE t4_rows')]
         self.assertEqual(cuts.count('score_year = 2016'), 4)
         self.assertNotIn('2017', cuts)
         self.assertNotIn('downside_label', cuts)
-        rows = SQL[SQL.index('INSERT OVERWRITE TABLE t4_rows'):SQL.index('CREATE TABLE IF NOT EXISTS t4_summary')]
+        rows = SQL[SQL.index('INSERT OVERWRITE TABLE t4_rows'):SQL.index('CREATE TABLE t4_summary')]
         self.assertIn('f.label_complete AND year(f.label_end_date) <= f.score_year', rows)
         self.assertIn('s.alert', rows)   # saved alerts, never re-ranked on realised rows only
+        self.assertIn('b.alert', rows)   # the baseline's saved alerts, same rows and budget
+        self.assertNotIn('LEFT JOIN t4_baseline', rows)
 
     def test_every_reported_question_is_produced(self):
         produced = set(re.findall(r"named_struct\('question', '([a-z0-9_]+)'", SQL))
         self.assertEqual(produced, {'overall', 'q1_quarter', 'q1_volatility', 'q1_quarter_volatility', 'q1_week',
                                     'q2_volume', 'q2_volume_volatility', 'q3_tone', 'q3_intensity', 'q3_tone_volatility'})
-        self.assertTrue(set(dr.tables(synthetic())) <= produced)
-        summary_cols = re.search(r'CREATE TABLE IF NOT EXISTS t4_summary \((.*?)\) STORED', SQL, re.S).group(1)
+        self.assertTrue(set(dr.tables(synthetic())) - {'confusion'} <= produced)
+        summary_cols = re.search(r'CREATE TABLE t4_summary \((.*?)\) STORED', SQL, re.S).group(1)
         names = [c.split()[0] for c in summary_cols.replace('\n', ' ').split(',')]
         self.assertEqual(names, [n for n, _ in dr.SUMMARY_COLUMNS])
-        cut_cols = re.search(r'CREATE TABLE IF NOT EXISTS t4_cuts \((.*?)\)\s*STORED', SQL, re.S).group(1)
+        cut_cols = re.search(r'CREATE TABLE t4_cuts \((.*?)\)\s*STORED', SQL, re.S).group(1)
         self.assertEqual([c.split()[0] for c in cut_cols.split(',')], [n for n, _ in dr.CUT_COLUMNS])
 
 
@@ -99,19 +112,37 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             dr.parse('a,b\n', dr.CUT_COLUMNS)
 
-    def test_reconciliation(self):
-        train = {'results': [{'id': 'S0_risk_only', 'year': y, 'fraction': 0.1,
-                              'metrics': {'rows': 20000, 'events': 5000, 'alerts': 2000, 'tp': 700, 'weeks': 50}}
-                             for y in dr.YEARS] +
-                            [{'id': 'S0_risk_only', 'year': 2017, 'fraction': 0.15, 'metrics': {}},
-                             {'id': 'history_frequency', 'year': 2017, 'fraction': 0.1, 'metrics': {}}]}
-        self.assertTrue(dr.reconcile(synthetic(), train)['all_match'])
-        changed = json.loads(json.dumps(train))
-        changed['results'][1]['metrics']['tp'] = 701
-        r = dr.reconcile(synthetic(), changed)
-        self.assertFalse(r['all_match'])
-        self.assertTrue(r['2016']['matches'])
-        self.assertFalse(dr.reconcile([s for s in synthetic() if s['score_year'] == 2016], train)['all_match'])
+    @staticmethod
+    def recorded(model_tp=700, base_tp=760):
+        out = []
+        for y in dr.YEARS:
+            out.append({'id': 'S0_risk_only', 'year': y, 'fraction': 0.1,
+                        'metrics': {'rows': 20000, 'events': 5000, 'alerts': 2000, 'tp': model_tp, 'weeks': 50}})
+            out.append({'id': 'history_frequency', 'year': y, 'fraction': 0.1,
+                        'metrics': {'rows': 20000, 'events': 5000, 'alerts': 2000, 'tp': base_tp, 'weeks': 50}})
+        out += [{'id': 'S0_risk_only', 'year': 2017, 'fraction': 0.15, 'metrics': {}},
+                {'id': 'historical_sigma', 'year': 2017, 'fraction': 0.1, 'metrics': {}}]
+        return {'results': out}
+
+    def test_reconciliation_covers_model_and_baseline(self):
+        self.assertTrue(dr.reconcile(synthetic(), self.recorded())['all_match'])
+        for changed in [self.recorded(model_tp=701), self.recorded(base_tp=761)]:
+            r = dr.reconcile(synthetic(), changed)
+            self.assertFalse(r['all_match'])
+            self.assertFalse(r['2017']['matches'])
+        missing = {'results': [x for x in self.recorded()['results'] if x['id'] != 'history_frequency']}
+        self.assertFalse(dr.reconcile(synthetic(), missing)['all_match'])
+        self.assertFalse(dr.reconcile([s for s in synthetic() if s['score_year'] == 2016], self.recorded())['all_match'])
+
+    def test_confusion_counts_add_up(self):
+        o = [r for r in synthetic() if r['question'] == 'overall'][0]
+        for prefix in ['', 'base_']:
+            c = dr.confusion(o, prefix)
+            self.assertEqual(sum(c.values()), o['forecast_rows'])
+            self.assertEqual(c['tp'] + c['fn'], o['events'])
+            self.assertEqual(c['tp'] + c['fp'], o[prefix + 'alerts'])
+        self.assertEqual(dr.confusion(o)['tp'], 700)
+        self.assertEqual(dr.confusion(o, 'base_')['tp'], 760)
 
     def test_findings_quote_the_table(self):
         f = dr.findings(synthetic())
@@ -119,6 +150,8 @@ class ReportTests(unittest.TestCase):
                     'q2_within_volatility_2017', 'q3_tone_2017', 'q3_coverage_2017']:
             self.assertIn(key, f)
         self.assertIn('35.0%', f['overall_2017'])          # 700 / 2000
+        self.assertIn('38.0%', f['overall_2017'])          # baseline 760 / 2000
+        self.assertIn('baseline TP 760', f['confusion_2017'])
         self.assertIn('25.0%', f['overall_2017'])          # 5000 / 20000
         self.assertIn('15000 of 20000', f['q3_coverage_2016'])
         self.assertNotIn('missing', f['q1_volatility_2016'])
@@ -129,21 +162,20 @@ class ReportTests(unittest.TestCase):
             tmp = Path(tmp)
             (tmp / 'summary.csv').write_text(to_csv(synthetic(), dr.SUMMARY_COLUMNS))
             (tmp / 'cuts.csv').write_text('sigma_20,100,0.01,0.02,\\N,\\N\ntone_7,52,-2.1,-1.8,\\N,\\N\n')
-            train = {'results': [{'id': 'S0_risk_only', 'year': y, 'fraction': 0.1,
-                                  'metrics': {'rows': 20000, 'events': 5000, 'alerts': 2000, 'tp': 700, 'weeks': 50}}
-                                 for y in dr.YEARS]}
+            train = ReportTests.recorded()
             (tmp / 'train.json').write_text(json.dumps(train))
             sys.argv = ['x', '--summary', str(tmp / 'summary.csv'), '--cuts', str(tmp / 'cuts.csv'),
                         '--downside-train', str(tmp / 'train.json'), '--out-dir', str(tmp / 'out')]
             dr.main()
             result = json.loads((tmp / 'out' / 'task4-analytics.json').read_text())
             self.assertTrue(result['reconciliation_with_downside_train']['all_match'])
-            self.assertEqual(result['figures']['charts'], ['task4-q1-reliability', 'task4-q1-weekly',
-                                                           'task4-q2-volume', 'task4-q3-news'])
+            self.assertEqual(result['figures']['charts'], ['task4-q1-reliability', 'task4-q1-confusion',
+                                                           'task4-q1-weekly', 'task4-q2-volume', 'task4-q3-news'])
+            self.assertEqual(len(result['tables']['confusion']), 2)
             for name in result['figures']['charts']:
                 self.assertGreater((tmp / 'out' / (name + '.png')).stat().st_size, 10000)
             # A run whose counts disagree must stop the pipeline.
-            train['results'][0]['metrics']['rows'] = 1
+            train['results'][1]['metrics']['tp'] = 1
             (tmp / 'train.json').write_text(json.dumps(train))
             with self.assertRaises(SystemExit):
                 dr.main()

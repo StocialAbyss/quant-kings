@@ -28,6 +28,9 @@ from downside_sparse import baseline, pipeline  # noqa: E402
 from metrics import block_interval  # noqa: E402
 from review_io import client, now, uri  # noqa: E402
 from run_downside_test import score_model, score_baseline, CONSTANT  # noqa: E402
+
+# The strongest fixed baseline on the 2017 test (mean weekly AP 0.339 vs the model's 0.313); Task 4 needs its rows.
+TASK4_BASELINE = 'history_frequency'
 from downside_test_rules import assess, validate_plan  # noqa: E402
 
 KEYS = ['Name', 'anchor_date']
@@ -214,6 +217,10 @@ def main():
         r['weekly'] += [{'id': identity, 'year': year, 'fraction': fraction, **w} for w in rows]
         if save == 'scores':
             scored.select(*KEYS, 'risk_score', 'alert').write.mode('errorifexists').parquet(a.output_root + '/scores/' + str(year))
+        if save == 'baseline':
+            # Task 4 compares the model with this baseline group by group, on the same rows and alert budget.
+            (scored.select(*KEYS, 'risk_score', 'alert').write.mode('errorifexists')
+             .parquet(a.output_root + '/baselines/' + identity + '/' + str(year)))
         if save == 'watchlist':
             week = Window.partitionBy('anchor_date')
             (scored.withColumn('research_weight', F.when(F.col('alert'), 1.0 / F.sum(F.col('alert').cast('double')).over(week)).otherwise(0.0))
@@ -228,7 +235,8 @@ def main():
         evaluate(score_model(model, frame), 'S0_risk_only', year, p['optional_fraction'],
                  save='watchlist' if year == p['test_year'] else False)
         for name in p['baselines']:
-            evaluate(score_baseline(frame, name, prior['prior']), name, year, p['primary_fraction'], name in CONSTANT)
+            evaluate(score_baseline(frame, name, prior['prior']), name, year, p['primary_fraction'], name in CONSTANT,
+                     save='baseline' if name == TASK4_BASELINE else False)
     week_rows = alerts(score_model(model, test), p['primary_fraction'])
     week = Window.partitionBy('anchor_date')
     (week_rows.withColumn('research_weight', F.when(F.col('alert'), 1.0 / F.sum(F.col('alert').cast('double')).over(week)).otherwise(0.0))

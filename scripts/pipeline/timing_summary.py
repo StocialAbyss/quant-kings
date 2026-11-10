@@ -41,6 +41,11 @@ def load(prefix):
                      **{g: sum(seconds.get(n, 0.0) for n in names) for g, names in GROUPS},
                      'yarn_peak_mb_max_node': max((res.get('yarn_peak_used_mb_by_node') or {0: None}).values() or [None]),
                      'primary_peak_mb': res.get('primary_host_peak_used_mb'),
+                     # Per-datanode disk sampling exists from commit after 3d3ce88; older runs report None.
+                     'datanode_peak_used_gib': max((d['peak_total_used'] for d in (res.get('datanode_disk_gib') or {}).values()),
+                                                   default=None),
+                     'datanode_min_remaining_gib': min((d['min_remaining'] for d in (res.get('datanode_disk_gib') or {}).values()
+                                                        if d['min_remaining'] is not None), default=None),
                      'all_exit_zero': all(s.get('exit_code', 0) == 0 for s in state['stages']),
                      'task2_checks': (rep.get('task2') or {}).get('checks_all_true'),
                      'downside_reproduced': all((rep.get('downside') or {'x': False}).values()),
