@@ -1,0 +1,104 @@
+{
+  "task2": {
+    "checks_all_true": true,
+    "study_a_matches_recorded": true,
+    "note": "Recorded counts come from the full 31 October run; the dev profile changes GDELT coverage only."
+  },
+  "downside": {
+    "rebuilt_from_raw_identical_to_frozen": true,
+    "refit_equivalent_to_frozen": true,
+    "metrics_match_recorded_2017_test": true
+  },
+  "task3b": {
+    "same_selected": true,
+    "same_validation_order": false,
+    "differences": [
+      [
+        "validation",
+        "gbt_d2",
+        "mean_weekly_ic",
+        0.010380075941348384,
+        0.0090910101400073
+      ],
+      [
+        "validation",
+        "gbt_d2",
+        "mean_weekly_spread",
+        6.979055512629856e-05,
+        0.0009124930416545983
+      ],
+      [
+        "validation",
+        "gbt_d2",
+        "mean_weekly_half_accuracy",
+        0.5066622846601135,
+        0.5034741277086167
+      ],
+      [
+        "validation",
+        "gbt_d3",
+        "mean_weekly_ic",
+        0.013284620686948446,
+        0.005309723015427856
+      ],
+      [
+        "validation",
+        "gbt_d3",
+        "mean_weekly_spread",
+        0.00033105121108423685,
+        2.5549721137773037e-05
+      ],
+      [
+        "validation",
+        "gbt_d3",
+        "mean_weekly_half_accuracy",
+        0.5046933645168239,
+        0.501890670822625
+      ],
+      [
+        "test_2017",
+        "gbt_d2",
+        "ic",
+        0.022625813398620357,
+        0.019370951253582524
+      ],
+      [
+        "test_2017",
+        "gbt_d2",
+        "spread",
+        0.0025357192424303684,
+        0.00199175152702595
+      ],
+      [
+        "test_2017",
+        "gbt_d2",
+        "half_accuracy",
+        0.5070390049100945,
+        0.5083838267240619
+      ],
+      [
+        "test_2017",
+        "gbt_d3",
+        "ic",
+        0.014966136513772314,
+        0.016873111176012326
+      ],
+      [
+        "test_2017",
+        "gbt_d3",
+        "spread",
+        0.0009814756063551726,
+        0.0023603014855336775
+      ],
+      [
+        "test_2017",
+        "gbt_d3",
+        "half_accuracy",
+        0.5018596692747271,
+        0.5034265935410068
+      ]
+    ],
+    "reproduced": false,
+    "reference": "evidence/task3b/t3b-dev-20261108"
+  }
+}

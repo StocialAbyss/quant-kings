@@ -1,0 +1,31 @@
+{
+  "phase": "reload",
+  "started_utc": "2026-11-09T11:56:14.009388+00:00",
+  "application_id": "application_1794212147064_0093",
+  "spark_version": "3.5.5-amzn-1",
+  "task2_root": "/user/hadoop/quant-kings/project/t4-dev-ref-3/task2",
+  "output_root": "/user/hadoop/quant-kings/project/t4-dev-ref-3/downside",
+  "checks": {},
+  "fit_called": false,
+  "reload": {
+    "2016": {
+      "rows": 26220,
+      "missing": 0,
+      "max_probability_error": 0.0,
+      "different_alerts": 0,
+      "tolerance": 1e-10,
+      "passed": true
+    },
+    "2017": {
+      "rows": 26035,
+      "missing": 0,
+      "max_probability_error": 0.0,
+      "different_alerts": 0,
+      "tolerance": 1e-10,
+      "passed": true
+    }
+  },
+  "status": "passed",
+  "completed_utc": "2026-11-09T11:56:38.615462+00:00",
+  "elapsed_seconds": 35.035203395998906
+}

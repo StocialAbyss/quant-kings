@@ -1,0 +1,161 @@
+{
+  "prefix": "final",
+  "runs": [
+    {
+      "run": "final-full-alt-1",
+      "profile": "full",
+      "config": "alt",
+      "repeat": 1,
+      "processing_seconds": 1956.036558133002,
+      "staging_seconds": 0.0,
+      "streaming": 1123.767509709,
+      "hive_events": 27.049528958000337,
+      "spark_features": 91.60848424600044,
+      "downside": 180.7166129060006,
+      "task3b": 414.0500300250005,
+      "hive_task3b": 43.75749972700032,
+      "task4": 42.87235071699979,
+      "export": 32.214541844999985,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 9455,
+      "datanode_peak_used_gib": 21.72,
+      "datanode_min_remaining_gib": 172.29,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    },
+    {
+      "run": "final-full-ref-1",
+      "profile": "full",
+      "config": "ref",
+      "repeat": 1,
+      "processing_seconds": 2122.197706198,
+      "staging_seconds": 0.0,
+      "streaming": 1298.198769723,
+      "hive_events": 28.955752891999964,
+      "spark_features": 87.59819682600028,
+      "downside": 170.45907569700012,
+      "task3b": 406.80084458899955,
+      "hive_task3b": 50.58918410199976,
+      "task4": 49.52983173500024,
+      "export": 30.06605063400002,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 8562,
+      "datanode_peak_used_gib": 18.25,
+      "datanode_min_remaining_gib": 175.88,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    }
+  ],
+  "cells": {
+    "full_ref": {
+      "runs": 1,
+      "processing_seconds": {
+        "median": 2122.197706198,
+        "min": 2122.197706198,
+        "max": 2122.197706198
+      },
+      "streaming": {
+        "median": 1298.198769723,
+        "min": 1298.198769723,
+        "max": 1298.198769723
+      },
+      "hive_events": {
+        "median": 28.955752891999964,
+        "min": 28.955752891999964,
+        "max": 28.955752891999964
+      },
+      "spark_features": {
+        "median": 87.59819682600028,
+        "min": 87.59819682600028,
+        "max": 87.59819682600028
+      },
+      "downside": {
+        "median": 170.45907569700012,
+        "min": 170.45907569700012,
+        "max": 170.45907569700012
+      },
+      "task3b": {
+        "median": 406.80084458899955,
+        "min": 406.80084458899955,
+        "max": 406.80084458899955
+      },
+      "hive_task3b": {
+        "median": 50.58918410199976,
+        "min": 50.58918410199976,
+        "max": 50.58918410199976
+      },
+      "task4": {
+        "median": 49.52983173500024,
+        "min": 49.52983173500024,
+        "max": 49.52983173500024
+      },
+      "export": {
+        "median": 30.06605063400002,
+        "min": 30.06605063400002,
+        "max": 30.06605063400002
+      }
+    },
+    "full_alt": {
+      "runs": 1,
+      "processing_seconds": {
+        "median": 1956.036558133002,
+        "min": 1956.036558133002,
+        "max": 1956.036558133002
+      },
+      "streaming": {
+        "median": 1123.767509709,
+        "min": 1123.767509709,
+        "max": 1123.767509709
+      },
+      "hive_events": {
+        "median": 27.049528958000337,
+        "min": 27.049528958000337,
+        "max": 27.049528958000337
+      },
+      "spark_features": {
+        "median": 91.60848424600044,
+        "min": 91.60848424600044,
+        "max": 91.60848424600044
+      },
+      "downside": {
+        "median": 180.7166129060006,
+        "min": 180.7166129060006,
+        "max": 180.7166129060006
+      },
+      "task3b": {
+        "median": 414.0500300250005,
+        "min": 414.0500300250005,
+        "max": 414.0500300250005
+      },
+      "hive_task3b": {
+        "median": 43.75749972700032,
+        "min": 43.75749972700032,
+        "max": 43.75749972700032
+      },
+      "task4": {
+        "median": 42.87235071699979,
+        "min": 42.87235071699979,
+        "max": 42.87235071699979
+      },
+      "export": {
+        "median": 32.214541844999985,
+        "min": 32.214541844999985,
+        "max": 32.214541844999985
+      }
+    }
+  },
+  "speedup_ref_over_alt": {
+    "full": {
+      "processing": 1.084947874503734,
+      "streaming": 1.155220059760554
+    }
+  }
+}

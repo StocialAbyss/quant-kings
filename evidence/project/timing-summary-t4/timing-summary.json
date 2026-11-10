@@ -1,0 +1,497 @@
+{
+  "prefix": "t4",
+  "runs": [
+    {
+      "run": "t4-dev-alt-1",
+      "profile": "dev",
+      "config": "alt",
+      "repeat": 1,
+      "processing_seconds": 900.1748413040023,
+      "staging_seconds": 0.0,
+      "streaming": 112.18583344200124,
+      "hive_events": 25.42220298600114,
+      "spark_features": 85.81779968699993,
+      "downside": 168.90793291699993,
+      "task3b": 395.39075798200065,
+      "hive_task3b": 40.764052674001505,
+      "task4": 43.81546769799752,
+      "export": 27.870793918000345,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 9347,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    },
+    {
+      "run": "t4-dev-alt-2",
+      "profile": "dev",
+      "config": "alt",
+      "repeat": 2,
+      "processing_seconds": 896.0552271650013,
+      "staging_seconds": 0.0,
+      "streaming": 98.0590422969999,
+      "hive_events": 25.332980683000642,
+      "spark_features": 87.16376534400115,
+      "downside": 169.42334354000195,
+      "task3b": 397.74654386899783,
+      "hive_task3b": 46.42596978599977,
+      "task4": 40.95152510600019,
+      "export": 30.95205653999983,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 9902,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    },
+    {
+      "run": "t4-dev-alt-3",
+      "profile": "dev",
+      "config": "alt",
+      "repeat": 3,
+      "processing_seconds": 879.4550589319988,
+      "staging_seconds": 0.0,
+      "streaming": 100.16600061999998,
+      "hive_events": 24.61332149000009,
+      "spark_features": 85.0752005810009,
+      "downside": 165.86860267399788,
+      "task3b": 391.5430292790006,
+      "hive_task3b": 41.051280548999785,
+      "task4": 42.105307762998564,
+      "export": 29.032315976000973,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 9612,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    },
+    {
+      "run": "t4-dev-ref-1",
+      "profile": "dev",
+      "config": "ref",
+      "repeat": 1,
+      "processing_seconds": 889.8902547880025,
+      "staging_seconds": 0.0,
+      "streaming": 104.06691990400032,
+      "hive_events": 25.088392350000504,
+      "spark_features": 85.49965360799979,
+      "downside": 168.85452355000052,
+      "task3b": 387.70503924700097,
+      "hive_task3b": 47.362034408999534,
+      "task4": 41.18485725600112,
+      "export": 30.128834463999738,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 9951,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    },
+    {
+      "run": "t4-dev-ref-2",
+      "profile": "dev",
+      "config": "ref",
+      "repeat": 2,
+      "processing_seconds": 904.3295684110017,
+      "staging_seconds": 0.0,
+      "streaming": 108.05813082299937,
+      "hive_events": 25.2724127520014,
+      "spark_features": 84.48154207300104,
+      "downside": 169.86457110599804,
+      "task3b": 394.21532115899936,
+      "hive_task3b": 51.078187338000134,
+      "task4": 42.25135692800177,
+      "export": 29.10804623200056,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 9588,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    },
+    {
+      "run": "t4-dev-ref-3",
+      "profile": "dev",
+      "config": "ref",
+      "repeat": 3,
+      "processing_seconds": 889.149022358999,
+      "staging_seconds": 0.0,
+      "streaming": 96.09039648699945,
+      "hive_events": 25.087356175999957,
+      "spark_features": 84.9763753469997,
+      "downside": 163.27154879099908,
+      "task3b": 397.67374406700037,
+      "hive_task3b": 49.59157092999885,
+      "task4": 43.49159144400073,
+      "export": 28.966439117000846,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 9957,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    },
+    {
+      "run": "t4-full-alt-1",
+      "profile": "full",
+      "config": "alt",
+      "repeat": 1,
+      "processing_seconds": 1849.139775708998,
+      "staging_seconds": 0.0,
+      "streaming": 1050.9875992720008,
+      "hive_events": 25.34189700099887,
+      "spark_features": 89.905736187,
+      "downside": 170.79515814699698,
+      "task3b": 397.2437204329981,
+      "hive_task3b": 45.181897690999904,
+      "task4": 40.832317135002086,
+      "export": 28.85144984300132,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 10065,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    },
+    {
+      "run": "t4-full-alt-2",
+      "profile": "full",
+      "config": "alt",
+      "repeat": 2,
+      "processing_seconds": 1948.7051319720013,
+      "staging_seconds": 0.0,
+      "streaming": 1127.5182565880023,
+      "hive_events": 26.607065175998287,
+      "spark_features": 93.28274056599912,
+      "downside": 172.0287160480002,
+      "task3b": 410.2464431270055,
+      "hive_task3b": 45.10127278199798,
+      "task4": 45.12231192299805,
+      "export": 28.798325761999877,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 10457,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    },
+    {
+      "run": "t4-full-alt-3",
+      "profile": "full",
+      "config": "alt",
+      "repeat": 3,
+      "processing_seconds": 1888.750568991003,
+      "staging_seconds": 0.0,
+      "streaming": 1068.8777069489988,
+      "hive_events": 26.562848641002347,
+      "spark_features": 90.409038091002,
+      "downside": 175.32521634399745,
+      "task3b": 408.66727204199924,
+      "hive_task3b": 44.952954987998964,
+      "task4": 42.09824425900297,
+      "export": 31.857287677001295,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 10352,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    },
+    {
+      "run": "t4-full-ref-1",
+      "profile": "full",
+      "config": "ref",
+      "repeat": 1,
+      "processing_seconds": 2055.6104219790013,
+      "staging_seconds": 0.0,
+      "streaming": 1258.9761059989996,
+      "hive_events": 24.7709206239997,
+      "spark_features": 89.6341081089995,
+      "downside": 167.45442655999796,
+      "task3b": 398.2695158100032,
+      "hive_task3b": 41.43838860899996,
+      "task4": 45.18647718699867,
+      "export": 29.880479081002704,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 10166,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    },
+    {
+      "run": "t4-full-ref-2",
+      "profile": "full",
+      "config": "ref",
+      "repeat": 2,
+      "processing_seconds": 2086.1119167749966,
+      "staging_seconds": 0.0,
+      "streaming": 1272.172417482001,
+      "hive_events": 25.79893485100183,
+      "spark_features": 87.84765546199924,
+      "downside": 169.63972284400006,
+      "task3b": 406.1993257319991,
+      "hive_task3b": 47.329586594998545,
+      "task4": 47.07069583599878,
+      "export": 30.053577972998028,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 10525,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    },
+    {
+      "run": "t4-full-ref-3",
+      "profile": "full",
+      "config": "ref",
+      "repeat": 3,
+      "processing_seconds": 2146.997970158005,
+      "staging_seconds": 0.0,
+      "streaming": 1337.0221747560026,
+      "hive_events": 25.991215253001428,
+      "spark_features": 87.30014252199908,
+      "downside": 169.56624295500296,
+      "task3b": 404.95441733100233,
+      "hive_task3b": 52.828154848997656,
+      "task4": 40.455393587999424,
+      "export": 28.880228903999523,
+      "yarn_peak_mb_max_node": 12288,
+      "primary_peak_mb": 10133,
+      "all_exit_zero": true,
+      "task2_checks": true,
+      "downside_reproduced": true,
+      "task3b_reproduced": true,
+      "task3b_same_selected": true,
+      "task4_reconciled": true
+    }
+  ],
+  "cells": {
+    "dev_ref": {
+      "runs": 3,
+      "processing_seconds": {
+        "median": 889.8902547880025,
+        "min": 889.149022358999,
+        "max": 904.3295684110017
+      },
+      "streaming": {
+        "median": 104.06691990400032,
+        "min": 96.09039648699945,
+        "max": 108.05813082299937
+      },
+      "hive_events": {
+        "median": 25.088392350000504,
+        "min": 25.087356175999957,
+        "max": 25.2724127520014
+      },
+      "spark_features": {
+        "median": 84.9763753469997,
+        "min": 84.48154207300104,
+        "max": 85.49965360799979
+      },
+      "downside": {
+        "median": 168.85452355000052,
+        "min": 163.27154879099908,
+        "max": 169.86457110599804
+      },
+      "task3b": {
+        "median": 394.21532115899936,
+        "min": 387.70503924700097,
+        "max": 397.67374406700037
+      },
+      "hive_task3b": {
+        "median": 49.59157092999885,
+        "min": 47.362034408999534,
+        "max": 51.078187338000134
+      },
+      "task4": {
+        "median": 42.25135692800177,
+        "min": 41.18485725600112,
+        "max": 43.49159144400073
+      },
+      "export": {
+        "median": 29.10804623200056,
+        "min": 28.966439117000846,
+        "max": 30.128834463999738
+      }
+    },
+    "dev_alt": {
+      "runs": 3,
+      "processing_seconds": {
+        "median": 896.0552271650013,
+        "min": 879.4550589319988,
+        "max": 900.1748413040023
+      },
+      "streaming": {
+        "median": 100.16600061999998,
+        "min": 98.0590422969999,
+        "max": 112.18583344200124
+      },
+      "hive_events": {
+        "median": 25.332980683000642,
+        "min": 24.61332149000009,
+        "max": 25.42220298600114
+      },
+      "spark_features": {
+        "median": 85.81779968699993,
+        "min": 85.0752005810009,
+        "max": 87.16376534400115
+      },
+      "downside": {
+        "median": 168.90793291699993,
+        "min": 165.86860267399788,
+        "max": 169.42334354000195
+      },
+      "task3b": {
+        "median": 395.39075798200065,
+        "min": 391.5430292790006,
+        "max": 397.74654386899783
+      },
+      "hive_task3b": {
+        "median": 41.051280548999785,
+        "min": 40.764052674001505,
+        "max": 46.42596978599977
+      },
+      "task4": {
+        "median": 42.105307762998564,
+        "min": 40.95152510600019,
+        "max": 43.81546769799752
+      },
+      "export": {
+        "median": 29.032315976000973,
+        "min": 27.870793918000345,
+        "max": 30.95205653999983
+      }
+    },
+    "full_ref": {
+      "runs": 3,
+      "processing_seconds": {
+        "median": 2086.1119167749966,
+        "min": 2055.6104219790013,
+        "max": 2146.997970158005
+      },
+      "streaming": {
+        "median": 1272.172417482001,
+        "min": 1258.9761059989996,
+        "max": 1337.0221747560026
+      },
+      "hive_events": {
+        "median": 25.79893485100183,
+        "min": 24.7709206239997,
+        "max": 25.991215253001428
+      },
+      "spark_features": {
+        "median": 87.84765546199924,
+        "min": 87.30014252199908,
+        "max": 89.6341081089995
+      },
+      "downside": {
+        "median": 169.56624295500296,
+        "min": 167.45442655999796,
+        "max": 169.63972284400006
+      },
+      "task3b": {
+        "median": 404.95441733100233,
+        "min": 398.2695158100032,
+        "max": 406.1993257319991
+      },
+      "hive_task3b": {
+        "median": 47.329586594998545,
+        "min": 41.43838860899996,
+        "max": 52.828154848997656
+      },
+      "task4": {
+        "median": 45.18647718699867,
+        "min": 40.455393587999424,
+        "max": 47.07069583599878
+      },
+      "export": {
+        "median": 29.880479081002704,
+        "min": 28.880228903999523,
+        "max": 30.053577972998028
+      }
+    },
+    "full_alt": {
+      "runs": 3,
+      "processing_seconds": {
+        "median": 1888.750568991003,
+        "min": 1849.139775708998,
+        "max": 1948.7051319720013
+      },
+      "streaming": {
+        "median": 1068.8777069489988,
+        "min": 1050.9875992720008,
+        "max": 1127.5182565880023
+      },
+      "hive_events": {
+        "median": 26.562848641002347,
+        "min": 25.34189700099887,
+        "max": 26.607065175998287
+      },
+      "spark_features": {
+        "median": 90.409038091002,
+        "min": 89.905736187,
+        "max": 93.28274056599912
+      },
+      "downside": {
+        "median": 172.0287160480002,
+        "min": 170.79515814699698,
+        "max": 175.32521634399745
+      },
+      "task3b": {
+        "median": 408.66727204199924,
+        "min": 397.2437204329981,
+        "max": 410.2464431270055
+      },
+      "hive_task3b": {
+        "median": 45.10127278199798,
+        "min": 44.952954987998964,
+        "max": 45.181897690999904
+      },
+      "task4": {
+        "median": 42.09824425900297,
+        "min": 40.832317135002086,
+        "max": 45.12231192299805
+      },
+      "export": {
+        "median": 28.85144984300132,
+        "min": 28.798325761999877,
+        "max": 31.857287677001295
+      }
+    }
+  },
+  "speedup_ref_over_alt": {
+    "dev": {
+      "processing": 0.9931198745455635,
+      "streaming": 1.0389445446544208
+    },
+    "full": {
+      "processing": 1.1044930712526149,
+      "streaming": 1.190194546309031
+    }
+  }
+}

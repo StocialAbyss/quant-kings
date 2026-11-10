@@ -1,0 +1,22 @@
+{
+  "task2": {
+    "checks_all_true": true,
+    "study_a_matches_recorded": false,
+    "note": "Recorded counts come from the full 31 October run; the dev profile changes GDELT coverage only."
+  },
+  "downside": {
+    "rebuilt_from_raw_identical_to_frozen": true,
+    "refit_equivalent_to_frozen": true,
+    "metrics_match_recorded_2017_test": true
+  },
+  "task4": {
+    "hive_counts_match_spark_evaluation": true
+  },
+  "task3b": {
+    "same_selected": true,
+    "same_validation_order": true,
+    "differences": [],
+    "reproduced": true,
+    "reference": "evidence/project/combined-full-01/task3b"
+  }
+}
