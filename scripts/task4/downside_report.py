@@ -19,7 +19,8 @@ SUMMARY_COLUMNS = [('question', str), ('score_year', int), ('dim1', str), ('dim2
 CUT_COLUMNS = [('measure', str), ('observations', int), ('c1', float), ('c2', float), ('c3', float), ('c4', float)]
 ORDER = {'q1_quarter': ['Q1', 'Q2', 'Q3', 'Q4'], 'q1_volatility': ['low', 'medium', 'high'],
          'q2_volume': ['V1', 'V2', 'V3', 'V4', 'V5'], 'q3_tone': ['negative', 'middle', 'positive'],
-         'q3_intensity': ['quiet', 'normal', 'busy']}
+         'q3_intensity': ['quiet', 'normal', 'busy'],
+         'q1_calibration': ['D%02d' % d for d in range(1, 11)]}
 YEARS = (2016, 2017)
 PRIMARY_FRACTION = 0.1
 MODEL_ID = 'S0_risk_only'
@@ -156,18 +157,47 @@ def findings(summary):
         if total_rows:
             f['q3_coverage_%d' % year] = '%d: %d of %d realised forecasts (%s) have GDELT context.' % (
                 year, covered, total_rows, _fmt(covered / total_rows, True))
+        cal = calibration(summary, year)
+        if cal:
+            f['q1_calibration_%d' % year] = (
+                '%d: mean predicted probability %s against a realised event rate %s (calibration in the large %+.1f pts); '
+                'decile-weighted mean absolute gap %.1f pts; top decile predicted %s, realised %s; bottom decile predicted %s, '
+                'realised %s; realised rate rises in %d of 9 steps between adjacent deciles.' % (
+                    year, _fmt(cal['mean_predicted'], True), _fmt(cal['event_rate'], True), 100 * cal['in_the_large'],
+                    100 * cal['weighted_absolute_gap'], _fmt(cal['top']['predicted'], True), _fmt(cal['top']['realised'], True),
+                    _fmt(cal['bottom']['predicted'], True), _fmt(cal['bottom']['realised'], True), cal['rising_steps']))
     return f
+
+
+def calibration(summary, year):
+    """Reliability by predicted-probability decile: mean predicted (AVG risk_score) against realised event rate."""
+    deciles = [r for r in pick(summary, 'q1_calibration', year) if r['dim1'] in ORDER['q1_calibration']]
+    if len(deciles) != 10 or any(r['mean_risk_score'] is None for r in deciles):
+        return None
+    n = sum(r['forecast_rows'] for r in deciles)
+    predicted = sum(r['mean_risk_score'] * r['forecast_rows'] for r in deciles) / n
+    realised = sum(r['events'] for r in deciles) / n
+    return {'year': year, 'rows': n, 'mean_predicted': predicted, 'event_rate': realised,
+            'in_the_large': predicted - realised,
+            'weighted_absolute_gap': sum(abs(r['mean_risk_score'] - r['event_rate']) * r['forecast_rows'] for r in deciles) / n,
+            'max_absolute_gap': max(abs(r['mean_risk_score'] - r['event_rate']) for r in deciles),
+            'rising_steps': sum(b['event_rate'] > a['event_rate'] for a, b in zip(deciles, deciles[1:])),
+            'top': {'predicted': deciles[-1]['mean_risk_score'], 'realised': deciles[-1]['event_rate']},
+            'bottom': {'predicted': deciles[0]['mean_risk_score'], 'realised': deciles[0]['event_rate']},
+            'deciles': [{'decile': r['dim1'], 'rows': r['forecast_rows'], 'events': r['events'],
+                         'mean_predicted': r['mean_risk_score'], 'realised': r['event_rate']} for r in deciles]}
 
 
 def tables(summary):
     keep = ['score_year', 'dim1', 'dim2', 'weeks', 'forecast_rows', 'events', 'alerts', 'alert_events', 'event_rate',
-            'precision_at_budget', 'recall_at_budget', 'lift', 'base_alerts', 'base_alert_events', 'base_precision',
-            'base_lift']
+            'precision_at_budget', 'recall_at_budget', 'lift', 'mean_risk_score', 'base_alerts', 'base_alert_events',
+            'base_precision', 'base_lift']
     out = {q: [{k: r[k] for k in keep} for r in pick(summary, q, dim2=None)]
-           for q in ['overall', 'q1_quarter', 'q1_volatility', 'q1_quarter_volatility', 'q2_volume',
+           for q in ['overall', 'q1_quarter', 'q1_volatility', 'q1_quarter_volatility', 'q1_calibration', 'q2_volume',
                      'q2_volume_volatility', 'q3_tone', 'q3_intensity', 'q3_tone_volatility']}
     out['confusion'] = [{'score_year': r['score_year'], 'model': confusion(r), 'baseline': confusion(r, 'base_')}
                         for r in pick(summary, 'overall')]
+    out['calibration'] = [c for c in (calibration(summary, y) for y in YEARS) if c]
     return out
 
 
@@ -319,7 +349,37 @@ def charts(summary, out_dir):
         save(fig, 'task4-q1-confusion', 'Realised 2017 forecasts (%s). Both rankings alert the same number of names each week; '
              'shade = share of all forecasts.' % format(o['forecast_rows'], ','))
 
-    # Q1c: weekly precision, model vs baseline vs event rate (4-week pooled, from weekly counts).
+    # Q1c: reliability of the probabilities, realised event rate against mean predicted, by decile.
+    curves = [c for c in (calibration(summary, y) for y in YEARS) if c]
+    if curves:
+        fig, ax = plt.subplots(figsize=(6.4, 5.4))
+        top = 100 * max(max(max(d['mean_predicted'], d['realised']) for d in c['deciles']) for c in curves)
+        limit = min(100.0, 10 * math.ceil(top / 10 + 0.05))
+        ax.plot([0, limit], [0, limit], color=MUTED, linewidth=1, linestyle=(0, (4, 3)), zorder=1,
+                label='Predicted = realised')
+        for c in curves:
+            xs = [100 * d['mean_predicted'] for d in c['deciles']]
+            ys = [100 * d['realised'] for d in c['deciles']]
+            label = '%d%s' % (c['year'], ' (held-out test)' if c['year'] == 2017 else ' (validation)')
+            ax.plot(xs, ys, color=YEAR_COLOR[c['year']], linewidth=2, marker='o', markersize=6,
+                    markeredgecolor=SURFACE, markeredgewidth=1.5, label=label, zorder=3)
+            above = c['year'] == 2016
+            ax.annotate('%d top decile' % c['year'], (xs[-1], ys[-1]), xytext=(-6, 6) if above else (6, -10),
+                        textcoords='offset points', ha='right' if above else 'left', fontsize=7, color=INK_2)
+        ax.set_xlim(0, limit)
+        ax.set_ylim(0, limit)
+        ax.set_aspect('equal')
+        ax.set_xlabel('Mean predicted probability in decile (%)')
+        ax.set_ylabel('Realised downside event rate (%)')
+        _tidy(ax)
+        ax.grid(axis='x', color=GRID, linewidth=0.6)
+        ax.legend(loc='upper left', fontsize=8)
+        ax.set_title('Q1  Are the model\'s probabilities calibrated?', fontsize=12)
+        fig.tight_layout(rect=(0, 0.06, 1, 1))
+        save(fig, 'task4-q1-calibration', 'One point per tenth of each year\'s realised forecasts, ranked by the saved '
+             'probability. Points above the line: more events than predicted.')
+
+    # Q1d: weekly precision, model vs baseline vs event rate (4-week pooled, from weekly counts).
     weekly = pick(summary, 'q1_week', None)
     fig, ax = plt.subplots(figsize=(10, 3.6))
     if weekly:

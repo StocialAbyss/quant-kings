@@ -44,7 +44,7 @@ class NotebookTests(unittest.TestCase):
     def test_notebook_calls_every_stage_in_order(self):
         calls = [m for src in code_cells(NOTEBOOK) for m in re.findall(r'run\.([a-z_0-9]+)\(', src)]
         expected = ['environment', 'stage_raw', 'start_processing', 'streaming', 'hive_events', 'spark_features',
-                    'downside_train', 'downside_reload', 'task3b_prepare', 'task3b_train', 'task3b_evaluate',
+                    'downside_train', 'downside_reload', 'downside_significance', 'task3b_prepare', 'task3b_train', 'task3b_evaluate',
                     'hive_task3b', 'task4_analytics', 'task4_report', 'reproduction', 'export', 'finish']
         self.assertEqual(calls, expected)
         for name in calls:
@@ -66,6 +66,10 @@ class CommandTests(unittest.TestCase):
     def test_resource_validation(self):
         self.assertEqual(ps.validate_run('combined-dev-01', 'dev', {})['num_executors'], 2)
         self.assertEqual(ps.validate_run('combined-dev-01', 'full', {'streaming_map_limit': 8})['streaming_map_limit'], 8)
+        for profile, archives in [('dev', 42), ('quarter', 183), ('half', 365), ('full', 731)]:
+            self.assertEqual(ps.PROFILES[profile], archives)
+            ps.validate_run('sc-' + profile + '-ref-1', profile, {})
+        self.assertNotIn('downside_significance', ps.PROCESSING_STAGES)
         for bad in [('Bad_ID', 'dev', {}), ('combined-dev-01', 'huge', {}), ('combined-dev-01', 'dev', {'gpus': 1}),
                     ('combined-dev-01', 'dev', {'executor_memory': 'lots'})]:
             with self.assertRaises(ValueError):

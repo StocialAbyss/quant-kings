@@ -17,7 +17,8 @@
 --
 -- Questions (from the brief's examples):
 --   Q1  Where and when is the watchlist most and least reliable, against the Task 3 baseline?
---       (quarter, volatility tercile, week; confusion counts at the 10% alert budget)
+--       (quarter, volatility tercile, week; confusion counts at the 10% alert budget; and whether the
+--       model's probabilities are calibrated: realised event rate by predicted-probability decile)
 --   Q2  Do stocks with unusual trading volume carry more downside risk, beyond what volatility explains?
 --   Q3  Is downside risk, or the watchlist's precision, different under negative or busy news periods?
 SET hive.execution.engine=tez;
@@ -86,10 +87,13 @@ SELECT * FROM (
 
 -- 2. One row per realised forecast (outcome matured by 31 December of its year, as in the
 --    recorded evaluation), with every grouping attached. Alerts keep their saved values.
+--    score_decile: tenth of the year's realised forecasts by the model's saved probability (D01 lowest),
+--    ties broken by name and date so reruns give the same deciles. It describes calibration only;
+--    nothing is refitted or rescaled.
 CREATE TABLE t4_rows (
  score_year INT, name STRING, anchor_date DATE, quarter_label STRING, volatility_group STRING,
  volume_group STRING, tone_group STRING, intensity_group STRING, news_covered BOOLEAN,
- risk_score DOUBLE, alert BOOLEAN, downside_label DOUBLE, base_alert BOOLEAN
+ risk_score DOUBLE, alert BOOLEAN, downside_label DOUBLE, base_alert BOOLEAN, score_decile STRING
 ) STORED AS ORC;
 INSERT OVERWRITE TABLE t4_rows
 SELECT f.score_year, f.name, f.anchor_date, CONCAT('Q', CAST(quarter(f.anchor_date) AS STRING)),
@@ -102,7 +106,9 @@ SELECT f.score_year, f.name, f.anchor_date, CONCAT('Q', CAST(quarter(f.anchor_da
        WHEN e.tone_7 <= t.c1 THEN 'negative' WHEN e.tone_7 <= t.c2 THEN 'middle' ELSE 'positive' END,
   CASE WHEN e.available_date IS NULL THEN 'no_coverage' WHEN i.c1 IS NULL THEN 'no_reference'
        WHEN e.event_intensity <= i.c1 THEN 'quiet' WHEN e.event_intensity <= i.c2 THEN 'normal' ELSE 'busy' END,
-  e.available_date IS NOT NULL, s.risk_score, s.alert, f.downside_label, b.alert
+  e.available_date IS NOT NULL, s.risk_score, s.alert, f.downside_label, b.alert,
+  CONCAT('D', LPAD(CAST(NTILE(10) OVER (PARTITION BY f.score_year ORDER BY s.risk_score, f.name, f.anchor_date)
+                        AS STRING), 2, '0'))
 FROM t4_frames f
 JOIN t4_scores s ON s.score_year = f.score_year AND s.name = f.name AND s.anchor_date = f.anchor_date
 JOIN t4_baseline b ON b.score_year = f.score_year AND b.name = f.name AND b.anchor_date = f.anchor_date
@@ -146,6 +152,7 @@ LATERAL VIEW inline(array(
   named_struct('question', 'q1_volatility', 'dim1', volatility_group, 'dim2', 'all'),
   named_struct('question', 'q1_quarter_volatility', 'dim1', quarter_label, 'dim2', volatility_group),
   named_struct('question', 'q1_week', 'dim1', CAST(anchor_date AS STRING), 'dim2', 'all'),
+  named_struct('question', 'q1_calibration', 'dim1', score_decile, 'dim2', 'all'),
   named_struct('question', 'q2_volume', 'dim1', volume_group, 'dim2', 'all'),
   named_struct('question', 'q2_volume_volatility', 'dim1', volume_group, 'dim2', volatility_group),
   named_struct('question', 'q3_tone', 'dim1', tone_group, 'dim2', 'all'),

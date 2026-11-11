@@ -46,6 +46,10 @@ def synthetic():
             out.append(cell('q3_tone', year, t, 'all', 5000, 1300, 500, 160, 17))
         for t in dr.ORDER['q3_intensity'] + ['no_coverage']:
             out.append(cell('q3_intensity', year, t, 'all', 5000, 1300, 500, 160, 17))
+        for d in range(1, 11):  # calibrated in 2016; over-predicts by 2 pts in 2017
+            c = cell('q1_calibration', year, 'D%02d' % d, 'all', 2000, 100 * d, 200, 20 * d)
+            c['mean_risk_score'] = 0.05 * d + (0.02 if year == 2017 else 0.0)
+            out.append(c)
         for w in range(1, 4):
             out.append(cell('q1_week', year, '%d-0%d-06' % (year, w), 'all', 480, 120, 48, 0 if w == 2 else 20, 1))
     return out
@@ -91,9 +95,9 @@ class SqlTests(unittest.TestCase):
 
     def test_every_reported_question_is_produced(self):
         produced = set(re.findall(r"named_struct\('question', '([a-z0-9_]+)'", SQL))
-        self.assertEqual(produced, {'overall', 'q1_quarter', 'q1_volatility', 'q1_quarter_volatility', 'q1_week',
+        self.assertEqual(produced, {'overall', 'q1_quarter', 'q1_volatility', 'q1_quarter_volatility', 'q1_week', 'q1_calibration',
                                     'q2_volume', 'q2_volume_volatility', 'q3_tone', 'q3_intensity', 'q3_tone_volatility'})
-        self.assertTrue(set(dr.tables(synthetic())) - {'confusion'} <= produced)
+        self.assertTrue(set(dr.tables(synthetic())) - {'confusion', 'calibration'} <= produced)
         summary_cols = re.search(r'CREATE TABLE t4_summary \((.*?)\) STORED', SQL, re.S).group(1)
         names = [c.split()[0] for c in summary_cols.replace('\n', ' ').split(',')]
         self.assertEqual(names, [n for n, _ in dr.SUMMARY_COLUMNS])
@@ -155,6 +159,21 @@ class ReportTests(unittest.TestCase):
         self.assertIn('25.0%', f['overall_2017'])          # 5000 / 20000
         self.assertIn('15000 of 20000', f['q3_coverage_2016'])
         self.assertNotIn('missing', f['q1_volatility_2016'])
+        self.assertIn('calibration in the large +0.0 pts', f['q1_calibration_2016'])
+        self.assertIn('calibration in the large +2.0 pts', f['q1_calibration_2017'])
+        self.assertIn('rises in 9 of 9 steps', f['q1_calibration_2017'])
+
+    def test_calibration_summary(self):
+        c = dr.calibration(synthetic(), 2017)
+        self.assertEqual(c['rows'], 20000)
+        self.assertAlmostEqual(c['event_rate'], 0.275)                 # 5500 / 20000
+        self.assertAlmostEqual(c['weighted_absolute_gap'], 0.02)
+        self.assertAlmostEqual(c['top']['realised'], 0.5)
+        self.assertIsNone(dr.calibration([r for r in synthetic() if r['dim1'] != 'D05'], 2017))
+
+    def test_deciles_are_deterministic_and_on_realised_rows(self):
+        rows = SQL[SQL.index('INSERT OVERWRITE TABLE t4_rows'):SQL.index('CREATE TABLE t4_summary')]
+        self.assertIn('NTILE(10) OVER (PARTITION BY f.score_year ORDER BY s.risk_score, f.name, f.anchor_date)', rows)
 
     @unittest.skipUnless(importlib.util.find_spec('matplotlib') and importlib.util.find_spec('numpy'), 'matplotlib')
     def test_main_writes_json_and_charts(self):
@@ -170,7 +189,9 @@ class ReportTests(unittest.TestCase):
             result = json.loads((tmp / 'out' / 'task4-analytics.json').read_text())
             self.assertTrue(result['reconciliation_with_downside_train']['all_match'])
             self.assertEqual(result['figures']['charts'], ['task4-q1-reliability', 'task4-q1-confusion',
-                                                           'task4-q1-weekly', 'task4-q2-volume', 'task4-q3-news'])
+                                                           'task4-q1-calibration', 'task4-q1-weekly', 'task4-q2-volume',
+                                                           'task4-q3-news'])
+            self.assertEqual(len(result['tables']['calibration']), 2)
             self.assertEqual(len(result['tables']['confusion']), 2)
             for name in result['figures']['charts']:
                 self.assertGreater((tmp / 'out' / (name + '.png')).stat().st_size, 10000)

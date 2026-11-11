@@ -3,7 +3,7 @@
 The combined notebook (`notebooks/QuantKings_Combined_Pipeline.ipynb`) calls one method per cell:
 
   stage_raw -> start_processing -> streaming -> hive_events -> spark_features -> downside_train
-  -> downside_reload -> task3b_prepare -> task3b_train -> task3b_evaluate -> hive_task3b
+  -> downside_reload -> downside_significance -> task3b_prepare -> task3b_train -> task3b_evaluate -> hive_task3b
   -> task4_analytics -> task4_report -> reproduction -> export -> finish
 
 Each command runs under `/usr/bin/time -v`; its log, exit code and wall time are recorded and the
@@ -32,7 +32,9 @@ BUCKET = 'quant-kings-corpus-043472819396-ap-southeast-2-an'
 REGION = 'ap-southeast-2'
 RAW_ROOT = '/user/hadoop/quant-kings/raw'
 RAW_FILES = 1045
-PROFILES = {'dev': 42, 'full': 731}
+# dev and full are the assessed profiles; quarter and half exist only for the Streaming scaling series
+# (scripts/pipeline/scaling_runs.sh). Each takes the first N of the 731 sorted archives.
+PROFILES = {'dev': 42, 'quarter': 183, 'half': 365, 'full': 731}
 DEFAULT_RESOURCES = {'num_executors': 2, 'executor_cores': 2, 'executor_memory': '6g',
                      'shuffle_partitions': 32, 'streaming_map_limit': 4}
 PROCESSING_STAGES = ['streaming', 'hive_events', 'spark_features', 'downside_train', 'downside_reload',
@@ -352,6 +354,21 @@ class Run:
     def downside_reload(self):
         return self._downside('reload')['reload']
 
+    def downside_significance(self):
+        """Permutation tests on the saved 2016/2017 scores (no fitting). Not a processing stage: it is
+        analysis added after the timing series, so it is excluded from processing time like staging."""
+        out = self.evidence / 'downside-significance.json'
+        self.spark('downside_significance', REPO / 'scripts' / 'pipeline' / 'downside_significance.py',
+                   ['--downside-root', self.root + '/downside', '--recorded', self.evidence / 'downside-train.json',
+                    '--out', out])
+        r = json.loads(out.read_text())
+        self.state['downside_significance'] = {y: {'model_p': v['model_vs_chance']['p_value'],
+                                                   'baseline_p': v['baseline_vs_chance']['p_value'],
+                                                   'paired_p': v['model_minus_baseline']['p_value_two_sided']}
+                                               for y, v in r['years'].items()}
+        self.save()
+        return self.state['downside_significance']
+
     def _task3b(self, name, script, args):
         plan = REPO / 'config' / 'task3b-peer-plan.json'
         return self.spark(name, REPO / 'scripts' / 'task3b' / script, list(args) + ['--plan', plan],
@@ -419,7 +436,7 @@ class Run:
         new = self.state['preparation']
         out['task2'] = {'checks_all_true': all(new['checks'].values()),
                         'study_a_matches_recorded': self.profile == 'full' and new['study_a'] == old['study_a'],
-                        'note': 'Recorded counts come from the full 31 October run; the dev profile changes GDELT coverage only.'}
+                        'note': 'Recorded counts come from the full 31 October run; a reduced profile changes GDELT coverage only.'}
         d = json.loads((self.evidence / 'downside-train.json').read_text())
         out['downside'] = {'rebuilt_from_raw_identical_to_frozen': d['reproduction_from_raw']['identical'],
                            'refit_equivalent_to_frozen': d['refit_vs_frozen']['equivalent'],

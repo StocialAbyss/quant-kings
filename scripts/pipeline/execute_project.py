@@ -41,7 +41,7 @@ def inject(notebook, run_id, profile, source_commit, resources, task3b_reference
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--run-id', required=True)
-    ap.add_argument('--profile', choices=['dev', 'full'], required=True)
+    ap.add_argument('--profile', choices=['dev', 'quarter', 'half', 'full'], required=True)
     ap.add_argument('--source-commit', required=True)
     ap.add_argument('--resources', default='{}', help='JSON overrides, e.g. {"streaming_map_limit": 8}')
     ap.add_argument('--timeout', type=int, default=7200, help='Seconds allowed per cell')

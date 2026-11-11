@@ -5,7 +5,7 @@ Created 9 November 2026. This replaces the earlier Task 4 (docs/task4-analysis-p
 | Piece | Role |
 | --- | --- |
 | `sql/05_task4_downside.sql` | Hive on Tez. Registers the run's downside frames, model scores and `history_frequency` baseline scores, computes 2016 cut points, labels every realised forecast with its groups and aggregates all three questions in one pass. Exports two small CSVs. |
-| `scripts/task4/downside_report.py` | Reads only the Hive summary (a few hundred rows). Reconciles the model and the baseline with the Spark evaluation, writes findings and draws five charts. |
+| `scripts/task4/downside_report.py` | Reads only the Hive summary (a few hundred rows). Reconciles the model and the baseline with the Spark evaluation, writes findings and draws six charts (five before 11 November). From 11 November it also reports calibration: the realised event rate in each tenth of a year's realised forecasts ranked by the saved probability (`q1_calibration`, chart `task4-q1-calibration`). |
 | `project_stages.Run.task4_analytics` / `task4_report` | The two pipeline stages. Both count towards processing time. |
 | `tests/test_task4_downside.py` | SQL structure (rerunnable, read-only inputs, 2016-only cut points, realised outcomes, saved alerts), parsing, reconciliation, findings and chart output. |
 
@@ -76,31 +76,3 @@ Hive's counts reconcile exactly with the Spark evaluation:
 - **Q1, reliability.** The watchlist beat the base rate in every quarter of both years, but almost all of that lift comes from choosing high-volatility names. Within the high-volatility tercile its precision is only slightly above that tercile's own event rate: lift about 1.08 in 2017 and 1.29 in 2016. This is what a risk-only model built on `log_sigma_20` should do. Its business value is concentrating attention on volatile names, not finding risk among calm ones.
 - **Q2, volume.** Unusual volume adds a little information beyond volatility, and only for already-volatile stocks: +8.3 and +5.9 points. It adds almost nothing in the low and medium terciles.
 - **Q3, news.** In 2016, weeks with negative GDELT tone had clearly more downside events than positive-tone weeks: 35.2% vs 23.8%, about 16–18 weeks per group. 2017 can't confirm this. Only 26 weeks have coverage, and under the 2016 cut points they are mostly positive-tone (17 weeks, against only 2 negative). This is descriptive, with weeks as the unit.
-
-**Final run (`final-full-ref-1`, 10 November 2026, commit `255e3aa`), with the Task 3 baseline comparison.** Hive reconciled both the model and the `history_frequency` baseline exactly with the Spark evaluation.
-
-| | 2016 (validation) | 2017 (held-out test) |
-| --- | --- | --- |
-| Precision: model / baseline / all-name event rate | **44.9%** / 40.5% / 30.1% | 36.8% / **42.0%** / 20.9% |
-| 2017 precision by quarter, model vs baseline | | Q1 34.9% vs 42.6%; Q2 38.9% vs 43.9%; Q3 37.6% vs 38.9%; Q4 35.3% vs 42.7% (baseline ahead in all 4) |
-
-2017 confusion counts at the 10% budget (24,019 realised forecasts):
-
-| | TP | FP | FN | TN |
-| --- | ---: | ---: | ---: | ---: |
-| S0_risk_only model | 891 | 1,532 | 4,124 | 17,472 |
-| history_frequency baseline | 1,017 | 1,406 | 3,998 | 17,598 |
-
-2017 alerts and precision by volatility tercile (base rate in brackets):
-
-| Tercile | Model alerts / precision | Baseline alerts / precision |
-| --- | --- | --- |
-| Low (15.6%) | 0% / n/a | 12.5% / 31.8% |
-| Medium (24.4%) | 1.5% / 36.1% | 31.3% / 38.8% |
-| High (34.1%) | 98.5% / 36.8% | 56.3% / 46.0% |
-
-**What the comparison shows:**
-- **The lead between the two rules flipped across years.** The model led on 2016, which is why it was frozen. The baseline led in every 2017 quarter.
-- **The model is a volatility screen.** Almost all of its alerts are high-volatility names.
-- **The baseline spreads its alerts across all three terciles, and is sharper among volatile stocks:** 46.0% against 36.8%, where that tercile's base rate is 34.1%. A stock's own recent event history adds information that volatility alone misses.
-- **Combining the two signals is the natural next model.** This is reported as future work; the frozen model is not changed.

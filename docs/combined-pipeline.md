@@ -23,10 +23,11 @@ Created 8 November 2026. This is the project's single entry point for the assess
 | 4 | Price cleaning, cutoff audit, weekly candidates, splits (`spark_features`) | PySpark | Yes |
 | 5 | Downside: rebuild 2013-2017, refit risk-only on ≤2015, verify against frozen, score 2016/2017 (`downside_train`) | PySpark / Spark ML | Yes |
 | 6 | Downside: fresh-session reload of the saved PipelineModel (`downside_reload`) | Spark ML | Yes |
+| 6a | Downside: permutation tests on the saved 2016/2017 scores, no fitting (`downside_significance`, from 11 Nov) | PySpark read, NumPy | No (added after the timing series) |
 | 7-9 | Task 3B: prepare, train (freeze on 2016), evaluate (2017 once per run; 1,000 permutations) | PySpark / Spark ML | Yes |
 | 10 | Task 3B registration and analytics (`hive_task3b`) | Hive on Tez | Yes |
 | 11 | Task 4: watchlist reliability against the Task 3 baseline, unusual volume and news conditions (`task4_analytics`) | Hive on Tez | Yes |
-| 12 | Task 4: reconcile model and baseline with the Spark evaluation, findings, five charts (`task4_report`) | Python (matplotlib) | Yes |
+| 12 | Task 4: reconcile model and baseline with the Spark evaluation, findings, six charts including calibration (`task4_report`; five before 11 Nov) | Python (matplotlib) | Yes |
 | 13 | Reproduction checks against the recorded runs | Python | No (seconds) |
 | 14 | Copy every HDFS output to S3 (`export`) | s3-dist-cp | Yes |
 
@@ -58,7 +59,7 @@ Nothing is selected or tuned. Any difference is reported in `reproduction.json`;
 
 | Location | Contents |
 | --- | --- |
-| `s3://<bucket>/evidence/project/<run-id>/` | `run.json` (stages, seconds, exit codes, peak RSS, YARN/MapReduce/Hive IDs, timing summary), `logs/` (one log per stage), `resources.json` (10-second samples of YARN and primary memory and, from the final runs, per-datanode disk), the preparation summary, downside train/reload, Task 3B prepare/selection/evaluation, `task4/` (Hive summary and cut points as CSV, `task4-analytics.json`, five charts as PNG and SVG), `reproduction.json`, and the executed notebook |
+| `s3://<bucket>/evidence/project/<run-id>/` | `run.json` (stages, seconds, exit codes, peak RSS, YARN/MapReduce/Hive IDs, timing summary), `logs/` (one log per stage), `resources.json` (10-second samples of YARN and primary memory and, from the final runs, per-datanode disk), the preparation summary, downside train/reload, Task 3B prepare/selection/evaluation, `task4/` (Hive summary and cut points as CSV, `task4-analytics.json`, five charts as PNG and SVG, six from 11 Nov), `downside-significance.json` (from 11 Nov), `reproduction.json`, and the executed notebook |
 | `s3://<bucket>/outputs/project/<run-id>/` | Every HDFS output: Task 2 tables, downside model, scores and watchlists, the Task 3B peers, models and scores, and the Task 4 CSV exports |
 
 **Expected runtimes**, from the separate recorded runs: Streaming about 22.6 min for the full profile and about 3 min for dev; Hive about 0.5 min; Spark features about 1.5 min; downside about 3-4 min; Task 3B about 7 min; export a few minutes. Expect roughly 40 minutes of processing for the full profile. These are estimates until the first combined run is recorded.
@@ -120,26 +121,21 @@ Twelve runs from `scripts/pipeline/timed_runs.sh`: 3 repeats × dev/full × refe
   - Task 3B reproduced `combined-full-01` exactly, GBTs included, confirming the determinism fix;
   - Task 4's Hive counts reconciled with the Spark evaluation.
 
-## Final submission runs (10 November 2026, commit `255e3aa`, fresh cluster)
+## Final submission runs (planned)
 
-Both runs were on a new reference cluster on the final code commit, one after the other in a fresh session. `final-full-ref-1` restaged the corpus first (353 s, excluded). Summary: `s3://<bucket>/evidence/project/timing-summary-final/`.
+These run on a fresh cluster on the final commit:
+- `final-full-ref-1` and `final-full-alt-1`, with `timing_summary.py --prefix final`;
+- the same input manifest and output checks as the timing series.
 
-| Run | Processing | Streaming | Hive | Features | Downside | Task 3B | Hive 3B | Task 4 | Export | Checks |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `final-full-ref-1` | 2,122 s (35.4 min) | 1,298 s | 29 s | 88 s | 170 s | 407 s | 51 s | 50 s | 30 s | all pass |
-| `final-full-alt-1` | 1,956 s (32.6 min) | 1,124 s | 27 s | 92 s | 181 s | 414 s | 44 s | 43 s | 32 s | all pass |
+They provide:
+- the dated fresh-session rerun for Appendix A;
+- the exported notebook;
+- per-datanode peak disk use and minimum free space;
+- the Task 4 baseline comparison.
 
-These match the 12-run series:
-- The reference run falls inside the series range (2,056-2,147 s). The alternative run is 7 s above the top of its range (1,849-1,949 s), still well below every reference run.
-- The alternative was again faster: ×1.085 processing and ×1.155 Streaming.
-- The checks covered Task 2, the downside model, Task 3B and Task 4. Task 4 reconciled both the model and the `history_frequency` baseline with the Spark evaluation.
+The 12-run timing series above remains the assessed runtime comparison. Since `3d3ce88`, the code changes touch only the Task 4 stages (about 40 s), the sampler, and `downside_train`, which now also writes the baseline rows (a few seconds). The Streaming, Hive, feature and Task 3B stages are unchanged.
 
-**Disk (per-datanode NameNode JMX samples, `final-full-ref-1`):**
+## Scaling series (from 11 November)
 
-| Node | Capacity | Peak DFS used | Peak non-DFS used | Peak total | Minimum remaining |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Core 1 | 194.4 GiB | 13.9 GiB | 4.4 GiB | 18.1 GiB (9.3%) | 175.9 GiB |
-| Core 2 | 194.4 GiB | 13.8 GiB | 4.6 GiB | 18.3 GiB (9.4%) | 175.9 GiB |
-| Primary `/mnt` | | | | 8.8 GiB | 18.2 GiB free |
+Profiles `quarter` (first 183 of the 731 sorted archives) and `half` (first 365) exist only for the scaling series. `scripts/pipeline/scaling_runs.sh <commit>` runs them with the reference resources, 3 repeats each, alternating inside each repeat. `scripts/pipeline/scaling_summary.py --write` combines them with the dev (42) and full (731) reference runs of the t4 series and fits seconds = fixed + per-archive x archives for Streaming, the other processing stages and total processing time. It also reports how far the intermediate medians fall from the straight line through the dev and full medians. Because the scaling runs use a different cluster of the same type, the Appendix A rerun on that cluster (`final-full-ref-2`) is compared with the t4 full median as a cluster check. Output: `evidence/project/scaling-summary/scaling.{json,md}`.
 
-Disk was never a constraint: under 10% of each core volume was used. YARN memory, by contrast, reached the full 12,288 MB on a core node in every run, so memory is the binding resource on this cluster.

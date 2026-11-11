@@ -15,7 +15,7 @@ OUT="$HOME/qk-evidence-bundle"
 rm -rf "$OUT" "$HOME/qk-evidence-bundle.zip"
 mkdir -p "$OUT"
 
-RUNS="combined-dev-01 combined-full-01 $(aws s3 ls s3://$BUCKET/evidence/project/ | awk '{print $2}' | tr -d / | grep -E '^(t4|final)-' | tr '\n' ' ')"
+RUNS="combined-dev-01 combined-full-01 $(aws s3 ls s3://$BUCKET/evidence/project/ | awk '{print $2}' | tr -d / | grep -E '^(t4|final|sc|fresh)-' | tr '\n' ' ')"
 for r in $RUNS timing-summary-t4 timing-summary-final; do
   aws s3 sync --only-show-errors "s3://$BUCKET/evidence/project/$r" "$OUT/evidence/project/$r"
 done
