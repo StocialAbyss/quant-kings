@@ -20,7 +20,9 @@ class ReportNumbersTests(unittest.TestCase):
 
     def test_every_cited_source_exists(self):
         for r in v.run():
-            self.assertTrue((ROOT / r['source']).exists(), r['source'])
+            src = r['source']
+            found = any(ROOT.glob(src)) if '*' in src else (ROOT / src).exists()
+            self.assertTrue(found, src)
 
 
 if __name__ == '__main__':

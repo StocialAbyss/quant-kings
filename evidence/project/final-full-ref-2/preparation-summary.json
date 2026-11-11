@@ -1,0 +1,106 @@
+{
+  "completed_utc": "2026-11-11T10:47:35.589180+00:00",
+  "application_id": "application_1794391669280_0008",
+  "spark_version": "3.5.5-amzn-1",
+  "hive_database": "qk_final_full_ref_2",
+  "hive_tables_read_by_spark": true,
+  "prices": {
+    "raw": 619040,
+    "in_scope": 605910,
+    "accepted": 605887,
+    "rejected_in_scope": 23,
+    "outside_scope": 13130
+  },
+  "events": {
+    "archives": 731,
+    "raw": 144207180,
+    "accepted": 144206491,
+    "rejected": 689
+  },
+  "study_a": [
+    {
+      "split": "test",
+      "rows": 25531,
+      "weeks": 51,
+      "first_anchor": "2017-01-06",
+      "last_anchor": "2017-12-22",
+      "last_outcome": "2017-12-29"
+    },
+    {
+      "split": "train",
+      "rows": 66082,
+      "weeks": 137,
+      "first_anchor": "2013-05-10",
+      "last_anchor": "2015-12-18",
+      "last_outcome": "2015-12-28"
+    },
+    {
+      "split": "validation",
+      "rows": 25720,
+      "weeks": 52,
+      "first_anchor": "2016-01-04",
+      "last_anchor": "2016-12-23",
+      "last_outcome": "2016-12-30"
+    }
+  ],
+  "study_b": [
+    {
+      "split": "test",
+      "rows": 12980,
+      "weeks": 26,
+      "first_anchor": "2017-01-06",
+      "last_anchor": "2017-06-30",
+      "last_outcome": "2017-07-07"
+    },
+    {
+      "split": "train",
+      "rows": 9782,
+      "weeks": 20,
+      "first_anchor": "2015-08-07",
+      "last_anchor": "2015-12-18",
+      "last_outcome": "2015-12-28"
+    },
+    {
+      "split": "validation",
+      "rows": 25720,
+      "weeks": 52,
+      "first_anchor": "2016-01-04",
+      "last_anchor": "2016-12-23",
+      "last_outcome": "2016-12-30"
+    }
+  ],
+  "exclusions": [
+    {
+      "preparation_status": "history_warmup_gap_or_missing",
+      "count": 10442
+    },
+    {
+      "preparation_status": "accepted",
+      "count": 117333
+    },
+    {
+      "preparation_status": "unavailable_target",
+      "count": 515
+    },
+    {
+      "preparation_status": "split_boundary",
+      "count": 990
+    }
+  ],
+  "study_a_rows_without_event_coverage": 68851,
+  "checks": {
+    "study_a_unique_keys": true,
+    "study_b_unique_keys": true,
+    "features_before_prediction": true,
+    "outcomes_after_prediction": true,
+    "event_availability": true,
+    "basket_targets_centered": true,
+    "study_b_no_null_features": true,
+    "full_study_b_has_all_splits": true
+  },
+  "extreme_moves_review_only": 7,
+  "elapsed_seconds": 79.96482636300016,
+  "target": "log(next weekly anchor open / current anchor open) minus eligible-cohort mean; holidays may change session count",
+  "learned_preprocessing_fitted": false,
+  "model_training_performed": false
+}

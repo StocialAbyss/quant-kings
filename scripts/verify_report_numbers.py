@@ -16,7 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FINAL = 'evidence/project/final-full-ref-1/'
 TEST = 'evidence/downside-test/downside-test-20261108/test.json'
 TIMING = 'evidence/project/timing-summary-t4/timing-summary.json'
-REFINEMENT = 'evidence/downside-refinement/development.json'  # B1_log_sigma_only = S0_risk_only
+REFINEMENT = 'evidence/downside-refinement/development.json'
+RERUN = 'evidence/project/final-full-ref-2/'  # the Appendix A rerun, 11 November (R2/ in the report)
+SCALING = 'evidence/project/scaling-summary/scaling.json'  # B1_log_sigma_only = S0_risk_only
 
 
 def load(rel):
@@ -139,6 +141,63 @@ def checks():
     yield '6', 'reproduction checks passed in all t4 runs (count of 12)', 12, sum(
         1 for r in timing['runs'] if r['task2_checks'] and r['downside_reproduced'] and r['task3b_reproduced']
         and r['task4_reconciled'] and r['all_exit_zero']), 0, TIMING
+    yield from added_11_november()
+
+
+def added_11_november():
+    """Numbers from the Appendix A rerun (R2/) and the scaling series, added on 11 November."""
+    sig = load(RERUN + 'downside-significance.json')['years']
+    src_s = RERUN + 'downside-significance.json'
+    for year in ('2016', '2017'):
+        yield '4', '%s model vs chance, permutation p' % year, 0.001, sig[year]['model_vs_chance']['p_value'], 3, src_s
+        yield '4', '%s significance stage AP equals recorded (1 = yes)' % year, 1, int(
+            abs(sig[year]['model_vs_chance']['observed'] - sig[year]['model_vs_chance']['recorded_mean_weekly_ap']) < 1e-9), 0, src_s
+    yield '4', '2017 block sign-flip p, model vs baseline', 0.06, sig['2017']['model_minus_baseline']['p_value_two_sided'], 2, src_s
+    yield '4', '2016 block sign-flip p, model vs baseline', 0.09, sig['2016']['model_minus_baseline']['p_value_two_sided'], 2, src_s
+    yield '4', '2017 blocks of 8 weeks', 6, sig['2017']['model_minus_baseline']['blocks'], 0, src_s
+    yield '4', '2016 blocks of 8 weeks', 7, sig['2016']['model_minus_baseline']['blocks'], 0, src_s
+
+    cal = {c['year']: c for c in load(RERUN + 'task4/task4-analytics.json')['tables']['calibration']}
+    src_c = RERUN + 'task4/task4-analytics.json'
+    yield '4-5', '2017 probabilities too high (points)', 6.2, 100 * cal[2017]['in_the_large'], 1, src_c
+    yield '5', '2017 mean predicted probability (%)', 27.1, 100 * cal[2017]['mean_predicted'], 1, src_c
+    yield '5', '2017 realised event rate (%)', 20.9, 100 * cal[2017]['event_rate'], 1, src_c
+    yield '5', '2017 lowest decile predicted (%)', 18.9, 100 * cal[2017]['bottom']['predicted'], 1, src_c
+    yield '5', '2017 lowest decile realised (%)', 10.0, 100 * cal[2017]['bottom']['realised'], 1, src_c
+    yield '5', '2017 realised rate rises at every decile step (of 9)', 9, cal[2017]['rising_steps'], 0, src_c
+    yield '5', '2016 mean predicted probability (%)', 30.5, 100 * cal[2016]['mean_predicted'], 1, src_c
+    yield '5', '2016 realised event rate (%)', 30.1, 100 * cal[2016]['event_rate'], 1, src_c
+    reconciled = sum(1 for p in sorted((ROOT / 'evidence/project').glob('*/reproduction.json'))
+                     if json.loads(p.read_text()).get('task4', {}).get('hive_counts_match_spark_evaluation') is True)
+    yield '5', 'runs whose Hive counts matched Spark', 21, reconciled, 0, 'evidence/project/*/reproduction.json'
+
+    sc = load(SCALING)
+    fit_t, fit_s = sc['fits']['processing_seconds'], sc['fits']['streaming_seconds']
+    yield '6', 'scaling fit, fixed processing seconds', 818, fit_t['fixed_seconds'], 0, SCALING
+    yield '6', 'scaling fit, processing seconds per archive', 1.74, fit_t['seconds_per_archive'], 2, SCALING
+    yield '6', 'scaling fit R^2, processing', 0.997, fit_t['r_squared'], 3, SCALING
+    yield '6', 'scaling fit, Streaming seconds per archive', 1.72, fit_s['seconds_per_archive'], 2, SCALING
+    yield '6', 'scaling runs in the fit', 12, fit_t['runs'], 0, SCALING
+    worst = max(abs(d['deviation_percent']) for d in sc['linearity']['processing_seconds'].values())
+    yield '6', 'intermediate medians within 2% of dev-to-full line (1 = yes)', 1, int(worst < 2), 0, SCALING
+    yield '6', 'doubling GDELT (1,462 archives), minutes', 56, (fit_t['fixed_seconds'] + 1462 * fit_t['seconds_per_archive']) / 60, 0, SCALING
+    yield '6', 'second-cluster full rerun slower than t4 median (%)', 4.6, sc['cluster_check']['processing_seconds']['difference_percent'], 1, SCALING
+
+    run2 = load(RERUN + 'run.json')
+    yield 'B', 'rerun staging seconds', 392, run2['timing']['excluded_seconds'], 0, RERUN + 'run.json'
+    yield 'B', 'rerun processing seconds', 2183, run2['timing']['processing_seconds'], 0, RERUN + 'run.json'
+    rep = load(RERUN + 'reproduction.json')
+    flat = [rep['task2']['checks_all_true'], rep['task2']['study_a_matches_recorded'], rep['task4']['hive_counts_match_spark_evaluation'],
+            rep['task3b']['reproduced']] + list(rep['downside'].values())
+    yield 'B', 'rerun reproduction checks all true (1 = yes)', 1, int(all(v is True for v in flat)), 0, RERUN + 'reproduction.json'
+    nb = load(RERUN + 'QuantKings_Combined_Pipeline_final-full-ref-2.ipynb')
+    code = [c for c in nb['cells'] if c['cell_type'] == 'code']
+    clean = sum(1 for c in code if c.get('execution_count') is not None
+                and not any(o.get('output_type') == 'error' for o in c.get('outputs', [])))
+    yield 'B', 'rerun code cells run without error (of 20)', 20, clean, 0, RERUN + 'QuantKings_Combined_Pipeline_final-full-ref-2.ipynb'
+    ref = load(FINAL + 'preparation-summary.json')['study_a']
+    same = [json.loads(p.read_text())['study_a'] == ref for p in (ROOT / 'evidence/project').glob('*/preparation-summary.json')]
+    yield 'A', 'runs with Study A identical to the final run (of 23)', 23, sum(same), 0, 'evidence/project/*/preparation-summary.json'
 
 
 def run():

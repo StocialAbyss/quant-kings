@@ -1,0 +1,112 @@
+$ hadoop distcp -update -m 2 -f /user/hadoop/quant-kings/task2-stage-wikinews.txt /user/hadoop/quant-kings/raw/wikinews
+2026-11-11 10:20:14,360 INFO tools.DistCp: Input Options: DistCpOptions{atomicCommit=false, syncFolder=true, deleteMissing=false, ignoreFailures=false, overwrite=false, append=false, useDiff=false, useRdiff=false, fromSnapshot=null, toSnapshot=null, skipCRC=false, blocking=true, numListstatusThreads=0, maxMaps=2, mapBandwidth=0.0, copyStrategy='uniformsize', preserveStatus=[], atomicWorkPath=null, logPath=null, sourceFileListing=/user/hadoop/quant-kings/task2-stage-wikinews.txt, sourcePaths=null, targetPath=/user/hadoop/quant-kings/raw/wikinews, filtersFile='null', blocksPerChunk=0, copyBufferSize=8192, verboseLog=false, directWrite=false, useiterator=false, updateRoot=false}, sourcePaths=null, targetPathExists=true, preserveRawXattrs=false
+2026-11-11 10:20:14,594 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ip-172-31-15-192.ap-southeast-2.compute.internal/172.31.15.192:8032
+2026-11-11 10:20:14,718 INFO client.AHSProxy: Connecting to Application History server at ip-172-31-15-192.ap-southeast-2.compute.internal/172.31.15.192:10200
+2026-11-11 10:20:14,927 INFO s3a.EMRFSToS3AConfigMapping: Mapping EMRFS config fs.s3.sts.endpoint to S3A config fs.s3a.assumed.role.sts.endpoint
+2026-11-11 10:20:14,928 INFO s3a.EMRFSToS3AConfigMapping: Mapping EMRFS config fs.s3.buffer.dir to S3A config fs.s3a.buffer.dir
+2026-11-11 10:20:15,008 INFO impl.MetricsConfig: Loaded properties from hadoop-metrics2.properties
+2026-11-11 10:20:15,092 INFO impl.MetricsSystemImpl: Scheduled Metric snapshot period at 300 second(s).
+2026-11-11 10:20:15,092 INFO impl.MetricsSystemImpl: s3a-file-system metrics system started
+2026-11-11 10:20:16,633 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/wikinews
+2026-11-11 10:20:16,635 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/wikinews: duration 0:00.001s
+2026-11-11 10:20:16,654 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/wikinews
+2026-11-11 10:20:16,654 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/wikinews: duration 0:00.000s
+2026-11-11 10:20:16,696 INFO tools.SimpleCopyListing: Paths (files+dirs) cnt = 2; dirCnt = 0
+2026-11-11 10:20:16,696 INFO tools.SimpleCopyListing: Build file listing completed.
+2026-11-11 10:20:16,697 INFO Configuration.deprecation: io.sort.mb is deprecated. Instead, use mapreduce.task.io.sort.mb
+2026-11-11 10:20:16,697 INFO Configuration.deprecation: io.sort.factor is deprecated. Instead, use mapreduce.task.io.sort.factor
+2026-11-11 10:20:16,735 INFO tools.DistCp: Number of paths in the copy list: 2
+2026-11-11 10:20:16,763 INFO tools.DistCp: Number of paths in the copy list: 2
+2026-11-11 10:20:16,797 INFO tools.DistCp: Number of paths in the copy list: 2
+2026-11-11 10:20:16,831 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ip-172-31-15-192.ap-southeast-2.compute.internal/172.31.15.192:8032
+2026-11-11 10:20:16,831 INFO client.AHSProxy: Connecting to Application History server at ip-172-31-15-192.ap-southeast-2.compute.internal/172.31.15.192:10200
+2026-11-11 10:20:16,931 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/hadoop/.staging/job_1794391669280_0004
+2026-11-11 10:20:17,019 INFO mapreduce.JobSubmitter: number of splits:2
+2026-11-11 10:20:17,178 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1794391669280_0004
+2026-11-11 10:20:17,178 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-11-11 10:20:17,347 INFO conf.Configuration: resource-types.xml not found
+2026-11-11 10:20:17,348 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-11-11 10:20:17,424 INFO impl.YarnClientImpl: Submitted application application_1794391669280_0004
+2026-11-11 10:20:17,456 INFO mapreduce.Job: The url to track the job: http://ip-172-31-15-192.ap-southeast-2.compute.internal:20888/proxy/application_1794391669280_0004/
+2026-11-11 10:20:17,456 INFO tools.DistCp: DistCp job-id: job_1794391669280_0004
+2026-11-11 10:20:17,457 INFO mapreduce.Job: Running job: job_1794391669280_0004
+2026-11-11 10:20:23,527 INFO mapreduce.Job: Job job_1794391669280_0004 running in uber mode : false
+2026-11-11 10:20:23,528 INFO mapreduce.Job:  map 0% reduce 0%
+2026-11-11 10:20:35,633 INFO mapreduce.Job:  map 50% reduce 0%
+2026-11-11 10:20:38,647 INFO mapreduce.Job:  map 100% reduce 0%
+2026-11-11 10:20:38,654 INFO mapreduce.Job: Job job_1794391669280_0004 completed successfully
+2026-11-11 10:20:38,720 INFO mapreduce.Job: Counters: 42
+	File System Counters
+		FILE: Number of bytes read=0
+		FILE: Number of bytes written=660304
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=1366
+		HDFS: Number of bytes written=662002512
+		HDFS: Number of read operations=24
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=10
+		HDFS: Number of bytes read erasure-coded=0
+		S3: Number of bytes read=662002512
+		S3: Number of bytes written=0
+		S3: Number of read operations=2
+		S3: Number of large read operations=0
+		S3: Number of write operations=0
+	Job Counters 
+		Launched map tasks=2
+		Other local map tasks=2
+		Total time spent by all maps in occupied slots (ms)=70612992
+		Total time spent by all reduces in occupied slots (ms)=0
+		Total time spent by all map tasks (ms)=22986
+		Total vcore-milliseconds taken by all map tasks=22986
+		Total megabyte-milliseconds taken by all map tasks=70612992
+	Map-Reduce Framework
+		Map input records=2
+		Map output records=0
+		Input split bytes=272
+		Spilled Records=0
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=246
+		CPU time spent (ms)=25840
+		Physical memory (bytes) snapshot=1021857792
+		Virtual memory (bytes) snapshot=9086345216
+		Total committed heap usage (bytes)=759169024
+		Peak Map Physical memory (bytes)=602501120
+		Peak Map Virtual memory (bytes)=4545212416
+	File Input Format Counters 
+		Bytes Read=1094
+	File Output Format Counters 
+		Bytes Written=0
+	DistCp Counters
+		Bandwidth in Bytes=96239748
+		Bytes Copied=662002512
+		Bytes Expected=662002512
+		Files Copied=2
+2026-11-11 10:20:38,727 INFO impl.MetricsSystemImpl: Stopping s3a-file-system metrics system...
+2026-11-11 10:20:38,727 INFO impl.MetricsSystemImpl: s3a-file-system metrics system stopped.
+2026-11-11 10:20:38,727 INFO impl.MetricsSystemImpl: s3a-file-system metrics system shutdown complete.
+	Command being timed: "hadoop distcp -update -m 2 -f /user/hadoop/quant-kings/task2-stage-wikinews.txt /user/hadoop/quant-kings/raw/wikinews"
+	User time (seconds): 11.91
+	System time (seconds): 0.46
+	Percent of CPU this job got: 46%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:26.36
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 439992
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 119211
+	Voluntary context switches: 7035
+	Involuntary context switches: 4254
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 72
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,431 @@
+{
+  "run_id": "sc-quarter-ref-1",
+  "profile": "quarter",
+  "archive_limit": 183,
+  "source_commit": "ef72597958cacf334903255f656f08c8e7bc0e89",
+  "resources": {
+    "num_executors": 2,
+    "executor_cores": 2,
+    "executor_memory": "6g",
+    "shuffle_partitions": 32,
+    "streaming_map_limit": 4
+  },
+  "hdfs_root": "/user/hadoop/quant-kings/project/sc-quarter-ref-1",
+  "hive_database": "qk_sc_quarter_ref_1",
+  "task3b_reference": "evidence/project/combined-full-01/task3b",
+  "started_utc": "2026-11-11T11:01:28.208781+00:00",
+  "stages": [
+    {
+      "name": "streaming",
+      "started_utc": "2026-11-11T11:01:52.338470+00:00",
+      "completed_utc": "2026-11-11T11:07:33.061846+00:00",
+      "seconds": 340.7233808619999,
+      "exit_code": 0,
+      "max_rss_kb": 373408
+    },
+    {
+      "name": "hive_events",
+      "started_utc": "2026-11-11T11:07:33.185419+00:00",
+      "completed_utc": "2026-11-11T11:07:58.898569+00:00",
+      "seconds": 25.7131587089998,
+      "exit_code": 0,
+      "max_rss_kb": 604304
+    },
+    {
+      "name": "spark_features",
+      "started_utc": "2026-11-11T11:07:59.002980+00:00",
+      "completed_utc": "2026-11-11T11:09:25.049357+00:00",
+      "seconds": 86.0463843120001,
+      "exit_code": 0,
+      "max_rss_kb": 2771832
+    },
+    {
+      "name": "downside_train",
+      "started_utc": "2026-11-11T11:09:25.219641+00:00",
+      "completed_utc": "2026-11-11T11:11:26.152781+00:00",
+      "seconds": 120.93314613600069,
+      "exit_code": 0,
+      "max_rss_kb": 2281376
+    },
+    {
+      "name": "downside_reload",
+      "started_utc": "2026-11-11T11:11:26.270533+00:00",
+      "completed_utc": "2026-11-11T11:12:07.254593+00:00",
+      "seconds": 40.98406340100064,
+      "exit_code": 0,
+      "max_rss_kb": 1426988
+    },
+    {
+      "name": "downside_significance",
+      "started_utc": "2026-11-11T11:12:07.379178+00:00",
+      "completed_utc": "2026-11-11T11:12:43.489223+00:00",
+      "seconds": 36.110054762999425,
+      "exit_code": 0,
+      "max_rss_kb": 933468
+    },
+    {
+      "name": "task3b_prepare",
+      "started_utc": "2026-11-11T11:12:43.628037+00:00",
+      "completed_utc": "2026-11-11T11:14:20.907080+00:00",
+      "seconds": 97.27904922800008,
+      "exit_code": 0,
+      "max_rss_kb": 1255168
+    },
+    {
+      "name": "task3b_train",
+      "started_utc": "2026-11-11T11:14:21.026250+00:00",
+      "completed_utc": "2026-11-11T11:15:52.390185+00:00",
+      "seconds": 91.36393795599997,
+      "exit_code": 0,
+      "max_rss_kb": 1302904
+    },
+    {
+      "name": "task3b_evaluate",
+      "started_utc": "2026-11-11T11:15:52.510243+00:00",
+      "completed_utc": "2026-11-11T11:19:20.336131+00:00",
+      "seconds": 207.82589060400005,
+      "exit_code": 0,
+      "max_rss_kb": 1505776
+    },
+    {
+      "name": "hive_task3b",
+      "started_utc": "2026-11-11T11:19:20.461228+00:00",
+      "completed_utc": "2026-11-11T11:20:13.422357+00:00",
+      "seconds": 52.96113330099979,
+      "exit_code": 0,
+      "max_rss_kb": 657520
+    },
+    {
+      "name": "task4_analytics",
+      "started_utc": "2026-11-11T11:20:13.545634+00:00",
+      "completed_utc": "2026-11-11T11:20:54.403700+00:00",
+      "seconds": 40.85807170999942,
+      "exit_code": 0,
+      "max_rss_kb": 689256
+    },
+    {
+      "name": "task4_report",
+      "started_utc": "2026-11-11T11:20:59.217284+00:00",
+      "completed_utc": "2026-11-11T11:21:02.938482+00:00",
+      "seconds": 3.721208437000314,
+      "exit_code": 0,
+      "max_rss_kb": 106668
+    },
+    {
+      "name": "export",
+      "started_utc": "2026-11-11T11:21:03.286992+00:00",
+      "completed_utc": "2026-11-11T11:21:32.042311+00:00",
+      "seconds": 28.755327072,
+      "exit_code": 0,
+      "max_rss_kb": 443484
+    }
+  ],
+  "status": "completed",
+  "environment": {
+    "python": "3.9.25 (main, Oct 19 2026, 00:00:00) \n[GCC 11.5.0 20240719 (Red Hat 11.5.0-5)]",
+    "host": "ip-172-31-15-192.ap-southeast-2.compute.internal",
+    "spark": "Welcome to\n      ____              __\n     / __/__  ___ _____/ /__\n    _\\ \\/ _ \\/ _ `/ __/  '_/\n   /___/ .__/\\_,_/_/ /_/\\_\\   version 3.5.5-amzn-1\n      /_/\n                        \nUsing Scala version 2.12.18, OpenJDK 64-Bit Server VM, 17.0.21\nBranch branch-3.5.5-amzn-1\nCompiled by user release on 2026-09-25T18:54:43Z\nRevision 8e5143145723d56e6c6dee343824d28117821611\nUrl https://git-codecommit.us-west-2.amazonaws.com/v1/repos/Aws157Spark\nType --help for more information.\n",
+    "hadoop": "Hadoop 3.4.1-amzn-2\nSource code repository https://git-codecommit.us-west-2.amazonaws.com/v1/repos/Aws157HadoopGit -r 3497372c7339c287a6518b0c973be5f6b60c3eab\nCompiled by release on 2026-04-22T06:07Z\nCompiled on platform linux-x86_64\nCompiled with protoc 3.23.4\nFrom source with checksum ed15cf9c4b3f4ffbdfc48869e7bd57e1\nThis command was run using /usr/lib/hadoop/hadoop-common-3.4.1-amzn-2.jar\n",
+    "hive": "Hive 3.1.3-amzn-19\nGit git://ip-10-0-171-147.us-west-2.compute.internal/codebuild/output/src1863777198/src/git-codecommit.us-west-2.amazonaws.com/v1/repos/Aws157BigTop/build/hive/rpm/BUILD/apache-hive-3.1.3-amzn-19-src -r 19ddff94fc1611a42135d9b9badb3a6778998a15\nCompiled by release on Wed Nov 26 08:28:39 PM UTC 2025\nFrom source with checksum 4084f1cd95a7a1d160bdefb39491d29f\n",
+    "yarn_nodes": "2026-11-11 11:01:40,828 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ip-172-31-15-192.ap-southeast-2.compute.internal/172.31.15.192:8032\n2026-11-11 11:01:40,979 INFO client.AHSProxy: Connecting to Application History server at ip-172-31-15-192.ap-southeast-2.compute.internal/172.31.15.192:10200\nTotal Nodes:2\n         Node-Id\t     Node-State\tNode-Http-Address\tNumber-of-Running-Containers\nip-172-31-10-214.ap-southeast-2.compute.internal:8041\t        RUNNING\tip-172-31-10-214.ap-southeast-2.compute.internal:8042\t                           0\nip-172-31-3-41.ap-southeast-2.compute.internal:8041\t        RUNNING\tip-172-31-3-41.ap-southeast-2.compute.internal:8042\t                           0\n",
+    "hdfs_report": "Configured Capacity: 417478967296 (388.81 GB)\nPresent Capacity: 408301955798 (380.26 GB)\nDFS Remaining: 379222507520 (353.18 GB)\nDFS Used: 29079448278 (27.08 GB)\nDFS Used%: 7.12%\nReplicated Blocks:\n\tUnder replicated blocks: 0\n\tBlocks with corrupt replicas: 0\n\tMissing blocks: 0\n\tMissing blocks (with replication factor 1): 0\n\tLow redundancy blocks with highest priority to recover: 0\n\tPending deletion blocks: 0\nErasure Coded Block Groups: \n\tLow redundancy block groups: 0\n\tBlock groups with corrupt internal blocks: 0\n\tMissing block groups: 0\n\tLow redundancy blocks with highest priority to recover: 0\n\tPending deletion blocks: 0\n\n-------------------------------------------------\nLive datanodes (2):\n\nName: 172.31.10.214:9866 (ip-172-31-10-214.ap-southeast-2.compute.internal)\nHostname: ip-172-31-10-214.ap-southeast-2.compute.internal\nDecommission Status : Normal\nConfigured Capacity: 208739483648 (194.40 GB)\nDFS Used: 14531110251 (13.53 GB)\nNon DFS Used: 4621597333 (4.30 GB)\nDFS Remaining: 189586776064 (176.57 GB)\nDFS Used%: 6.96%\nDFS Remaining%: 90.82%\nConfigured Cache Capacity: 0 (0 B)\nCache Used: 0 (0 B)\nCache Remaining: 0 (0 B)\nCache Used%: 100.00%\nCache Remaining%: 0.00%\nXceivers: 0\nLast contact: Wed Nov 11 11:01:40 UTC 2026\nLast Block Report: Wed Nov 11 10:59:28 UTC 2026\nNum of Blocks: 1520\n\n\nName: 172.31.3.41:9866 (ip-172-31-3-41.ap-southeast-2.compute.internal)\nHostname: ip-172-31-3-41.ap-southeast-2.compute.internal\nDecommission Status : Normal\nConfigured Capacity: 208739483648 (194.40 GB)\nDFS Used: 14548338027 (13.55 GB)\nNon DFS Used: 4555414165 (4.24 GB)\nDFS Remaining: 189635731456 (176.61 GB)\nDFS Used%: 6.97%\nDFS Remaining%: 90.85%\nConfigured Cache Capacity: 0 (0 B)\nCache Used: 0 (0 B)\nCache Remaining: 0 (0 B)\nCache Used%: 100.00%\nCache Remaining%: 0.00%\nXceivers: 0\nLast contact: Wed Nov 11 11:01:40 UTC 2026\nLast Block Report: Wed Nov 11 10:06:49 UTC 2026\nNum of Blocks: 1520\n\n\n",
+    "numpy": "1.26.4",
+    "extraInstanceData.json": "{\n  \"masterHost\": \"localhost\",\n  \"systemActions\": [],\n  \"startupScripts\": [\n    {\n      \"name\": \"s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/pipeline/bootstrap.sh\",\n      \"args\": []\n    }\n  ],\n  \"hadoopEnv\": {},\n  \"jobFlowId\": \"j-067291217T0H3QQPK0FP\",\n  \"jobFlowCreationInstant\": 1794391214199,\n  \"instanceCount\": 3,\n  \"masterInstanceType\": \"m5.xlarge\",\n  \"instanceGroups\": {\n    \"CORE\": [\n      {\n        \"instanceType\": \"m5.xlarge\",\n        \"instanceCount\": 2\n      }\n    ],\n    \"MASTER\": [\n      {\n        \"instanceType\": \"m5.xlarge\",\n        \"instanceCount\": 1\n      }\n    ]\n  },\n  \"slaveInstanceType\": \"m5.xlarge\",\n  \"supportedProducts\": [],\n  \"runJobTracker\": false,\n  \"runTaskTracker\": false,\n  \"runNameNode\": true,\n  \"runDataNode\": false,\n  \"runResourceManager\": true,\n  \"runNodeManager\": false,\n  \"instanceGroupId\": \"ig-03284321PMZLSKZ9I5KN\",\n  \"instanceRole\": \"master\",\n  \"marketType\": \"on_demand\",\n  \"instanceGroupInstanceType\": \"m5.xlarge\",\n  \"hasIAMInstanceProfile\": true,\n  \"hadoopVersion\": \"Hadoop_3_4_1\",\n  \"region\": \"ap-southeast-2\",\n  \"regionSet\": \"aws\",\n  \"deleteSteps\": false,\n  \"stepConcurrencyLevel\": 1,\n  \"useYarnStepManager\": false,\n  \"sparkConnectSessionsHAEnabled\": false,\n  \"emrNotebookProfilerIntegrationEnabled\": true,\n  \"serverlessStorageEnabled\": false,\n  \"debuggingInfo\": {\n    \"sdbDisabled\": false,\n    \"sqsEnabled\": true,\n    \"sqsQueueName\": \"AWS-ElasticMapReduce-j-067291217T0H3QQPK0FP\",\n    \"stepFailureAnalysisEnabled\": true,\n    \"emrLogAnalyticsEnabled\": false,\n    \"appViewerForSparkEnabled\": true,\n    \"frequencyOfUpload\": 120,\n    \"appViewerDelayBetweenCyclesInSeconds\": 120,\n    \"appViewerFileSizeThresholdToDelayUploadInGb\": 2.0,\n    \"appViewerLargeFileCycleDelay\": 2,\n    \"onClusterUiProxyEnabled\": true,\n    \"persistentAppUiCmkEnabled\": true\n  },\n  \"accountId\": \"043472819396\",\n  \"releaseLabel\": \"emr-7.10.0\",\n  \"serviceEndpoints\": {\n    \"S3_DEFAULT\": \"s3.amazonaws.com\",\n    \"S3_LOCAL\": \"s3-ap-southeast-2.amazonaws.com\",\n    \"DYNAMODB\": \"dynamodb.ap-southeast-2.amazonaws.com\",\n    \"MONITORING\": \"http://monitor-api-syd.amazon.com\",\n    \"DNS\": \"dns-manage.amazon.com\",\n    \"TIMBER\": \"https://timber-syd.amazon.com\",\n    \"CLOUDWATCH\": \"monitoring.ap-southeast-2.amazonaws.com\",\n    \"EDP\": \"datapipeline.ap-southeast-2.amazonaws.com\",\n    \"STS\": \"sts.ap-southeast-2.amazonaws.com\",\n    \"EC2\": \"ec2.ap-southeast-2.amazonaws.com\",\n    \"SNS\": \"sns.ap-southeast-2.amazonaws.com\",\n    \"IAMADMIN\": \"iamadmin.amazonaws.com\",\n    \"RDS\": \"rds.ap-southeast-2.amazonaws.com\",\n    \"SWF\": \"swf.ap-southeast-2.amazonaws.com\",\n    \"MONITORING_READ\": \"http://monitor-api.amazon.com\",\n    \"SIMPLEDB\": \"sdb.ap-southeast-2.amazonaws.com\",\n    \"EMR\": \"elasticmapreduce.ap-southeast-2.amazonaws.com\",\n    \"SSM\": \"ssm.ap-southeast-2.amazonaws.com\",\n    \"KMS\": \"kms.ap-southeast-2.amazonaws.com\",\n    \"IAM\": \"iam.amazonaws.com\",\n    \"SQS\": \"sqs.ap-southeast-2.amazonaws.com\",\n    \"SIM\": \"https://issues-ext.amazon.com\",\n    \"FLUXO\": \"ticket-api.amazon.com\",\n",
+    "job-flow.json": "{\n  \"jobFlowId\": \"j-067291217T0H3QQPK0FP\",\n  \"jobFlowCreationInstant\": 1794391214199,\n  \"instanceCount\": 3,\n  \"masterInstanceId\": \"i-02243bd425cc01dd9\",\n  \"masterPrivateDnsName\": \"localhost\",\n  \"masterInstanceType\": \"m5.xlarge\",\n  \"slaveInstanceType\": \"m5.xlarge\",\n  \"hadoopVersion\": \"3.4.1\",\n  \"instanceGroups\": [\n    {\n      \"instanceGroupId\": \"ig-03284321PMZLSKZ9I5KN\",\n      \"instanceGroupName\": \"Primary\",\n      \"instanceRole\": \"Master\",\n      \"marketType\": \"OnDemand\",\n      \"instanceType\": \"m5.xlarge\",\n      \"requestedInstanceCount\": 1\n    },\n    {\n      \"instanceGroupId\": \"ig-03601552U9BOA67JVM58\",\n      \"instanceGroupName\": \"Core\",\n      \"instanceRole\": \"Core\",\n      \"marketType\": \"OnDemand\",\n      \"instanceType\": \"m5.xlarge\",\n      \"requestedInstanceCount\": 2\n    }\n  ]\n}"
+  },
+  "staging": {
+    "skipped": "already staged on this cluster",
+    "files": 1045
+  },
+  "processing_started_utc": "2026-11-11T11:01:47.901150+00:00",
+  "streaming_input_archives": 183,
+  "preparation": {
+    "completed_utc": "2026-11-11T11:09:14.953569+00:00",
+    "application_id": "application_1794391669280_0020",
+    "spark_version": "3.5.5-amzn-1",
+    "hive_database": "qk_sc_quarter_ref_1",
+    "hive_tables_read_by_spark": true,
+    "prices": {
+      "raw": 619040,
+      "in_scope": 605910,
+      "accepted": 605887,
+      "rejected_in_scope": 23,
+      "outside_scope": 13130
+    },
+    "events": {
+      "archives": 183,
+      "raw": 35240538,
+      "accepted": 35240433,
+      "rejected": 105
+    },
+    "study_a": [
+      {
+        "split": "test",
+        "rows": 25531,
+        "weeks": 51,
+        "first_anchor": "2017-01-06",
+        "last_anchor": "2017-12-22",
+        "last_outcome": "2017-12-29"
+      },
+      {
+        "split": "train",
+        "rows": 66082,
+        "weeks": 137,
+        "first_anchor": "2013-05-10",
+        "last_anchor": "2015-12-18",
+        "last_outcome": "2015-12-28"
+      },
+      {
+        "split": "validation",
+        "rows": 25720,
+        "weeks": 52,
+        "first_anchor": "2016-01-04",
+        "last_anchor": "2016-12-23",
+        "last_outcome": "2016-12-30"
+      }
+    ],
+    "study_b": [
+      {
+        "split": "train",
+        "rows": 9782,
+        "weeks": 20,
+        "first_anchor": "2015-08-07",
+        "last_anchor": "2015-12-18",
+        "last_outcome": "2015-12-28"
+      }
+    ],
+    "exclusions": [
+      {
+        "preparation_status": "history_warmup_gap_or_missing",
+        "count": 10442
+      },
+      {
+        "preparation_status": "accepted",
+        "count": 117333
+      },
+      {
+        "preparation_status": "unavailable_target",
+        "count": 515
+      },
+      {
+        "preparation_status": "split_boundary",
+        "count": 990
+      }
+    ],
+    "study_a_rows_without_event_coverage": 107551,
+    "checks": {
+      "study_a_unique_keys": true,
+      "study_b_unique_keys": true,
+      "features_before_prediction": true,
+      "outcomes_after_prediction": true,
+      "event_availability": true,
+      "basket_targets_centered": true,
+      "study_b_no_null_features": true,
+      "full_study_b_has_all_splits": true
+    },
+    "extreme_moves_review_only": 7,
+    "elapsed_seconds": 82.50473062400033,
+    "target": "log(next weekly anchor open / current anchor open) minus eligible-cohort mean; holidays may change session count",
+    "learned_preprocessing_fitted": false,
+    "model_training_performed": false
+  },
+  "downside_significance": {
+    "2016": {
+      "model_p": 0.000999000999000999,
+      "baseline_p": 0.000999000999000999,
+      "paired_p": 0.09375
+    },
+    "2017": {
+      "model_p": 0.000999000999000999,
+      "baseline_p": 0.000999000999000999,
+      "paired_p": 0.0625
+    }
+  },
+  "task4": {
+    "reconciled": true,
+    "figures": {
+      "charts": [
+        "task4-q1-reliability",
+        "task4-q1-confusion",
+        "task4-q1-calibration",
+        "task4-q1-weekly",
+        "task4-q2-volume",
+        "task4-q3-news"
+      ]
+    },
+    "findings": {
+      "overall_2016": "2016: watchlist precision 44.9% (model) vs 40.5% (history_frequency baseline) vs 30.1% event rate for all names; model lift 1.49, recall 15.1%.",
+      "confusion_2016": "2016 at the 10% budget: model TP 1101, FP 1349, FN 6182, TN 15580; baseline TP 991, FP 1457, FN 6292, TN 15472.",
+      "q1_quarters_2016": "2016: model precision above the baseline in 3 of 4 quarters (Q1, Q3, Q4); Q1 57.8% vs 47.2%; Q2 45.5% vs 48.3%; Q3 35.4% vs 32.4%; Q4 40.2% vs 32.0%.",
+      "q1_volatility_2016": "2016: low volatility: model 0.0% of alerts (precision n/a), baseline 6.9% of alerts (precision 27.8%), base rate 24.4%; medium volatility: model 0.0% of alerts (precision n/a), baseline 22.9% of alerts (precision 37.9%), base rate 30.8%; high volatility: model 100.0% of alerts (precision 44.9%), baseline 70.2% of alerts (precision 42.6%), base rate 34.8%.",
+      "q2_volume_2016": "2016: event rate 29.8% in the lowest relative-volume fifth vs 32.3% in the highest.",
+      "q2_within_volatility_2016": "2016: high-minus-low volume event-rate gap within volatility terciles: low vol -0.6 pts, medium vol -0.9 pts, high vol +8.3 pts.",
+      "q3_coverage_2016": "2016: 0 of 24212 realised forecasts (0.0%) have GDELT context.",
+      "q1_calibration_2016": "2016: mean predicted probability 30.5% against a realised event rate 30.1% (calibration in the large +0.4 pts); decile-weighted mean absolute gap 1.7 pts; top decile predicted 42.9%, realised 37.2%; bottom decile predicted 21.2%, realised 21.8%; realised rate rises in 7 of 9 steps between adjacent deciles.",
+      "overall_2017": "2017: watchlist precision 36.8% (model) vs 42.0% (history_frequency baseline) vs 20.9% event rate for all names; model lift 1.76, recall 17.8%.",
+      "confusion_2017": "2017 at the 10% budget: model TP 891, FP 1532, FN 4124, TN 17472; baseline TP 1017, FP 1406, FN 3998, TN 17598.",
+      "q1_quarters_2017": "2017: model precision above the baseline in 0 of 4 quarters (none); Q1 34.9% vs 42.6%; Q2 38.9% vs 43.9%; Q3 37.6% vs 38.9%; Q4 35.3% vs 42.7%.",
+      "q1_volatility_2017": "2017: low volatility: model 0.0% of alerts (precision n/a), baseline 12.5% of alerts (precision 31.8%), base rate 15.6%; medium volatility: model 1.5% of alerts (precision 36.1%), baseline 31.3% of alerts (precision 38.8%), base rate 24.4%; high volatility: model 98.5% of alerts (precision 36.8%), baseline 56.3% of alerts (precision 46.0%), base rate 34.1%.",
+      "q2_volume_2017": "2017: event rate 20.7% in the lowest relative-volume fifth vs 22.6% in the highest.",
+      "q2_within_volatility_2017": "2017: high-minus-low volume event-rate gap within volatility terciles: low vol +3.3 pts, medium vol +0.2 pts, high vol +5.9 pts.",
+      "q3_coverage_2017": "2017: 0 of 24019 realised forecasts (0.0%) have GDELT context.",
+      "q1_calibration_2017": "2017: mean predicted probability 27.1% against a realised event rate 20.9% (calibration in the large +6.2 pts); decile-weighted mean absolute gap 6.2 pts; top decile predicted 38.7%, realised 35.1%; bottom decile predicted 18.9%, realised 10.0%; realised rate rises in 9 of 9 steps between adjacent deciles."
+    }
+  },
+  "reproduction": {
+    "task2": {
+      "checks_all_true": true,
+      "study_a_matches_recorded": false,
+      "note": "Recorded counts come from the full 31 October run; a reduced profile changes GDELT coverage only."
+    },
+    "downside": {
+      "rebuilt_from_raw_identical_to_frozen": true,
+      "refit_equivalent_to_frozen": true,
+      "metrics_match_recorded_2017_test": true
+    },
+    "task4": {
+      "hive_counts_match_spark_evaluation": true
+    },
+    "task3b": {
+      "same_selected": true,
+      "same_validation_order": true,
+      "differences": [],
+      "reproduced": true,
+      "reference": "evidence/project/combined-full-01/task3b"
+    }
+  },
+  "resources_observed": {
+    "interval_seconds": 10,
+    "samples": 119,
+    "yarn_peak_used_mb_by_node": {
+      "ip-172-31-10-214.ap-southeast-2.compute.internal": 12288,
+      "ip-172-31-3-41.ap-southeast-2.compute.internal": 12288
+    },
+    "primary_host_peak_used_mb": 9649,
+    "datanode_disk_gib": {
+      "ip-172-31-10-214.ap-southeast-2.compute.internal": {
+        "capacity": 194.4,
+        "peak_dfs_used": 14.96,
+        "peak_non_dfs_used": 7.5,
+        "peak_total_used": 22.25,
+        "min_remaining": 171.76
+      },
+      "ip-172-31-3-41.ap-southeast-2.compute.internal": {
+        "capacity": 194.4,
+        "peak_dfs_used": 14.92,
+        "peak_non_dfs_used": 7.58,
+        "peak_total_used": 22.32,
+        "min_remaining": 171.79
+      }
+    },
+    "primary_mnt_peak_used_gib": 9.1,
+    "primary_mnt_min_free_gib": 17.83,
+    "scope": "YARN container allocations, primary host memory, per-datanode disk (NameNode JMX) and primary /mnt usage, sampled; peaks and minima are bounds between samples."
+  },
+  "wall_seconds_from_processing_start": 1184.2669035519998,
+  "timing": {
+    "processing_seconds": 1137.1647517280007,
+    "excluded_seconds": 36.110054762999425,
+    "stages": [
+      {
+        "name": "streaming",
+        "seconds": 340.72,
+        "processing": true,
+        "max_rss_kb": 373408
+      },
+      {
+        "name": "hive_events",
+        "seconds": 25.71,
+        "processing": true,
+        "max_rss_kb": 604304
+      },
+      {
+        "name": "spark_features",
+        "seconds": 86.05,
+        "processing": true,
+        "max_rss_kb": 2771832
+      },
+      {
+        "name": "downside_train",
+        "seconds": 120.93,
+        "processing": true,
+        "max_rss_kb": 2281376
+      },
+      {
+        "name": "downside_reload",
+        "seconds": 40.98,
+        "processing": true,
+        "max_rss_kb": 1426988
+      },
+      {
+        "name": "downside_significance",
+        "seconds": 36.11,
+        "processing": false,
+        "max_rss_kb": 933468
+      },
+      {
+        "name": "task3b_prepare",
+        "seconds": 97.28,
+        "processing": true,
+        "max_rss_kb": 1255168
+      },
+      {
+        "name": "task3b_train",
+        "seconds": 91.36,
+        "processing": true,
+        "max_rss_kb": 1302904
+      },
+      {
+        "name": "task3b_evaluate",
+        "seconds": 207.83,
+        "processing": true,
+        "max_rss_kb": 1505776
+      },
+      {
+        "name": "hive_task3b",
+        "seconds": 52.96,
+        "processing": true,
+        "max_rss_kb": 657520
+      },
+      {
+        "name": "task4_analytics",
+        "seconds": 40.86,
+        "processing": true,
+        "max_rss_kb": 689256
+      },
+      {
+        "name": "task4_report",
+        "seconds": 3.72,
+        "processing": true,
+        "max_rss_kb": 106668
+      },
+      {
+        "name": "export",
+        "seconds": 28.76,
+        "processing": true,
+        "max_rss_kb": 443484
+      }
+    ]
+  },
+  "mapreduce_job_ids": [
+    "job_1794391669280_0018",
+    "job_1794391669280_0029"
+  ],
+  "application_ids": [
+    "application_1794391669280_0018",
+    "application_1794391669280_0019",
+    "application_1794391669280_0020",
+    "application_1794391669280_0021",
+    "application_1794391669280_0022",
+    "application_1794391669280_0023",
+    "application_1794391669280_0024",
+    "application_1794391669280_0025",
+    "application_1794391669280_0026",
+    "application_1794391669280_0027",
+    "application_1794391669280_0028",
+    "application_1794391669280_0029"
+  ],
+  "hive_query_ids": [],
+  "hdfs_usage": "114.6 M  229.3 M  /user/hadoop/quant-kings/project/sc-quarter-ref-1",
+  "completed_utc": "2026-11-11T11:21:34.155304+00:00"
+}

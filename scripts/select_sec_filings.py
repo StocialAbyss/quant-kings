@@ -120,7 +120,8 @@ def prepare_selection(root, catalogue, per_stratum=30, seed="2006"):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         partial = target.with_name(target.name + ".part")
-        partial.write_text(text, encoding="utf-8", newline="")
+        with partial.open("w", encoding="utf-8", newline="") as handle:  # Path.write_text(newline=) needs 3.10; EMR has 3.9
+            handle.write(text)
         partial.replace(target)
     return report
 

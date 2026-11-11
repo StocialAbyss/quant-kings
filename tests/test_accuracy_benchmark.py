@@ -3,6 +3,9 @@ from datetime import date
 from pathlib import Path
 import sys
 import unittest
+import importlib.util
+if importlib.util.find_spec('pyspark') is None:  # Spark-dependent: skip, not error, without a local Spark
+    raise unittest.SkipTest('PySpark is not available; run with spark-submit or a PySpark install')
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'/'recovery'))
 from pyspark.sql import SparkSession
 from accuracy_tools import mean_forecast,selection_options

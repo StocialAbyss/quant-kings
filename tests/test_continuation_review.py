@@ -1,6 +1,9 @@
 """Synthetic checks for the continuation experiment's labels and metrics."""
 import sys
 import unittest
+import importlib.util
+if importlib.util.find_spec('pyspark') is None:  # Spark-dependent: skip, not error, without a local Spark
+    raise unittest.SkipTest('PySpark is not available; run with spark-submit or a PySpark install')
 from datetime import date
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'/'recovery'))

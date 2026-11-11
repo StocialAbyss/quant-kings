@@ -24,6 +24,8 @@ Start here. This file lists what to read and run, and which files are current. E
 | --- | --- |
 | Final dated run, 10 November 2026, cluster `j-031248123J1XKXZI8XUP` | `evidence/project/final-full-ref-1/`: `run.json`, `logs/`, `resources.json`, `integrity-summary.json`, `preparation-summary.json`, `downside-train.json`, `downside-reload.json`, `task3b/`, `task4/`, `reproduction.json` |
 | Final run, alternative configuration | `evidence/project/final-full-alt-1/` |
+| Rerun from Appendix A, 11 November 2026, cluster `j-067291217T0H3QQPK0FP` (R2/ in the report); adds significance tests and calibration | `evidence/project/final-full-ref-2/`, including `downside-significance.json` and `task4/task4-q1-calibration.png` |
+| Scaling series (3 x 183 and 3 x 365 archives) and cost fit | `evidence/project/sc-{quarter,half}-ref-{1,2,3}/`, `evidence/project/scaling-summary/scaling.{json,md}` |
 | Assessed timing series (12 runs) and summary | `evidence/project/t4-{dev,full}-{ref,alt}-{1,2,3}/`, `evidence/project/timing-summary-t4/` |
 | Final-run timing summary | `evidence/project/timing-summary-final/` |
 | First combined runs (shakedown, Task 3B reference) | `evidence/project/combined-dev-01/`, `evidence/project/combined-full-01/` |

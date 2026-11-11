@@ -61,6 +61,19 @@ def to_csv(rows, columns):
     return '\n'.join(','.join(text(r[name]) for name, _ in columns) for r in rows) + '\n'
 
 
+
+def _plotting():
+    try:
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot  # noqa: F401
+        return True
+    except Exception:  # present on disk but not importable counts as absent
+        return False
+
+
+PLOTTING = _plotting()
+
 class SqlTests(unittest.TestCase):
     def test_runs_on_tez_with_run_scoped_inputs(self):
         self.assertIn('SET hive.execution.engine=tez;', SQL)
@@ -175,7 +188,7 @@ class ReportTests(unittest.TestCase):
         rows = SQL[SQL.index('INSERT OVERWRITE TABLE t4_rows'):SQL.index('CREATE TABLE t4_summary')]
         self.assertIn('NTILE(10) OVER (PARTITION BY f.score_year ORDER BY s.risk_score, f.name, f.anchor_date)', rows)
 
-    @unittest.skipUnless(importlib.util.find_spec('matplotlib') and importlib.util.find_spec('numpy'), 'matplotlib')
+    @unittest.skipUnless(PLOTTING, 'matplotlib cannot be imported (on EMR it is in /opt/qk-nb, not the system python3)')
     def test_main_writes_json_and_charts(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)

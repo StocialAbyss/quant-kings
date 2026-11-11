@@ -1,0 +1,606 @@
+$ spark-submit --master yarn --deploy-mode client --num-executors 2 --executor-cores 2 --executor-memory 6g --conf spark.dynamicAllocation.enabled=false /home/hadoop/qkp/scripts/pipeline/downside_significance.py --downside-root /user/hadoop/quant-kings/project/final-full-ref-2/downside --recorded /home/hadoop/qkp/runs/final-full-ref-2/evidence/downside-train.json --out /home/hadoop/qkp/runs/final-full-ref-2/evidence/downside-significance.json
+26/11/11 10:50:43 INFO EMRParamSideChannel: Setting FGAC mode to false
+26/11/11 10:50:43 INFO SparkContext: Running Spark version 3.5.5-amzn-1
+26/11/11 10:50:43 INFO SparkContext: OS info Linux, 6.1.189-236.400.amzn2023.x86_64, amd64
+26/11/11 10:50:43 INFO SparkContext: Java version 17.0.21
+26/11/11 10:50:43 INFO ResourceUtils: ==============================================================
+26/11/11 10:50:43 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/11 10:50:43 INFO ResourceUtils: ==============================================================
+26/11/11 10:50:43 INFO SparkContext: Submitted application: qk-downside-significance
+26/11/11 10:50:43 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(executorType -> name: executorType, amount: 1, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 6144, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/11 10:50:43 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/11 10:50:43 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/11 10:50:43 INFO ResourceProfile: User executor ResourceProfile created, executor resources: Map(executorType -> name: executorType, amount: 1, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 6144, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/11 10:50:43 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/11 10:50:43 INFO ResourceProfileManager: Added ResourceProfile id: 1
+26/11/11 10:50:43 INFO SecurityManager: Changing view acls to: hadoop
+26/11/11 10:50:43 INFO SecurityManager: Changing modify acls to: hadoop
+26/11/11 10:50:43 INFO SecurityManager: Changing view acls groups to: 
+26/11/11 10:50:43 INFO SecurityManager: Changing modify acls groups to: 
+26/11/11 10:50:43 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hadoop; groups with view permissions: EMPTY; users with modify permissions: hadoop; groups with modify permissions: EMPTY
+26/11/11 10:50:43 INFO Utils: Successfully started service 'sparkDriver' on port 42251.
+26/11/11 10:50:43 INFO SparkEnv: Registering MapOutputTracker
+26/11/11 10:50:44 INFO SparkEnv: Registering BlockManagerMaster
+26/11/11 10:50:44 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/11 10:50:44 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/11 10:50:44 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/11 10:50:44 INFO DiskBlockManager: Created local directory at /mnt/tmp/blockmgr-fd7033eb-f8dd-41c4-b3d4-54494647634f
+26/11/11 10:50:44 INFO MemoryStore: MemoryStore started with capacity 1048.8 MiB
+26/11/11 10:50:44 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/11 10:50:44 INFO SubResultCacheManager: Sub-result caches are disabled.
+26/11/11 10:50:44 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/11 10:50:44 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/11 10:50:44 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ip-172-31-15-192.ap-southeast-2.compute.internal/172.31.15.192:8032
+26/11/11 10:50:45 INFO Configuration: resource-types.xml not found
+26/11/11 10:50:45 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/11/11 10:50:45 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (12288 MB per container)
+26/11/11 10:50:45 INFO Client: Will allocate AM container, with 896 MB memory including 384 MB overhead
+26/11/11 10:50:45 INFO Client: Setting up container launch context for our AM
+26/11/11 10:50:45 INFO Client: Setting up the launch environment for our AM container
+26/11/11 10:50:45 INFO Client: Preparing resources for our AM container
+26/11/11 10:50:45 WARN Client: Neither spark.yarn.jars nor spark.yarn.archive is set, falling back to uploading libraries under SPARK_HOME.
+26/11/11 10:50:47 INFO Client: Uploading resource file:/mnt/tmp/spark-e57eb556-9c85-428f-8329-ce23eb54222c/__spark_libs__3347602086993538.zip -> hdfs://ip-172-31-15-192.ap-southeast-2.compute.internal:8020/user/hadoop/.sparkStaging/application_1794391669280_0011/__spark_libs__3347602086993538.zip
+26/11/11 10:50:48 INFO Client: Uploading resource file:/etc/spark/conf.dist/hive-site.xml -> hdfs://ip-172-31-15-192.ap-southeast-2.compute.internal:8020/user/hadoop/.sparkStaging/application_1794391669280_0011/hive-site.xml
+26/11/11 10:50:48 INFO Client: Uploading resource file:/etc/hudi/conf.dist/hudi-defaults.conf -> hdfs://ip-172-31-15-192.ap-southeast-2.compute.internal:8020/user/hadoop/.sparkStaging/application_1794391669280_0011/hudi-defaults.conf
+26/11/11 10:50:48 INFO Client: Uploading resource file:/usr/lib/spark/python/lib/pyspark.zip -> hdfs://ip-172-31-15-192.ap-southeast-2.compute.internal:8020/user/hadoop/.sparkStaging/application_1794391669280_0011/pyspark.zip
+26/11/11 10:50:48 INFO Client: Uploading resource file:/usr/lib/spark/python/lib/py4j-0.10.9.7-src.zip -> hdfs://ip-172-31-15-192.ap-southeast-2.compute.internal:8020/user/hadoop/.sparkStaging/application_1794391669280_0011/py4j-0.10.9.7-src.zip
+26/11/11 10:50:48 INFO Client: Uploading resource file:/mnt/tmp/spark-e57eb556-9c85-428f-8329-ce23eb54222c/__spark_conf__6616033529730787813.zip -> hdfs://ip-172-31-15-192.ap-southeast-2.compute.internal:8020/user/hadoop/.sparkStaging/application_1794391669280_0011/__spark_conf__.zip
+26/11/11 10:50:48 INFO SecurityManager: Changing view acls to: hadoop
+26/11/11 10:50:48 INFO SecurityManager: Changing modify acls to: hadoop
+26/11/11 10:50:48 INFO SecurityManager: Changing view acls groups to: 
+26/11/11 10:50:48 INFO SecurityManager: Changing modify acls groups to: 
+26/11/11 10:50:48 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hadoop; groups with view permissions: EMPTY; users with modify permissions: hadoop; groups with modify permissions: EMPTY
+26/11/11 10:50:48 INFO Client: Submitting application application_1794391669280_0011 to ResourceManager
+26/11/11 10:50:48 INFO YarnClientImpl: Submitted application application_1794391669280_0011
+26/11/11 10:50:49 INFO Client: Application report for application_1794391669280_0011 (state: ACCEPTED)
+26/11/11 10:50:49 INFO Client: 
+	 client token: N/A
+	 diagnostics: AM container is launched, waiting for AM container to Register with RM
+	 ApplicationMaster host: N/A
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1794394248324
+	 final status: UNDEFINED
+	 tracking URL: http://ip-172-31-15-192.ap-southeast-2.compute.internal:20888/proxy/application_1794391669280_0011/
+	 user: hadoop
+26/11/11 10:50:53 INFO YarnClientSchedulerBackend: Add WebUI Filter. org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter, Map(PROXY_HOSTS -> ip-172-31-15-192.ap-southeast-2.compute.internal, PROXY_URI_BASES -> http://ip-172-31-15-192.ap-southeast-2.compute.internal:20888/proxy/application_1794391669280_0011), /proxy/application_1794391669280_0011
+26/11/11 10:50:53 INFO YarnSchedulerBackend$YarnSchedulerEndpoint: ApplicationMaster registered as NettyRpcEndpointRef(spark-client://YarnAM)
+26/11/11 10:50:53 INFO Client: Application report for application_1794391669280_0011 (state: RUNNING)
+26/11/11 10:50:53 INFO Client: 
+	 client token: N/A
+	 diagnostics: N/A
+	 ApplicationMaster host: 172.31.3.41
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1794394248324
+	 final status: UNDEFINED
+	 tracking URL: http://ip-172-31-15-192.ap-southeast-2.compute.internal:20888/proxy/application_1794391669280_0011/
+	 user: hadoop
+26/11/11 10:50:53 INFO YarnClientSchedulerBackend: Application application_1794391669280_0011 has started running.
+26/11/11 10:50:53 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 42313.
+26/11/11 10:50:53 INFO NettyBlockTransferService: Server created on ip-172-31-15-192.ap-southeast-2.compute.internal:42313
+26/11/11 10:50:53 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/11 10:50:53 INFO BlockManager: external shuffle service port = 7337
+26/11/11 10:50:53 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, ip-172-31-15-192.ap-southeast-2.compute.internal, 42313, None)
+26/11/11 10:50:53 INFO BlockManagerMasterEndpoint: Registering block manager ip-172-31-15-192.ap-southeast-2.compute.internal:42313 with 1048.8 MiB RAM, BlockManagerId(driver, ip-172-31-15-192.ap-southeast-2.compute.internal, 42313, None)
+26/11/11 10:50:53 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, ip-172-31-15-192.ap-southeast-2.compute.internal, 42313, None)
+26/11/11 10:50:53 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, ip-172-31-15-192.ap-southeast-2.compute.internal, 42313, None)
+26/11/11 10:50:53 INFO SingleEventLogFileWriter: Logging events to hdfs:/var/log/spark/apps/application_1794391669280_0011.inprogress
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /jobs: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /jobs/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /jobs/job: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /jobs/job/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /stages: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /stages/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /stages/stage: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /stages/stage/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /stages/pool: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /stages/pool/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /storage: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /storage/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /storage/rdd: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /storage/rdd/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /environment: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /environment/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /executors: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /executors/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /executors/threadDump: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /executors/threadDump/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /executors/heapHistogram: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /executors/heapHistogram/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /static: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /api: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /jobs/job/kill: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /stages/stage/kill: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO ServerInfo: Adding filter to /metrics/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:53 INFO YarnClientSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/11/11 10:50:54 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+26/11/11 10:50:54 INFO SharedState: Warehouse path is 'hdfs://ip-172-31-15-192.ap-southeast-2.compute.internal:8020/user/spark/warehouse'.
+26/11/11 10:50:54 INFO ServerInfo: Adding filter to /SQL: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:54 INFO ServerInfo: Adding filter to /SQL/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:54 INFO ServerInfo: Adding filter to /SQL/execution: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:54 INFO ServerInfo: Adding filter to /SQL/execution/json: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:54 INFO ServerInfo: Adding filter to /static/sql: org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/11 10:50:54 INFO InMemoryFileIndex: It took 41 ms to list leaf files for 1 paths.
+26/11/11 10:50:55 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/11/11 10:50:55 INFO DAGScheduler: Got job 0 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/11/11 10:50:55 INFO DAGScheduler: Final stage: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0)
+26/11/11 10:50:55 INFO DAGScheduler: Parents of final stage: List()
+26/11/11 10:50:55 INFO DAGScheduler: Missing parents: List()
+26/11/11 10:50:55 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[1] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/11/11 10:50:55 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 142.9 KiB, free 1048.7 MiB)
+26/11/11 10:50:55 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 53.6 KiB, actual size: 53.6 KiB, free 1048.6 MiB)
+26/11/11 10:50:55 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 53.6 KiB, free: 1048.7 MiB)
+26/11/11 10:50:55 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1664
+26/11/11 10:50:55 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (MapPartitionsRDD[1] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/11/11 10:50:55 INFO YarnScheduler: Adding task set 0.0 with 1 tasks resource profile 0
+26/11/11 10:50:56 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.31.3.41:38820) with ID 1,  ResourceProfileId 0
+26/11/11 10:50:56 INFO BlockManagerMasterEndpoint: Registering block manager ip-172-31-3-41.ap-southeast-2.compute.internal:43309 with 3.0 GiB RAM, BlockManagerId(1, ip-172-31-3-41.ap-southeast-2.compute.internal, 43309, None)
+26/11/11 10:50:56 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 0, PROCESS_LOCAL, 9452 bytes) 
+26/11/11 10:50:56 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 53.6 KiB, free: 3.0 GiB)
+26/11/11 10:50:58 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 1563 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (1/1)
+26/11/11 10:50:58 INFO YarnScheduler: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/11/11 10:50:58 INFO DAGScheduler: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0) finished in 2.927 s
+26/11/11 10:50:58 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/11 10:50:58 INFO YarnScheduler: Killing all running tasks in stage 0: Stage finished
+26/11/11 10:50:58 INFO DAGScheduler: Job 0 finished: parquet at NativeMethodAccessorImpl.java:0, took 2.981594 s
+26/11/11 10:50:58 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (172.31.10.214:33636) with ID 2,  ResourceProfileId 0
+26/11/11 10:50:58 INFO BlockManagerMasterEndpoint: Registering block manager ip-172-31-10-214.ap-southeast-2.compute.internal:36117 with 3.0 GiB RAM, BlockManagerId(2, ip-172-31-10-214.ap-southeast-2.compute.internal, 36117, None)
+26/11/11 10:50:58 INFO InMemoryFileIndex: It took 12 ms to list leaf files for 1 paths.
+26/11/11 10:50:58 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/11/11 10:50:58 INFO DAGScheduler: Got job 1 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/11/11 10:50:58 INFO DAGScheduler: Final stage: ResultStage 1 (parquet at NativeMethodAccessorImpl.java:0)
+26/11/11 10:50:58 INFO DAGScheduler: Parents of final stage: List()
+26/11/11 10:50:58 INFO DAGScheduler: Missing parents: List()
+26/11/11 10:50:58 INFO DAGScheduler: Submitting ResultStage 1 (MapPartitionsRDD[3] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/11/11 10:50:58 INFO BlockManagerInfo: Removed broadcast_0_piece0 on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 in memory (size: 53.6 KiB, free: 3.0 GiB)
+26/11/11 10:50:58 INFO BlockManagerInfo: Removed broadcast_0_piece0 on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 in memory (size: 53.6 KiB, free: 1048.8 MiB)
+26/11/11 10:50:58 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 142.9 KiB, free 1048.7 MiB)
+26/11/11 10:50:58 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 53.6 KiB, actual size: 53.6 KiB, free 1048.6 MiB)
+26/11/11 10:50:58 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 53.6 KiB, free: 1048.7 MiB)
+26/11/11 10:50:58 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1664
+26/11/11 10:50:58 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 1 (MapPartitionsRDD[3] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/11/11 10:50:58 INFO YarnScheduler: Adding task set 1.0 with 1 tasks resource profile 0
+26/11/11 10:50:58 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 1) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 0, PROCESS_LOCAL, 9452 bytes) 
+26/11/11 10:50:59 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 53.6 KiB, free: 3.0 GiB)
+26/11/11 10:50:59 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 1) in 72 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (1/1)
+26/11/11 10:50:59 INFO DAGScheduler: ResultStage 1 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.169 s
+26/11/11 10:50:59 INFO YarnScheduler: Removed TaskSet 1.0, whose tasks have all completed, from pool 
+26/11/11 10:50:59 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/11 10:50:59 INFO YarnScheduler: Killing all running tasks in stage 1: Stage finished
+26/11/11 10:50:59 INFO DAGScheduler: Job 1 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.174916 s
+26/11/11 10:50:59 INFO InMemoryFileIndex: It took 9 ms to list leaf files for 1 paths.
+26/11/11 10:50:59 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/11/11 10:50:59 INFO DAGScheduler: Got job 2 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/11/11 10:50:59 INFO DAGScheduler: Final stage: ResultStage 2 (parquet at NativeMethodAccessorImpl.java:0)
+26/11/11 10:50:59 INFO DAGScheduler: Parents of final stage: List()
+26/11/11 10:50:59 INFO DAGScheduler: Missing parents: List()
+26/11/11 10:50:59 INFO DAGScheduler: Submitting ResultStage 2 (MapPartitionsRDD[5] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/11/11 10:50:59 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 142.9 KiB, free 1048.5 MiB)
+26/11/11 10:50:59 INFO BlockManagerInfo: Removed broadcast_1_piece0 on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 in memory (size: 53.6 KiB, free: 1048.8 MiB)
+26/11/11 10:50:59 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 53.6 KiB, actual size: 53.6 KiB, free 1048.5 MiB)
+26/11/11 10:50:59 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 53.6 KiB, free: 1048.7 MiB)
+26/11/11 10:50:59 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1664
+26/11/11 10:50:59 INFO BlockManagerInfo: Removed broadcast_1_piece0 on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 in memory (size: 53.6 KiB, free: 3.0 GiB)
+26/11/11 10:50:59 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 2 (MapPartitionsRDD[5] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/11/11 10:50:59 INFO YarnScheduler: Adding task set 2.0 with 1 tasks resource profile 0
+26/11/11 10:50:59 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 2) (ip-172-31-10-214.ap-southeast-2.compute.internal, executor 2, partition 0, PROCESS_LOCAL, 9473 bytes) 
+26/11/11 10:50:59 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 53.6 KiB, free: 3.0 GiB)
+26/11/11 10:51:00 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 2) in 1233 ms on ip-172-31-10-214.ap-southeast-2.compute.internal (executor 2) (1/1)
+26/11/11 10:51:00 INFO YarnScheduler: Removed TaskSet 2.0, whose tasks have all completed, from pool 
+26/11/11 10:51:00 INFO DAGScheduler: ResultStage 2 (parquet at NativeMethodAccessorImpl.java:0) finished in 1.256 s
+26/11/11 10:51:00 INFO DAGScheduler: Job 2 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/11 10:51:00 INFO YarnScheduler: Killing all running tasks in stage 2: Stage finished
+26/11/11 10:51:00 INFO DAGScheduler: Job 2 finished: parquet at NativeMethodAccessorImpl.java:0, took 1.261184 s
+26/11/11 10:51:01 INFO FileSourceStrategy: Pushed Filters: IsNotNull(label_complete),IsNotNull(label_end_date),EqualTo(label_complete,true),LessThan(label_end_date,2017-01-01),IsNotNull(Name),IsNotNull(anchor_date)
+26/11/11 10:51:01 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(label_complete#21),isnotnull(label_end_date#19),label_complete#21,(label_end_date#19 < 2017-01-01),isnotnull(Name#0),isnotnull(anchor_date#1)
+26/11/11 10:51:01 INFO FileSourceStrategy: Pushed Filters: IsNotNull(Name),IsNotNull(anchor_date)
+26/11/11 10:51:01 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(Name#51),isnotnull(anchor_date#52)
+26/11/11 10:51:01 INFO FileSourceStrategy: Pushed Filters: IsNotNull(Name),IsNotNull(anchor_date)
+26/11/11 10:51:01 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(Name#64),isnotnull(anchor_date#65)
+26/11/11 10:51:01 INFO BlockManagerInfo: Removed broadcast_2_piece0 on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 in memory (size: 53.6 KiB, free: 1048.8 MiB)
+26/11/11 10:51:01 INFO BlockManagerInfo: Removed broadcast_2_piece0 on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 in memory (size: 53.6 KiB, free: 3.0 GiB)
+26/11/11 10:51:01 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 286.2 KiB, free 1048.2 MiB)
+26/11/11 10:51:01 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 286.2 KiB, free 1048.2 MiB)
+26/11/11 10:51:01 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1048.2 MiB)
+26/11/11 10:51:01 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 51.8 KiB, free: 1048.7 MiB)
+26/11/11 10:51:01 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1048.1 MiB)
+26/11/11 10:51:01 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 51.8 KiB, free: 1048.7 MiB)
+26/11/11 10:51:01 INFO SparkContext: Created broadcast 4 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:01 INFO SparkContext: Created broadcast 3 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:01 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 286.2 KiB, free 1047.9 MiB)
+26/11/11 10:51:01 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 286.2 KiB, free 1047.6 MiB)
+26/11/11 10:51:01 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1047.5 MiB)
+26/11/11 10:51:01 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1047.5 MiB)
+26/11/11 10:51:01 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 51.8 KiB, free: 1048.6 MiB)
+26/11/11 10:51:01 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 51.8 KiB, free: 1048.6 MiB)
+26/11/11 10:51:01 INFO SparkContext: Created broadcast 6 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:01 INFO SparkContext: Created broadcast 5 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:01 INFO FileSourceScanExec: Planning scan with bin packing, max size: 8406482 bytes, open cost is considered as scanning 4194304 bytes, number of split files: 8, prefetch: false
+26/11/11 10:51:01 INFO FileSourceScanExec: Planning scan with bin packing, max size: 8456232 bytes, open cost is considered as scanning 4194304 bytes, number of split files: 8, prefetch: false
+26/11/11 10:51:01 INFO FileSourceScanExec: relation: None, fileSplitsInPartitionHistogram: Vector((2 fileSplits,4))
+26/11/11 10:51:01 INFO FileSourceScanExec: relation: None, fileSplitsInPartitionHistogram: Vector((2 fileSplits,4))
+26/11/11 10:51:02 INFO CodeGenerator: Code generated in 286.276775 ms
+26/11/11 10:51:02 INFO CodeGenerator: Code generated in 286.789226 ms
+26/11/11 10:51:02 INFO SparkContext: Starting job: collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:02 INFO DAGScheduler: Got job 3 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) with 4 output partitions
+26/11/11 10:51:02 INFO DAGScheduler: Final stage: ResultStage 3 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152)
+26/11/11 10:51:02 INFO DAGScheduler: Parents of final stage: List()
+26/11/11 10:51:02 INFO DAGScheduler: Missing parents: List()
+26/11/11 10:51:02 INFO DAGScheduler: Submitting ResultStage 3 (MapPartitionsRDD[13] at collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152), which has no missing parents
+26/11/11 10:51:02 INFO SparkContext: Starting job: collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:02 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 29.1 KiB, free 1047.5 MiB)
+26/11/11 10:51:02 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 12.9 KiB, actual size: 12.9 KiB, free 1047.4 MiB)
+26/11/11 10:51:02 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 12.9 KiB, free: 1048.6 MiB)
+26/11/11 10:51:02 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1664
+26/11/11 10:51:02 INFO DAGScheduler: Submitting 4 missing tasks from ResultStage 3 (MapPartitionsRDD[13] at collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/11/11 10:51:02 INFO YarnScheduler: Adding task set 3.0 with 4 tasks resource profile 0
+26/11/11 10:51:02 INFO DAGScheduler: Got job 4 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) with 4 output partitions
+26/11/11 10:51:02 INFO DAGScheduler: Final stage: ResultStage 4 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152)
+26/11/11 10:51:02 INFO DAGScheduler: Parents of final stage: List()
+26/11/11 10:51:02 INFO DAGScheduler: Missing parents: List()
+26/11/11 10:51:02 INFO DAGScheduler: Submitting ResultStage 4 (MapPartitionsRDD[11] at collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152), which has no missing parents
+26/11/11 10:51:02 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 3) (ip-172-31-10-214.ap-southeast-2.compute.internal, executor 2, partition 0, NODE_LOCAL, 10331 bytes) 
+26/11/11 10:51:02 INFO TaskSetManager: Starting task 1.0 in stage 3.0 (TID 4) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 1, NODE_LOCAL, 10331 bytes) 
+26/11/11 10:51:02 INFO TaskSetManager: Starting task 2.0 in stage 3.0 (TID 5) (ip-172-31-10-214.ap-southeast-2.compute.internal, executor 2, partition 2, NODE_LOCAL, 10331 bytes) 
+26/11/11 10:51:02 INFO TaskSetManager: Starting task 3.0 in stage 3.0 (TID 6) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 3, NODE_LOCAL, 10331 bytes) 
+26/11/11 10:51:02 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 29.0 KiB, free 1047.4 MiB)
+26/11/11 10:51:02 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 12.9 KiB, actual size: 12.9 KiB, free 1047.4 MiB)
+26/11/11 10:51:02 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 12.9 KiB, free: 1048.6 MiB)
+26/11/11 10:51:02 INFO SparkContext: Created broadcast 8 from broadcast at DAGScheduler.scala:1664
+26/11/11 10:51:02 INFO DAGScheduler: Submitting 4 missing tasks from ResultStage 4 (MapPartitionsRDD[11] at collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/11/11 10:51:02 INFO YarnScheduler: Adding task set 4.0 with 4 tasks resource profile 0
+26/11/11 10:51:02 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/11 10:51:02 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/11 10:51:02 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 51.8 KiB, free: 3.0 GiB)
+26/11/11 10:51:03 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 51.8 KiB, free: 3.0 GiB)
+26/11/11 10:51:03 INFO TaskSetManager: Starting task 0.0 in stage 4.0 (TID 7) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 0, NODE_LOCAL, 10289 bytes) 
+26/11/11 10:51:03 INFO TaskSetManager: Starting task 1.0 in stage 4.0 (TID 8) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 1, NODE_LOCAL, 10289 bytes) 
+26/11/11 10:51:03 INFO TaskSetManager: Finished task 1.0 in stage 3.0 (TID 4) in 955 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (1/4)
+26/11/11 10:51:03 INFO TaskSetManager: Finished task 3.0 in stage 3.0 (TID 6) in 955 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (2/4)
+26/11/11 10:51:03 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/11 10:51:03 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 51.8 KiB, free: 3.0 GiB)
+26/11/11 10:51:03 INFO TaskSetManager: Starting task 2.0 in stage 4.0 (TID 9) (ip-172-31-10-214.ap-southeast-2.compute.internal, executor 2, partition 2, NODE_LOCAL, 10289 bytes) 
+26/11/11 10:51:03 INFO TaskSetManager: Starting task 3.0 in stage 4.0 (TID 10) (ip-172-31-10-214.ap-southeast-2.compute.internal, executor 2, partition 3, NODE_LOCAL, 10289 bytes) 
+26/11/11 10:51:03 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 3) in 1069 ms on ip-172-31-10-214.ap-southeast-2.compute.internal (executor 2) (3/4)
+26/11/11 10:51:03 INFO TaskSetManager: Finished task 2.0 in stage 3.0 (TID 5) in 1061 ms on ip-172-31-10-214.ap-southeast-2.compute.internal (executor 2) (4/4)
+26/11/11 10:51:03 INFO YarnScheduler: Removed TaskSet 3.0, whose tasks have all completed, from pool 
+26/11/11 10:51:03 INFO DAGScheduler: ResultStage 3 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) finished in 1.119 s
+26/11/11 10:51:03 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/11 10:51:03 INFO YarnScheduler: Killing all running tasks in stage 3: Stage finished
+26/11/11 10:51:03 INFO DAGScheduler: Job 3 finished: collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152, took 1.125919 s
+26/11/11 10:51:03 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/11 10:51:03 INFO BlockManagerInfo: Removed broadcast_7_piece0 on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 in memory (size: 12.9 KiB, free: 1048.6 MiB)
+26/11/11 10:51:03 INFO BlockManagerInfo: Removed broadcast_7_piece0 on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 in memory (size: 12.9 KiB, free: 3.0 GiB)
+26/11/11 10:51:03 INFO BlockManagerInfo: Removed broadcast_7_piece0 on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 in memory (size: 12.9 KiB, free: 3.0 GiB)
+26/11/11 10:51:03 INFO TaskSetManager: Finished task 1.0 in stage 4.0 (TID 8) in 174 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (1/4)
+26/11/11 10:51:03 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 51.8 KiB, free: 3.0 GiB)
+26/11/11 10:51:03 INFO TaskSetManager: Finished task 0.0 in stage 4.0 (TID 7) in 181 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (2/4)
+26/11/11 10:51:03 INFO CodeGenerator: Code generated in 39.631504 ms
+26/11/11 10:51:03 INFO TaskSetManager: Finished task 2.0 in stage 4.0 (TID 9) in 145 ms on ip-172-31-10-214.ap-southeast-2.compute.internal (executor 2) (3/4)
+26/11/11 10:51:03 INFO TaskSetManager: Finished task 3.0 in stage 4.0 (TID 10) in 148 ms on ip-172-31-10-214.ap-southeast-2.compute.internal (executor 2) (4/4)
+26/11/11 10:51:03 INFO YarnScheduler: Removed TaskSet 4.0, whose tasks have all completed, from pool 
+26/11/11 10:51:03 INFO DAGScheduler: ResultStage 4 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) finished in 1.203 s
+26/11/11 10:51:03 INFO DAGScheduler: Job 4 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/11 10:51:03 INFO YarnScheduler: Killing all running tasks in stage 4: Stage finished
+26/11/11 10:51:03 INFO DAGScheduler: Job 4 finished: collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152, took 1.265538 s
+26/11/11 10:51:03 INFO BlockManagerInfo: Removed broadcast_8_piece0 on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 in memory (size: 12.9 KiB, free: 3.0 GiB)
+26/11/11 10:51:03 INFO BlockManagerInfo: Removed broadcast_8_piece0 on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 in memory (size: 12.9 KiB, free: 3.0 GiB)
+26/11/11 10:51:03 INFO BlockManagerInfo: Removed broadcast_8_piece0 on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 in memory (size: 12.9 KiB, free: 1048.6 MiB)
+26/11/11 10:51:03 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 726.1 KiB, actual size: 726.1 KiB, free 1046.8 MiB)
+26/11/11 10:51:03 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 726.1 KiB, free: 1047.9 MiB)
+26/11/11 10:51:03 INFO SparkContext: Created broadcast 10 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:03 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 570.1 KiB, actual size: 570.1 KiB, free 1046.2 MiB)
+26/11/11 10:51:03 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 570.1 KiB, free: 1047.3 MiB)
+26/11/11 10:51:03 INFO SparkContext: Created broadcast 9 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:03 INFO FileSourceStrategy: Pushed Filters: IsNotNull(label_complete),IsNotNull(label_end_date),EqualTo(label_complete,true),LessThan(label_end_date,2017-01-01),IsNotNull(Name),IsNotNull(anchor_date)
+26/11/11 10:51:03 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(label_complete#21),isnotnull(label_end_date#19),label_complete#21,(label_end_date#19 < 2017-01-01),isnotnull(Name#0),isnotnull(anchor_date#1)
+26/11/11 10:51:03 INFO FileSourceStrategy: Pushed Filters: IsNotNull(label_complete),IsNotNull(label_end_date),EqualTo(label_complete,true),LessThan(label_end_date,2017-01-01),IsNotNull(Name),IsNotNull(anchor_date)
+26/11/11 10:51:03 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(label_complete#21),isnotnull(label_end_date#19),label_complete#21,(label_end_date#19 < 2017-01-01),isnotnull(Name#0),isnotnull(anchor_date#1)
+26/11/11 10:51:03 INFO MemoryStore: Block broadcast_11 stored as values in memory (estimated size 286.5 KiB, free 1045.9 MiB)
+26/11/11 10:51:03 INFO MemoryStore: Block broadcast_11_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1045.9 MiB)
+26/11/11 10:51:03 INFO BlockManagerInfo: Added broadcast_11_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 51.8 KiB, free: 1047.3 MiB)
+26/11/11 10:51:03 INFO SparkContext: Created broadcast 11 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:04 INFO MemoryStore: Block broadcast_12 stored as values in memory (estimated size 286.5 KiB, free 1045.6 MiB)
+26/11/11 10:51:04 INFO MemoryStore: Block broadcast_12_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1045.6 MiB)
+26/11/11 10:51:04 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 51.8 KiB, free: 1047.2 MiB)
+26/11/11 10:51:04 INFO SparkContext: Created broadcast 12 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:04 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4894252 bytes, open cost is considered as scanning 4194304 bytes, number of split files: 4, prefetch: false
+26/11/11 10:51:04 INFO FileSourceScanExec: relation: None, fileSplitsInPartitionHistogram: Vector((1 fileSplits,4))
+26/11/11 10:51:04 INFO TorrentBroadcast: Started reading broadcast variable 10 with 1 pieces (estimated total size 4.0 MiB)
+26/11/11 10:51:04 INFO TorrentBroadcast: Reading broadcast variable 10 took 1 ms
+26/11/11 10:51:04 INFO TorrentBroadcast: Started reading broadcast variable 9 with 1 pieces (estimated total size 4.0 MiB)
+26/11/11 10:51:04 INFO TorrentBroadcast: Reading broadcast variable 9 took 0 ms
+26/11/11 10:51:04 INFO TorrentBroadcast: Started reading broadcast variable 10 with 1 pieces (estimated total size 4.0 MiB)
+26/11/11 10:51:04 INFO TorrentBroadcast: Reading broadcast variable 10 took 0 ms
+26/11/11 10:51:04 INFO CodeGenerator: Code generated in 51.892132 ms
+26/11/11 10:51:04 INFO SparkContext: Starting job: collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:04 INFO DAGScheduler: Got job 5 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) with 4 output partitions
+26/11/11 10:51:04 INFO DAGScheduler: Final stage: ResultStage 5 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152)
+26/11/11 10:51:04 INFO DAGScheduler: Parents of final stage: List()
+26/11/11 10:51:04 INFO DAGScheduler: Missing parents: List()
+26/11/11 10:51:04 INFO DAGScheduler: Submitting ResultStage 5 (MapPartitionsRDD[17] at collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152), which has no missing parents
+26/11/11 10:51:04 INFO MemoryStore: Block broadcast_13 stored as values in memory (estimated size 35.3 KiB, free 1045.5 MiB)
+26/11/11 10:51:04 INFO MemoryStore: Block broadcast_13_piece0 stored as bytes in memory (estimated size 15.3 KiB, actual size: 15.3 KiB, free 1045.5 MiB)
+26/11/11 10:51:04 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 15.3 KiB, free: 1047.2 MiB)
+26/11/11 10:51:04 INFO SparkContext: Created broadcast 13 from broadcast at DAGScheduler.scala:1664
+26/11/11 10:51:04 INFO DAGScheduler: Submitting 4 missing tasks from ResultStage 5 (MapPartitionsRDD[17] at collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/11/11 10:51:04 INFO YarnScheduler: Adding task set 5.0 with 4 tasks resource profile 0
+26/11/11 10:51:04 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 11) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 0, NODE_LOCAL, 10031 bytes) 
+26/11/11 10:51:04 INFO TaskSetManager: Starting task 1.0 in stage 5.0 (TID 12) (ip-172-31-10-214.ap-southeast-2.compute.internal, executor 2, partition 1, NODE_LOCAL, 10031 bytes) 
+26/11/11 10:51:04 INFO TaskSetManager: Starting task 2.0 in stage 5.0 (TID 13) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 2, NODE_LOCAL, 10031 bytes) 
+26/11/11 10:51:04 INFO TaskSetManager: Starting task 3.0 in stage 5.0 (TID 14) (ip-172-31-10-214.ap-southeast-2.compute.internal, executor 2, partition 3, NODE_LOCAL, 10031 bytes) 
+26/11/11 10:51:04 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 15.3 KiB, free: 3.0 GiB)
+26/11/11 10:51:04 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 15.3 KiB, free: 3.0 GiB)
+26/11/11 10:51:04 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 726.1 KiB, free: 3.0 GiB)
+26/11/11 10:51:04 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 726.1 KiB, free: 3.0 GiB)
+26/11/11 10:51:04 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 570.1 KiB, free: 3.0 GiB)
+26/11/11 10:51:04 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 570.1 KiB, free: 3.0 GiB)
+26/11/11 10:51:04 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 51.8 KiB, free: 3.0 GiB)
+26/11/11 10:51:04 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 51.8 KiB, free: 3.0 GiB)
+26/11/11 10:51:04 INFO TaskSetManager: Finished task 3.0 in stage 5.0 (TID 14) in 528 ms on ip-172-31-10-214.ap-southeast-2.compute.internal (executor 2) (1/4)
+26/11/11 10:51:04 INFO TaskSetManager: Finished task 1.0 in stage 5.0 (TID 12) in 532 ms on ip-172-31-10-214.ap-southeast-2.compute.internal (executor 2) (2/4)
+26/11/11 10:51:04 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 11) in 540 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (3/4)
+26/11/11 10:51:04 INFO TaskSetManager: Finished task 2.0 in stage 5.0 (TID 13) in 540 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (4/4)
+26/11/11 10:51:04 INFO YarnScheduler: Removed TaskSet 5.0, whose tasks have all completed, from pool 
+26/11/11 10:51:04 INFO DAGScheduler: ResultStage 5 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) finished in 0.554 s
+26/11/11 10:51:04 INFO DAGScheduler: Job 5 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/11 10:51:04 INFO YarnScheduler: Killing all running tasks in stage 5: Stage finished
+26/11/11 10:51:04 INFO DAGScheduler: Job 5 finished: collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152, took 0.563486 s
+26/11/11 10:51:04 INFO SQLExecution: Generating and posting SparkListenerSQLExecutionObfuscatedInfo...
+26/11/11 10:51:04 INFO SQLExecution: Posted SparkListenerSQLExecutionObfuscatedInfo in 6 ms
+26/11/11 10:51:10 INFO InMemoryFileIndex: It took 15 ms to list leaf files for 1 paths.
+26/11/11 10:51:10 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/11/11 10:51:10 INFO DAGScheduler: Got job 6 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/11/11 10:51:10 INFO DAGScheduler: Final stage: ResultStage 6 (parquet at NativeMethodAccessorImpl.java:0)
+26/11/11 10:51:10 INFO DAGScheduler: Parents of final stage: List()
+26/11/11 10:51:10 INFO DAGScheduler: Missing parents: List()
+26/11/11 10:51:10 INFO DAGScheduler: Submitting ResultStage 6 (MapPartitionsRDD[19] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/11/11 10:51:10 INFO MemoryStore: Block broadcast_14 stored as values in memory (estimated size 142.9 KiB, free 1045.4 MiB)
+26/11/11 10:51:10 INFO MemoryStore: Block broadcast_14_piece0 stored as bytes in memory (estimated size 53.6 KiB, actual size: 53.6 KiB, free 1045.3 MiB)
+26/11/11 10:51:10 INFO BlockManagerInfo: Added broadcast_14_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 53.6 KiB, free: 1047.2 MiB)
+26/11/11 10:51:10 INFO SparkContext: Created broadcast 14 from broadcast at DAGScheduler.scala:1664
+26/11/11 10:51:10 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 6 (MapPartitionsRDD[19] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/11/11 10:51:10 INFO YarnScheduler: Adding task set 6.0 with 1 tasks resource profile 0
+26/11/11 10:51:10 INFO TaskSetManager: Starting task 0.0 in stage 6.0 (TID 15) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 0, PROCESS_LOCAL, 9452 bytes) 
+26/11/11 10:51:10 INFO BlockManagerInfo: Added broadcast_14_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 53.6 KiB, free: 3.0 GiB)
+26/11/11 10:51:10 INFO TaskSetManager: Finished task 0.0 in stage 6.0 (TID 15) in 52 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (1/1)
+26/11/11 10:51:10 INFO YarnScheduler: Removed TaskSet 6.0, whose tasks have all completed, from pool 
+26/11/11 10:51:10 INFO DAGScheduler: ResultStage 6 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.078 s
+26/11/11 10:51:10 INFO DAGScheduler: Job 6 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/11 10:51:10 INFO YarnScheduler: Killing all running tasks in stage 6: Stage finished
+26/11/11 10:51:10 INFO DAGScheduler: Job 6 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.081708 s
+26/11/11 10:51:10 INFO InMemoryFileIndex: It took 13 ms to list leaf files for 1 paths.
+26/11/11 10:51:10 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/11/11 10:51:10 INFO DAGScheduler: Got job 7 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/11/11 10:51:10 INFO DAGScheduler: Final stage: ResultStage 7 (parquet at NativeMethodAccessorImpl.java:0)
+26/11/11 10:51:10 INFO DAGScheduler: Parents of final stage: List()
+26/11/11 10:51:10 INFO DAGScheduler: Missing parents: List()
+26/11/11 10:51:10 INFO DAGScheduler: Submitting ResultStage 7 (MapPartitionsRDD[21] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_15 stored as values in memory (estimated size 142.9 KiB, free 1045.2 MiB)
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_15_piece0 stored as bytes in memory (estimated size 53.6 KiB, actual size: 53.6 KiB, free 1045.1 MiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_15_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 53.6 KiB, free: 1047.1 MiB)
+26/11/11 10:51:11 INFO SparkContext: Created broadcast 15 from broadcast at DAGScheduler.scala:1664
+26/11/11 10:51:11 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 7 (MapPartitionsRDD[21] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/11/11 10:51:11 INFO YarnScheduler: Adding task set 7.0 with 1 tasks resource profile 0
+26/11/11 10:51:11 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 16) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 0, PROCESS_LOCAL, 9452 bytes) 
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_15_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 53.6 KiB, free: 3.0 GiB)
+26/11/11 10:51:11 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 16) in 43 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (1/1)
+26/11/11 10:51:11 INFO YarnScheduler: Removed TaskSet 7.0, whose tasks have all completed, from pool 
+26/11/11 10:51:11 INFO DAGScheduler: ResultStage 7 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.067 s
+26/11/11 10:51:11 INFO DAGScheduler: Job 7 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/11 10:51:11 INFO YarnScheduler: Killing all running tasks in stage 7: Stage finished
+26/11/11 10:51:11 INFO DAGScheduler: Job 7 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.074862 s
+26/11/11 10:51:11 INFO InMemoryFileIndex: It took 9 ms to list leaf files for 1 paths.
+26/11/11 10:51:11 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/11/11 10:51:11 INFO DAGScheduler: Got job 8 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/11/11 10:51:11 INFO DAGScheduler: Final stage: ResultStage 8 (parquet at NativeMethodAccessorImpl.java:0)
+26/11/11 10:51:11 INFO DAGScheduler: Parents of final stage: List()
+26/11/11 10:51:11 INFO DAGScheduler: Missing parents: List()
+26/11/11 10:51:11 INFO DAGScheduler: Submitting ResultStage 8 (MapPartitionsRDD[23] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_16 stored as values in memory (estimated size 142.9 KiB, free 1045.0 MiB)
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_16_piece0 stored as bytes in memory (estimated size 53.6 KiB, actual size: 53.6 KiB, free 1044.9 MiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_16_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 53.6 KiB, free: 1047.1 MiB)
+26/11/11 10:51:11 INFO SparkContext: Created broadcast 16 from broadcast at DAGScheduler.scala:1664
+26/11/11 10:51:11 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 8 (MapPartitionsRDD[23] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/11/11 10:51:11 INFO YarnScheduler: Adding task set 8.0 with 1 tasks resource profile 0
+26/11/11 10:51:11 INFO TaskSetManager: Starting task 0.0 in stage 8.0 (TID 17) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 0, PROCESS_LOCAL, 9473 bytes) 
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_16_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 53.6 KiB, free: 3.0 GiB)
+26/11/11 10:51:11 INFO TaskSetManager: Finished task 0.0 in stage 8.0 (TID 17) in 34 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (1/1)
+26/11/11 10:51:11 INFO YarnScheduler: Removed TaskSet 8.0, whose tasks have all completed, from pool 
+26/11/11 10:51:11 INFO DAGScheduler: ResultStage 8 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.066 s
+26/11/11 10:51:11 INFO DAGScheduler: Job 8 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/11 10:51:11 INFO YarnScheduler: Killing all running tasks in stage 8: Stage finished
+26/11/11 10:51:11 INFO DAGScheduler: Job 8 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.079051 s
+26/11/11 10:51:11 INFO FileSourceStrategy: Pushed Filters: IsNotNull(label_complete),IsNotNull(label_end_date),EqualTo(label_complete,true),LessThan(label_end_date,2018-01-01),IsNotNull(Name),IsNotNull(anchor_date)
+26/11/11 10:51:11 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(label_complete#147),isnotnull(label_end_date#145),label_complete#147,(label_end_date#145 < 2018-01-01),isnotnull(Name#126),isnotnull(anchor_date#127)
+26/11/11 10:51:11 INFO FileSourceStrategy: Pushed Filters: IsNotNull(Name),IsNotNull(anchor_date)
+26/11/11 10:51:11 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(Name#177),isnotnull(anchor_date#178)
+26/11/11 10:51:11 INFO FileSourceStrategy: Pushed Filters: IsNotNull(Name),IsNotNull(anchor_date)
+26/11/11 10:51:11 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(Name#190),isnotnull(anchor_date#191)
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_17 stored as values in memory (estimated size 286.2 KiB, free 1044.6 MiB)
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_18 stored as values in memory (estimated size 286.2 KiB, free 1044.4 MiB)
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_17_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1044.3 MiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_17_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 51.8 KiB, free: 1047.0 MiB)
+26/11/11 10:51:11 INFO SparkContext: Created broadcast 17 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_19 stored as values in memory (estimated size 286.2 KiB, free 1044.0 MiB)
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_18_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1044.0 MiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_18_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 51.8 KiB, free: 1047.0 MiB)
+26/11/11 10:51:11 INFO SparkContext: Created broadcast 18 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_20 stored as values in memory (estimated size 286.2 KiB, free 1043.7 MiB)
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_19_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1043.7 MiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 51.8 KiB, free: 1046.9 MiB)
+26/11/11 10:51:11 INFO SparkContext: Created broadcast 19 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:11 INFO FileSourceScanExec: Planning scan with bin packing, max size: 8455848 bytes, open cost is considered as scanning 4194304 bytes, number of split files: 8, prefetch: false
+26/11/11 10:51:11 INFO FileSourceScanExec: relation: None, fileSplitsInPartitionHistogram: Vector((2 fileSplits,4))
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_20_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1043.6 MiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 51.8 KiB, free: 1046.9 MiB)
+26/11/11 10:51:11 INFO SparkContext: Created broadcast 20 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:11 INFO FileSourceScanExec: Planning scan with bin packing, max size: 8406085 bytes, open cost is considered as scanning 4194304 bytes, number of split files: 8, prefetch: false
+26/11/11 10:51:11 INFO FileSourceScanExec: relation: None, fileSplitsInPartitionHistogram: Vector((2 fileSplits,4))
+26/11/11 10:51:11 INFO SparkContext: Starting job: collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:11 INFO DAGScheduler: Got job 9 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) with 4 output partitions
+26/11/11 10:51:11 INFO DAGScheduler: Final stage: ResultStage 9 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152)
+26/11/11 10:51:11 INFO DAGScheduler: Parents of final stage: List()
+26/11/11 10:51:11 INFO DAGScheduler: Missing parents: List()
+26/11/11 10:51:11 INFO DAGScheduler: Submitting ResultStage 9 (MapPartitionsRDD[29] at collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152), which has no missing parents
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_21 stored as values in memory (estimated size 29.1 KiB, free 1043.6 MiB)
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_21_piece0 stored as bytes in memory (estimated size 12.9 KiB, actual size: 12.9 KiB, free 1043.6 MiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 12.9 KiB, free: 1046.8 MiB)
+26/11/11 10:51:11 INFO SparkContext: Created broadcast 21 from broadcast at DAGScheduler.scala:1664
+26/11/11 10:51:11 INFO DAGScheduler: Submitting 4 missing tasks from ResultStage 9 (MapPartitionsRDD[29] at collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/11/11 10:51:11 INFO YarnScheduler: Adding task set 9.0 with 4 tasks resource profile 0
+26/11/11 10:51:11 INFO TaskSetManager: Starting task 0.0 in stage 9.0 (TID 18) (ip-172-31-10-214.ap-southeast-2.compute.internal, executor 2, partition 0, NODE_LOCAL, 10331 bytes) 
+26/11/11 10:51:11 INFO TaskSetManager: Starting task 1.0 in stage 9.0 (TID 19) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 1, NODE_LOCAL, 10331 bytes) 
+26/11/11 10:51:11 INFO TaskSetManager: Starting task 2.0 in stage 9.0 (TID 20) (ip-172-31-10-214.ap-southeast-2.compute.internal, executor 2, partition 2, NODE_LOCAL, 10331 bytes) 
+26/11/11 10:51:11 INFO TaskSetManager: Starting task 3.0 in stage 9.0 (TID 21) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 3, NODE_LOCAL, 10331 bytes) 
+26/11/11 10:51:11 INFO SparkContext: Starting job: collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:11 INFO DAGScheduler: Got job 10 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) with 4 output partitions
+26/11/11 10:51:11 INFO DAGScheduler: Final stage: ResultStage 10 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152)
+26/11/11 10:51:11 INFO DAGScheduler: Parents of final stage: List()
+26/11/11 10:51:11 INFO DAGScheduler: Missing parents: List()
+26/11/11 10:51:11 INFO DAGScheduler: Submitting ResultStage 10 (MapPartitionsRDD[31] at collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152), which has no missing parents
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_22 stored as values in memory (estimated size 29.0 KiB, free 1043.5 MiB)
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_22_piece0 stored as bytes in memory (estimated size 12.9 KiB, actual size: 12.9 KiB, free 1043.5 MiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 12.9 KiB, free: 1046.8 MiB)
+26/11/11 10:51:11 INFO SparkContext: Created broadcast 22 from broadcast at DAGScheduler.scala:1664
+26/11/11 10:51:11 INFO DAGScheduler: Submitting 4 missing tasks from ResultStage 10 (MapPartitionsRDD[31] at collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/11/11 10:51:11 INFO YarnScheduler: Adding task set 10.0 with 4 tasks resource profile 0
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 51.8 KiB, free: 3.0 GiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 51.8 KiB, free: 3.0 GiB)
+26/11/11 10:51:11 INFO TaskSetManager: Starting task 0.0 in stage 10.0 (TID 22) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 0, NODE_LOCAL, 10289 bytes) 
+26/11/11 10:51:11 INFO TaskSetManager: Finished task 3.0 in stage 9.0 (TID 21) in 94 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (1/4)
+26/11/11 10:51:11 INFO TaskSetManager: Starting task 1.0 in stage 10.0 (TID 23) (ip-172-31-10-214.ap-southeast-2.compute.internal, executor 2, partition 1, NODE_LOCAL, 10289 bytes) 
+26/11/11 10:51:11 INFO TaskSetManager: Finished task 2.0 in stage 9.0 (TID 20) in 99 ms on ip-172-31-10-214.ap-southeast-2.compute.internal (executor 2) (2/4)
+26/11/11 10:51:11 INFO TaskSetManager: Finished task 0.0 in stage 9.0 (TID 18) in 101 ms on ip-172-31-10-214.ap-southeast-2.compute.internal (executor 2) (3/4)
+26/11/11 10:51:11 INFO TaskSetManager: Starting task 2.0 in stage 10.0 (TID 24) (ip-172-31-10-214.ap-southeast-2.compute.internal, executor 2, partition 2, NODE_LOCAL, 10289 bytes) 
+26/11/11 10:51:11 INFO TaskSetManager: Starting task 3.0 in stage 10.0 (TID 25) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 3, NODE_LOCAL, 10289 bytes) 
+26/11/11 10:51:11 INFO TaskSetManager: Finished task 1.0 in stage 9.0 (TID 19) in 110 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (4/4)
+26/11/11 10:51:11 INFO YarnScheduler: Removed TaskSet 9.0, whose tasks have all completed, from pool 
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/11 10:51:11 INFO DAGScheduler: ResultStage 9 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) finished in 0.118 s
+26/11/11 10:51:11 INFO DAGScheduler: Job 9 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/11 10:51:11 INFO YarnScheduler: Killing all running tasks in stage 9: Stage finished
+26/11/11 10:51:11 INFO DAGScheduler: Job 9 finished: collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152, took 0.122696 s
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 51.8 KiB, free: 3.0 GiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 51.8 KiB, free: 3.0 GiB)
+26/11/11 10:51:11 INFO MemoryStore: Block broadcast_23_piece0 stored as bytes in memory (estimated size 561.5 KiB, actual size: 561.5 KiB, free 1043.0 MiB)
+26/11/11 10:51:11 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 561.5 KiB, free: 1046.3 MiB)
+26/11/11 10:51:11 INFO SparkContext: Created broadcast 23 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:11 INFO FileSourceStrategy: Pushed Filters: IsNotNull(label_complete),IsNotNull(label_end_date),EqualTo(label_complete,true),LessThan(label_end_date,2018-01-01),IsNotNull(Name),IsNotNull(anchor_date)
+26/11/11 10:51:11 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(label_complete#147),isnotnull(label_end_date#145),label_complete#147,(label_end_date#145 < 2018-01-01),isnotnull(Name#126),isnotnull(anchor_date#127)
+26/11/11 10:51:11 INFO TaskSetManager: Finished task 2.0 in stage 10.0 (TID 24) in 81 ms on ip-172-31-10-214.ap-southeast-2.compute.internal (executor 2) (1/4)
+26/11/11 10:51:11 INFO TaskSetManager: Finished task 1.0 in stage 10.0 (TID 23) in 94 ms on ip-172-31-10-214.ap-southeast-2.compute.internal (executor 2) (2/4)
+26/11/11 10:51:12 INFO TaskSetManager: Finished task 3.0 in stage 10.0 (TID 25) in 89 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (3/4)
+26/11/11 10:51:12 INFO TaskSetManager: Finished task 0.0 in stage 10.0 (TID 22) in 107 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (4/4)
+26/11/11 10:51:12 INFO YarnScheduler: Removed TaskSet 10.0, whose tasks have all completed, from pool 
+26/11/11 10:51:12 INFO DAGScheduler: ResultStage 10 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) finished in 0.194 s
+26/11/11 10:51:12 INFO DAGScheduler: Job 10 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/11 10:51:12 INFO YarnScheduler: Killing all running tasks in stage 10: Stage finished
+26/11/11 10:51:12 INFO DAGScheduler: Job 10 finished: collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152, took 0.196312 s
+26/11/11 10:51:12 INFO MemoryStore: Block broadcast_24_piece0 stored as bytes in memory (estimated size 720.5 KiB, actual size: 720.5 KiB, free 1042.3 MiB)
+26/11/11 10:51:12 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 720.5 KiB, free: 1045.6 MiB)
+26/11/11 10:51:12 INFO SparkContext: Created broadcast 24 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:12 INFO FileSourceStrategy: Pushed Filters: IsNotNull(label_complete),IsNotNull(label_end_date),EqualTo(label_complete,true),LessThan(label_end_date,2018-01-01),IsNotNull(Name),IsNotNull(anchor_date)
+26/11/11 10:51:12 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(label_complete#147),isnotnull(label_end_date#145),label_complete#147,(label_end_date#145 < 2018-01-01),isnotnull(Name#126),isnotnull(anchor_date#127)
+26/11/11 10:51:12 INFO MemoryStore: Block broadcast_25 stored as values in memory (estimated size 286.5 KiB, free 1042.0 MiB)
+26/11/11 10:51:12 INFO MemoryStore: Block broadcast_25_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1041.9 MiB)
+26/11/11 10:51:12 INFO BlockManagerInfo: Added broadcast_25_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 51.8 KiB, free: 1045.5 MiB)
+26/11/11 10:51:12 INFO SparkContext: Created broadcast 25 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:12 INFO MemoryStore: Block broadcast_26 stored as values in memory (estimated size 286.5 KiB, free 1041.7 MiB)
+26/11/11 10:51:12 INFO MemoryStore: Block broadcast_26_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1041.6 MiB)
+26/11/11 10:51:12 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 51.8 KiB, free: 1045.5 MiB)
+26/11/11 10:51:12 INFO SparkContext: Created broadcast 26 from collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:12 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4883416 bytes, open cost is considered as scanning 4194304 bytes, number of split files: 4, prefetch: false
+26/11/11 10:51:12 INFO FileSourceScanExec: relation: None, fileSplitsInPartitionHistogram: Vector((1 fileSplits,4))
+26/11/11 10:51:12 INFO CodeGenerator: Code generated in 65.108538 ms
+26/11/11 10:51:12 INFO SparkContext: Starting job: collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152
+26/11/11 10:51:12 INFO DAGScheduler: Got job 11 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) with 4 output partitions
+26/11/11 10:51:12 INFO DAGScheduler: Final stage: ResultStage 11 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152)
+26/11/11 10:51:12 INFO DAGScheduler: Parents of final stage: List()
+26/11/11 10:51:12 INFO DAGScheduler: Missing parents: List()
+26/11/11 10:51:12 INFO DAGScheduler: Submitting ResultStage 11 (MapPartitionsRDD[35] at collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152), which has no missing parents
+26/11/11 10:51:12 INFO MemoryStore: Block broadcast_27 stored as values in memory (estimated size 35.2 KiB, free 1041.6 MiB)
+26/11/11 10:51:12 INFO MemoryStore: Block broadcast_27_piece0 stored as bytes in memory (estimated size 15.3 KiB, actual size: 15.3 KiB, free 1041.6 MiB)
+26/11/11 10:51:12 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on ip-172-31-15-192.ap-southeast-2.compute.internal:42313 (size: 15.3 KiB, free: 1045.5 MiB)
+26/11/11 10:51:12 INFO SparkContext: Created broadcast 27 from broadcast at DAGScheduler.scala:1664
+26/11/11 10:51:12 INFO DAGScheduler: Submitting 4 missing tasks from ResultStage 11 (MapPartitionsRDD[35] at collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/11/11 10:51:12 INFO YarnScheduler: Adding task set 11.0 with 4 tasks resource profile 0
+26/11/11 10:51:12 INFO TaskSetManager: Starting task 0.0 in stage 11.0 (TID 26) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 0, NODE_LOCAL, 10031 bytes) 
+26/11/11 10:51:12 INFO TaskSetManager: Starting task 1.0 in stage 11.0 (TID 27) (ip-172-31-10-214.ap-southeast-2.compute.internal, executor 2, partition 1, NODE_LOCAL, 10031 bytes) 
+26/11/11 10:51:12 INFO TaskSetManager: Starting task 2.0 in stage 11.0 (TID 28) (ip-172-31-3-41.ap-southeast-2.compute.internal, executor 1, partition 2, NODE_LOCAL, 10031 bytes) 
+26/11/11 10:51:12 INFO TaskSetManager: Starting task 3.0 in stage 11.0 (TID 29) (ip-172-31-10-214.ap-southeast-2.compute.internal, executor 2, partition 3, NODE_LOCAL, 10031 bytes) 
+26/11/11 10:51:12 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 15.3 KiB, free: 3.0 GiB)
+26/11/11 10:51:12 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 15.3 KiB, free: 3.0 GiB)
+26/11/11 10:51:12 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 720.5 KiB, free: 3.0 GiB)
+26/11/11 10:51:12 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 720.5 KiB, free: 3.0 GiB)
+26/11/11 10:51:12 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 561.5 KiB, free: 3.0 GiB)
+26/11/11 10:51:12 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 561.5 KiB, free: 3.0 GiB)
+26/11/11 10:51:12 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on ip-172-31-10-214.ap-southeast-2.compute.internal:36117 (size: 51.8 KiB, free: 3.0 GiB)
+26/11/11 10:51:12 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on ip-172-31-3-41.ap-southeast-2.compute.internal:43309 (size: 51.8 KiB, free: 3.0 GiB)
+26/11/11 10:51:12 INFO TaskSetManager: Finished task 1.0 in stage 11.0 (TID 27) in 282 ms on ip-172-31-10-214.ap-southeast-2.compute.internal (executor 2) (1/4)
+26/11/11 10:51:12 INFO TaskSetManager: Finished task 3.0 in stage 11.0 (TID 29) in 288 ms on ip-172-31-10-214.ap-southeast-2.compute.internal (executor 2) (2/4)
+26/11/11 10:51:12 INFO TaskSetManager: Finished task 0.0 in stage 11.0 (TID 26) in 293 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (3/4)
+26/11/11 10:51:12 INFO TaskSetManager: Finished task 2.0 in stage 11.0 (TID 28) in 294 ms on ip-172-31-3-41.ap-southeast-2.compute.internal (executor 1) (4/4)
+26/11/11 10:51:12 INFO YarnScheduler: Removed TaskSet 11.0, whose tasks have all completed, from pool 
+26/11/11 10:51:12 INFO DAGScheduler: ResultStage 11 (collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152) finished in 0.310 s
+26/11/11 10:51:12 INFO DAGScheduler: Job 11 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/11 10:51:12 INFO YarnScheduler: Killing all running tasks in stage 11: Stage finished
+26/11/11 10:51:12 INFO DAGScheduler: Job 11 finished: collect at /home/hadoop/qkp/scripts/pipeline/downside_significance.py:152, took 0.318600 s
+26/11/11 10:51:12 INFO SQLExecution: Generating and posting SparkListenerSQLExecutionObfuscatedInfo...
+26/11/11 10:51:12 INFO SQLExecution: Posted SparkListenerSQLExecutionObfuscatedInfo in 1 ms
+{
+  "2016": {
+    "model_p": 0.000999000999000999,
+    "model_minus_baseline": 0.03421043790215245,
+    "paired_p": 0.09375
+  },
+  "2017": {
+    "model_p": 0.000999000999000999,
+    "model_minus_baseline": -0.025740811447958294,
+    "paired_p": 0.0625
+  }
+}
+26/11/11 10:51:17 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/11/11 10:51:17 INFO SparkUI: Stopped Spark web UI at http://ip-172-31-15-192.ap-southeast-2.compute.internal:4040
+26/11/11 10:51:17 INFO YarnClientSchedulerBackend: Interrupting monitor thread
+26/11/11 10:51:17 INFO YarnClientSchedulerBackend: Shutting down all executors
+26/11/11 10:51:17 INFO YarnSchedulerBackend$YarnDriverEndpoint: Asking each executor to shut down
+26/11/11 10:51:17 INFO YarnClientSchedulerBackend: YARN client scheduler backend Stopped
+26/11/11 10:51:17 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/11/11 10:51:17 INFO MemoryStore: MemoryStore cleared
+26/11/11 10:51:17 INFO BlockManager: BlockManager stopped
+26/11/11 10:51:17 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/11/11 10:51:17 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/11/11 10:51:17 INFO SparkContext: Successfully stopped SparkContext
+26/11/11 10:51:17 INFO ShutdownHookManager: Shutdown hook called
+26/11/11 10:51:17 INFO ShutdownHookManager: Deleting directory /mnt/tmp/spark-e57eb556-9c85-428f-8329-ce23eb54222c
+26/11/11 10:51:17 INFO ShutdownHookManager: Deleting directory /mnt/tmp/spark-0208fc79-e967-4488-85c1-a4924c32e91e
+26/11/11 10:51:17 INFO ShutdownHookManager: Deleting directory /mnt/tmp/spark-e57eb556-9c85-428f-8329-ce23eb54222c/pyspark-bd43b6b8-e6a1-4b20-9e7d-deb6278deb03
+	Command being timed: "spark-submit --master yarn --deploy-mode client --num-executors 2 --executor-cores 2 --executor-memory 6g --conf spark.dynamicAllocation.enabled=false /home/hadoop/qkp/scripts/pipeline/downside_significance.py --downside-root /user/hadoop/quant-kings/project/final-full-ref-2/downside --recorded /home/hadoop/qkp/runs/final-full-ref-2/evidence/downside-train.json --out /home/hadoop/qkp/runs/final-full-ref-2/evidence/downside-significance.json"
+	User time (seconds): 45.15
+	System time (seconds): 2.97
+	Percent of CPU this job got: 128%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:37.36
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 961576
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 140491
+	Voluntary context switches: 30816
+	Involuntary context switches: 23068
+	Swaps: 0
+	File system inputs: 24
+	File system outputs: 732560
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,357 @@
+{
+  "started_utc": "2026-11-11T11:37:57.197887+00:00",
+  "completed_utc": "2026-11-11T11:39:26.022344+00:00",
+  "application_id": "application_1794391669280_0036",
+  "spark_version": "3.5.5-amzn-1",
+  "plan_version": "task3b-peer-20261108-v1",
+  "task2_root": "/user/hadoop/quant-kings/project/sc-half-ref-1/task2",
+  "output_root": "/user/hadoop/quant-kings/project/sc-half-ref-1/task3b",
+  "inputs": {
+    "clean_bars": 605887,
+    "weekly_candidates": 129280
+  },
+  "checks": {
+    "all_candidates_retained": true,
+    "unique_keys": true,
+    "no_self_peers": true,
+    "peer_count_within_limit": true,
+    "peer_window_before_anchor": true,
+    "features_before_prediction": true,
+    "outcomes_after_prediction": true,
+    "forecast_rows_have_features": true,
+    "labelled_rows_have_targets": true,
+    "labelled_within_task2_accepted": true,
+    "unlabelled_rows_have_no_target": true,
+    "all_splits_labelled": true
+  },
+  "formations": [
+    {
+      "period_start": "2013-10-01",
+      "formation_session_id": 163,
+      "formation_date": "2013-10-01",
+      "window_first_session_id": 37
+    },
+    {
+      "period_start": "2014-01-01",
+      "formation_session_id": 227,
+      "formation_date": "2014-01-02",
+      "window_first_session_id": 101
+    },
+    {
+      "period_start": "2014-04-01",
+      "formation_session_id": 288,
+      "formation_date": "2014-04-01",
+      "window_first_session_id": 162
+    },
+    {
+      "period_start": "2014-07-01",
+      "formation_session_id": 351,
+      "formation_date": "2014-07-01",
+      "window_first_session_id": 225
+    },
+    {
+      "period_start": "2014-10-01",
+      "formation_session_id": 415,
+      "formation_date": "2014-10-01",
+      "window_first_session_id": 289
+    },
+    {
+      "period_start": "2015-01-01",
+      "formation_session_id": 479,
+      "formation_date": "2015-01-02",
+      "window_first_session_id": 353
+    },
+    {
+      "period_start": "2015-04-01",
+      "formation_session_id": 540,
+      "formation_date": "2015-04-01",
+      "window_first_session_id": 414
+    },
+    {
+      "period_start": "2015-07-01",
+      "formation_session_id": 603,
+      "formation_date": "2015-07-01",
+      "window_first_session_id": 477
+    },
+    {
+      "period_start": "2015-10-01",
+      "formation_session_id": 667,
+      "formation_date": "2015-10-01",
+      "window_first_session_id": 541
+    },
+    {
+      "period_start": "2016-01-01",
+      "formation_session_id": 731,
+      "formation_date": "2016-01-04",
+      "window_first_session_id": 605
+    },
+    {
+      "period_start": "2016-04-01",
+      "formation_session_id": 792,
+      "formation_date": "2016-04-01",
+      "window_first_session_id": 666
+    },
+    {
+      "period_start": "2016-07-01",
+      "formation_session_id": 856,
+      "formation_date": "2016-07-01",
+      "window_first_session_id": 730
+    },
+    {
+      "period_start": "2016-10-01",
+      "formation_session_id": 920,
+      "formation_date": "2016-10-03",
+      "window_first_session_id": 794
+    },
+    {
+      "period_start": "2017-01-01",
+      "formation_session_id": 983,
+      "formation_date": "2017-01-03",
+      "window_first_session_id": 857
+    },
+    {
+      "period_start": "2017-04-01",
+      "formation_session_id": 1045,
+      "formation_date": "2017-04-03",
+      "window_first_session_id": 919
+    },
+    {
+      "period_start": "2017-07-01",
+      "formation_session_id": 1108,
+      "formation_date": "2017-07-03",
+      "window_first_session_id": 982
+    },
+    {
+      "period_start": "2017-10-01",
+      "formation_session_id": 1171,
+      "formation_date": "2017-10-02",
+      "window_first_session_id": 1045
+    }
+  ],
+  "pair_correlations": 4081090,
+  "peer_links": 83370,
+  "chosen_peer_correlation": {
+    "mean": 0.606201450114598,
+    "min": 0.1694671007110595,
+    "max": 0.9938595230351887,
+    "periods": 17
+  },
+  "peer_retention": [
+    {
+      "period_start": "2014-01-01",
+      "peer_retention": 0.43340248962655603,
+      "stocks": 482
+    },
+    {
+      "period_start": "2014-04-01",
+      "peer_retention": 0.4437759336099585,
+      "stocks": 482
+    },
+    {
+      "period_start": "2014-07-01",
+      "peer_retention": 0.4629399585921325,
+      "stocks": 483
+    },
+    {
+      "period_start": "2014-10-01",
+      "peer_retention": 0.44309278350515463,
+      "stocks": 485
+    },
+    {
+      "period_start": "2015-01-01",
+      "peer_retention": 0.3505133470225873,
+      "stocks": 487
+    },
+    {
+      "period_start": "2015-04-01",
+      "peer_retention": 0.5483606557377049,
+      "stocks": 488
+    },
+    {
+      "period_start": "2015-07-01",
+      "peer_retention": 0.4372188139059305,
+      "stocks": 489
+    },
+    {
+      "period_start": "2015-10-01",
+      "peer_retention": 0.40224948875255623,
+      "stocks": 489
+    },
+    {
+      "period_start": "2016-01-01",
+      "peer_retention": 0.48292682926829267,
+      "stocks": 492
+    },
+    {
+      "period_start": "2016-04-01",
+      "peer_retention": 0.4716599190283401,
+      "stocks": 494
+    },
+    {
+      "period_start": "2016-07-01",
+      "peer_retention": 0.5618951612903226,
+      "stocks": 496
+    },
+    {
+      "period_start": "2016-10-01",
+      "peer_retention": 0.45995975855130783,
+      "stocks": 497
+    },
+    {
+      "period_start": "2017-01-01",
+      "peer_retention": 0.4118473895582329,
+      "stocks": 498
+    },
+    {
+      "period_start": "2017-04-01",
+      "peer_retention": 0.5799196787148594,
+      "stocks": 498
+    },
+    {
+      "period_start": "2017-07-01",
+      "peer_retention": 0.4608,
+      "stocks": 500
+    },
+    {
+      "period_start": "2017-10-01",
+      "peer_retention": 0.4596806387225549,
+      "stocks": 501
+    }
+  ],
+  "status_counts": [
+    {
+      "split": "test",
+      "peer_status": "accepted",
+      "count": 25460
+    },
+    {
+      "split": "test",
+      "peer_status": "history_warmup_gap_or_missing",
+      "count": 225
+    },
+    {
+      "split": "test",
+      "peer_status": "no_peer_formation",
+      "count": 74
+    },
+    {
+      "split": "test",
+      "peer_status": "unavailable_target",
+      "count": 501
+    },
+    {
+      "split": "train",
+      "peer_status": "accepted",
+      "count": 55919
+    },
+    {
+      "split": "train",
+      "peer_status": "history_warmup_gap_or_missing",
+      "count": 9672
+    },
+    {
+      "split": "train",
+      "peer_status": "insufficient_peer_history",
+      "count": 5
+    },
+    {
+      "split": "train",
+      "peer_status": "insufficient_peer_outcomes",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "peer_status": "no_peer_formation",
+      "count": 10159
+    },
+    {
+      "split": "train",
+      "peer_status": "split_boundary",
+      "count": 489
+    },
+    {
+      "split": "train",
+      "peer_status": "unavailable_target",
+      "count": 9
+    },
+    {
+      "split": "validation",
+      "peer_status": "accepted",
+      "count": 25650
+    },
+    {
+      "split": "validation",
+      "peer_status": "history_warmup_gap_or_missing",
+      "count": 545
+    },
+    {
+      "split": "validation",
+      "peer_status": "no_peer_formation",
+      "count": 71
+    },
+    {
+      "split": "validation",
+      "peer_status": "split_boundary",
+      "count": 497
+    },
+    {
+      "split": "validation",
+      "peer_status": "unavailable_target",
+      "count": 2
+    }
+  ],
+  "splits": [
+    {
+      "split": "test",
+      "forecast_rows": 25961,
+      "labelled_rows": 25460,
+      "labelled_weeks": 51,
+      "first_labelled_anchor": "2017-01-06",
+      "last_labelled_anchor": "2017-12-22",
+      "last_labelled_outcome": "2017-12-29",
+      "labelled_outperform": 12803.0,
+      "exact_zero_targets": 0
+    },
+    {
+      "split": "train",
+      "forecast_rows": 56419,
+      "labelled_rows": 55919,
+      "labelled_weeks": 116,
+      "first_labelled_anchor": "2013-10-04",
+      "last_labelled_anchor": "2015-12-18",
+      "last_labelled_outcome": "2015-12-28",
+      "labelled_outperform": 28071.0,
+      "exact_zero_targets": 0
+    },
+    {
+      "split": "validation",
+      "forecast_rows": 26149,
+      "labelled_rows": 25650,
+      "labelled_weeks": 52,
+      "first_labelled_anchor": "2016-01-04",
+      "last_labelled_anchor": "2016-12-23",
+      "last_labelled_outcome": "2016-12-30",
+      "labelled_outperform": 13020.0,
+      "exact_zero_targets": 0
+    }
+  ],
+  "model_features": [
+    "peer_move_5",
+    "peer_move_20",
+    "peer_move_60",
+    "peer_move_60_skip_5",
+    "peer_volume_20",
+    "peer_range",
+    "group_move_5",
+    "peer_mean_correlation"
+  ],
+  "learned_preprocessing_fitted": false,
+  "model_training_performed": false,
+  "stage_seconds": {
+    "read_inputs_seconds": 10.783225846000278,
+    "peer_formation_seconds": 48.518008168999586,
+    "peer_features_seconds": 7.6798889179999605,
+    "checks_seconds": 16.89700925299985
+  },
+  "elapsed_seconds": 94.74354221499925
+}

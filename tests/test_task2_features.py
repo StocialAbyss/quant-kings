@@ -3,6 +3,9 @@ import importlib.util
 from datetime import date, timedelta
 from pathlib import Path
 import unittest
+import importlib.util
+if importlib.util.find_spec('pyspark') is None:  # Spark-dependent: skip, not error, without a local Spark
+    raise unittest.SkipTest('PySpark is not available; run with spark-submit or a PySpark install')
 from pyspark.sql import SparkSession, functions as F
 
 spec = importlib.util.spec_from_file_location("task2_prepare", Path(__file__).resolve().parents[1] / "scripts/task2/prepare_features.py")

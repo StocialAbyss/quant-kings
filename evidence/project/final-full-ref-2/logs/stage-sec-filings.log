@@ -1,0 +1,738 @@
+$ hadoop distcp -update -m 2 -f /user/hadoop/quant-kings/task2-stage-sec-filings.txt /user/hadoop/quant-kings/raw/sec/filings
+2026-11-11 10:19:08,415 INFO tools.DistCp: Input Options: DistCpOptions{atomicCommit=false, syncFolder=true, deleteMissing=false, ignoreFailures=false, overwrite=false, append=false, useDiff=false, useRdiff=false, fromSnapshot=null, toSnapshot=null, skipCRC=false, blocking=true, numListstatusThreads=0, maxMaps=2, mapBandwidth=0.0, copyStrategy='uniformsize', preserveStatus=[], atomicWorkPath=null, logPath=null, sourceFileListing=/user/hadoop/quant-kings/task2-stage-sec-filings.txt, sourcePaths=null, targetPath=/user/hadoop/quant-kings/raw/sec/filings, filtersFile='null', blocksPerChunk=0, copyBufferSize=8192, verboseLog=false, directWrite=false, useiterator=false, updateRoot=false}, sourcePaths=null, targetPathExists=true, preserveRawXattrs=false
+2026-11-11 10:19:08,618 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ip-172-31-15-192.ap-southeast-2.compute.internal/172.31.15.192:8032
+2026-11-11 10:19:08,752 INFO client.AHSProxy: Connecting to Application History server at ip-172-31-15-192.ap-southeast-2.compute.internal/172.31.15.192:10200
+2026-11-11 10:19:08,990 INFO s3a.EMRFSToS3AConfigMapping: Mapping EMRFS config fs.s3.sts.endpoint to S3A config fs.s3a.assumed.role.sts.endpoint
+2026-11-11 10:19:08,990 INFO s3a.EMRFSToS3AConfigMapping: Mapping EMRFS config fs.s3.buffer.dir to S3A config fs.s3a.buffer.dir
+2026-11-11 10:19:09,062 INFO impl.MetricsConfig: Loaded properties from hadoop-metrics2.properties
+2026-11-11 10:19:09,140 INFO impl.MetricsSystemImpl: Scheduled Metric snapshot period at 300 second(s).
+2026-11-11 10:19:09,140 INFO impl.MetricsSystemImpl: s3a-file-system metrics system started
+2026-11-11 10:19:16,199 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1495648
+2026-11-11 10:19:16,200 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1495648: duration 0:00.001s
+2026-11-11 10:19:16,217 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/47518
+2026-11-11 10:19:16,218 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/47518: duration 0:00.001s
+2026-11-11 10:19:16,233 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/785956
+2026-11-11 10:19:16,233 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/785956: duration 0:00.000s
+2026-11-11 10:19:16,250 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1403161
+2026-11-11 10:19:16,250 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1403161: duration 0:00.000s
+2026-11-11 10:19:16,265 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1483195
+2026-11-11 10:19:16,265 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1483195: duration 0:00.000s
+2026-11-11 10:19:16,281 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1543418
+2026-11-11 10:19:16,282 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1543418: duration 0:00.000s
+2026-11-11 10:19:16,301 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1020416
+2026-11-11 10:19:16,301 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1020416: duration 0:00.000s
+2026-11-11 10:19:16,318 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/57131
+2026-11-11 10:19:16,319 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/57131: duration 0:00.001s
+2026-11-11 10:19:16,336 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1494722
+2026-11-11 10:19:16,337 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1494722: duration 0:00.001s
+2026-11-11 10:19:16,353 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/52485
+2026-11-11 10:19:16,353 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/52485: duration 0:00.000s
+2026-11-11 10:19:16,367 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1319009
+2026-11-11 10:19:16,368 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1319009: duration 0:00.001s
+2026-11-11 10:19:16,382 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/921503
+2026-11-11 10:19:16,382 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/921503: duration 0:00.000s
+2026-11-11 10:19:16,397 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1227090
+2026-11-11 10:19:16,398 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1227090: duration 0:00.001s
+2026-11-11 10:19:16,414 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/728447
+2026-11-11 10:19:16,414 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/728447: duration 0:00.001s
+2026-11-11 10:19:16,430 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1531477
+2026-11-11 10:19:16,431 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1531477: duration 0:00.001s
+2026-11-11 10:19:16,446 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1331463
+2026-11-11 10:19:16,447 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1331463: duration 0:00.001s
+2026-11-11 10:19:16,464 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/318986
+2026-11-11 10:19:16,464 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/318986: duration 0:00.000s
+2026-11-11 10:19:16,479 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1019034
+2026-11-11 10:19:16,479 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1019034: duration 0:00.000s
+2026-11-11 10:19:16,497 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1377040
+2026-11-11 10:19:16,498 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1377040: duration 0:00.001s
+2026-11-11 10:19:16,517 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1528171
+2026-11-11 10:19:16,517 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1528171: duration 0:00.000s
+2026-11-11 10:19:16,534 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1087423
+2026-11-11 10:19:16,535 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1087423: duration 0:00.001s
+2026-11-11 10:19:16,551 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/84246
+2026-11-11 10:19:16,551 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/84246: duration 0:00.000s
+2026-11-11 10:19:16,567 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/899749
+2026-11-11 10:19:16,568 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/899749: duration 0:00.001s
+2026-11-11 10:19:16,583 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1410428
+2026-11-11 10:19:16,584 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1410428: duration 0:00.001s
+2026-11-11 10:19:16,599 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/915324
+2026-11-11 10:19:16,599 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/915324: duration 0:00.000s
+2026-11-11 10:19:16,617 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/716778
+2026-11-11 10:19:16,617 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/716778: duration 0:00.000s
+2026-11-11 10:19:16,634 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/921590
+2026-11-11 10:19:16,634 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/921590: duration 0:00.000s
+2026-11-11 10:19:16,651 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/749153
+2026-11-11 10:19:16,652 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/749153: duration 0:00.001s
+2026-11-11 10:19:16,668 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1369774
+2026-11-11 10:19:16,668 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1369774: duration 0:00.000s
+2026-11-11 10:19:16,683 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1532374
+2026-11-11 10:19:16,684 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1532374: duration 0:00.001s
+2026-11-11 10:19:16,701 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1377936
+2026-11-11 10:19:16,701 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1377936: duration 0:00.001s
+2026-11-11 10:19:16,715 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1556508
+2026-11-11 10:19:16,715 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1556508: duration 0:00.000s
+2026-11-11 10:19:16,733 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/887247
+2026-11-11 10:19:16,734 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/887247: duration 0:00.001s
+2026-11-11 10:19:16,749 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/713425
+2026-11-11 10:19:16,749 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/713425: duration 0:00.000s
+2026-11-11 10:19:16,764 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/785968
+2026-11-11 10:19:16,764 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/785968: duration 0:00.000s
+2026-11-11 10:19:16,780 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1449574
+2026-11-11 10:19:16,781 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1449574: duration 0:00.001s
+2026-11-11 10:19:16,795 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1521762
+2026-11-11 10:19:16,795 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1521762: duration 0:00.000s
+2026-11-11 10:19:16,812 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/95552
+2026-11-11 10:19:16,812 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/95552: duration 0:00.000s
+2026-11-11 10:19:16,827 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/784977
+2026-11-11 10:19:16,827 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/784977: duration 0:00.000s
+2026-11-11 10:19:16,846 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/898174
+2026-11-11 10:19:16,847 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/898174: duration 0:00.001s
+2026-11-11 10:19:16,863 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1552000
+2026-11-11 10:19:16,863 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1552000: duration 0:00.000s
+2026-11-11 10:19:16,880 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/945114
+2026-11-11 10:19:16,880 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/945114: duration 0:00.000s
+2026-11-11 10:19:16,895 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/746514
+2026-11-11 10:19:16,896 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/746514: duration 0:00.001s
+2026-11-11 10:19:16,919 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/898171
+2026-11-11 10:19:16,919 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/898171: duration 0:00.000s
+2026-11-11 10:19:16,935 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1423417
+2026-11-11 10:19:16,935 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1423417: duration 0:00.000s
+2026-11-11 10:19:16,951 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1442492
+2026-11-11 10:19:16,951 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1442492: duration 0:00.000s
+2026-11-11 10:19:16,970 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/100378
+2026-11-11 10:19:16,970 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/100378: duration 0:00.000s
+2026-11-11 10:19:16,986 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/910679
+2026-11-11 10:19:16,986 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/910679: duration 0:00.000s
+2026-11-11 10:19:17,001 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/81018
+2026-11-11 10:19:17,002 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/81018: duration 0:00.001s
+2026-11-11 10:19:17,018 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1115055
+2026-11-11 10:19:17,018 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1115055: duration 0:00.000s
+2026-11-11 10:19:17,032 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/943906
+2026-11-11 10:19:17,032 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/943906: duration 0:00.000s
+2026-11-11 10:19:17,048 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1140102
+2026-11-11 10:19:17,049 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1140102: duration 0:00.001s
+2026-11-11 10:19:17,066 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1553023
+2026-11-11 10:19:17,066 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1553023: duration 0:00.000s
+2026-11-11 10:19:17,079 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1581607
+2026-11-11 10:19:17,080 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1581607: duration 0:00.001s
+2026-11-11 10:19:17,096 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1455271
+2026-11-11 10:19:17,096 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1455271: duration 0:00.000s
+2026-11-11 10:19:17,112 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1397183
+2026-11-11 10:19:17,112 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1397183: duration 0:00.000s
+2026-11-11 10:19:17,126 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1504619
+2026-11-11 10:19:17,127 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1504619: duration 0:00.001s
+2026-11-11 10:19:17,144 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/796505
+2026-11-11 10:19:17,144 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/796505: duration 0:00.000s
+2026-11-11 10:19:17,163 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/896985
+2026-11-11 10:19:17,164 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/896985: duration 0:00.001s
+2026-11-11 10:19:17,178 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1382230
+2026-11-11 10:19:17,179 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1382230: duration 0:00.000s
+2026-11-11 10:19:17,192 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/799235
+2026-11-11 10:19:17,193 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/799235: duration 0:00.000s
+2026-11-11 10:19:17,207 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/704384
+2026-11-11 10:19:17,207 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/704384: duration 0:00.000s
+2026-11-11 10:19:17,221 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1539551
+2026-11-11 10:19:17,222 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1539551: duration 0:00.001s
+2026-11-11 10:19:17,236 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/278130
+2026-11-11 10:19:17,236 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/278130: duration 0:00.000s
+2026-11-11 10:19:17,252 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1495648
+2026-11-11 10:19:17,252 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1495648: duration 0:00.000s
+2026-11-11 10:19:17,268 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1375365
+2026-11-11 10:19:17,268 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1375365: duration 0:00.000s
+2026-11-11 10:19:17,283 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1433966
+2026-11-11 10:19:17,283 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1433966: duration 0:00.000s
+2026-11-11 10:19:17,298 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/746967
+2026-11-11 10:19:17,299 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/746967: duration 0:00.001s
+2026-11-11 10:19:17,315 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1375576
+2026-11-11 10:19:17,315 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1375576: duration 0:00.000s
+2026-11-11 10:19:17,329 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1451797
+2026-11-11 10:19:17,330 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1451797: duration 0:00.000s
+2026-11-11 10:19:17,345 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/784199
+2026-11-11 10:19:17,345 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/784199: duration 0:00.000s
+2026-11-11 10:19:17,360 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/104894
+2026-11-11 10:19:17,360 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/104894: duration 0:00.000s
+2026-11-11 10:19:17,377 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/65770
+2026-11-11 10:19:17,378 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/65770: duration 0:00.000s
+2026-11-11 10:19:17,395 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1473579
+2026-11-11 10:19:17,395 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1473579: duration 0:00.000s
+2026-11-11 10:19:17,411 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1418862
+2026-11-11 10:19:17,412 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1418862: duration 0:00.001s
+2026-11-11 10:19:17,427 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1223444
+2026-11-11 10:19:17,428 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1223444: duration 0:00.001s
+2026-11-11 10:19:17,443 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1579541
+2026-11-11 10:19:17,443 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1579541: duration 0:00.000s
+2026-11-11 10:19:17,459 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1271073
+2026-11-11 10:19:17,459 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1271073: duration 0:00.000s
+2026-11-11 10:19:17,476 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1000232
+2026-11-11 10:19:17,476 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1000232: duration 0:00.000s
+2026-11-11 10:19:17,492 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1062128
+2026-11-11 10:19:17,492 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1062128: duration 0:00.000s
+2026-11-11 10:19:17,510 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1089815
+2026-11-11 10:19:17,510 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1089815: duration 0:00.000s
+2026-11-11 10:19:17,525 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1572386
+2026-11-11 10:19:17,526 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1572386: duration 0:00.001s
+2026-11-11 10:19:17,560 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1450390
+2026-11-11 10:19:17,560 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1450390: duration 0:00.000s
+2026-11-11 10:19:17,575 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1479915
+2026-11-11 10:19:17,575 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1479915: duration 0:00.000s
+2026-11-11 10:19:17,592 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1353406
+2026-11-11 10:19:17,592 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1353406: duration 0:00.000s
+2026-11-11 10:19:17,606 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/81100
+2026-11-11 10:19:17,606 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/81100: duration 0:00.000s
+2026-11-11 10:19:17,622 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1131312
+2026-11-11 10:19:17,622 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1131312: duration 0:00.000s
+2026-11-11 10:19:17,636 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1404079
+2026-11-11 10:19:17,636 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1404079: duration 0:00.000s
+2026-11-11 10:19:17,651 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1553023
+2026-11-11 10:19:17,651 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1553023: duration 0:00.000s
+2026-11-11 10:19:17,680 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1050441
+2026-11-11 10:19:17,680 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1050441: duration 0:00.000s
+2026-11-11 10:19:17,695 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/930803
+2026-11-11 10:19:17,695 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/930803: duration 0:00.000s
+2026-11-11 10:19:17,708 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1087734
+2026-11-11 10:19:17,709 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1087734: duration 0:00.001s
+2026-11-11 10:19:17,722 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1334586
+2026-11-11 10:19:17,722 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1334586: duration 0:00.000s
+2026-11-11 10:19:17,737 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1553992
+2026-11-11 10:19:17,737 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1553992: duration 0:00.000s
+2026-11-11 10:19:17,752 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1487197
+2026-11-11 10:19:17,752 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1487197: duration 0:00.000s
+2026-11-11 10:19:17,768 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1399306
+2026-11-11 10:19:17,768 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1399306: duration 0:00.000s
+2026-11-11 10:19:17,784 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/944765
+2026-11-11 10:19:17,784 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/944765: duration 0:00.000s
+2026-11-11 10:19:17,800 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1430592
+2026-11-11 10:19:17,800 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1430592: duration 0:00.000s
+2026-11-11 10:19:17,816 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1260221
+2026-11-11 10:19:17,816 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1260221: duration 0:00.000s
+2026-11-11 10:19:17,832 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/879682
+2026-11-11 10:19:17,832 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/879682: duration 0:00.000s
+2026-11-11 10:19:17,846 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/840715
+2026-11-11 10:19:17,846 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/840715: duration 0:00.000s
+2026-11-11 10:19:17,862 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1396118
+2026-11-11 10:19:17,862 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1396118: duration 0:00.000s
+2026-11-11 10:19:17,878 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1547996
+2026-11-11 10:19:17,878 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1547996: duration 0:00.000s
+2026-11-11 10:19:17,894 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/799729
+2026-11-11 10:19:17,894 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/799729: duration 0:00.000s
+2026-11-11 10:19:17,910 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1469372
+2026-11-11 10:19:17,910 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1469372: duration 0:00.000s
+2026-11-11 10:19:17,924 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/817720
+2026-11-11 10:19:17,925 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/817720: duration 0:00.001s
+2026-11-11 10:19:17,939 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/835662
+2026-11-11 10:19:17,939 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/835662: duration 0:00.000s
+2026-11-11 10:19:17,954 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/354655
+2026-11-11 10:19:17,955 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/354655: duration 0:00.001s
+2026-11-11 10:19:17,968 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1413891
+2026-11-11 10:19:17,969 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1413891: duration 0:00.001s
+2026-11-11 10:19:17,983 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1212641
+2026-11-11 10:19:17,984 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1212641: duration 0:00.001s
+2026-11-11 10:19:17,998 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/51011
+2026-11-11 10:19:17,998 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/51011: duration 0:00.000s
+2026-11-11 10:19:18,014 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1497165
+2026-11-11 10:19:18,014 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1497165: duration 0:00.000s
+2026-11-11 10:19:18,029 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1104855
+2026-11-11 10:19:18,030 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1104855: duration 0:00.001s
+2026-11-11 10:19:18,042 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1045609
+2026-11-11 10:19:18,042 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1045609: duration 0:00.000s
+2026-11-11 10:19:18,057 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1092662
+2026-11-11 10:19:18,058 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1092662: duration 0:00.001s
+2026-11-11 10:19:18,072 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/67887
+2026-11-11 10:19:18,072 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/67887: duration 0:00.000s
+2026-11-11 10:19:18,089 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/914139
+2026-11-11 10:19:18,089 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/914139: duration 0:00.000s
+2026-11-11 10:19:18,105 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/826326
+2026-11-11 10:19:18,105 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/826326: duration 0:00.000s
+2026-11-11 10:19:18,118 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1437925
+2026-11-11 10:19:18,119 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1437925: duration 0:00.001s
+2026-11-11 10:19:18,133 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1609880
+2026-11-11 10:19:18,133 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1609880: duration 0:00.000s
+2026-11-11 10:19:18,147 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1489367
+2026-11-11 10:19:18,147 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1489367: duration 0:00.000s
+2026-11-11 10:19:18,163 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/886206
+2026-11-11 10:19:18,163 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/886206: duration 0:00.000s
+2026-11-11 10:19:18,180 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1444837
+2026-11-11 10:19:18,181 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1444837: duration 0:00.001s
+2026-11-11 10:19:18,194 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/857005
+2026-11-11 10:19:18,194 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/857005: duration 0:00.000s
+2026-11-11 10:19:18,211 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1422215
+2026-11-11 10:19:18,212 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1422215: duration 0:00.000s
+2026-11-11 10:19:18,227 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1084765
+2026-11-11 10:19:18,227 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1084765: duration 0:00.000s
+2026-11-11 10:19:18,243 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1422215
+2026-11-11 10:19:18,243 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1422215: duration 0:00.000s
+2026-11-11 10:19:18,260 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1341726
+2026-11-11 10:19:18,260 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1341726: duration 0:00.000s
+2026-11-11 10:19:18,276 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/315213
+2026-11-11 10:19:18,276 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/315213: duration 0:00.000s
+2026-11-11 10:19:18,290 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1387976
+2026-11-11 10:19:18,290 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1387976: duration 0:00.000s
+2026-11-11 10:19:18,305 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/720154
+2026-11-11 10:19:18,305 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/720154: duration 0:00.000s
+2026-11-11 10:19:18,321 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1117171
+2026-11-11 10:19:18,321 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1117171: duration 0:00.000s
+2026-11-11 10:19:18,336 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1075531
+2026-11-11 10:19:18,336 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1075531: duration 0:00.000s
+2026-11-11 10:19:18,352 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/831001
+2026-11-11 10:19:18,352 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/831001: duration 0:00.000s
+2026-11-11 10:19:18,365 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1492323
+2026-11-11 10:19:18,365 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1492323: duration 0:00.000s
+2026-11-11 10:19:18,381 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1528396
+2026-11-11 10:19:18,381 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1528396: duration 0:00.000s
+2026-11-11 10:19:18,399 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/78890
+2026-11-11 10:19:18,399 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/78890: duration 0:00.000s
+2026-11-11 10:19:18,415 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/43350
+2026-11-11 10:19:18,415 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/43350: duration 0:00.000s
+2026-11-11 10:19:18,431 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1542934
+2026-11-11 10:19:18,431 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1542934: duration 0:00.000s
+2026-11-11 10:19:18,443 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/37049
+2026-11-11 10:19:18,443 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/37049: duration 0:00.000s
+2026-11-11 10:19:18,458 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1622194
+2026-11-11 10:19:18,458 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1622194: duration 0:00.000s
+2026-11-11 10:19:18,474 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/934796
+2026-11-11 10:19:18,474 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/934796: duration 0:00.000s
+2026-11-11 10:19:18,488 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1574946
+2026-11-11 10:19:18,488 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1574946: duration 0:00.000s
+2026-11-11 10:19:18,502 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/8947
+2026-11-11 10:19:18,502 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/8947: duration 0:00.000s
+2026-11-11 10:19:18,518 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1163348
+2026-11-11 10:19:18,518 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1163348: duration 0:00.000s
+2026-11-11 10:19:18,533 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1348334
+2026-11-11 10:19:18,533 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1348334: duration 0:00.000s
+2026-11-11 10:19:18,550 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/703351
+2026-11-11 10:19:18,550 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/703351: duration 0:00.000s
+2026-11-11 10:19:18,565 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/934549
+2026-11-11 10:19:18,565 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/934549: duration 0:00.000s
+2026-11-11 10:19:18,581 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/61339
+2026-11-11 10:19:18,581 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/61339: duration 0:00.000s
+2026-11-11 10:19:18,598 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1354174
+2026-11-11 10:19:18,598 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1354174: duration 0:00.000s
+2026-11-11 10:19:18,613 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1514183
+2026-11-11 10:19:18,614 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1514183: duration 0:00.001s
+2026-11-11 10:19:18,629 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/102037
+2026-11-11 10:19:18,629 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/102037: duration 0:00.000s
+2026-11-11 10:19:18,644 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/33769
+2026-11-11 10:19:18,644 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/33769: duration 0:00.000s
+2026-11-11 10:19:18,660 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1335493
+2026-11-11 10:19:18,660 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1335493: duration 0:00.000s
+2026-11-11 10:19:18,675 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1427644
+2026-11-11 10:19:18,675 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1427644: duration 0:00.000s
+2026-11-11 10:19:18,691 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1267565
+2026-11-11 10:19:18,692 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1267565: duration 0:00.001s
+2026-11-11 10:19:18,708 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1372620
+2026-11-11 10:19:18,708 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1372620: duration 0:00.000s
+2026-11-11 10:19:18,723 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1618921
+2026-11-11 10:19:18,723 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1618921: duration 0:00.000s
+2026-11-11 10:19:18,737 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1554923
+2026-11-11 10:19:18,737 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1554923: duration 0:00.000s
+2026-11-11 10:19:18,752 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1580262
+2026-11-11 10:19:18,753 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1580262: duration 0:00.001s
+2026-11-11 10:19:18,766 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1557796
+2026-11-11 10:19:18,766 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1557796: duration 0:00.000s
+2026-11-11 10:19:18,779 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1499361
+2026-11-11 10:19:18,779 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1499361: duration 0:00.000s
+2026-11-11 10:19:18,795 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/936402
+2026-11-11 10:19:18,795 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/936402: duration 0:00.000s
+2026-11-11 10:19:18,810 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1499717
+2026-11-11 10:19:18,810 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1499717: duration 0:00.000s
+2026-11-11 10:19:18,824 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1409970
+2026-11-11 10:19:18,824 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1409970: duration 0:00.000s
+2026-11-11 10:19:18,838 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1047862
+2026-11-11 10:19:18,838 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1047862: duration 0:00.000s
+2026-11-11 10:19:18,852 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1489644
+2026-11-11 10:19:18,852 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1489644: duration 0:00.000s
+2026-11-11 10:19:18,868 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/853496
+2026-11-11 10:19:18,868 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/853496: duration 0:00.000s
+2026-11-11 10:19:18,885 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/32166
+2026-11-11 10:19:18,885 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/32166: duration 0:00.000s
+2026-11-11 10:19:18,900 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1592386
+2026-11-11 10:19:18,900 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1592386: duration 0:00.000s
+2026-11-11 10:19:18,915 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1263872
+2026-11-11 10:19:18,915 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1263872: duration 0:00.000s
+2026-11-11 10:19:18,931 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1476170
+2026-11-11 10:19:18,931 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1476170: duration 0:00.000s
+2026-11-11 10:19:18,944 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1434674
+2026-11-11 10:19:18,945 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1434674: duration 0:00.001s
+2026-11-11 10:19:18,960 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1451448
+2026-11-11 10:19:18,961 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1451448: duration 0:00.001s
+2026-11-11 10:19:18,973 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/320193
+2026-11-11 10:19:18,974 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/320193: duration 0:00.001s
+2026-11-11 10:19:18,988 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1339048
+2026-11-11 10:19:18,988 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1339048: duration 0:00.000s
+2026-11-11 10:19:19,003 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/743367
+2026-11-11 10:19:19,003 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/743367: duration 0:00.000s
+2026-11-11 10:19:19,017 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1629665
+2026-11-11 10:19:19,018 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1629665: duration 0:00.001s
+2026-11-11 10:19:19,033 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1391933
+2026-11-11 10:19:19,034 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1391933: duration 0:00.001s
+2026-11-11 10:19:19,049 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1107280
+2026-11-11 10:19:19,049 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1107280: duration 0:00.000s
+2026-11-11 10:19:19,064 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1520528
+2026-11-11 10:19:19,064 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1520528: duration 0:00.000s
+2026-11-11 10:19:19,080 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/897723
+2026-11-11 10:19:19,080 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/897723: duration 0:00.000s
+2026-11-11 10:19:19,095 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1374985
+2026-11-11 10:19:19,096 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1374985: duration 0:00.001s
+2026-11-11 10:19:19,111 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/2969
+2026-11-11 10:19:19,111 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/2969: duration 0:00.001s
+2026-11-11 10:19:19,126 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1173313
+2026-11-11 10:19:19,126 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1173313: duration 0:00.000s
+2026-11-11 10:19:19,142 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1333822
+2026-11-11 10:19:19,142 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1333822: duration 0:00.000s
+2026-11-11 10:19:19,157 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1133062
+2026-11-11 10:19:19,157 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1133062: duration 0:00.000s
+2026-11-11 10:19:19,171 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1653876
+2026-11-11 10:19:19,171 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1653876: duration 0:00.000s
+2026-11-11 10:19:19,187 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1171162
+2026-11-11 10:19:19,187 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1171162: duration 0:00.000s
+2026-11-11 10:19:19,235 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1572840
+2026-11-11 10:19:19,235 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1572840: duration 0:00.000s
+2026-11-11 10:19:19,251 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/317788
+2026-11-11 10:19:19,251 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/317788: duration 0:00.000s
+2026-11-11 10:19:19,266 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1409375
+2026-11-11 10:19:19,266 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1409375: duration 0:00.000s
+2026-11-11 10:19:19,280 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/105418
+2026-11-11 10:19:19,280 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/105418: duration 0:00.000s
+2026-11-11 10:19:19,294 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/931948
+2026-11-11 10:19:19,294 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/931948: duration 0:00.000s
+2026-11-11 10:19:19,308 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1423689
+2026-11-11 10:19:19,309 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1423689: duration 0:00.001s
+2026-11-11 10:19:19,322 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/99250
+2026-11-11 10:19:19,322 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/99250: duration 0:00.000s
+2026-11-11 10:19:19,336 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1521951
+2026-11-11 10:19:19,336 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1521951: duration 0:00.000s
+2026-11-11 10:19:19,352 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1472468
+2026-11-11 10:19:19,352 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1472468: duration 0:00.000s
+2026-11-11 10:19:19,366 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1649675
+2026-11-11 10:19:19,367 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1649675: duration 0:00.001s
+2026-11-11 10:19:19,379 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1089029
+2026-11-11 10:19:19,379 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1089029: duration 0:00.000s
+2026-11-11 10:19:19,403 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1567572
+2026-11-11 10:19:19,403 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1567572: duration 0:00.000s
+2026-11-11 10:19:19,417 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1054102
+2026-11-11 10:19:19,417 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1054102: duration 0:00.000s
+2026-11-11 10:19:19,433 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1171012
+2026-11-11 10:19:19,433 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1171012: duration 0:00.000s
+2026-11-11 10:19:19,447 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1314196
+2026-11-11 10:19:19,448 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1314196: duration 0:00.001s
+2026-11-11 10:19:19,463 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1361540
+2026-11-11 10:19:19,463 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1361540: duration 0:00.000s
+2026-11-11 10:19:19,478 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1419852
+2026-11-11 10:19:19,478 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1419852: duration 0:00.000s
+2026-11-11 10:19:19,494 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/795212
+2026-11-11 10:19:19,494 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/795212: duration 0:00.000s
+2026-11-11 10:19:19,509 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1527385
+2026-11-11 10:19:19,509 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1527385: duration 0:00.000s
+2026-11-11 10:19:19,525 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1643542
+2026-11-11 10:19:19,525 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1643542: duration 0:00.000s
+2026-11-11 10:19:19,539 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1474167
+2026-11-11 10:19:19,540 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1474167: duration 0:00.001s
+2026-11-11 10:19:19,556 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1619250
+2026-11-11 10:19:19,557 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1619250: duration 0:00.001s
+2026-11-11 10:19:19,574 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1419242
+2026-11-11 10:19:19,574 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1419242: duration 0:00.000s
+2026-11-11 10:19:19,589 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/876378
+2026-11-11 10:19:19,589 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/876378: duration 0:00.000s
+2026-11-11 10:19:19,602 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/825788
+2026-11-11 10:19:19,602 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/825788: duration 0:00.000s
+2026-11-11 10:19:19,616 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1453818
+2026-11-11 10:19:19,617 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1453818: duration 0:00.001s
+2026-11-11 10:19:19,632 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/920448
+2026-11-11 10:19:19,632 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/920448: duration 0:00.000s
+2026-11-11 10:19:19,647 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1629702
+2026-11-11 10:19:19,647 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1629702: duration 0:00.000s
+2026-11-11 10:19:19,664 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/724445
+2026-11-11 10:19:19,665 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/724445: duration 0:00.001s
+2026-11-11 10:19:19,682 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/879519
+2026-11-11 10:19:19,682 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/879519: duration 0:00.000s
+2026-11-11 10:19:19,697 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/98338
+2026-11-11 10:19:19,697 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/98338: duration 0:00.000s
+2026-11-11 10:19:19,711 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1059556
+2026-11-11 10:19:19,712 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1059556: duration 0:00.000s
+2026-11-11 10:19:19,726 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/902274
+2026-11-11 10:19:19,726 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/902274: duration 0:00.000s
+2026-11-11 10:19:19,740 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1443799
+2026-11-11 10:19:19,740 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1443799: duration 0:00.000s
+2026-11-11 10:19:19,755 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/874292
+2026-11-11 10:19:19,755 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/874292: duration 0:00.000s
+2026-11-11 10:19:19,769 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/885508
+2026-11-11 10:19:19,769 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/885508: duration 0:00.000s
+2026-11-11 10:19:19,784 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/910108
+2026-11-11 10:19:19,785 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/910108: duration 0:00.001s
+2026-11-11 10:19:19,799 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/720154
+2026-11-11 10:19:19,799 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/720154: duration 0:00.000s
+2026-11-11 10:19:19,814 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1436126
+2026-11-11 10:19:19,814 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1436126: duration 0:00.000s
+2026-11-11 10:19:19,829 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1416697
+2026-11-11 10:19:19,829 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1416697: duration 0:00.000s
+2026-11-11 10:19:19,843 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1520007
+2026-11-11 10:19:19,843 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1520007: duration 0:00.001s
+2026-11-11 10:19:19,857 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/866273
+2026-11-11 10:19:19,857 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/866273: duration 0:00.000s
+2026-11-11 10:19:19,873 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/896429
+2026-11-11 10:19:19,873 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/896429: duration 0:00.000s
+2026-11-11 10:19:19,892 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1498382
+2026-11-11 10:19:19,892 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1498382: duration 0:00.000s
+2026-11-11 10:19:19,908 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/787253
+2026-11-11 10:19:19,909 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/787253: duration 0:00.000s
+2026-11-11 10:19:19,923 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/945828
+2026-11-11 10:19:19,924 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/945828: duration 0:00.001s
+2026-11-11 10:19:19,941 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/7332
+2026-11-11 10:19:19,941 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/7332: duration 0:00.000s
+2026-11-11 10:19:19,956 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/42316
+2026-11-11 10:19:19,957 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/42316: duration 0:00.001s
+2026-11-11 10:19:19,972 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1538849
+2026-11-11 10:19:19,973 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1538849: duration 0:00.001s
+2026-11-11 10:19:19,987 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1403802
+2026-11-11 10:19:19,988 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1403802: duration 0:00.001s
+2026-11-11 10:19:20,002 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1502659
+2026-11-11 10:19:20,002 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1502659: duration 0:00.000s
+2026-11-11 10:19:20,017 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1655349
+2026-11-11 10:19:20,017 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1655349: duration 0:00.000s
+2026-11-11 10:19:20,034 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1002517
+2026-11-11 10:19:20,034 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1002517: duration 0:00.000s
+2026-11-11 10:19:20,050 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1504619
+2026-11-11 10:19:20,051 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1504619: duration 0:00.000s
+2026-11-11 10:19:20,067 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/54187
+2026-11-11 10:19:20,067 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/54187: duration 0:00.000s
+2026-11-11 10:19:20,083 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1350420
+2026-11-11 10:19:20,084 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1350420: duration 0:00.001s
+2026-11-11 10:19:20,099 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1518720
+2026-11-11 10:19:20,099 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1518720: duration 0:00.000s
+2026-11-11 10:19:20,116 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1357971
+2026-11-11 10:19:20,117 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1357971: duration 0:00.001s
+2026-11-11 10:19:20,132 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/10048
+2026-11-11 10:19:20,132 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/10048: duration 0:00.000s
+2026-11-11 10:19:20,149 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1578505
+2026-11-11 10:19:20,149 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1578505: duration 0:00.000s
+2026-11-11 10:19:20,166 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/807707
+2026-11-11 10:19:20,166 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/807707: duration 0:00.000s
+2026-11-11 10:19:20,183 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1450390
+2026-11-11 10:19:20,183 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1450390: duration 0:00.000s
+2026-11-11 10:19:20,200 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/806592
+2026-11-11 10:19:20,201 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/806592: duration 0:00.001s
+2026-11-11 10:19:20,220 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1614106
+2026-11-11 10:19:20,220 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1614106: duration 0:00.000s
+2026-11-11 10:19:20,237 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/716314
+2026-11-11 10:19:20,237 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/716314: duration 0:00.000s
+2026-11-11 10:19:20,253 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/34563
+2026-11-11 10:19:20,253 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/34563: duration 0:00.000s
+2026-11-11 10:19:20,270 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1084869
+2026-11-11 10:19:20,270 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1084869: duration 0:00.000s
+2026-11-11 10:19:20,285 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1662382
+2026-11-11 10:19:20,285 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1662382: duration 0:00.000s
+2026-11-11 10:19:20,300 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1101239
+2026-11-11 10:19:20,300 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1101239: duration 0:00.000s
+2026-11-11 10:19:20,314 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/790877
+2026-11-11 10:19:20,314 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/790877: duration 0:00.000s
+2026-11-11 10:19:20,327 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1361937
+2026-11-11 10:19:20,328 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1361937: duration 0:00.001s
+2026-11-11 10:19:20,343 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1578620
+2026-11-11 10:19:20,344 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1578620: duration 0:00.001s
+2026-11-11 10:19:20,357 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1018399
+2026-11-11 10:19:20,357 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1018399: duration 0:00.000s
+2026-11-11 10:19:20,371 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1572493
+2026-11-11 10:19:20,371 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1572493: duration 0:00.000s
+2026-11-11 10:19:20,385 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1407805
+2026-11-11 10:19:20,386 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1407805: duration 0:00.000s
+2026-11-11 10:19:20,401 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1551390
+2026-11-11 10:19:20,401 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1551390: duration 0:00.000s
+2026-11-11 10:19:20,417 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1363343
+2026-11-11 10:19:20,417 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1363343: duration 0:00.000s
+2026-11-11 10:19:20,434 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1021435
+2026-11-11 10:19:20,434 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1021435: duration 0:00.000s
+2026-11-11 10:19:20,451 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1592411
+2026-11-11 10:19:20,451 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1592411: duration 0:00.000s
+2026-11-11 10:19:20,467 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1166708
+2026-11-11 10:19:20,467 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1166708: duration 0:00.000s
+2026-11-11 10:19:20,482 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1626556
+2026-11-11 10:19:20,482 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1626556: duration 0:00.001s
+2026-11-11 10:19:20,497 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1432985
+2026-11-11 10:19:20,497 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1432985: duration 0:00.000s
+2026-11-11 10:19:20,512 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/4281
+2026-11-11 10:19:20,512 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/4281: duration 0:00.000s
+2026-11-11 10:19:20,527 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1098996
+2026-11-11 10:19:20,527 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1098996: duration 0:00.000s
+2026-11-11 10:19:20,542 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/834365
+2026-11-11 10:19:20,543 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/834365: duration 0:00.001s
+2026-11-11 10:19:20,557 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1500375
+2026-11-11 10:19:20,557 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1500375: duration 0:00.001s
+2026-11-11 10:19:20,574 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1342958
+2026-11-11 10:19:20,574 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1342958: duration 0:00.000s
+2026-11-11 10:19:20,589 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1657642
+2026-11-11 10:19:20,589 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1657642: duration 0:00.000s
+2026-11-11 10:19:20,604 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1527727
+2026-11-11 10:19:20,604 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1527727: duration 0:00.000s
+2026-11-11 10:19:20,620 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1376793
+2026-11-11 10:19:20,620 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1376793: duration 0:00.000s
+2026-11-11 10:19:20,634 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1636050
+2026-11-11 10:19:20,634 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1636050: duration 0:00.000s
+2026-11-11 10:19:20,649 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1411685
+2026-11-11 10:19:20,649 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1411685: duration 0:00.000s
+2026-11-11 10:19:20,664 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1578523
+2026-11-11 10:19:20,664 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1578523: duration 0:00.000s
+2026-11-11 10:19:20,679 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/110621
+2026-11-11 10:19:20,679 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/110621: duration 0:00.000s
+2026-11-11 10:19:20,693 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1073362
+2026-11-11 10:19:20,693 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1073362: duration 0:00.000s
+2026-11-11 10:19:20,707 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/101199
+2026-11-11 10:19:20,707 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/101199: duration 0:00.000s
+2026-11-11 10:19:20,722 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/745308
+2026-11-11 10:19:20,722 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/745308: duration 0:00.000s
+2026-11-11 10:19:20,734 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1001601
+2026-11-11 10:19:20,734 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1001601: duration 0:00.000s
+2026-11-11 10:19:20,750 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1138776
+2026-11-11 10:19:20,750 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1138776: duration 0:00.000s
+2026-11-11 10:19:20,765 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1098146
+2026-11-11 10:19:20,766 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1098146: duration 0:00.000s
+2026-11-11 10:19:20,817 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1525759
+2026-11-11 10:19:20,818 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1525759: duration 0:00.001s
+2026-11-11 10:19:20,832 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/317340
+2026-11-11 10:19:20,832 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/317340: duration 0:00.000s
+2026-11-11 10:19:20,849 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1615153
+2026-11-11 10:19:20,849 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1615153: duration 0:00.001s
+2026-11-11 10:19:20,863 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1653099
+2026-11-11 10:19:20,863 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1653099: duration 0:00.000s
+2026-11-11 10:19:20,879 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/730464
+2026-11-11 10:19:20,879 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/730464: duration 0:00.000s
+2026-11-11 10:19:20,897 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/866273
+2026-11-11 10:19:20,897 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/866273: duration 0:00.000s
+2026-11-11 10:19:20,912 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/900075
+2026-11-11 10:19:20,912 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/900075: duration 0:00.000s
+2026-11-11 10:19:20,928 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1678536
+2026-11-11 10:19:20,929 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1678536: duration 0:00.001s
+2026-11-11 10:19:20,943 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1335493
+2026-11-11 10:19:20,943 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1335493: duration 0:00.000s
+2026-11-11 10:19:20,959 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/745543
+2026-11-11 10:19:20,959 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/745543: duration 0:00.000s
+2026-11-11 10:19:20,974 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/50863
+2026-11-11 10:19:20,974 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/50863: duration 0:00.000s
+2026-11-11 10:19:20,988 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1294649
+2026-11-11 10:19:20,988 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1294649: duration 0:00.000s
+2026-11-11 10:19:21,004 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/202584
+2026-11-11 10:19:21,004 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/202584: duration 0:00.000s
+2026-11-11 10:19:21,019 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1445175
+2026-11-11 10:19:21,019 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1445175: duration 0:00.000s
+2026-11-11 10:19:21,033 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1539680
+2026-11-11 10:19:21,034 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1539680: duration 0:00.001s
+2026-11-11 10:19:21,047 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/12208
+2026-11-11 10:19:21,047 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/12208: duration 0:00.000s
+2026-11-11 10:19:21,060 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1558583
+2026-11-11 10:19:21,060 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1558583: duration 0:00.000s
+2026-11-11 10:19:21,076 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1636023
+2026-11-11 10:19:21,076 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1636023: duration 0:00.000s
+2026-11-11 10:19:21,090 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1702541
+2026-11-11 10:19:21,090 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1702541: duration 0:00.000s
+2026-11-11 10:19:21,106 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1222333
+2026-11-11 10:19:21,106 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1222333: duration 0:00.000s
+2026-11-11 10:19:21,121 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/704562
+2026-11-11 10:19:21,122 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/704562: duration 0:00.001s
+2026-11-11 10:19:21,134 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1397016
+2026-11-11 10:19:21,135 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for s3://quant-kings-corpus-043472819396-ap-southeast-2-an/raw/raw/sec/filings/1397016: duration 0:00.000s
+2026-11-11 10:19:21,183 INFO tools.SimpleCopyListing: Paths (files+dirs) cnt = 311; dirCnt = 0
+2026-11-11 10:19:21,183 INFO tools.SimpleCopyListing: Build file listing completed.
+2026-11-11 10:19:21,184 INFO Configuration.deprecation: io.sort.mb is deprecated. Instead, use mapreduce.task.io.sort.mb
+2026-11-11 10:19:21,184 INFO Configuration.deprecation: io.sort.factor is deprecated. Instead, use mapreduce.task.io.sort.factor
+2026-11-11 10:19:21,250 INFO tools.DistCp: Number of paths in the copy list: 311
+2026-11-11 10:19:21,289 INFO tools.DistCp: Number of paths in the copy list: 311
+2026-11-11 10:19:21,324 INFO tools.DistCp: Number of paths in the copy list: 311
+2026-11-11 10:19:21,348 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ip-172-31-15-192.ap-southeast-2.compute.internal/172.31.15.192:8032
+2026-11-11 10:19:21,349 INFO client.AHSProxy: Connecting to Application History server at ip-172-31-15-192.ap-southeast-2.compute.internal/172.31.15.192:10200
+2026-11-11 10:19:21,447 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/hadoop/.staging/job_1794391669280_0003
+2026-11-11 10:19:21,529 INFO mapreduce.JobSubmitter: number of splits:3
+2026-11-11 10:19:21,655 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1794391669280_0003
+2026-11-11 10:19:21,655 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-11-11 10:19:21,811 INFO conf.Configuration: resource-types.xml not found
+2026-11-11 10:19:21,812 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-11-11 10:19:21,876 INFO impl.YarnClientImpl: Submitted application application_1794391669280_0003
+2026-11-11 10:19:21,912 INFO mapreduce.Job: The url to track the job: http://ip-172-31-15-192.ap-southeast-2.compute.internal:20888/proxy/application_1794391669280_0003/
+2026-11-11 10:19:21,913 INFO tools.DistCp: DistCp job-id: job_1794391669280_0003
+2026-11-11 10:19:21,913 INFO mapreduce.Job: Running job: job_1794391669280_0003
+2026-11-11 10:19:27,979 INFO mapreduce.Job: Job job_1794391669280_0003 running in uber mode : false
+2026-11-11 10:19:27,980 INFO mapreduce.Job:  map 0% reduce 0%
+2026-11-11 10:19:38,056 INFO mapreduce.Job:  map 33% reduce 0%
+2026-11-11 10:19:44,083 INFO mapreduce.Job:  map 45% reduce 0%
+2026-11-11 10:19:46,092 INFO mapreduce.Job:  map 54% reduce 0%
+2026-11-11 10:19:50,108 INFO mapreduce.Job:  map 63% reduce 0%
+2026-11-11 10:19:52,115 INFO mapreduce.Job:  map 70% reduce 0%
+2026-11-11 10:19:56,130 INFO mapreduce.Job:  map 77% reduce 0%
+2026-11-11 10:19:58,139 INFO mapreduce.Job:  map 83% reduce 0%
+2026-11-11 10:20:01,151 INFO mapreduce.Job:  map 90% reduce 0%
+2026-11-11 10:20:04,161 INFO mapreduce.Job:  map 97% reduce 0%
+2026-11-11 10:20:08,176 INFO mapreduce.Job:  map 100% reduce 0%
+2026-11-11 10:20:08,181 INFO mapreduce.Job: Job job_1794391669280_0003 completed successfully
+2026-11-11 10:20:08,244 INFO mapreduce.Job: Counters: 42
+	File System Counters
+		FILE: Number of bytes read=0
+		FILE: Number of bytes written=990492
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=73831
+		HDFS: Number of bytes written=2777408405
+		HDFS: Number of read operations=960
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=939
+		HDFS: Number of bytes read erasure-coded=0
+		S3: Number of bytes read=2777408405
+		S3: Number of bytes written=0
+		S3: Number of read operations=311
+		S3: Number of large read operations=0
+		S3: Number of write operations=0
+	Job Counters 
+		Launched map tasks=3
+		Other local map tasks=3
+		Total time spent by all maps in occupied slots (ms)=236110848
+		Total time spent by all reduces in occupied slots (ms)=0
+		Total time spent by all map tasks (ms)=76859
+		Total vcore-milliseconds taken by all map tasks=76859
+		Total megabyte-milliseconds taken by all map tasks=236110848
+	Map-Reduce Framework
+		Map input records=311
+		Map output records=0
+		Input split bytes=411
+		Spilled Records=0
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=473
+		CPU time spent (ms)=53820
+		Physical memory (bytes) snapshot=1292984320
+		Virtual memory (bytes) snapshot=13823803392
+		Total committed heap usage (bytes)=801112064
+		Peak Map Physical memory (bytes)=458244096
+		Peak Map Virtual memory (bytes)=4642992128
+	File Input Format Counters 
+		Bytes Read=73420
+	File Output Format Counters 
+		Bytes Written=0
+	DistCp Counters
+		Bandwidth in Bytes=95523825
+		Bytes Copied=2777408405
+		Bytes Expected=2777408405
+		Files Copied=311
+2026-11-11 10:20:08,260 INFO impl.MetricsSystemImpl: Stopping s3a-file-system metrics system...
+2026-11-11 10:20:08,260 INFO impl.MetricsSystemImpl: s3a-file-system metrics system stopped.
+2026-11-11 10:20:08,260 INFO impl.MetricsSystemImpl: s3a-file-system metrics system shutdown complete.
+	Command being timed: "hadoop distcp -update -m 2 -f /user/hadoop/quant-kings/task2-stage-sec-filings.txt /user/hadoop/quant-kings/raw/sec/filings"
+	User time (seconds): 17.80
+	System time (seconds): 0.91
+	Percent of CPU this job got: 30%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:01.65
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 467408
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 135287
+	Voluntary context switches: 19149
+	Involuntary context switches: 5952
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 368
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

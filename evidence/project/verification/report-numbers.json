@@ -631,6 +631,246 @@
       "recomputed": 12.0,
       "match": true,
       "source": "evidence/project/timing-summary-t4/timing-summary.json"
+    },
+    {
+      "section": "4",
+      "claim": "2016 model vs chance, permutation p",
+      "report": 0.001,
+      "recomputed": 0.001,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/downside-significance.json"
+    },
+    {
+      "section": "4",
+      "claim": "2016 significance stage AP equals recorded (1 = yes)",
+      "report": 1,
+      "recomputed": 1.0,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/downside-significance.json"
+    },
+    {
+      "section": "4",
+      "claim": "2017 model vs chance, permutation p",
+      "report": 0.001,
+      "recomputed": 0.001,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/downside-significance.json"
+    },
+    {
+      "section": "4",
+      "claim": "2017 significance stage AP equals recorded (1 = yes)",
+      "report": 1,
+      "recomputed": 1.0,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/downside-significance.json"
+    },
+    {
+      "section": "4",
+      "claim": "2017 block sign-flip p, model vs baseline",
+      "report": 0.06,
+      "recomputed": 0.0625,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/downside-significance.json"
+    },
+    {
+      "section": "4",
+      "claim": "2016 block sign-flip p, model vs baseline",
+      "report": 0.09,
+      "recomputed": 0.0938,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/downside-significance.json"
+    },
+    {
+      "section": "4",
+      "claim": "2017 blocks of 8 weeks",
+      "report": 6,
+      "recomputed": 6.0,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/downside-significance.json"
+    },
+    {
+      "section": "4",
+      "claim": "2016 blocks of 8 weeks",
+      "report": 7,
+      "recomputed": 7.0,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/downside-significance.json"
+    },
+    {
+      "section": "4-5",
+      "claim": "2017 probabilities too high (points)",
+      "report": 6.2,
+      "recomputed": 6.1805,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/task4/task4-analytics.json"
+    },
+    {
+      "section": "5",
+      "claim": "2017 mean predicted probability (%)",
+      "report": 27.1,
+      "recomputed": 27.0598,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/task4/task4-analytics.json"
+    },
+    {
+      "section": "5",
+      "claim": "2017 realised event rate (%)",
+      "report": 20.9,
+      "recomputed": 20.8793,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/task4/task4-analytics.json"
+    },
+    {
+      "section": "5",
+      "claim": "2017 lowest decile predicted (%)",
+      "report": 18.9,
+      "recomputed": 18.8548,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/task4/task4-analytics.json"
+    },
+    {
+      "section": "5",
+      "claim": "2017 lowest decile realised (%)",
+      "report": 10.0,
+      "recomputed": 10.0333,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/task4/task4-analytics.json"
+    },
+    {
+      "section": "5",
+      "claim": "2017 realised rate rises at every decile step (of 9)",
+      "report": 9,
+      "recomputed": 9.0,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/task4/task4-analytics.json"
+    },
+    {
+      "section": "5",
+      "claim": "2016 mean predicted probability (%)",
+      "report": 30.5,
+      "recomputed": 30.4926,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/task4/task4-analytics.json"
+    },
+    {
+      "section": "5",
+      "claim": "2016 realised event rate (%)",
+      "report": 30.1,
+      "recomputed": 30.0801,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/task4/task4-analytics.json"
+    },
+    {
+      "section": "5",
+      "claim": "runs whose Hive counts matched Spark",
+      "report": 21,
+      "recomputed": 21.0,
+      "match": true,
+      "source": "evidence/project/*/reproduction.json"
+    },
+    {
+      "section": "6",
+      "claim": "scaling fit, fixed processing seconds",
+      "report": 818,
+      "recomputed": 818.4741,
+      "match": true,
+      "source": "evidence/project/scaling-summary/scaling.json"
+    },
+    {
+      "section": "6",
+      "claim": "scaling fit, processing seconds per archive",
+      "report": 1.74,
+      "recomputed": 1.7377,
+      "match": true,
+      "source": "evidence/project/scaling-summary/scaling.json"
+    },
+    {
+      "section": "6",
+      "claim": "scaling fit R^2, processing",
+      "report": 0.997,
+      "recomputed": 0.9972,
+      "match": true,
+      "source": "evidence/project/scaling-summary/scaling.json"
+    },
+    {
+      "section": "6",
+      "claim": "scaling fit, Streaming seconds per archive",
+      "report": 1.72,
+      "recomputed": 1.7169,
+      "match": true,
+      "source": "evidence/project/scaling-summary/scaling.json"
+    },
+    {
+      "section": "6",
+      "claim": "scaling runs in the fit",
+      "report": 12,
+      "recomputed": 12.0,
+      "match": true,
+      "source": "evidence/project/scaling-summary/scaling.json"
+    },
+    {
+      "section": "6",
+      "claim": "intermediate medians within 2% of dev-to-full line (1 = yes)",
+      "report": 1,
+      "recomputed": 1.0,
+      "match": true,
+      "source": "evidence/project/scaling-summary/scaling.json"
+    },
+    {
+      "section": "6",
+      "claim": "doubling GDELT (1,462 archives), minutes",
+      "report": 56,
+      "recomputed": 55.9832,
+      "match": true,
+      "source": "evidence/project/scaling-summary/scaling.json"
+    },
+    {
+      "section": "6",
+      "claim": "second-cluster full rerun slower than t4 median (%)",
+      "report": 4.6,
+      "recomputed": 4.6346,
+      "match": true,
+      "source": "evidence/project/scaling-summary/scaling.json"
+    },
+    {
+      "section": "B",
+      "claim": "rerun staging seconds",
+      "report": 392,
+      "recomputed": 391.6925,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/run.json"
+    },
+    {
+      "section": "B",
+      "claim": "rerun processing seconds",
+      "report": 2183,
+      "recomputed": 2182.7942,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/run.json"
+    },
+    {
+      "section": "B",
+      "claim": "rerun reproduction checks all true (1 = yes)",
+      "report": 1,
+      "recomputed": 1.0,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/reproduction.json"
+    },
+    {
+      "section": "B",
+      "claim": "rerun code cells run without error (of 20)",
+      "report": 20,
+      "recomputed": 20.0,
+      "match": true,
+      "source": "evidence/project/final-full-ref-2/QuantKings_Combined_Pipeline_final-full-ref-2.ipynb"
+    },
+    {
+      "section": "A",
+      "claim": "runs with Study A identical to the final run (of 23)",
+      "report": 23,
+      "recomputed": 23.0,
+      "match": true,
+      "source": "evidence/project/*/preparation-summary.json"
     }
   ],
   "all_match": true

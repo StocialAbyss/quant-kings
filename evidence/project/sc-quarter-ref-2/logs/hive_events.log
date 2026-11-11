@@ -1,0 +1,125 @@
+$ hive --hivevar database=qk_sc_quarter_ref_2 --hivevar run_root=/user/hadoop/quant-kings/project/sc-quarter-ref-2/task2 -f /home/hadoop/qkp/sql/02_task2_events.sql
+Hive Session ID = 950f578f-0aae-446d-bb64-6d777194abb0
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: true
+OK
+Time taken: 0.44 seconds
+OK
+Time taken: 0.01 seconds
+OK
+Time taken: 0.099 seconds
+OK
+Time taken: 0.034 seconds
+Query ID = hadoop_20261111115317_b87cd0a5-0411-4ea7-b962-6a3d2965b27a
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794391669280_0043)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 0/1	Reducer 2: 0/1	
+Map 1: 0(+1)/1	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+Loading data to table qk_sc_quarter_ref_2.event_daily
+OK
+Time taken: 10.493 seconds
+OK
+Time taken: 0.028 seconds
+Query ID = hadoop_20261111115328_dd8cdec1-8f5e-453a-8286-bbb5c8275011
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794391669280_0043)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+Loading data to table qk_sc_quarter_ref_2.event_rejected
+OK
+Time taken: 0.892 seconds
+OK
+Time taken: 0.031 seconds
+Query ID = hadoop_20261111115329_a6de584c-f863-4645-9090-5fa4f933dfe7
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794391669280_0043)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 0(+1)/1	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+Loading data to table qk_sc_quarter_ref_2.archive_audit
+OK
+Time taken: 1.919 seconds
+OK
+Time taken: 0.043 seconds
+Query ID = hadoop_20261111115331_3ebff940-c3e6-405b-966f-bd6fdf6359b1
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794391669280_0043)
+
+Map 1: -/-	Reducer 2: 0/2	Reducer 3: 0/1	
+Map 1: 1/1	Reducer 2: 0(+1)/2	Reducer 3: 0/1	
+Map 1: 1/1	Reducer 2: 2/2	Reducer 3: 1/1	
+Loading data to table qk_sc_quarter_ref_2.event_features
+OK
+Time taken: 1.777 seconds
+Query ID = hadoop_20261111115333_2685b471-3fbb-4a87-a942-ea3cb28d7d3e
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794391669280_0043)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+OK
+ARCHIVE_RECONCILIATION	183	35240538	35240433	105
+Time taken: 0.506 seconds, Fetched: 1 row(s)
+Query ID = hadoop_20261111115333_e9facfed-a0ff-42c5-b55e-b790082d1816
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794391669280_0043)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+OK
+DAILY_ROWS	183	35240433	2015-07-01	2015-12-30
+Time taken: 0.459 seconds, Fetched: 1 row(s)
+Query ID = hadoop_20261111115334_020969f1-2381-4a0d-89b5-bd8caa99ed40
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794391669280_0043)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+OK
+REJECTED_ROWS	105
+Time taken: 0.292 seconds, Fetched: 1 row(s)
+Query ID = hadoop_20261111115334_68823e0e-2b87-4d93-8d09-36904dafa889
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794391669280_0043)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+OK
+FEATURE_ROWS	149	2015-08-06	2016-01-01
+Time taken: 0.302 seconds, Fetched: 1 row(s)
+	Command being timed: "hive --hivevar database=qk_sc_quarter_ref_2 --hivevar run_root=/user/hadoop/quant-kings/project/sc-quarter-ref-2/task2 -f /home/hadoop/qkp/sql/02_task2_events.sql"
+	User time (seconds): 29.97
+	System time (seconds): 1.52
+	Percent of CPU this job got: 117%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:26.76
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 628044
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 356723
+	Voluntary context switches: 22308
+	Involuntary context switches: 14720
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1792
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
