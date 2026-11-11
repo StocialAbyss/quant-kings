@@ -162,6 +162,102 @@
     },
     {
       "section": "4",
+      "claim": "2014 model AP (Figure 2)",
+      "report": 0.356,
+      "recomputed": 0.3556,
+      "match": true,
+      "source": "evidence/downside-refinement/development.json"
+    },
+    {
+      "section": "4",
+      "claim": "2014 history_frequency AP (Figure 2)",
+      "report": 0.329,
+      "recomputed": 0.3295,
+      "match": true,
+      "source": "evidence/downside-refinement/development.json"
+    },
+    {
+      "section": "4",
+      "claim": "2014 chance AP (Figure 2)",
+      "report": 0.258,
+      "recomputed": 0.2581,
+      "match": true,
+      "source": "evidence/downside-refinement/development.json"
+    },
+    {
+      "section": "4",
+      "claim": "2015 model AP (Figure 2)",
+      "report": 0.46,
+      "recomputed": 0.4598,
+      "match": true,
+      "source": "evidence/downside-refinement/development.json"
+    },
+    {
+      "section": "4",
+      "claim": "2015 history_frequency AP (Figure 2)",
+      "report": 0.456,
+      "recomputed": 0.4562,
+      "match": true,
+      "source": "evidence/downside-refinement/development.json"
+    },
+    {
+      "section": "4",
+      "claim": "2015 chance AP (Figure 2)",
+      "report": 0.349,
+      "recomputed": 0.3493,
+      "match": true,
+      "source": "evidence/downside-refinement/development.json"
+    },
+    {
+      "section": "4",
+      "claim": "2016 model AP (Figure 2)",
+      "report": 0.409,
+      "recomputed": 0.4094,
+      "match": true,
+      "source": "evidence/downside-refinement/development.json"
+    },
+    {
+      "section": "4",
+      "claim": "2016 history_frequency AP (Figure 2)",
+      "report": 0.375,
+      "recomputed": 0.3752,
+      "match": true,
+      "source": "evidence/downside-refinement/development.json"
+    },
+    {
+      "section": "4",
+      "claim": "2016 chance AP (Figure 2)",
+      "report": 0.301,
+      "recomputed": 0.3009,
+      "match": true,
+      "source": "evidence/downside-refinement/development.json"
+    },
+    {
+      "section": "4",
+      "claim": "2015 model precision @10% (%)",
+      "report": 52.0,
+      "recomputed": 51.9745,
+      "match": true,
+      "source": "evidence/downside-refinement/development.json"
+    },
+    {
+      "section": "4",
+      "claim": "2015 history_frequency precision @10% (%)",
+      "report": 52.4,
+      "recomputed": 52.4416,
+      "match": true,
+      "source": "evidence/downside-refinement/development.json"
+    },
+    {
+      "section": "4",
+      "claim": "2016 refinement run equals final run (model AP)",
+      "report": 0.40938,
+      "recomputed": 0.40938,
+      "match": true,
+      "source": "evidence/downside-refinement/development.json"
+    },
+    {
+      "section": "4",
       "claim": "2017 AP minus global_frequency, mean",
       "report": 0.104,
       "recomputed": 0.1042,

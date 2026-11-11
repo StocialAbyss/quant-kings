@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FINAL = 'evidence/project/final-full-ref-1/'
 TEST = 'evidence/downside-test/downside-test-20261108/test.json'
 TIMING = 'evidence/project/timing-summary-t4/timing-summary.json'
+REFINEMENT = 'evidence/downside-refinement/development.json'  # B1_log_sigma_only = S0_risk_only
 
 
 def load(rel):
@@ -65,6 +66,21 @@ def checks():
     yield '4', '2016 never-event accuracy (%)', 69.9, 100 * (1 - m16['prevalence']), 1, src_t
     yield '4', '2016 model AP', 0.409, m16['mean_weekly_ap'], 3, src_t
     yield '4', '2016 history_frequency AP', 0.375, h16['mean_weekly_ap'], 3, src_t
+    # Section 4: experiment table and Figure 2 (2014-2016 come from the selection/validation runs)
+    ref = load(REFINEMENT)
+    def early(model, year):
+        for r in ref['results']:
+            if r['id'] == model and r['year'] == year and abs(r.get('fraction', 0.1) - 0.1) < 1e-12:
+                return r['metrics']
+        raise KeyError((model, year))
+    for year, model_ap, base_ap, chance_ap in [(2014, 0.356, 0.329, 0.258), (2015, 0.460, 0.456, 0.349), (2016, 0.409, 0.375, 0.301)]:
+        yield '4', '%d model AP (Figure 2)' % year, model_ap, early('B1_log_sigma_only', year)['mean_weekly_ap'], 3, REFINEMENT
+        yield '4', '%d history_frequency AP (Figure 2)' % year, base_ap, early('history_frequency', year)['mean_weekly_ap'], 3, REFINEMENT
+        yield '4', '%d chance AP (Figure 2)' % year, chance_ap, early('global_frequency', year)['mean_weekly_ap'], 3, REFINEMENT
+    yield '4', '2015 model precision @10% (%)', 52.0, 100 * early('B1_log_sigma_only', 2015)['precision_at_alert_budget'], 1, REFINEMENT
+    yield '4', '2015 history_frequency precision @10% (%)', 52.4, 100 * early('history_frequency', 2015)['precision_at_alert_budget'], 1, REFINEMENT
+    yield ('4', '2016 refinement run equals final run (model AP)', round(m16['mean_weekly_ap'], 6),
+           early('B1_log_sigma_only', 2016)['mean_weekly_ap'], 6, REFINEMENT)
     for year, base, mean, lo, hi in [('2017', 'global_frequency', 0.104, 0.088, 0.121),
                                      ('2017', 'history_frequency', -0.026, -0.046, -0.006),
                                      ('2016', 'history_frequency', 0.034, 0.010, 0.058)]:
