@@ -1,3 +1,5 @@
+> **Superseded handoff notes (written before the combined pipeline existed).** The current entry point is [SUBMISSION.md](SUBMISSION.md), and the current run guide is [docs/combined-pipeline.md](docs/combined-pipeline.md). Statements below that no combined notebook exists are out of date.
+
 # Quant Kings: project pipeline
 
 This is the end-to-end map for a new reader: how the corpus was collected, how distributed preparation produced model inputs, and how we evaluated the agreed downside-risk benchmark. See [projectguideline.md](projectguideline.md) for the short project decisions and [evaluations.md](evaluations.md) for the experiment ledger.

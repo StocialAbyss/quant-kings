@@ -4,12 +4,13 @@ Read [the handoff checklist](../projectpipeline.md#handoff-start-here) before ru
 
 | Notebook(s) | Status and purpose |
 | --- | --- |
+| `QuantKings_Combined_Pipeline.ipynb` | **Current submission notebook.** Runs every stage from staged raw inputs to exported outputs on a fresh EMR cluster. Its executed copy from the final run is `evidence/project/final-full-ref-1/QuantKings_Combined_Pipeline_final-full-ref-1.ipynb`; run instructions are in `docs/combined-pipeline.md`. |
 | `Downside_Decisions.ipynb` | Reusable downside threshold/tree example with execution outputs removed. The unmodified executed original and detailed operational records remain private. |
 | `Task2_Corpus_Pipeline.ipynb` | Earlier preparation rerun template; it is not the completed combined downside submission notebook. |
 | `Downside_*_Executed.ipynb`, `Accuracy_Benchmark_Executed.ipynb` | Versioned historical downside experiments and their recorded executions. Preserve their exact study scope; an experiment's selected model does not override the latest agreed benchmark. |
 | `Task3_Models_Executed.ipynb`, `Task4_Analytics_Executed.ipynb` | Earlier continuation/reversal work, not current downside results. |
 | `Continuation_Models_Executed.ipynb`, `Improvement_Development_Executed.ipynb`, `Sequential_Approaches_Executed.ipynb`, `F001_Executed.ipynb`, `F002_F006_Executed.ipynb` | Archived model/feature investigations retained for traceability. |
 
-**Still to create:** one combined fresh-session notebook and helper bundle for the agreed downside flow, including actual Streaming, Hive, Spark preparation, training, evaluation, persistence and reload checks. Existing separate notebooks do not establish the full-project runtime/resource benchmark.
+The combined notebook above was completed on 8 November 2026 and rerun on fresh clusters through 10 November 2026; the other notebooks are earlier work.
 
 Keep reusable logic in `scripts/`, arrange notebook ownership to avoid conflicting edits, and retain genuine executed exports separately from reusable templates. Do not commit checkpoints, raw datasets, credentials or local runtime state.
