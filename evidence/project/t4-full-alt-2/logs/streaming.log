@@ -1,0 +1,218 @@
+$ hadoop jar /usr/lib/hadoop-mapreduce/hadoop-streaming-3.4.1-amzn-2.jar -D mapreduce.job.name=QuantKings-Combined-t4-full-alt-2 -D mapreduce.input.lineinputformat.linespermap=10 -D mapreduce.job.running.map.limit=8 -D mapreduce.map.memory.mb=2048 -D mapreduce.map.java.opts=-Xmx512m -D mapreduce.reduce.memory.mb=2048 -D mapreduce.reduce.java.opts=-Xmx512m -D mapreduce.job.reduces=1 -D mapreduce.output.textoutputformat.separator= -files /home/hadoop/qkp/scripts/task2/gdelt_stream.py -inputformat org.apache.hadoop.mapred.lib.NLineInputFormat -input /user/hadoop/quant-kings/project/t4-full-alt-2/task2/archives.txt -output /user/hadoop/quant-kings/project/t4-full-alt-2/task2/streaming -mapper python3 gdelt_stream.py mapper -reducer python3 gdelt_stream.py reducer
+packageJobJar: [] [/usr/lib/hadoop/hadoop-streaming-3.4.1-amzn-2.jar] /tmp/streamjob9332363251817311233.jar tmpDir=null
+2026-11-09 14:02:58,265 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ip-172-31-11-13.ap-southeast-2.compute.internal/172.31.11.13:8032
+2026-11-09 14:02:58,376 INFO client.AHSProxy: Connecting to Application History server at ip-172-31-11-13.ap-southeast-2.compute.internal/172.31.11.13:10200
+2026-11-09 14:02:58,437 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ip-172-31-11-13.ap-southeast-2.compute.internal/172.31.11.13:8032
+2026-11-09 14:02:58,437 INFO client.AHSProxy: Connecting to Application History server at ip-172-31-11-13.ap-southeast-2.compute.internal/172.31.11.13:10200
+2026-11-09 14:02:58,664 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/hadoop/.staging/job_1794212147064_0144
+2026-11-09 14:02:58,963 INFO mapred.FileInputFormat: Total input files to process : 1
+2026-11-09 14:02:59,041 INFO mapreduce.JobSubmitter: number of splits:74
+2026-11-09 14:02:59,210 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1794212147064_0144
+2026-11-09 14:02:59,210 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-11-09 14:02:59,353 INFO conf.Configuration: resource-types.xml not found
+2026-11-09 14:02:59,353 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-11-09 14:02:59,400 INFO impl.YarnClientImpl: Submitted application application_1794212147064_0144
+2026-11-09 14:02:59,423 INFO mapreduce.Job: The url to track the job: http://ip-172-31-11-13.ap-southeast-2.compute.internal:20888/proxy/application_1794212147064_0144/
+2026-11-09 14:02:59,424 INFO mapreduce.Job: Running job: job_1794212147064_0144
+2026-11-09 14:03:06,508 INFO mapreduce.Job: Job job_1794212147064_0144 running in uber mode : false
+2026-11-09 14:03:06,509 INFO mapreduce.Job:  map 0% reduce 0%
+2026-11-09 14:03:26,647 INFO mapreduce.Job:  map 1% reduce 0%
+2026-11-09 14:03:27,652 INFO mapreduce.Job:  map 3% reduce 0%
+2026-11-09 14:03:30,669 INFO mapreduce.Job:  map 7% reduce 0%
+2026-11-09 14:04:28,970 INFO mapreduce.Job:  map 8% reduce 0%
+2026-11-09 14:04:30,977 INFO mapreduce.Job:  map 9% reduce 0%
+2026-11-09 14:04:50,052 INFO mapreduce.Job:  map 10% reduce 0%
+2026-11-09 14:04:55,068 INFO mapreduce.Job:  map 11% reduce 0%
+2026-11-09 14:05:29,187 INFO mapreduce.Job:  map 12% reduce 0%
+2026-11-09 14:05:32,197 INFO mapreduce.Job:  map 13% reduce 0%
+2026-11-09 14:05:36,210 INFO mapreduce.Job:  map 14% reduce 0%
+2026-11-09 14:05:46,246 INFO mapreduce.Job:  map 15% reduce 0%
+2026-11-09 14:05:50,260 INFO mapreduce.Job:  map 16% reduce 0%
+2026-11-09 14:05:54,272 INFO mapreduce.Job:  map 17% reduce 0%
+2026-11-09 14:05:56,279 INFO mapreduce.Job:  map 17% reduce 5%
+2026-11-09 14:06:00,303 INFO mapreduce.Job:  map 18% reduce 5%
+2026-11-09 14:06:01,306 INFO mapreduce.Job:  map 19% reduce 5%
+2026-11-09 14:06:02,308 INFO mapreduce.Job:  map 20% reduce 5%
+2026-11-09 14:06:12,350 INFO mapreduce.Job:  map 21% reduce 5%
+2026-11-09 14:06:36,446 INFO mapreduce.Job:  map 22% reduce 5%
+2026-11-09 14:06:49,481 INFO mapreduce.Job:  map 23% reduce 5%
+2026-11-09 14:07:19,560 INFO mapreduce.Job:  map 24% reduce 5%
+2026-11-09 14:07:20,563 INFO mapreduce.Job:  map 24% reduce 6%
+2026-11-09 14:07:35,610 INFO mapreduce.Job:  map 25% reduce 6%
+2026-11-09 14:07:38,618 INFO mapreduce.Job:  map 25% reduce 7%
+2026-11-09 14:07:42,629 INFO mapreduce.Job:  map 26% reduce 7%
+2026-11-09 14:07:48,645 INFO mapreduce.Job:  map 27% reduce 7%
+2026-11-09 14:08:03,679 INFO mapreduce.Job:  map 28% reduce 7%
+2026-11-09 14:08:15,708 INFO mapreduce.Job:  map 29% reduce 7%
+2026-11-09 14:08:20,720 INFO mapreduce.Job:  map 29% reduce 9%
+2026-11-09 14:08:25,735 INFO mapreduce.Job:  map 30% reduce 9%
+2026-11-09 14:08:27,743 INFO mapreduce.Job:  map 31% reduce 9%
+2026-11-09 14:08:39,781 INFO mapreduce.Job:  map 33% reduce 9%
+2026-11-09 14:08:41,787 INFO mapreduce.Job:  map 34% reduce 9%
+2026-11-09 14:08:44,794 INFO mapreduce.Job:  map 34% reduce 10%
+2026-11-09 14:08:52,823 INFO mapreduce.Job:  map 36% reduce 10%
+2026-11-09 14:09:01,844 INFO mapreduce.Job:  map 37% reduce 10%
+2026-11-09 14:09:45,959 INFO mapreduce.Job:  map 38% reduce 10%
+2026-11-09 14:09:50,971 INFO mapreduce.Job:  map 39% reduce 11%
+2026-11-09 14:10:04,000 INFO mapreduce.Job:  map 40% reduce 11%
+2026-11-09 14:10:25,046 INFO mapreduce.Job:  map 41% reduce 11%
+2026-11-09 14:10:39,078 INFO mapreduce.Job:  map 41% reduce 12%
+2026-11-09 14:10:44,088 INFO mapreduce.Job:  map 42% reduce 12%
+2026-11-09 14:10:51,102 INFO mapreduce.Job:  map 42% reduce 13%
+2026-11-09 14:10:52,110 INFO mapreduce.Job:  map 43% reduce 13%
+2026-11-09 14:10:55,121 INFO mapreduce.Job:  map 44% reduce 13%
+2026-11-09 14:10:57,128 INFO mapreduce.Job:  map 44% reduce 14%
+2026-11-09 14:11:06,148 INFO mapreduce.Job:  map 45% reduce 14%
+2026-11-09 14:11:09,154 INFO mapreduce.Job:  map 46% reduce 14%
+2026-11-09 14:11:16,169 INFO mapreduce.Job:  map 47% reduce 14%
+2026-11-09 14:11:21,179 INFO mapreduce.Job:  map 49% reduce 14%
+2026-11-09 14:11:30,198 INFO mapreduce.Job:  map 50% reduce 14%
+2026-11-09 14:11:39,239 INFO mapreduce.Job:  map 50% reduce 15%
+2026-11-09 14:11:41,245 INFO mapreduce.Job:  map 51% reduce 15%
+2026-11-09 14:11:54,275 INFO mapreduce.Job:  map 52% reduce 15%
+2026-11-09 14:12:07,303 INFO mapreduce.Job:  map 53% reduce 15%
+2026-11-09 14:12:37,377 INFO mapreduce.Job:  map 54% reduce 15%
+2026-11-09 14:12:39,382 INFO mapreduce.Job:  map 54% reduce 16%
+2026-11-09 14:12:53,417 INFO mapreduce.Job:  map 55% reduce 16%
+2026-11-09 14:12:57,426 INFO mapreduce.Job:  map 55% reduce 17%
+2026-11-09 14:13:11,461 INFO mapreduce.Job:  map 56% reduce 17%
+2026-11-09 14:13:13,465 INFO mapreduce.Job:  map 57% reduce 17%
+2026-11-09 14:13:36,515 INFO mapreduce.Job:  map 58% reduce 17%
+2026-11-09 14:13:39,523 INFO mapreduce.Job:  map 59% reduce 18%
+2026-11-09 14:13:52,580 INFO mapreduce.Job:  map 60% reduce 18%
+2026-11-09 14:13:57,590 INFO mapreduce.Job:  map 61% reduce 19%
+2026-11-09 14:13:59,594 INFO mapreduce.Job:  map 62% reduce 19%
+2026-11-09 14:14:02,600 INFO mapreduce.Job:  map 63% reduce 19%
+2026-11-09 14:14:03,602 INFO mapreduce.Job:  map 64% reduce 20%
+2026-11-09 14:14:14,624 INFO mapreduce.Job:  map 65% reduce 20%
+2026-11-09 14:14:16,628 INFO mapreduce.Job:  map 66% reduce 20%
+2026-11-09 14:14:17,630 INFO mapreduce.Job:  map 67% reduce 20%
+2026-11-09 14:14:58,715 INFO mapreduce.Job:  map 68% reduce 20%
+2026-11-09 14:15:03,725 INFO mapreduce.Job:  map 68% reduce 21%
+2026-11-09 14:15:17,753 INFO mapreduce.Job:  map 69% reduce 21%
+2026-11-09 14:15:37,792 INFO mapreduce.Job:  map 70% reduce 21%
+2026-11-09 14:15:45,811 INFO mapreduce.Job:  map 70% reduce 22%
+2026-11-09 14:15:53,832 INFO mapreduce.Job:  map 71% reduce 22%
+2026-11-09 14:15:59,849 INFO mapreduce.Job:  map 72% reduce 22%
+2026-11-09 14:16:02,855 INFO mapreduce.Job:  map 73% reduce 22%
+2026-11-09 14:16:19,900 INFO mapreduce.Job:  map 74% reduce 22%
+2026-11-09 14:16:21,904 INFO mapreduce.Job:  map 74% reduce 23%
+2026-11-09 14:16:24,911 INFO mapreduce.Job:  map 75% reduce 23%
+2026-11-09 14:16:27,917 INFO mapreduce.Job:  map 75% reduce 24%
+2026-11-09 14:16:29,921 INFO mapreduce.Job:  map 76% reduce 24%
+2026-11-09 14:16:41,944 INFO mapreduce.Job:  map 77% reduce 24%
+2026-11-09 14:16:48,957 INFO mapreduce.Job:  map 78% reduce 24%
+2026-11-09 14:16:51,963 INFO mapreduce.Job:  map 80% reduce 25%
+2026-11-09 14:16:55,971 INFO mapreduce.Job:  map 81% reduce 25%
+2026-11-09 14:17:06,993 INFO mapreduce.Job:  map 82% reduce 25%
+2026-11-09 14:17:15,008 INFO mapreduce.Job:  map 83% reduce 25%
+2026-11-09 14:17:52,100 INFO mapreduce.Job:  map 83% reduce 26%
+2026-11-09 14:17:57,111 INFO mapreduce.Job:  map 84% reduce 26%
+2026-11-09 14:18:09,145 INFO mapreduce.Job:  map 85% reduce 26%
+2026-11-09 14:18:10,148 INFO mapreduce.Job:  map 85% reduce 27%
+2026-11-09 14:18:15,158 INFO mapreduce.Job:  map 86% reduce 27%
+2026-11-09 14:18:33,198 INFO mapreduce.Job:  map 87% reduce 27%
+2026-11-09 14:18:57,293 INFO mapreduce.Job:  map 88% reduce 27%
+2026-11-09 14:19:10,325 INFO mapreduce.Job:  map 89% reduce 27%
+2026-11-09 14:19:13,335 INFO mapreduce.Job:  map 90% reduce 27%
+2026-11-09 14:19:16,342 INFO mapreduce.Job:  map 91% reduce 29%
+2026-11-09 14:19:17,344 INFO mapreduce.Job:  map 92% reduce 29%
+2026-11-09 14:19:22,353 INFO mapreduce.Job:  map 92% reduce 30%
+2026-11-09 14:19:36,386 INFO mapreduce.Job:  map 93% reduce 30%
+2026-11-09 14:19:37,387 INFO mapreduce.Job:  map 94% reduce 30%
+2026-11-09 14:19:40,393 INFO mapreduce.Job:  map 95% reduce 30%
+2026-11-09 14:19:42,396 INFO mapreduce.Job:  map 96% reduce 30%
+2026-11-09 14:19:45,402 INFO mapreduce.Job:  map 97% reduce 30%
+2026-11-09 14:19:58,426 INFO mapreduce.Job:  map 97% reduce 31%
+2026-11-09 14:19:59,428 INFO mapreduce.Job:  map 98% reduce 31%
+2026-11-09 14:20:46,506 INFO mapreduce.Job:  map 98% reduce 32%
+2026-11-09 14:21:35,586 INFO mapreduce.Job:  map 99% reduce 32%
+2026-11-09 14:21:39,593 INFO mapreduce.Job:  map 100% reduce 32%
+2026-11-09 14:21:43,599 INFO mapreduce.Job:  map 100% reduce 100%
+2026-11-09 14:21:43,602 INFO mapreduce.Job: Job job_1794212147064_0144 completed successfully
+2026-11-09 14:21:43,670 INFO mapreduce.Job: Counters: 55
+	File System Counters
+		FILE: Number of bytes read=1416866
+		FILE: Number of bytes written=27572765
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=1854809
+		HDFS: Number of bytes written=798658
+		HDFS: Number of read operations=227
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Killed map tasks=1
+		Launched map tasks=75
+		Launched reduce tasks=1
+		Other local map tasks=75
+		Total time spent by all maps in occupied slots (ms)=17255571456
+		Total time spent by all reduces in occupied slots (ms)=1975209984
+		Total time spent by all map tasks (ms)=8425572
+		Total time spent by all reduce tasks (ms)=964458
+		Total vcore-milliseconds taken by all map tasks=8425572
+		Total vcore-milliseconds taken by all reduce tasks=964458
+		Total megabyte-milliseconds taken by all map tasks=17255571456
+		Total megabyte-milliseconds taken by all reduce tasks=1975209984
+	Map-Reduce Framework
+		Map input records=731
+		Map output records=16040
+		Map output bytes=3719346
+		Map output materialized bytes=1472190
+		Input split bytes=13024
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=2151
+		Reduce shuffle bytes=1472190
+		Reduce input records=16040
+		Reduce output records=2151
+		Spilled Records=32080
+		Shuffled Maps =74
+		Failed Shuffles=0
+		Merged Map outputs=74
+		GC time elapsed (ms)=3757
+		CPU time spent (ms)=2634860
+		Physical memory (bytes) snapshot=38180085760
+		Virtual memory (bytes) snapshot=181414649856
+		Total committed heap usage (bytes)=32512147456
+		Peak Map Physical memory (bytes)=858365952
+		Peak Map Virtual memory (bytes)=5267812352
+		Peak Reduce Physical memory (bytes)=386576384
+		Peak Reduce Virtual memory (bytes)=2434437120
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=1841785
+	File Output Format Counters 
+		Bytes Written=798658
+2026-11-09 14:21:43,670 INFO streaming.StreamJob: Output directory: /user/hadoop/quant-kings/project/t4-full-alt-2/task2/streaming
+	Command being timed: "hadoop jar /usr/lib/hadoop-mapreduce/hadoop-streaming-3.4.1-amzn-2.jar -D mapreduce.job.name=QuantKings-Combined-t4-full-alt-2 -D mapreduce.input.lineinputformat.linespermap=10 -D mapreduce.job.running.map.limit=8 -D mapreduce.map.memory.mb=2048 -D mapreduce.map.java.opts=-Xmx512m -D mapreduce.reduce.memory.mb=2048 -D mapreduce.reduce.java.opts=-Xmx512m -D mapreduce.job.reduces=1 -D mapreduce.output.textoutputformat.separator= -files /home/hadoop/qkp/scripts/task2/gdelt_stream.py -inputformat org.apache.hadoop.mapred.lib.NLineInputFormat -input /user/hadoop/quant-kings/project/t4-full-alt-2/task2/archives.txt -output /user/hadoop/quant-kings/project/t4-full-alt-2/task2/streaming -mapper python3 gdelt_stream.py mapper -reducer python3 gdelt_stream.py reducer"
+	User time (seconds): 10.52
+	System time (seconds): 0.92
+	Percent of CPU this job got: 1%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:47.51
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 379864
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 107982
+	Voluntary context switches: 54021
+	Involuntary context switches: 2822
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3376
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,1 @@
+{"class":"org.apache.spark.ml.feature.SQLTransformer","timestamp":1794293265661,"sparkVersion":"3.5.5-amzn-1","uid":"SQLTransformer_15ba02473612","paramMap":{"statement":"SELECT *, LOG(GREATEST(sigma_20, 1e-8)) AS log_sigma_20 FROM __THIS__"},"defaultParamMap":{}}

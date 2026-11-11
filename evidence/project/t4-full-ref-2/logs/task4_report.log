@@ -1,0 +1,51 @@
+$ /opt/qk-nb/bin/python /home/hadoop/qkp/scripts/task4/downside_report.py --summary /home/hadoop/qkp/runs/t4-full-ref-2/evidence/task4/summary.csv --cuts /home/hadoop/qkp/runs/t4-full-ref-2/evidence/task4/cuts.csv --downside-train /home/hadoop/qkp/runs/t4-full-ref-2/evidence/downside-train.json --out-dir /home/hadoop/qkp/runs/t4-full-ref-2/evidence/task4
+{
+  "reconciled": true,
+  "figures": {
+    "charts": [
+      "task4-q1-reliability",
+      "task4-q1-weekly",
+      "task4-q2-volume",
+      "task4-q3-news"
+    ]
+  },
+  "findings": {
+    "overall_2016": "2016: 44.9% of watchlist names had a downside event vs 30.1% of all names (lift 1.49, recall 15.1%).",
+    "q1_quarters_2016": "2016: lift was highest in Q1 (1.70) and lowest in Q3 (1.30).",
+    "q1_volatility_2016": "2016: low volatility: 0.0% of alerts here, precision n/a vs base 24.4%; medium volatility: 0.0% of alerts here, precision n/a vs base 30.8%; high volatility: 100.0% of alerts here, precision 44.9% vs base 34.8%.",
+    "q2_volume_2016": "2016: event rate 29.8% in the lowest relative-volume fifth vs 32.3% in the highest.",
+    "q2_within_volatility_2016": "2016: high-minus-low volume event-rate gap within volatility terciles: low vol -0.6 pts, medium vol -0.9 pts, high vol +8.3 pts.",
+    "q3_tone_2016": "2016: negative tone (18 weeks): event rate 35.2%, precision 47.9%; middle tone (16 weeks): event rate 30.2%, precision 50.7%; positive tone (15 weeks): event rate 23.8%, precision 35.2%.",
+    "q3_coverage_2016": "2016: 24212 of 24212 realised forecasts (100.0%) have GDELT context.",
+    "overall_2017": "2017: 36.8% of watchlist names had a downside event vs 20.9% of all names (lift 1.76, recall 17.8%).",
+    "q1_quarters_2017": "2017: lift was highest in Q2 (1.91) and lowest in Q4 (1.67).",
+    "q1_volatility_2017": "2017: low volatility: 0.0% of alerts here, precision n/a vs base 15.6%; medium volatility: 1.5% of alerts here, precision 36.1% vs base 24.4%; high volatility: 98.5% of alerts here, precision 36.8% vs base 34.1%.",
+    "q2_volume_2017": "2017: event rate 20.7% in the lowest relative-volume fifth vs 22.6% in the highest.",
+    "q2_within_volatility_2017": "2017: high-minus-low volume event-rate gap within volatility terciles: low vol +3.3 pts, medium vol +0.2 pts, high vol +5.9 pts.",
+    "q3_tone_2017": "2017: negative tone (2 weeks): event rate 20.2%, precision 37.0%; middle tone (7 weeks): event rate 18.9%, precision 35.7%; positive tone (17 weeks): event rate 20.6%, precision 37.4%.",
+    "q3_coverage_2017": "2017: 12980 of 24019 realised forecasts (54.0%) have GDELT context."
+  }
+}
+	Command being timed: "/opt/qk-nb/bin/python /home/hadoop/qkp/scripts/task4/downside_report.py --summary /home/hadoop/qkp/runs/t4-full-ref-2/evidence/task4/summary.csv --cuts /home/hadoop/qkp/runs/t4-full-ref-2/evidence/task4/cuts.csv --downside-train /home/hadoop/qkp/runs/t4-full-ref-2/evidence/downside-train.json --out-dir /home/hadoop/qkp/runs/t4-full-ref-2/evidence/task4"
+	User time (seconds): 4.78
+	System time (seconds): 2.26
+	Percent of CPU this job got: 226%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 92568
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 20374
+	Voluntary context switches: 35
+	Involuntary context switches: 1120
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1096
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

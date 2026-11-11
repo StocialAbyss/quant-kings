@@ -1,0 +1,173 @@
+$ hive --hivevar database=qk_final_full_alt_1 --hivevar downside=/user/hadoop/quant-kings/project/final-full-alt-1/downside --hivevar out=/user/hadoop/quant-kings/project/final-full-alt-1/task4 -f /home/hadoop/qkp/sql/05_task4_downside.sql
+Hive Session ID = 8fd5d342-a5a3-42bb-891a-ce9ee6b70a27
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: true
+OK
+Time taken: 0.533 seconds
+OK
+Time taken: 0.01 seconds
+OK
+Time taken: 0.088 seconds
+OK
+Time taken: 0.061 seconds
+OK
+Time taken: 0.033 seconds
+OK
+Time taken: 0.038 seconds
+OK
+Time taken: 0.046 seconds
+OK
+Time taken: 0.057 seconds
+OK
+Time taken: 0.029 seconds
+OK
+Time taken: 0.032 seconds
+OK
+Time taken: 0.045 seconds
+OK
+Time taken: 0.022 seconds
+OK
+Time taken: 0.008 seconds
+OK
+Time taken: 0.007 seconds
+OK
+Time taken: 0.113 seconds
+No Stats for qk_final_full_alt_1@t4_frames, Columns: sigma_20
+No Stats for qk_final_full_alt_1@t4_frames, Columns: log_relative_volume_20
+No Stats for qk_final_full_alt_1@t4_frames, Columns: anchor_date
+Query ID = hadoop_20261110073042_a2dd791b-5f94-4d28-ab39-bd2275036417
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794290770472_0026)
+
+Map 1: -/-	Map 11: -/-	Map 15: -/-	Map 16: -/-	Map 7: -/-	Reducer 10: 0/1	Reducer 12: 0/2	Reducer 13: 0/2	Reducer 14: 0/1	Reducer 17: 0/2	Reducer 18: 0/2	Reducer 19: 0/1	Reducer 2: 0/2	Reducer 3: 0/2	Reducer 4: 0/1	Reducer 6: 0/1	Reducer 8: 0/2	Reducer 9: 0/2	
+Map 1: 0/1	Map 11: 0/1	Map 15: 0/1	Map 16: 0/1	Map 7: 0/1	Reducer 10: 0/1	Reducer 12: 0/2	Reducer 13: 0/2	Reducer 14: 0/1	Reducer 17: 0/2	Reducer 18: 0/2	Reducer 19: 0/1	Reducer 2: 0/2	Reducer 3: 0/2	Reducer 4: 0/1	Reducer 6: 0/1	Reducer 8: 0/2	Reducer 9: 0/2	
+Map 1: 0/1	Map 11: 0/1	Map 15: 0/1	Map 16: 0/1	Map 7: 0/1	Reducer 10: 0/1	Reducer 12: 0/2	Reducer 13: 0/2	Reducer 14: 0/1	Reducer 17: 0/2	Reducer 18: 0/2	Reducer 19: 0/1	Reducer 2: 0/2	Reducer 3: 0/2	Reducer 4: 0/1	Reducer 6: 0/1	Reducer 8: 0/2	Reducer 9: 0/2	
+Map 1: 0/1	Map 11: 0/1	Map 15: 0(+1)/1	Map 16: 0/1	Map 7: 0(+1)/1	Reducer 10: 0/1	Reducer 12: 0/2	Reducer 13: 0/2	Reducer 14: 0/1	Reducer 17: 0/2	Reducer 18: 0/2	Reducer 19: 0/1	Reducer 2: 0/2	Reducer 3: 0/2	Reducer 4: 0/1	Reducer 6: 0/1	Reducer 8: 0/2	Reducer 9: 0/2	
+Map 1: 0/1	Map 11: 0(+1)/1	Map 15: 0(+1)/1	Map 16: 0/1	Map 7: 0(+1)/1	Reducer 10: 0/1	Reducer 12: 0/2	Reducer 13: 0/2	Reducer 14: 0/1	Reducer 17: 0/2	Reducer 18: 0/2	Reducer 19: 0/1	Reducer 2: 0/2	Reducer 3: 0/2	Reducer 4: 0/1	Reducer 6: 0/1	Reducer 8: 0/2	Reducer 9: 0/2	
+Map 1: 0(+1)/1	Map 11: 0(+1)/1	Map 15: 0(+1)/1	Map 16: 0(+1)/1	Map 7: 0(+1)/1	Reducer 10: 0/1	Reducer 12: 0/2	Reducer 13: 0/2	Reducer 14: 0/1	Reducer 17: 0/2	Reducer 18: 0/2	Reducer 19: 0/1	Reducer 2: 0/2	Reducer 3: 0/2	Reducer 4: 0/1	Reducer 6: 0/1	Reducer 8: 0/2	Reducer 9: 0/2	
+Map 1: 0(+1)/1	Map 11: 0(+1)/1	Map 15: 1/1	Map 16: 0(+1)/1	Map 7: 0(+1)/1	Reducer 10: 0/1	Reducer 12: 0/2	Reducer 13: 0/2	Reducer 14: 0/1	Reducer 17: 0/2	Reducer 18: 0/2	Reducer 19: 0/1	Reducer 2: 0/2	Reducer 3: 0/2	Reducer 4: 0/1	Reducer 6: 0/1	Reducer 8: 0/2	Reducer 9: 0/2	
+Map 1: 0(+1)/1	Map 11: 0(+1)/1	Map 15: 1/1	Map 16: 0(+1)/1	Map 7: 1/1	Reducer 10: 0/1	Reducer 12: 0/2	Reducer 13: 0/2	Reducer 14: 0/1	Reducer 17: 0/2	Reducer 18: 0/2	Reducer 19: 0/1	Reducer 2: 0/2	Reducer 3: 0/2	Reducer 4: 0/1	Reducer 6: 0/1	Reducer 8: 0(+2)/2	Reducer 9: 0/2	
+Map 1: 0(+1)/1	Map 11: 0(+1)/1	Map 15: 1/1	Map 16: 0(+1)/1	Map 7: 1/1	Reducer 10: 0/1	Reducer 12: 0/2	Reducer 13: 0/2	Reducer 14: 0/1	Reducer 17: 0/2	Reducer 18: 0/2	Reducer 19: 0/1	Reducer 2: 0/2	Reducer 3: 0/2	Reducer 4: 0/1	Reducer 6: 0/1	Reducer 8: 2/2	Reducer 9: 1(+1)/2	
+Map 1: 0(+1,-1)/1	Map 11: 0(+1)/1	Map 15: 1/1	Map 16: 0(+1)/1	Map 7: 1/1	Reducer 10: 0(+1)/1	Reducer 12: 0/2	Reducer 13: 0/2	Reducer 14: 0/1	Reducer 17: 0/2	Reducer 18: 0/2	Reducer 19: 0/1	Reducer 2: 0/2	Reducer 3: 0/2	Reducer 4: 0/1	Reducer 6: 0/1	Reducer 8: 2/2	Reducer 9: 1(+1)/2	
+Map 1: 1(-1)/1	Map 11: 1/1	Map 15: 1/1	Map 16: 1/1	Map 7: 1/1	Reducer 10: 1/1	Reducer 12: 2/2	Reducer 13: 0(+2)/2	Reducer 14: 0/1	Reducer 17: 1(+1)/2	Reducer 18: 0/2	Reducer 19: 0/1	Reducer 2: 1(+1)/2	Reducer 3: 0/2	Reducer 4: 0/1	Reducer 6: 0/1	Reducer 8: 2/2	Reducer 9: 2/2	
+Map 1: 1(-1)/1	Map 11: 1/1	Map 15: 1/1	Map 16: 1/1	Map 7: 1/1	Reducer 10: 1/1	Reducer 12: 2/2	Reducer 13: 2/2	Reducer 14: 0(+1)/1	Reducer 17: 2/2	Reducer 18: 2/2	Reducer 19: 1/1	Reducer 2: 2/2	Reducer 3: 1(+1)/2	Reducer 4: 0(+1)/1	Reducer 6: 0/1	Reducer 8: 2/2	Reducer 9: 2/2	
+Map 1: 1(-1)/1	Map 11: 1/1	Map 15: 1/1	Map 16: 1/1	Map 7: 1/1	Reducer 10: 1/1	Reducer 12: 2/2	Reducer 13: 2/2	Reducer 14: 1/1	Reducer 17: 2/2	Reducer 18: 2/2	Reducer 19: 1/1	Reducer 2: 2/2	Reducer 3: 1(+1)/2	Reducer 4: 0(+1)/1	Reducer 6: 0/1	Reducer 8: 2/2	Reducer 9: 2/2	
+Map 1: 1(-1)/1	Map 11: 1/1	Map 15: 1/1	Map 16: 1/1	Map 7: 1/1	Reducer 10: 1/1	Reducer 12: 2/2	Reducer 13: 2/2	Reducer 14: 1/1	Reducer 17: 2/2	Reducer 18: 2/2	Reducer 19: 1/1	Reducer 2: 2/2	Reducer 3: 2/2	Reducer 4: 1/1	Reducer 6: 1/1	Reducer 8: 2/2	Reducer 9: 2/2	
+Loading data to table qk_final_full_alt_1.t4_cuts
+OK
+Time taken: 16.601 seconds
+OK
+Time taken: 0.038 seconds
+No Stats for qk_final_full_alt_1@t4_frames, Columns: anchor_date, log_relative_volume_20, name, label_end_date, label_complete, sigma_20, downside_label
+No Stats for qk_final_full_alt_1@t4_scores, Columns: anchor_date, risk_score, alert, name
+No Stats for qk_final_full_alt_1@t4_baseline, Columns: anchor_date, alert, name
+Warning: Map Join MAPJOIN[87][bigTable=?] in task 'Map 1' is a cross product
+Warning: Map Join MAPJOIN[86][bigTable=?] in task 'Map 1' is a cross product
+Warning: Map Join MAPJOIN[85][bigTable=?] in task 'Map 1' is a cross product
+Warning: Map Join MAPJOIN[91][bigTable=?] in task 'Map 5' is a cross product
+Query ID = hadoop_20261110073059_ae2c7595-446d-4b99-acfe-7befb5ddbbee
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794290770472_0026)
+
+Map 1: -/-	Map 2: -/-	Map 3: -/-	Map 4: -/-	Map 5: -/-	Map 7: -/-	Map 8: -/-	Map 9: -/-	Reducer 6: 0/1	
+Map 1: 1/1	Map 2: 1/1	Map 3: 1/1	Map 4: 1/1	Map 5: -/-	Map 7: -/-	Map 8: 1/1	Map 9: 0(+1)/1	Reducer 6: 0/1	
+Map 1: 1/1	Map 2: 1/1	Map 3: 1/1	Map 4: 1/1	Map 5: -/-	Map 7: 0(+1)/1	Map 8: 1/1	Map 9: 1/1	Reducer 6: 0/1	
+Map 1: 1/1	Map 2: 1/1	Map 3: 1/1	Map 4: 1/1	Map 5: 0(+1)/1	Map 7: 1/1	Map 8: 1/1	Map 9: 1/1	Reducer 6: 0/1	
+Map 1: 1/1	Map 2: 1/1	Map 3: 1/1	Map 4: 1/1	Map 5: 1/1	Map 7: 1/1	Map 8: 1/1	Map 9: 1/1	Reducer 6: 1/1	
+Loading data to table qk_final_full_alt_1.t4_rows
+OK
+Time taken: 6.161 seconds
+OK
+Time taken: 0.034 seconds
+Query ID = hadoop_20261110073105_d06b587e-3ba9-4e33-98e0-85c1797cf204
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794290770472_0026)
+
+Map 1: -/-	Reducer 2: 0/2	Reducer 3: 0/1	
+Map 1: 0(+1)/1	Reducer 2: 0/2	Reducer 3: 0/1	
+Map 1: 1/1	Reducer 2: 0(+1)/2	Reducer 3: 0/1	
+Map 1: 1/1	Reducer 2: 2/2	Reducer 3: 1/1	
+Loading data to table qk_final_full_alt_1.t4_summary
+OK
+Time taken: 2.528 seconds
+Query ID = hadoop_20261110073108_21a175a4-db41-4180-8394-b44f4b8111b6
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794290770472_0026)
+
+Map 1: -/-	
+Map 1: 1/1	
+Moving data to directory /user/hadoop/quant-kings/project/final-full-alt-1/task4/summary
+OK
+Time taken: 0.332 seconds
+Query ID = hadoop_20261110073108_c36ea4de-7c28-4969-954b-5fe60c69bdbe
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794290770472_0026)
+
+Map 1: -/-	
+Map 1: 1/1	
+Moving data to directory /user/hadoop/quant-kings/project/final-full-alt-1/task4/cuts
+OK
+Time taken: 0.459 seconds
+Query ID = hadoop_20261110073108_fdf080f4-3fe1-4888-82cd-5817c4474140
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794290770472_0026)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+OK
+T4_CUTS	event_intensity	53	-0.021670828445857947	0.02000909837073675	NULL	NULL
+T4_CUTS	log_relative_volume_20	26220	-0.41127529073188074	-0.20175408619882385	-0.01923239692980606	0.22375022434167227
+T4_CUTS	sigma_20	26220	0.011821524787268861	0.01720989940053066	NULL	NULL
+T4_CUTS	tone_7	53	-2.1702864507847233	-1.987149012553126	NULL	NULL
+Time taken: 0.572 seconds, Fetched: 4 row(s)
+Query ID = hadoop_20261110073109_ae8d404a-779f-473e-a587-77457e0587dd
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794290770472_0026)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+OK
+T4_OVERALL	2016	49	24212	7283.0	2450	1101.0	0.4493877551020408	2448	991.0	0.4048202614379085
+T4_OVERALL	2017	48	24019	5015.0	2423	891.0	0.36772595955427156	2423	1017.0	0.4197276104003302
+Time taken: 0.513 seconds, Fetched: 2 row(s)
+Query ID = hadoop_20261110073110_53bb2bb3-cf3c-407f-ac9e-6c6d099a5f90
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794290770472_0026)
+
+Map 1: -/-	Reducer 2: 0/2	Reducer 3: 0/1	
+Map 1: 1/1	Reducer 2: 2/2	Reducer 3: 1/1	
+OK
+T4_NEWS_COVERAGE	2016	24212	24212
+T4_NEWS_COVERAGE	2017	12980	24019
+Time taken: 0.701 seconds, Fetched: 2 row(s)
+	Command being timed: "hive --hivevar database=qk_final_full_alt_1 --hivevar downside=/user/hadoop/quant-kings/project/final-full-alt-1/downside --hivevar out=/user/hadoop/quant-kings/project/final-full-alt-1/task4 -f /home/hadoop/qkp/sql/05_task4_downside.sql"
+	User time (seconds): 38.32
+	System time (seconds): 1.79
+	Percent of CPU this job got: 103%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:38.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 680676
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 373985
+	Voluntary context switches: 29376
+	Involuntary context switches: 19654
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2352
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

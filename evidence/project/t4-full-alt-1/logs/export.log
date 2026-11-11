@@ -1,0 +1,127 @@
+$ s3-dist-cp --src hdfs:///user/hadoop/quant-kings/project/t4-full-alt-1 --dest s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/project/t4-full-alt-1
+2026-11-09 13:26:34,537 INFO s3distcp.Main: Running with args: -libjars /usr/share/aws/emr/s3-dist-cp/lib/aopalliance-1.0.jar,/usr/share/aws/emr/s3-dist-cp/lib/checker-qual-3.12.0.jar,/usr/share/aws/emr/s3-dist-cp/lib/error_prone_annotations-2.11.0.jar,/usr/share/aws/emr/s3-dist-cp/lib/failureaccess-1.0.1.jar,/usr/share/aws/emr/s3-dist-cp/lib/guava-31.1-jre.jar,/usr/share/aws/emr/s3-dist-cp/lib/guice-4.1.0.jar,/usr/share/aws/emr/s3-dist-cp/lib/guice-servlet-4.2.3.jar,/usr/share/aws/emr/s3-dist-cp/lib/j2objc-annotations-1.3.jar,/usr/share/aws/emr/s3-dist-cp/lib/javax.inject-1.jar,/usr/share/aws/emr/s3-dist-cp/lib/jsr305-3.0.2.jar,/usr/share/aws/emr/s3-dist-cp/lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar,/usr/share/aws/emr/s3-dist-cp/lib/s3-dist-cp-2.40.0.jar,/usr/share/aws/emr/s3-dist-cp/lib/s3-dist-cp.jar --src hdfs:///user/hadoop/quant-kings/project/t4-full-alt-1 --dest s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/project/t4-full-alt-1 
+2026-11-09 13:26:34,832 INFO s3distcp.S3DistCp: S3DistCp args: --src hdfs:///user/hadoop/quant-kings/project/t4-full-alt-1 --dest s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/project/t4-full-alt-1
+2026-11-09 13:26:34,837 INFO s3distcp.S3DistCp: Using output path 'hdfs:/tmp/e199a00f-f70c-4a0f-adf9-7d96c7deb16e/output'
+2026-11-09 13:26:34,837 INFO s3distcp.S3DistCp: Try to recursively delete with throw Exceptionhdfs:/tmp/e199a00f-f70c-4a0f-adf9-7d96c7deb16e/files
+2026-11-09 13:26:35,287 INFO s3distcp.S3DistCp: Try to recursively delete with throw Exceptionhdfs:/tmp/e199a00f-f70c-4a0f-adf9-7d96c7deb16e/output
+2026-11-09 13:26:35,351 INFO s3distcp.FileInfoListing: Opening new file: hdfs:/tmp/e199a00f-f70c-4a0f-adf9-7d96c7deb16e/files/1
+2026-11-09 13:26:35,662 INFO s3distcp.S3DistCp: Created 1 files to copy 403 files 
+2026-11-09 13:26:35,763 INFO s3a.EMRFSToS3AConfigMapping: Mapping EMRFS config fs.s3.useRequesterPaysHeader to S3A config fs.s3a.requester.pays.enabled
+2026-11-09 13:26:35,763 INFO s3a.EMRFSToS3AConfigMapping: Mapping EMRFS config fs.s3.sts.endpoint to S3A config fs.s3a.assumed.role.sts.endpoint
+2026-11-09 13:26:35,763 INFO s3a.EMRFSToS3AConfigMapping: Mapping EMRFS config fs.s3n.multipart.uploads.enabled to S3A config fs.s3a.multipart.uploads.enabled
+2026-11-09 13:26:35,763 INFO s3a.EMRFSToS3AConfigMapping: Mapping EMRFS config fs.s3.buffer.dir to S3A config fs.s3a.buffer.dir
+2026-11-09 13:26:35,866 INFO impl.MetricsConfig: Loaded properties from hadoop-metrics2.properties
+2026-11-09 13:26:35,945 INFO impl.MetricsSystemImpl: Scheduled Metric snapshot period at 300 second(s).
+2026-11-09 13:26:35,945 INFO impl.MetricsSystemImpl: s3a-file-system metrics system started
+2026-11-09 13:26:37,664 INFO s3distcp.S3DistCp: Reducer number: 3
+2026-11-09 13:26:37,873 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ip-172-31-11-13.ap-southeast-2.compute.internal/172.31.11.13:8032
+2026-11-09 13:26:37,985 INFO client.AHSProxy: Connecting to Application History server at ip-172-31-11-13.ap-southeast-2.compute.internal/172.31.11.13:10200
+2026-11-09 13:26:38,100 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/hadoop/.staging/job_1794212147064_0132
+2026-11-09 13:26:38,430 INFO input.FileInputFormat: Total input files to process : 1
+2026-11-09 13:26:38,464 INFO mapreduce.JobSubmitter: number of splits:1
+2026-11-09 13:26:38,634 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1794212147064_0132
+2026-11-09 13:26:38,634 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-11-09 13:26:38,792 INFO conf.Configuration: resource-types.xml not found
+2026-11-09 13:26:38,793 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-11-09 13:26:38,837 INFO impl.YarnClientImpl: Submitted application application_1794212147064_0132
+2026-11-09 13:26:38,863 INFO mapreduce.Job: The url to track the job: http://ip-172-31-11-13.ap-southeast-2.compute.internal:20888/proxy/application_1794212147064_0132/
+2026-11-09 13:26:38,863 INFO mapreduce.Job: Running job: job_1794212147064_0132
+2026-11-09 13:26:44,927 INFO mapreduce.Job: Job job_1794212147064_0132 running in uber mode : false
+2026-11-09 13:26:44,928 INFO mapreduce.Job:  map 0% reduce 0%
+2026-11-09 13:26:49,972 INFO mapreduce.Job:  map 100% reduce 0%
+2026-11-09 13:26:58,017 INFO mapreduce.Job:  map 100% reduce 33%
+2026-11-09 13:27:01,029 INFO mapreduce.Job:  map 100% reduce 100%
+2026-11-09 13:27:02,038 INFO mapreduce.Job: Job job_1794212147064_0132 completed successfully
+2026-11-09 13:27:02,136 INFO mapreduce.Job: Counters: 59
+	File System Counters
+		FILE: Number of bytes read=22104
+		FILE: Number of bytes written=1371571
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=124545452
+		HDFS: Number of bytes written=0
+		HDFS: Number of read operations=422
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=6
+		HDFS: Number of bytes read erasure-coded=0
+		S3: Number of bytes read=0
+		S3: Number of bytes written=124381986
+		S3: Number of read operations=0
+		S3: Number of large read operations=0
+		S3: Number of write operations=806
+	Job Counters 
+		Launched map tasks=1
+		Launched reduce tasks=3
+		Data-local map tasks=1
+		Total time spent by all maps in occupied slots (ms)=8331264
+		Total time spent by all reduces in occupied slots (ms)=149784576
+		Total time spent by all map tasks (ms)=2712
+		Total time spent by all reduce tasks (ms)=24379
+		Total vcore-milliseconds taken by all map tasks=2712
+		Total vcore-milliseconds taken by all reduce tasks=24379
+		Total megabyte-milliseconds taken by all map tasks=8331264
+		Total megabyte-milliseconds taken by all reduce tasks=149784576
+	Map-Reduce Framework
+		Map input records=403
+		Map output records=403
+		Map output bytes=212254
+		Map output materialized bytes=22092
+		Input split bytes=173
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=403
+		Reduce shuffle bytes=22092
+		Reduce input records=403
+		Reduce output records=0
+		Spilled Records=806
+		Shuffled Maps =3
+		Failed Shuffles=0
+		Merged Map outputs=3
+		GC time elapsed (ms)=374
+		CPU time spent (ms)=30250
+		Physical memory (bytes) snapshot=1880272896
+		Virtual memory (bytes) snapshot=26215133184
+		Total committed heap usage (bytes)=1600126976
+		Peak Map Physical memory (bytes)=496300032
+		Peak Map Virtual memory (bytes)=4530466816
+		Peak Reduce Physical memory (bytes)=496508928
+		Peak Reduce Virtual memory (bytes)=7228944384
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=163293
+	File Output Format Counters 
+		Bytes Written=0
+2026-11-09 13:27:02,137 INFO s3distcp.S3DistCp: Try to recursively delete without throw Exceptionhdfs:/tmp/e199a00f-f70c-4a0f-adf9-7d96c7deb16e
+2026-11-09 13:27:02,151 INFO impl.MetricsSystemImpl: Stopping s3a-file-system metrics system...
+2026-11-09 13:27:02,151 INFO impl.MetricsSystemImpl: s3a-file-system metrics system stopped.
+2026-11-09 13:27:02,151 INFO impl.MetricsSystemImpl: s3a-file-system metrics system shutdown complete.
+	Command being timed: "s3-dist-cp --src hdfs:///user/hadoop/quant-kings/project/t4-full-alt-1 --dest s3://quant-kings-corpus-043472819396-ap-southeast-2-an/outputs/project/t4-full-alt-1"
+	User time (seconds): 12.74
+	System time (seconds): 0.71
+	Percent of CPU this job got: 46%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:28.84
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 447876
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 131475
+	Voluntary context switches: 8644
+	Involuntary context switches: 4737
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 536
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

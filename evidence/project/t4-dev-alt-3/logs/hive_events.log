@@ -1,0 +1,124 @@
+$ hive --hivevar database=qk_t4_dev_alt_3 --hivevar run_root=/user/hadoop/quant-kings/project/t4-dev-alt-3/task2 -f /home/hadoop/qkp/sql/02_task2_events.sql
+Hive Session ID = efa72e90-64f6-4b50-bbf3-d24e232dd0f6
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: true
+OK
+Time taken: 0.413 seconds
+OK
+Time taken: 0.009 seconds
+OK
+Time taken: 0.077 seconds
+OK
+Time taken: 0.03 seconds
+Query ID = hadoop_20261109120746_ace45db0-dceb-4a01-896b-080d980dbdcb
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794212147064_0101)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 0/1	Reducer 2: 0/1	
+Map 1: 0(+1)/1	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+Loading data to table qk_t4_dev_alt_3.event_daily
+OK
+Time taken: 10.446 seconds
+OK
+Time taken: 0.026 seconds
+Query ID = hadoop_20261109120756_6e614059-da5e-4bc9-ae0f-ab332efcac97
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794212147064_0101)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+Loading data to table qk_t4_dev_alt_3.event_rejected
+OK
+Time taken: 0.772 seconds
+OK
+Time taken: 0.024 seconds
+Query ID = hadoop_20261109120757_b16fc407-8aa8-46c2-9f95-3891ba5d617a
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794212147064_0101)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+Loading data to table qk_t4_dev_alt_3.archive_audit
+OK
+Time taken: 0.568 seconds
+OK
+Time taken: 0.021 seconds
+Query ID = hadoop_20261109120758_e0230230-3d1b-4685-bc4c-eb23f103ad42
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794212147064_0101)
+
+Map 1: -/-	Reducer 2: 0/2	Reducer 3: 0/1	
+Map 1: 1/1	Reducer 2: 2/2	Reducer 3: 0(+1)/1	
+Map 1: 1/1	Reducer 2: 2/2	Reducer 3: 1/1	
+Loading data to table qk_t4_dev_alt_3.event_features
+OK
+Time taken: 1.153 seconds
+Query ID = hadoop_20261109120759_0362cd6f-417f-4f78-82a6-78ab1d3c3e43
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794212147064_0101)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+OK
+ARCHIVE_RECONCILIATION	42	8060963	8060927	36
+Time taken: 0.445 seconds, Fetched: 1 row(s)
+Query ID = hadoop_20261109120759_ff37b0c1-51c8-4d3d-bf75-fd02f6d7508a
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794212147064_0101)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+OK
+DAILY_ROWS	42	8060927	2015-07-01	2015-08-11
+Time taken: 0.349 seconds, Fetched: 1 row(s)
+Query ID = hadoop_20261109120800_b6830262-e150-4f0e-a409-1680ded3d752
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794212147064_0101)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+OK
+REJECTED_ROWS	36
+Time taken: 0.358 seconds, Fetched: 1 row(s)
+Query ID = hadoop_20261109120800_b9a58d38-e499-46b1-83be-8a7207fbeee2
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1794212147064_0101)
+
+Map 1: -/-	Reducer 2: 0/1	
+Map 1: 1/1	Reducer 2: 1/1	
+OK
+FEATURE_ROWS	8	2015-08-06	2015-08-13
+Time taken: 0.28 seconds, Fetched: 1 row(s)
+	Command being timed: "hive --hivevar database=qk_t4_dev_alt_3 --hivevar run_root=/user/hadoop/quant-kings/project/t4-dev-alt-3/task2 -f /home/hadoop/qkp/sql/02_task2_events.sql"
+	User time (seconds): 29.49
+	System time (seconds): 1.49
+	Percent of CPU this job got: 125%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:24.60
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 616216
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 351778
+	Voluntary context switches: 22172
+	Involuntary context switches: 13107
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1888
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

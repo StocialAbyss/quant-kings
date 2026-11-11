@@ -120,16 +120,26 @@ Twelve runs from `scripts/pipeline/timed_runs.sh`: 3 repeats × dev/full × refe
   - Task 3B reproduced `combined-full-01` exactly, GBTs included, confirming the determinism fix;
   - Task 4's Hive counts reconciled with the Spark evaluation.
 
-## Final submission runs (planned)
+## Final submission runs (10 November 2026, commit `255e3aa`, fresh cluster)
 
-These run on a fresh cluster on the final commit:
-- `final-full-ref-1` and `final-full-alt-1`, with `timing_summary.py --prefix final`;
-- the same input manifest and output checks as the timing series.
+Both runs were on a new reference cluster on the final code commit, one after the other in a fresh session. `final-full-ref-1` restaged the corpus first (353 s, excluded). Summary: `s3://<bucket>/evidence/project/timing-summary-final/`.
 
-They provide:
-- the dated fresh-session rerun for Appendix A;
-- the exported notebook;
-- per-datanode peak disk use and minimum free space;
-- the Task 4 baseline comparison.
+| Run | Processing | Streaming | Hive | Features | Downside | Task 3B | Hive 3B | Task 4 | Export | Checks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `final-full-ref-1` | 2,122 s (35.4 min) | 1,298 s | 29 s | 88 s | 170 s | 407 s | 51 s | 50 s | 30 s | all pass |
+| `final-full-alt-1` | 1,956 s (32.6 min) | 1,124 s | 27 s | 92 s | 181 s | 414 s | 44 s | 43 s | 32 s | all pass |
 
-The 12-run timing series above remains the assessed runtime comparison. Since `3d3ce88`, the code changes touch only the Task 4 stages (about 40 s), the sampler, and `downside_train`, which now also writes the baseline rows (a few seconds). The Streaming, Hive, feature and Task 3B stages are unchanged.
+These match the 12-run series:
+- The reference run falls inside the series range (2,056-2,147 s). The alternative run is 7 s above the top of its range (1,849-1,949 s), still well below every reference run.
+- The alternative was again faster: ×1.085 processing and ×1.155 Streaming.
+- The checks covered Task 2, the downside model, Task 3B and Task 4. Task 4 reconciled both the model and the `history_frequency` baseline with the Spark evaluation.
+
+**Disk (per-datanode NameNode JMX samples, `final-full-ref-1`):**
+
+| Node | Capacity | Peak DFS used | Peak non-DFS used | Peak total | Minimum remaining |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Core 1 | 194.4 GiB | 13.9 GiB | 4.4 GiB | 18.1 GiB (9.3%) | 175.9 GiB |
+| Core 2 | 194.4 GiB | 13.8 GiB | 4.6 GiB | 18.3 GiB (9.4%) | 175.9 GiB |
+| Primary `/mnt` | | | | 8.8 GiB | 18.2 GiB free |
+
+Disk was never a constraint: under 10% of each core volume was used. YARN memory, by contrast, reached the full 12,288 MB on a core node in every run, so memory is the binding resource on this cluster.

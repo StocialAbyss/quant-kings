@@ -1,0 +1,115 @@
+$ hadoop jar /usr/lib/hadoop-mapreduce/hadoop-streaming-3.4.1-amzn-2.jar -D mapreduce.job.name=QuantKings-Combined-t4-dev-ref-1 -D mapreduce.input.lineinputformat.linespermap=10 -D mapreduce.job.running.map.limit=4 -D mapreduce.map.memory.mb=2048 -D mapreduce.map.java.opts=-Xmx512m -D mapreduce.reduce.memory.mb=2048 -D mapreduce.reduce.java.opts=-Xmx512m -D mapreduce.job.reduces=1 -D mapreduce.output.textoutputformat.separator= -files /home/hadoop/qkp/scripts/task2/gdelt_stream.py -inputformat org.apache.hadoop.mapred.lib.NLineInputFormat -input /user/hadoop/quant-kings/project/t4-dev-ref-1/task2/archives.txt -output /user/hadoop/quant-kings/project/t4-dev-ref-1/task2/streaming -mapper python3 gdelt_stream.py mapper -reducer python3 gdelt_stream.py reducer
+packageJobJar: [] [/usr/lib/hadoop/hadoop-streaming-3.4.1-amzn-2.jar] /tmp/streamjob14559083363645090607.jar tmpDir=null
+2026-11-09 10:48:14,876 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ip-172-31-11-13.ap-southeast-2.compute.internal/172.31.11.13:8032
+2026-11-09 10:48:14,996 INFO client.AHSProxy: Connecting to Application History server at ip-172-31-11-13.ap-southeast-2.compute.internal/172.31.11.13:10200
+2026-11-09 10:48:15,052 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at ip-172-31-11-13.ap-southeast-2.compute.internal/172.31.11.13:8032
+2026-11-09 10:48:15,053 INFO client.AHSProxy: Connecting to Application History server at ip-172-31-11-13.ap-southeast-2.compute.internal/172.31.11.13:10200
+2026-11-09 10:48:15,239 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/hadoop/.staging/job_1794212147064_0045
+2026-11-09 10:48:15,535 INFO mapred.FileInputFormat: Total input files to process : 1
+2026-11-09 10:48:15,619 INFO mapreduce.JobSubmitter: number of splits:5
+2026-11-09 10:48:15,796 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1794212147064_0045
+2026-11-09 10:48:15,796 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-11-09 10:48:15,952 INFO conf.Configuration: resource-types.xml not found
+2026-11-09 10:48:15,952 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-11-09 10:48:16,000 INFO impl.YarnClientImpl: Submitted application application_1794212147064_0045
+2026-11-09 10:48:16,026 INFO mapreduce.Job: The url to track the job: http://ip-172-31-11-13.ap-southeast-2.compute.internal:20888/proxy/application_1794212147064_0045/
+2026-11-09 10:48:16,028 INFO mapreduce.Job: Running job: job_1794212147064_0045
+2026-11-09 10:48:22,090 INFO mapreduce.Job: Job job_1794212147064_0045 running in uber mode : false
+2026-11-09 10:48:22,091 INFO mapreduce.Job:  map 0% reduce 0%
+2026-11-09 10:48:38,187 INFO mapreduce.Job:  map 13% reduce 0%
+2026-11-09 10:48:42,205 INFO mapreduce.Job:  map 53% reduce 0%
+2026-11-09 10:49:10,333 INFO mapreduce.Job:  map 60% reduce 0%
+2026-11-09 10:49:27,397 INFO mapreduce.Job:  map 60% reduce 7%
+2026-11-09 10:49:31,410 INFO mapreduce.Job:  map 73% reduce 7%
+2026-11-09 10:49:39,451 INFO mapreduce.Job:  map 80% reduce 7%
+2026-11-09 10:49:45,472 INFO mapreduce.Job:  map 80% reduce 13%
+2026-11-09 10:49:53,504 INFO mapreduce.Job:  map 87% reduce 13%
+2026-11-09 10:49:54,507 INFO mapreduce.Job:  map 100% reduce 13%
+2026-11-09 10:49:55,511 INFO mapreduce.Job:  map 100% reduce 100%
+2026-11-09 10:49:55,519 INFO mapreduce.Job: Job job_1794212147064_0045 completed successfully
+2026-11-09 10:49:55,629 INFO mapreduce.Job: Counters: 55
+	File System Counters
+		FILE: Number of bytes read=80645
+		FILE: Number of bytes written=2137651
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=8359
+		HDFS: Number of bytes written=42577
+		HDFS: Number of read operations=20
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Killed map tasks=2
+		Launched map tasks=6
+		Launched reduce tasks=1
+		Other local map tasks=6
+		Total time spent by all maps in occupied slots (ms)=729608192
+		Total time spent by all reduces in occupied slots (ms)=87607296
+		Total time spent by all map tasks (ms)=356254
+		Total time spent by all reduce tasks (ms)=42777
+		Total vcore-milliseconds taken by all map tasks=356254
+		Total vcore-milliseconds taken by all reduce tasks=42777
+		Total megabyte-milliseconds taken by all map tasks=729608192
+		Total megabyte-milliseconds taken by all reduce tasks=87607296
+	Map-Reduce Framework
+		Map input records=42
+		Map output records=918
+		Map output bytes=210268
+		Map output materialized bytes=82389
+		Input split bytes=875
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=120
+		Reduce shuffle bytes=82389
+		Reduce input records=918
+		Reduce output records=120
+		Spilled Records=1836
+		Shuffled Maps =5
+		Failed Shuffles=0
+		Merged Map outputs=5
+		GC time elapsed (ms)=233
+		CPU time spent (ms)=141960
+		Physical memory (bytes) snapshot=2823286784
+		Virtual memory (bytes) snapshot=14519128064
+		Total committed heap usage (bytes)=2381316096
+		Peak Map Physical memory (bytes)=781864960
+		Peak Map Virtual memory (bytes)=5039632384
+		Peak Reduce Physical memory (bytes)=334884864
+		Peak Reduce Virtual memory (bytes)=2436206592
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=7484
+	File Output Format Counters 
+		Bytes Written=42577
+2026-11-09 10:49:55,629 INFO streaming.StreamJob: Output directory: /user/hadoop/quant-kings/project/t4-dev-ref-1/task2/streaming
+	Command being timed: "hadoop jar /usr/lib/hadoop-mapreduce/hadoop-streaming-3.4.1-amzn-2.jar -D mapreduce.job.name=QuantKings-Combined-t4-dev-ref-1 -D mapreduce.input.lineinputformat.linespermap=10 -D mapreduce.job.running.map.limit=4 -D mapreduce.map.memory.mb=2048 -D mapreduce.map.java.opts=-Xmx512m -D mapreduce.reduce.memory.mb=2048 -D mapreduce.reduce.java.opts=-Xmx512m -D mapreduce.job.reduces=1 -D mapreduce.output.textoutputformat.separator= -files /home/hadoop/qkp/scripts/task2/gdelt_stream.py -inputformat org.apache.hadoop.mapred.lib.NLineInputFormat -input /user/hadoop/quant-kings/project/t4-dev-ref-1/task2/archives.txt -output /user/hadoop/quant-kings/project/t4-dev-ref-1/task2/streaming -mapper python3 gdelt_stream.py mapper -reducer python3 gdelt_stream.py reducer"
+	User time (seconds): 8.56
+	System time (seconds): 0.45
+	Percent of CPU this job got: 8%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:44.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 336496
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 90777
+	Voluntary context switches: 9502
+	Involuntary context switches: 3943
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1376
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
