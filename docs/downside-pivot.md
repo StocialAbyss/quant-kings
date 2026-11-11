@@ -47,11 +47,11 @@ Use EMR 7.10.0, one primary and two core m5.xlarge, 30 GiB roots, 200 GiB gp3 pe
 
 Save the new labelled feature table, models, cutoff probability/alert references and historical research watchlist under a new S3/HDFS namespace. Preserve the executed notebook. In a fresh Spark application, reload complete pipelines and verify all probabilities and selected alerts. Verify immutable inputs and terminate compute after evidence collection.
 
-Status: executed on daryl; see current evaluations and evidence. New-target final evaluation, risk-specific Task 4 analyses, combined notebook, repeated full-project benchmark and submission report remain pending.
+Status: executed on daryl. The 2017 evaluation, Task 4 analyses, combined notebook, repeated full-project benchmark and report followed; see `SUBMISSION.md`.
 
 ## Executed pilot result
 
-Selected D1_logistic8 using 2014/2015. The 2016 weekly AP is 0.407838, versus 0.409380 for historical_sigma. Alert precision 44.75%, event recall 15.05%. Registered credible-advantage assessment: not established. See [all evaluations](../evaluations.md). Earlier work is preserved in [the prior guideline](../projectguideline-continuation-archive-20261102.md) and [prior evaluations](../evaluations-continuation-archive-20261102.md).
+Selected D1_logistic8 using 2014/2015. The 2016 weekly AP is 0.407838, versus 0.409380 for historical_sigma. Alert precision 44.75%, event recall 15.05%. Registered credible-advantage assessment: not established.
 
 ## Execution and reproducibility closure
 

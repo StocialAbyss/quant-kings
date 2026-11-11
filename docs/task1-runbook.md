@@ -78,7 +78,7 @@ Run `python scripts/verify_task1_checkpoint.py` offline to reconcile the committ
 
 ## Remaining assessed work
 
-Task 2 stays paused. Resolve prediction cutoff/price field, session gaps and external-feature availability before implementing labels/features. Actual Hadoop Streaming, Hive, Spark ML, exported notebook and saved-model reproduction remain later work.
+The prediction cutoff, price field, session gaps and external-feature availability were resolved in `docs/task2-pipeline.md`. Hadoop Streaming, Hive, Spark ML, the exported notebook and saved-model reproduction were completed later (`docs/combined-pipeline.md`).
 
 Compare reference and justified alternative resources using identical inputs/output checks, the median of three runs and measured resource use/trade-offs. If 60 minutes is infeasible, identify bottlenecks and propose an enhanced plan. Preserve evidence before terminating paid resources.
 

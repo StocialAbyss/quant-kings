@@ -30,7 +30,7 @@ Report net price-based return, weekly observed maximum drawdown (including tradi
 
 Record every feature/frequency decision, monthly model schedule, all fitted checkpoints, final model reload checks and reference forecasts. A second Spark application reproduces every final 2016 predictor/month schedule from enriched raw inputs. Retain the executed notebook, YARN and HDFS checks, complete paginated S3 manifest and actual instance/volume cleanup.
 
-Use the same EMR 7.10.0 reference configuration (one primary/two core m5.xlarge, 30 GiB roots, 200 GiB gp3 per core, replication 2, two executors × two cores/6 GiB). Use one automatically terminating cluster for this complete bounded run. No default promotion. The full raw Hadoop Streaming/Hive/Spark runtime benchmark and repeated workload/resource comparison are separate pending submission work.
+Use the same EMR 7.10.0 reference configuration (one primary/two core m5.xlarge, 30 GiB roots, 200 GiB gp3 per core, replication 2, two executors × two cores/6 GiB). Use one automatically terminating cluster for this complete bounded run. No default promotion. The full raw Hadoop Streaming/Hive/Spark runtime benchmark and repeated workload/resource comparison were run later in the combined pipeline (`docs/combined-pipeline.md`).
 
 Status: executed; see results below.
 
@@ -189,11 +189,11 @@ The simulated results use source prices only. They exclude dividends, cash inter
 
 - Original 2016 refit error: 1.7430501486614958e-13; alert changes 0.
 - Enriched breadth inputs, all fitted checkpoints, monthly schedules, cutoff references, full weekly metrics and policy ledgers remain in the recorded S3 run prefix.
-- Stop the model search after this bounded experiment. Preserve the default prototype and report both positive and negative findings. Full raw Hadoop Streaming/Hive/Spark runtime, repeated workload/resource benchmarks and the final combined submission remain separate work.
+- Stop the model search after this bounded experiment. Preserve the default prototype and report both positive and negative findings. The raw-data runtime benchmarks and the combined submission were completed later (`docs/combined-pipeline.md`).
 
 ### Replaying this component on fresh EMR
 
-Use the recorded reference configuration and helper files from `scripts/recovery`, with `config/downside-actions-plan.json` staged in the same working folder. Install the pinned notebook dependencies recorded in launch.json. Always choose a new run ID and output prefix; the exported notebooks record the original ID and must not overwrite archived evidence. Keep the frozen input inventory and model settings unchanged. This replay covers this component, not the pending full raw-data submission notebook.
+Use the recorded reference configuration and helper files from `scripts/recovery`, with `config/downside-actions-plan.json` staged in the same working folder. Install the pinned notebook dependencies recorded in launch.json. Always choose a new run ID and output prefix; the exported notebooks record the original ID and must not overwrite archived evidence. Keep the frozen input inventory and model settings unchanged. This replay covers this component only; the full raw-data submission notebook is described in `docs/combined-pipeline.md`.
 
 Run `execute_downside_actions.py` for model development/reload, then the read-only `diagnose_action_quotes.py` and `run_action_policy_supplement.py --audit-only` availability checks. Run `execute_action_policy_supplement.py` for the original yearwise-gated policy, followed by `collect_action_policy_supplement.py` for all five application and HDFS/manifest checks. Pass the same new run ID and staged plan to every command; stage custom helper modules through Spark --py-files as shown in the notebook runners. The delayed variant is availability-audit only and is not used for returns.
 

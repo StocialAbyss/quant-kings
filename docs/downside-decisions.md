@@ -110,7 +110,7 @@ The independent aggregate audit passed: branch decision, early-only selections, 
 
 The follow-up reference EMR cluster terminated after successful completion; all three captured EC2 instances are terminated and all seven captured EBS volumes are absent. The first threshold run also terminated and removed its three instances/seven volumes before follow-up provisioning: six instances and fourteen volumes removed across the two sequential runs. Main and the current default are unchanged.
 
-See [compact results](../evidence/downside-decisions/summary.json), [verification](../evidence/downside-decisions/aggregate-checks.json), [evidence index](../evidence/downside-decisions/README.md) and [reusable notebook](../notebooks/Downside_Decisions.ipynb). Full weekly aggregates, every fit and prediction references are archived in S3. The separate raw-data/repeated resource benchmark and final combined coursework notebook remain pending.
+See [compact results](../evidence/downside-decisions/summary.json), [verification](../evidence/downside-decisions/aggregate-checks.json), [evidence index](../evidence/downside-decisions/README.md) and [reusable notebook](../notebooks/Downside_Decisions.ipynb). Full weekly aggregates, every fit and prediction references are archived in S3. The raw-data resource benchmark and the combined coursework notebook were completed later (`docs/combined-pipeline.md`).
 
 The privately retained first threshold-only notebook and [first-run aggregate results](../evidence/downside-decisions/threshold-v1/summary.json) preserve its successful operating-point stop. Both runs reproduced the same curves; the independent audit verified that their clusters did not overlap.
 

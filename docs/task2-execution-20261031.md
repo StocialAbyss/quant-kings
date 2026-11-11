@@ -102,7 +102,7 @@ The full runner ran 08:39:33.356–09:09:25.909 UTC. Startup and staging are sep
 
 Five-second samples recorded full-run host used-memory peaks of **8.39 GiB primary**, **5.90 GiB core** and **5.33 GiB core**. Each node had 357 full-run samples. These include operating system/services and monitoring, are lower bounds between samples, and are not executor heap peaks. Java RSS sums can double-count shared pages. [Memory evidence](../evidence/task2/memory-summary-20261031.json) explains the method.
 
-These are single preparation runs. The required comparison on identical inputs, median of three runs, and assessed raw-to-model/final-output runtime remain future work. This does not establish the complete project fits 60 minutes.
+These are single preparation runs. The comparison on identical inputs, the median of three runs and the assessed raw-to-output runtime were measured later (`docs/combined-pipeline.md`): median full-profile processing 34.8 minutes.
 
 ## Saved outputs and shutdown
 

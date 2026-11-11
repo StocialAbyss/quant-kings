@@ -49,7 +49,6 @@ These files record how the project reached its current design. None of them is n
 | `notebooks/*_Executed.ipynb`, `notebooks/Task2_Corpus_Pipeline.ipynb`, `notebooks/Downside_Decisions.ipynb` | Earlier experiments and stage notebooks. The model-selection experiments cited in report section 4 are `Downside_Pilot`, `Downside_Refinement`, `Downside_Decisions` and `Accuracy_Benchmark`. |
 | `docs/downside-*.md`, `docs/accuracy-benchmark.md` | The downside model's experiment records (report section 4) |
 | `docs/task3-*.md`, `docs/task4-analysis-plan.md`, `docs/task4-execution-20261101.md`, `sql/03_task4_analytics.sql`, `scripts/task3/`, `scripts/task4/` (except `downside_report.py`) | The earlier continuation and reversal models, replaced by the downside watchlist |
-| `projectguideline*.md`, `projectpipeline.md`, `evaluations*.md`, `docs/project-direction-proposal-20261031.md`, `docs/model-improvement-plan-20261102.md` | Team planning and handoff notes written during the project |
 | `evidence/` folders other than those listed above | Evidence for the earlier experiments |
 
 Raw data and bulk outputs stay in S3, not in this repository (`.gitignore`). `evidence/task1/raw-manifest.jsonl` identifies every original by S3 key, size and SHA-256.

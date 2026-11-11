@@ -21,4 +21,4 @@ Full application evidence is saved under `evidence/model-review/RUN/`; models, r
 
 Confirm both applications report SUCCEEDED, HDFS reports HEALTHY with replication 2, every saved model reload reproduces its reference scores within 1e-10, and the executed notebook has no error outputs. Retain the runtime record and actual EC2/EBS configuration. Shut down the cluster after persistence, verify every instance terminated and its attached volumes disappeared, and compare the original Task 2/3/4 object inventories. Retained S3 evidence continues to use storage.
 
-Read [evaluations.md](../evaluations.md) for all candidate scores, cohort counts and business limitations. The final full-project notebook, median-of-three comparison and report remain separate project work. Repeatedly searching this same 2017 period cannot produce an untouched test set.
+The full-project notebook, median-of-three comparison and report were completed later for the downside watchlist (see `SUBMISSION.md`). Repeatedly searching this same 2017 period cannot produce an untouched test set.

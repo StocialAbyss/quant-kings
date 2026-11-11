@@ -30,7 +30,7 @@ First reproduce the original frozen pilot PipelineModel against its saved 2016 p
 
 Use the same reference resources: EMR 7.10.0; one primary and two core m5.xlarge; 30 GiB roots; one 200 GiB gp3 per core, 3,000 IOPS/125 MiB/s; HDFS replication 2; two executors with two cores and 6 GiB heap; no task nodes/autoscaling. Record actual primary scratch storage. Preserve evidence and automatically terminate compute after completion or failure.
 
-Stage timings here start from saved prepared data and cover model fitting, scoring and comparisons. They do **not** satisfy the coursework's raw MapReduce/Hive/Spark benchmark, its input-growth test or its resource comparison. That work remains separate.
+Stage timings here start from saved prepared data and cover model fitting, scoring and comparisons. They do **not** satisfy the coursework's raw MapReduce/Hive/Spark benchmark, its input-growth test or its resource comparison. Those were measured later in the combined pipeline (`docs/combined-pipeline.md`).
 
 Status: executed; see results below.
 
@@ -132,7 +132,7 @@ The strongest observed 2016 heuristic is historical_sigma. Intervals use circula
 
 [Development aggregates](../evidence/accuracy-benchmark/development.json), [frozen early selection](../evidence/accuracy-benchmark/early-selection.json), [fresh reload](../evidence/accuracy-benchmark/reload.json), [runtime](../evidence/accuracy-benchmark/runtime.json), [verification](../evidence/accuracy-benchmark/verification.json), [cleanup](../evidence/accuracy-benchmark/cleanup.json), [artifact manifest](../evidence/accuracy-benchmark/artifact-manifest.json), and [executed notebook](../notebooks/Accuracy_Benchmark_Executed.ipynb). Complete weekly results and per-fold snapshots remain under the recorded S3 run prefix.
 
-**Scope:** this finishes the requested model-accuracy benchmark. The full raw-data MapReduce/Hive/Spark benchmark, repeated resource comparison and workload-growth experiment remain pending. No default prototype was changed and no hyperparameter tuning was started.
+**Scope:** this finished the requested model-accuracy benchmark. The full raw-data MapReduce/Hive/Spark benchmark, repeated resource comparison and workload-growth experiment were run later in the combined pipeline (`docs/combined-pipeline.md`). No default prototype was changed and no hyperparameter tuning was started.
 
 
 ## Interpretation

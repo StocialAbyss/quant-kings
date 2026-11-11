@@ -118,4 +118,4 @@ Bucket: `quant-kings-corpus-043472819396-ap-southeast-2-an`.
 
 Compute termination was requested only after artifacts, reload checks, runtime evidence and final memory samples were saved. The cluster reached TERMINATED at **01:51:35.542 UTC (09:51:35 Singapore time)**. All three instances were terminated and all seven attached volumes were gone on verification. The completed run record preserves this state. Main remains unchanged.
 
-Task 4 business analytics, the combined final notebook/fresh-session submission rerun, median-of-three end-to-end comparison, final report and team ZIP remain future project work. Task 3 does not by itself complete those requirements.
+Task 4 business analytics, the combined final notebook/fresh-session submission rerun, median-of-three end-to-end comparison, final report and team ZIP were completed later for the downside watchlist (`docs/combined-pipeline.md`); this Task 3 record does not cover them.

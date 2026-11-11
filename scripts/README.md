@@ -1,6 +1,6 @@
 # Scripts: current and historical roles
 
-Start with [the project handoff](../projectpipeline.md#handoff-start-here) and [the concise guideline](../projectguideline.md). Task 2 has been executed; the remaining work is the combined downside notebook and full-project benchmark, not a paused corpus-preparation task.
+Start with [SUBMISSION.md](../SUBMISSION.md) and [docs/combined-pipeline.md](../docs/combined-pipeline.md). The scripts the submission runs are in `pipeline/`, `task2/`, `task3b/`, `task4/downside_report.py` and `recovery/`; the other folders hold earlier work kept for traceability.
 
 | Location | Role |
 | --- | --- |

@@ -14,4 +14,4 @@ python -m unittest discover -s tests -v
 
 The full synthetic test suite requires PySpark/Java; GitHub CI supplies those. Local or CI checks do not replace EMR evidence. Do not install another Spark over EMR's bundled one.
 
-Task 2 is paused. Historical SQL/stock-inspection helpers remain, but were not executed as Task 1's four-source audit. Future Hive work must explicitly use the current `/user/hadoop/quant-kings/raw/prices` location, rather than the old starter `/user/hadoop/stock_volatility/...` path.
+Task 2 was completed later (`docs/task2-pipeline.md`). The historical SQL/stock-inspection helpers were not part of Task 1's four-source audit. Hive work uses `/user/hadoop/quant-kings/raw/prices`, not the old starter `/user/hadoop/stock_volatility/...` path.

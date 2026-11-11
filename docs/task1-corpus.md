@@ -32,4 +32,4 @@ The old seeded 300-submission sample is retained in `data/sec-filings-superseded
 
 The 23 price quality flags and 689 GDELT flags were measured; no cleaned modelling dataset has been materialized. No universal stock/entity mapping or external-feature availability rule is established.
 
-Task 2 is paused. Resolve the existing design discrepancy first: `config/project.json` and `docs/project-scope.md` retain Friday/open-price forecasting; the later saved draft plan describes daily close-price forecasts. This Task 1 update preserves the existing target definition and flags the decision for explicit resolution.
+At the time of this Task 1 update, the forecasting design was still being settled. Task 2 was completed later (`docs/task2-pipeline.md`), and the final target is set out in `docs/downside-pivot.md`.

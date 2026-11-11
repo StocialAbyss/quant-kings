@@ -1,6 +1,6 @@
 # Downside benchmark: single held-out 2017 test
 
-Registered 8 November 2026, before any 2017 downside data was read. This completes Task 3's required held-out evaluation for the agreed benchmark in [projectguideline.md](../projectguideline.md). There is **no fitting, selection or tuning**: the model, features, target, review fractions and baselines are the ones frozen on 3 November.
+Registered 8 November 2026, before any 2017 downside data was read. This completes Task 3's required held-out evaluation for the agreed benchmark, the risk-only logistic regression `S0_risk_only`. There is **no fitting, selection or tuning**: the model, features, target, review fractions and baselines are the ones frozen on 3 November.
 
 ## What is tested
 

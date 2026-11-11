@@ -1,6 +1,6 @@
 # Rerun the direct-target and enhanced-feature experiment
 
-The experiment uses the fixed [research plan](model-improvement-plan-20261102.md) and `config/improvement-plan.json`. Its source records distinguish model execution from the separate price-diagnostic helper. Existing Task 2/3/4 and 1 November review outputs must remain unchanged. Use a fresh run ID and the actual source/asset versions in `evidence/improvement/launch-20261102.json`.
+The experiment uses the fixed plan in `config/improvement-plan.json`. Its source records distinguish model execution from the separate price-diagnostic helper. Existing Task 2/3/4 and 1 November review outputs must remain unchanged. Use a fresh run ID and the actual source/asset versions in `evidence/improvement/launch-20261102.json`.
 
 ## Inputs and environment
 
@@ -48,4 +48,4 @@ Unknown held/benchmark prices and subsequent unknown drift are retained. The rep
 
 ## Verification and cleanup
 
-Retain successful EMR step IDs, YARN application reports, HDFS health/replication/usage, source/configuration versions, actual EC2/EBS allocation and the exported notebook. Check all four new reload differences and selective mismatches, both original-control comparisons, cohort counts, and original input/output inventories. Only small aggregate metrics may be collected for local report/plot generation. Preserve failures honestly. Terminate the cluster after all evidence is saved and verify every instance and attached volume is gone. The full-project timing/resource benchmark and combined final submission remain separate work.
+Retain successful EMR step IDs, YARN application reports, HDFS health/replication/usage, source/configuration versions, actual EC2/EBS allocation and the exported notebook. Check all four new reload differences and selective mismatches, both original-control comparisons, cohort counts, and original input/output inventories. Only small aggregate metrics may be collected for local report/plot generation. Preserve failures honestly. Terminate the cluster after all evidence is saved and verify every instance and attached volume is gone. The full-project timing/resource benchmark and the combined submission were completed later (`docs/combined-pipeline.md`).

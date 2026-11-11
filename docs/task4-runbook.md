@@ -23,5 +23,5 @@ This produces four labelled SVG figures. Quarter/error plots compare each arm's 
 7. Verify notebook status completed, runtime application SUCCEEDED, healthy HDFS/replication 2, source/prediction matching, full Task 3 metric reconciliation and linear component reconstruction within 1e-10. Retain expected/actual checks, source versions, SQL and job locators. Host samples include OS/services and are lower-bound sampled peaks, not executor heaps.
 8. Preserve notebook, logs, aggregates, figures and evidence in S3/Git as appropriate. Stop samplers and wait for final samples, terminate the cluster, and verify all temporary instances/attached volumes are removed. The original prepared tables and model outputs remain private S3 assets.
 
-This Task 4 notebook is not the final combined end-to-end submission notebook. The full raw-to-final-output, median-of-three development/full resource comparison, final report/team ZIP and required combined rerun remain separate project work.
+This Task 4 notebook is not the combined end-to-end submission notebook; that notebook, the median-of-three resource comparison and the combined reruns are in `docs/combined-pipeline.md`.
 

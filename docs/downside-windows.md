@@ -141,7 +141,7 @@ Selected 2016 weekly AP 0.407838 versus expanding 0.407838 and the strongest ris
 
 [Development aggregates](../evidence/downside-windows/development.json), [window gates](../evidence/downside-windows/window-checks.json), [frozen selection](../evidence/downside-windows/early-selection.json), [fresh reload](../evidence/downside-windows/reload.json), [runtime](../evidence/downside-windows/runtime.json), [verification](../evidence/downside-windows/verification.json), [cleanup](../evidence/downside-windows/cleanup.json), [artifact manifest](../evidence/downside-windows/artifact-manifest.json), and [executed notebook](../notebooks/Downside_Windows_Executed.ipynb).
 
-This completes the authorised annual-origin history-length experiment. No default-model promotion, new 2017 evaluation, profit test or monthly retraining. The full raw-data Hadoop Streaming/Hive/Spark benchmark and repeated workload/resource comparison remain pending.
+This completes the authorised annual-origin history-length experiment. No default-model promotion, new 2017 evaluation, profit test or monthly retraining. The raw-data benchmark and workload/resource comparison were run later in the combined pipeline (`docs/combined-pipeline.md`).
 
 
 ## Verified closure

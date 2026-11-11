@@ -1,6 +1,6 @@
 # Notebook navigation
 
-Read [the handoff checklist](../projectpipeline.md#handoff-start-here) before running notebooks. The current project uses a risk-only downside benchmark, standard 10% model comparisons and an optional 15% analyst watchlist.
+Start with [SUBMISSION.md](../SUBMISSION.md). The submission notebook is `QuantKings_Combined_Pipeline.ipynb`; the others are earlier experiments kept for traceability. The project uses a risk-only downside benchmark with a 10% analyst watchlist.
 
 | Notebook(s) | Status and purpose |
 | --- | --- |

@@ -1,5 +1,5 @@
 {
-  "title": "Quant Kings: When Do Stock Trends Continue or Reverse?",
+  "title": "Quant Kings: Task 2 preparation settings",
   "horizon_trading_days": null,
   "scope_start": "2013-02-08",
   "scope_end": "2017-12-29",
@@ -47,7 +47,7 @@
     "volume_x_tone"
   ],
   "seed": 1234,
-  "status": "Tasks 1-4 executed on daryl; Task 4 verified 1 November 2026. Combined benchmark and final submission pending.",
+  "status": "Scope, cleaning thresholds, basket and feature settings used by every combined run. The submitted downside watchlist is defined in config/downside-test-plan.json and Task 3B in config/task3b-peer-plan.json.",
   "prediction_time": "00:00 UTC on first panel session in each Friday-through-Thursday bucket; stock features through preceding session",
   "target_price_field": "open",
   "target_definition": "log(next weekly anchor open / current anchor open) minus eligible-cohort mean; holidays may change session count",

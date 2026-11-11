@@ -32,4 +32,4 @@ The user obtained the file during the acquisition walkthrough, but the exact dow
 4. Run the distributed inspector and record actual rows, full date coverage, series counts, missing/invalid values and duplicate-key findings.
 5. Keep the raw CSV outside Git and preserve run/application IDs with measured evidence.
 
-Full row count, last date, number of series, quality findings, HDFS location and assessed EMR execution are pending. No model results are claimed.
+When this record was written, the row count, last date, number of series, quality findings, HDFS location and EMR execution had not yet been measured; the note at the top gives the final values. No model results are claimed.

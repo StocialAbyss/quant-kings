@@ -32,7 +32,7 @@ A third fresh Spark application reloads the saved S3 PipelineModels without fit,
 
 Use EMR 7.10.0 with one primary/two core m5.xlarge, 30 GiB roots, 200 GiB gp3 per core, HDFS replication 2, two Spark executors with two cores/6 GiB and no dynamic allocation/task nodes/autoscaling. Read the 12 MB prepared inputs directly from S3; preserve HDFS-written model/output artifacts through direct SDK uploads without S3 DeleteObject permission. Retain resource samples and terminate compute after evidence is safe.
 
-This Task 3 run is not the required median-of-three raw-to-output performance/scalability comparison. The final combined notebook, Task 4 analytics and complete-project benchmark remain separate submission work.
+This Task 3 run is not the median-of-three raw-to-output performance comparison; that comparison, the combined notebook and the Task 4 analytics were completed later (`docs/combined-pipeline.md`).
 
 Implementation references: [Spark ML pipelines and persistence](https://spark.apache.org/docs/3.5.6/ml-pipeline.html), [regression algorithms](https://spark.apache.org/docs/3.5.6/ml-classification-regression.html). EMR's actual bundled version is recorded at execution; 3.5.6 documentation/CI is a compatible development reference, not a replacement Spark installation on EMR.
 
