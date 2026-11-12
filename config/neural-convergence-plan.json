@@ -1,0 +1,50 @@
+{
+  "version": "20261112-neural-convergence-v1",
+  "target": "A closing price <= 95% of entry-session open within 20 consecutive sessions",
+  "training": "2013-2015; complete labels end before 2016-01-01",
+  "validation_year": 2016,
+  "assessment_year": 2017,
+  "scope": "Exploratory follow-up after prior 2016/2017 exposure; not independent confirmation",
+  "seeds": [
+    1234,
+    2026,
+    3407
+  ],
+  "iteration_budgets": [
+    100,
+    300,
+    500
+  ],
+  "width": 8,
+  "fit_cap": 6,
+  "features": [
+    "raw_move_5",
+    "raw_move_20",
+    "sigma_20",
+    "downside_deviation_20",
+    "drawdown_60",
+    "log_relative_volume_20",
+    "daily_range",
+    "history_event_frequency_60"
+  ],
+  "primary_fraction": 0.1,
+  "optional_fraction": 0.15,
+  "mlp": {
+    "tol": 0.000001,
+    "block_size": 128,
+    "solver": "l-bfgs"
+  },
+  "selection": "Highest 2016 mean weekly ensemble AP; lower Brier, higher recall, lower iteration budget. Include original E100; never choose a seed or use 2017 for selection.",
+  "cohorts": {
+    "2016": {
+      "forecasts": 26220,
+      "rows": 24212,
+      "events": 7283
+    },
+    "2017": {
+      "forecasts": 26035,
+      "rows": 24019,
+      "events": 5015
+    }
+  }
+}
