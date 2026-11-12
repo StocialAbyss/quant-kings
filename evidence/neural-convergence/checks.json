@@ -1,0 +1,29 @@
+{
+  "source_commit": "0e51d2a059e09633c8d7a0a4b65bbec05fcb6834",
+  "ci": {
+    "url": "https://github.com/StocialAbyss/quant-kings/actions/runs/43220274707",
+    "conclusion": "success",
+    "tests_run": 170,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "independent_aggregate_checks": {
+    "passed": 224,
+    "failed": 0
+  },
+  "fresh_reload_comparisons": {
+    "passed": 24,
+    "failed": 0
+  },
+  "cleanup": {
+    "checked_utc": "2026-11-12 13:08:36.012507+00:00",
+    "cluster_state": "TERMINATED",
+    "tracked_instances": 3,
+    "terminated_instances": 3,
+    "tracked_volumes": 7,
+    "remaining_volumes": 0
+  },
+  "default_model_changed": false,
+  "selected_budget": 100
+}

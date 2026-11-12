@@ -1,6 +1,6 @@
 # Neural convergence follow-up
 
-Registered 12 November 2026 following the user's request to test longer neural-network training. Status: implemented; execution results will be recorded separately. The original [neural comparison](neural-network-comparison.md) is preserved.
+Registered 12 November 2026 following the user's request to test longer neural-network training. Status: completed; independently verified results are recorded below. The original [neural comparison](neural-network-comparison.md) is preserved.
 
 ## Fixed experiment
 
@@ -39,3 +39,39 @@ Use a single automatically terminating cluster, with termination on step failure
 ## Validation
 
 The added tests check fixed protocol rejection, complete seed/budget coverage, validation-only selection (including retaining E100), duplicate/missing candidate rejection, unchanged architecture/preprocessing and actual Spark model save/reload. Existing CI also compiles all scripts and runs the complete test suite.
+
+## Executed results — 12 November 2026
+
+**Increasing the iteration budget did not improve validation performance.** The registered selection retained E100, the original three-seed ensemble, before reading the 2017 frame. No default model was changed.
+
+### Validation (2016)
+
+| Model | Weekly AP | Brier (lower is better) | Precision | Recall |
+| --- | ---: | ---: | ---: | ---: |
+| Frozen risk-only | 0.40938 | 0.20828 | 44.94% | 15.12% |
+| Matched logistic | 0.40784 | 0.21165 | 44.75% | 15.05% |
+| Neural 100 iterations | 0.39235 | 0.21366 | 43.81% | 14.72% |
+| Neural 300 iterations | 0.39226 | 0.21384 | 43.52% | 14.62% |
+| Neural 500 iterations | 0.39158 | 0.21388 | 43.65% | 14.66% |
+
+All three budgets use 24,212 realised outcomes, 7,283 events and 49 evaluated weeks. Selection was based on weekly AP, not ordinary accuracy or training loss. At five decimal places, the 300-iteration AP is nearly unchanged; the 500-iteration AP is slightly lower. Neither longer budget improved Brier, precision or recall relative to E100 in this run.
+
+Mean final training objective across the three seeds decreased from 0.58142 at 100 iterations to 0.58025 at 300 and 0.58009 at 500. Better training fit did not translate into better validation ranking. All six new fits reached their registered iteration caps; this study does not establish convergence.
+
+### Fixed exploratory assessment (2017)
+
+Because E100 was retained, the original result reproduced exactly: weekly AP **0.34194**, precision **42.14%**, recall **20.36%**, alert accuracy **77.53%** and Brier **0.16259** at the primary 10% alert budget. Matched logistic remained ahead on point AP (**0.34967**); risk-only remained the benchmark (**0.31303**). The optional 15% watchlist is unchanged.
+
+The 300- and 500-iteration ensembles were not evaluated on 2017, because they lost validation selection. Do not use this assessment to choose a different iteration budget. Further comparisons remain exploratory after prior validation/test exposure.
+
+### Verification and continuation
+
+The source commit `0e51d2a059e09633c8d7a0a4b65bbec05fcb6834` passed [all 170 CI tests](https://github.com/StocialAbyss/quant-kings/actions/runs/43220274707). Independent verification passed **224 aggregate checks**, including training cohort, seed/budget coverage, selection timing, confusion-count arithmetic and weekly summaries. All **24 fresh-application reload comparisons** passed for all 11 pipelines and three ensembles. The four reused baseline validation forecasts and frozen risk forecasts reproduced.
+
+Both YARN applications succeeded, HDFS was healthy with replication 2, and all **306 output objects / 12,567,282 logical bytes** reconciled with HDFS and the complete export inventory. The genuine notebook executed all three code cells without errors. Development took **5.19 minutes** and fresh reload **2.43 minutes**; these isolated experiment timings do not replace the assessed full-project runtime benchmark.
+
+Read [aggregate results](../evidence/neural-convergence/summary.json), [independent checks](../evidence/neural-convergence/aggregate-verification.json) and the [reusable notebook](../notebooks/Downside_Neural_Convergence.ipynb). Original executed outputs, model pipelines and operational records remain in the private experiment evidence. The reusable notebook has outputs cleared and requires a new run ID and private runtime.
+
+Keep the existing benchmark and original neural result. More iterations alone have not earned adoption. A smaller network is a separate possible next experiment; agree its validation-only protocol before fitting, and preserve this negative result.
+
+Cleanup verified after completion: the experiment cluster terminated normally, all three tracked EC2 instances terminated, and none of the seven tracked EBS volumes remained. See [execution checks](../evidence/neural-convergence/checks.json).

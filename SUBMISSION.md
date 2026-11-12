@@ -52,6 +52,12 @@ Keep risk-only as the benchmark and 15% as an optional watchlist operating point
 
 Verification recorded 218 passing aggregate checks and 20 passing fresh-application reload comparisons. The experiment cluster terminated and its tracked volumes were removed. Agree a new validation-only experiment before changing the registered design; preserve this completed result.
 
+## Longer-training neural follow-up (12 November 2026)
+
+The [controlled 100/300/500-iteration comparison](docs/neural-convergence.md) is complete on `daryl`. Validation retained the original 100-iteration ensemble: weekly AP 0.39235 versus 0.39226 at 300 iterations and 0.39158 at 500. Longer training reduced training loss without improving validation AP. Matched logistic scored 0.40784 on the same validation period.
+
+See [aggregate scores](evidence/neural-convergence/summary.json), [224 passing aggregate checks](evidence/neural-convergence/aggregate-verification.json), and the [reusable notebook](notebooks/Downside_Neural_Convergence.ipynb). All 170 CI tests and 24 fresh-application reload comparisons passed. Risk-only remains the benchmark; the 15% optional watchlist and original neural result remain unchanged. This is an exploratory supplement; the report PDF has not been edited.
+
 ## Reading order
 
 1. `report.pdf`.
