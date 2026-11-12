@@ -1,0 +1,34 @@
+{
+  "source_commit": "02d3adca9533484082f02c086f362f90ff4464c7",
+  "ci": {
+    "url": "https://github.com/StocialAbyss/quant-kings/actions/runs/43193487097",
+    "conclusion": "success",
+    "tests_run": 167,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "independent_aggregate_checks": {
+    "passed": 218,
+    "failed": 0
+  },
+  "fresh_reload_comparisons": {
+    "passed": 20,
+    "failed": 0
+  },
+  "cleanup": {
+    "checked_utc": "2026-11-12T10:03:09.980916+00:00",
+    "cluster_state": "TERMINATED",
+    "tracked_instances": 3,
+    "terminated_instances": 3,
+    "tracked_volumes": 7,
+    "remaining_volumes": 0
+  },
+  "publication": {
+    "branch": "daryl",
+    "imported_mowli_commit": "47abe7e2790c853dab7f66e776ec782bb7327f1d",
+    "scope": "Aggregate results and reusable notebook; original executed notebook and operational records retained privately",
+    "main_unchanged": true,
+    "mowli_unchanged": true
+  }
+}
