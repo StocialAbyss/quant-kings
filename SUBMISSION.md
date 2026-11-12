@@ -34,11 +34,30 @@ Start here. This file lists what to read and run, and which files are current. E
 | Data dictionary | `docs/data-dictionary.md` |
 | Report numbers recomputed from the evidence | `python3 scripts/verify_report_numbers.py`; result in `evidence/project/verification/report-numbers.md` |
 
+## Lecturer-requested neural-network follow-up (12 November 2026)
+
+The completed exploratory comparison is on `daryl`, after importing `mowli` commit `47abe7e`. Read [the comparison and handoff](docs/neural-network-comparison.md) for the design, results, limitations and rerun instructions.
+
+| Item | Where |
+| --- | --- |
+| Fixed experiment settings | [config/neural-network-plan.json](config/neural-network-plan.json) |
+| Reusable notebook (outputs cleared; separate private runtime required) | [notebooks/Downside_Neural_Comparison.ipynb](notebooks/Downside_Neural_Comparison.ipynb) |
+| Aggregate scores, seed results, intervals and fresh reload checks | [evidence/neural-network/summary.json](evidence/neural-network/summary.json) |
+| Independent aggregate verification | [evidence/neural-network/aggregate-verification.json](evidence/neural-network/aggregate-verification.json) |
+| Execution and cleanup checks | [evidence/neural-network/checks.json](evidence/neural-network/checks.json) |
+
+Seven new fits completed: two MLP architectures with three seeds each, plus one matched eight-feature logistic control. Architecture selection used 2016 only. The selected three-seed, eight-neuron ensemble scored weekly AP **0.3419** in 2017, compared with **0.3130** for frozen risk-only, **0.3388** for historical loss frequency and **0.3497** for matched logistic, at the primary 10% alert budget. Its alert accuracy was **77.53%**, precision **42.14%** and recall **20.36%**.
+
+Keep risk-only as the benchmark and 15% as an optional watchlist operating point. Risk-only performed better in 2016; the neural AP advantage over historical frequency in 2017 has a conditional interval spanning zero. All six MLP fits reached the registered iteration cap. Since 2017 was already exposed before this follow-up, these results remain exploratory and do not justify replacing the default model. This supplement is separate from the completed combined-pipeline runtime benchmark; the report PDF has not been updated by this addition.
+
+Verification recorded 218 passing aggregate checks and 20 passing fresh-application reload comparisons. The experiment cluster terminated and its tracked volumes were removed. Agree a new validation-only experiment before changing the registered design; preserve this completed result.
+
 ## Reading order
 
 1. `report.pdf`.
 2. `docs/combined-pipeline.md`: the stage order, run commands and all timing results.
 3. `docs/downside-test-2017.md`, `docs/task3b-peer-relative.md`, `docs/task4-downside.md`: the Task 3, Task 3B and Task 4 designs and results.
+4. `docs/neural-network-comparison.md`: the completed lecturer-requested exploratory follow-up and how to continue.
 
 ## Earlier work, kept for traceability
 
