@@ -1,0 +1,18 @@
+{
+  "version": "20261112-neural-v1",
+  "target": "A closing price <= 95% of entry-session open within 20 consecutive sessions",
+  "training": "2013-2015; complete labels end before 2016-01-01",
+  "validation_year": 2016,
+  "assessment_year": 2017,
+  "scope": "Exploratory additional model family after prior test exposure; do not claim a new untouched holdout",
+  "seeds": [1234, 2026, 3407],
+  "widths": [8, 16],
+  "fit_cap": 7,
+  "features": ["raw_move_5", "raw_move_20", "sigma_20", "downside_deviation_20", "drawdown_60", "log_relative_volume_20", "daily_range", "history_event_frequency_60"],
+  "primary_fraction": 0.1,
+  "optional_fraction": 0.15,
+  "mlp": {"max_iter": 100, "tol": 0.000001, "block_size": 128, "solver": "l-bfgs"},
+  "selection": "Choose three-seed architecture ensemble by 2016 mean weekly AP; then lower Brier, higher recall, ID. Never choose an individual lucky seed.",
+  "cohorts": {"2016": {"forecasts": 26220, "rows": 24212, "events": 7283}, "2017": {"forecasts": 26035, "rows": 24019, "events": 5015}},
+  "private_runtime": "Supplied separately; no credentials, account/resource identifiers or storage addresses in this public plan"
+}
