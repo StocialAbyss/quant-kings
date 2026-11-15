@@ -1,0 +1,19 @@
+{
+  "scope": "Illustration only; simulated paths, no project data",
+  "seed": 20261115,
+  "paths": 1000,
+  "sessions": 20,
+  "drop": 0.05,
+  "panels": [
+    {
+      "name": "Calm stock",
+      "daily_volatility": 0.01,
+      "event_share": 0.191
+    },
+    {
+      "name": "Volatile stock",
+      "daily_volatility": 0.025,
+      "event_share": 0.592
+    }
+  ]
+}

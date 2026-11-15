@@ -110,7 +110,8 @@ def plot(results, path):
     plt.rcParams.update({'figure.facecolor': SURFACE, 'axes.facecolor': SURFACE, 'savefig.facecolor': SURFACE,
                          'axes.edgecolor': AXIS, 'axes.labelcolor': INK_2, 'xtick.color': INK_2, 'ytick.color': INK_2,
                          'text.color': INK, 'font.size': 9, 'axes.titlesize': 10, 'axes.titleweight': 'bold',
-                         'axes.titlelocation': 'left', 'legend.frameon': False})
+                         'axes.titlelocation': 'left', 'legend.frameon': False,
+                         'font.family': 'DejaVu Sans'})  # same font in CloudShell and locally
     fig, axes = plt.subplots(2, 2, figsize=(11, 7.0))
     for col, year in enumerate(YEARS):
         res = results[year]
@@ -130,7 +131,7 @@ def plot(results, path):
                         textcoords='offset points', ha='left' if outer else 'right', va='center', fontsize=8, color=INK_2)
         ax.annotate('shuffled labels\nmean %.3f' % m_null.mean(), (m_null.max(), top * 0.45), xytext=(6, 0),
                     textcoords='offset points', ha='left', fontsize=8, color=INK_2)
-        ax.set_title('%d%s: against chance (%s shuffles, model p = %.3f)' % (year, ' held-out' if year == 2017 else '', format(len(m_null), ','), res['model'][2]))
+        ax.set_title('%d%s vs chance: %s shuffles, model p = %.3f' % (year, ' (held-out)' if year == 2017 else '', format(len(m_null), ','), res['model'][2]))
         ax.set_xlabel('Mean weekly AP')
         ax.set_ylabel('Shuffles')
 
@@ -142,10 +143,12 @@ def plot(results, path):
         ax.hist(null[~extreme], bins=bins, color=NULL_FILL, edgecolor=SURFACE, linewidth=0.6)
         ax.hist(null[extreme], bins=bins, color=MUTED, edgecolor=SURFACE, linewidth=0.6)
         ax.axvline(obs, color=MODEL_COLOR if obs > 0 else BASELINE_COLOR, linewidth=2)
+        ax.set_ylim(0, ax.get_ylim()[1] * 1.22)   # headroom so the label sits above the tallest bar
         ax.annotate('observed %+.3f\n(%s ahead)' % (obs, 'model' if obs > 0 else 'baseline'),
-                    (obs, ax.get_ylim()[1] * 0.85), xytext=(6 if obs < 0 else -6, 0), textcoords='offset points',
-                    ha='left' if obs < 0 else 'right', fontsize=8, color=INK_2)
-        ax.set_title('%d: model minus baseline (all %d block sign flips, p = %.2f)' % (year, 2 ** k, p))
+                    (obs, ax.get_ylim()[1] * 0.97), xytext=(6 if obs < 0 else -6, 0), textcoords='offset points',
+                    ha='left' if obs < 0 else 'right', va='top', fontsize=8, color=INK_2,
+                    bbox=dict(boxstyle='square,pad=0.25', facecolor=SURFACE, edgecolor='none'))
+        ax.set_title('%d model − baseline: all %d block sign flips, p = %.2f' % (year, 2 ** k, p))
         ax.set_xlabel('Mean weekly AP difference, model − history_frequency')
         ax.set_ylabel('Sign patterns')
     for ax in axes.flat:
