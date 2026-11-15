@@ -137,6 +137,21 @@
       ],
       "cluster_id": "j-03792607P5I8CLCQRPU",
       "prediction": "About 34% dearer per hour; Streaming (61% of time) gets 50% more CPU, so about 15-20% faster overall and slightly MORE expensive per run."
+    },
+    {
+      "name": "graviton_8maps",
+      "label": "Graviton + 8 maps: 1+2 m7g.xlarge On-Demand",
+      "within_brief_spec": false,
+      "resources": {
+        "streaming_map_limit": 8
+      },
+      "runs": [
+        "cost-grav8-1",
+        "cost-grav8-2",
+        "cost-grav8-3"
+      ],
+      "cluster_id": "j-03423161W8GI3NXMY953",
+      "prediction": "Added after the first four series, so not registered in advance: chosen because Graviton and 8 maps were each the best change in their group. Expected the two gains to combine, faster than Graviton alone."
     }
   ],
   "registered_before_runs": "Predictions written and committed before any cost-test cluster was launched."
