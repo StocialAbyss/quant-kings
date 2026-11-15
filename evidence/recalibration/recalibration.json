@@ -1,0 +1,1078 @@
+{
+  "purpose": "Rolling intercept recalibration of the frozen downside model.",
+  "settings": {
+    "window_days": 364,
+    "minimum_trailing_weeks": 13,
+    "shift": "intercept-only, mean-matching (MLE)",
+    "bootstrap": {
+      "block_weeks": 8,
+      "replicates": 2000,
+      "seed": 1234
+    },
+    "training_constant": 0.286650756260848
+  },
+  "years": {
+    "2016": {
+      "rows": 24212,
+      "weeks_compared": 44,
+      "weeks_recalibrated": 32,
+      "realised_rate": 0.30080125557574755,
+      "mean_prediction": {
+        "original": 0.30492553519123283,
+        "recalibrated": 0.30602874832141846
+      },
+      "brier": {
+        "risk_score": 0.19738717011528795,
+        "p_recal": 0.1981490479706867,
+        "p_rolling_constant": 0.23019522387327626,
+        "p_training_constant": 0.19606208816236703
+      },
+      "recorded_brier_reproduced": true,
+      "max_weekly_ap_change": 0.0,
+      "recalibrated_minus": {
+        "risk_score": {
+          "brier_difference": 0.0007618778553987605,
+          "interval_95": [
+            7.324987860425668e-05,
+            0.0015725691382714201
+          ]
+        },
+        "p_rolling_constant": {
+          "brier_difference": -0.03204617590258952,
+          "interval_95": [
+            -0.08203289228747634,
+            0.000582266694503477
+          ]
+        },
+        "p_training_constant": {
+          "brier_difference": 0.0020869598083196592,
+          "interval_95": [
+            -0.002808313016450267,
+            0.007529571181876448
+          ]
+        }
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "rows": 6392,
+          "realised_rate": 0.3404255319148936,
+          "mean_original": 0.33638985342105904,
+          "mean_recalibrated": 0.33638985342105904
+        },
+        {
+          "quarter": 2,
+          "rows": 6402,
+          "realised_rate": 0.3180256169946892,
+          "mean_original": 0.28820817991441333,
+          "mean_recalibrated": 0.2875929117790219
+        },
+        {
+          "quarter": 3,
+          "rows": 6936,
+          "realised_rate": 0.27335640138408307,
+          "mean_original": 0.29191579315331184,
+          "mean_recalibrated": 0.2912168144308901
+        },
+        {
+          "quarter": 4,
+          "rows": 4482,
+          "realised_rate": 0.26215975011155734,
+          "mean_original": 0.30406434758127493,
+          "mean_recalibrated": 0.31198448576278937
+        }
+      ]
+    },
+    "2017": {
+      "rows": 24019,
+      "weeks_compared": 48,
+      "weeks_recalibrated": 48,
+      "realised_rate": 0.2087930388442483,
+      "mean_prediction": {
+        "original": 0.2705983411210355,
+        "recalibrated": 0.22729541604983958
+      },
+      "brier": {
+        "risk_score": 0.16428955524112313,
+        "p_recal": 0.16106337616974611,
+        "p_rolling_constant": 0.16674829149754863,
+        "p_training_constant": 0.1712560619792308
+      },
+      "recorded_brier_reproduced": true,
+      "max_weekly_ap_change": 0.0,
+      "recalibrated_minus": {
+        "risk_score": {
+          "brier_difference": -0.0032261790713770445,
+          "interval_95": [
+            -0.005512071677190657,
+            -0.0010546238255309843
+          ]
+        },
+        "p_rolling_constant": {
+          "brier_difference": -0.005684915327802513,
+          "interval_95": [
+            -0.007472191490000502,
+            -0.003765762681625716
+          ]
+        },
+        "p_training_constant": {
+          "brier_difference": -0.010192685809484674,
+          "interval_95": [
+            -0.0121161090154762,
+            -0.007804810442436506
+          ]
+        }
+      },
+      "quarters": [
+        {
+          "quarter": 1,
+          "rows": 6479,
+          "realised_rate": 0.19848742089828678,
+          "mean_original": 0.27072340767118486,
+          "mean_recalibrated": 0.23873071403539634
+        },
+        {
+          "quarter": 2,
+          "rows": 6501,
+          "realised_rate": 0.20396862021227505,
+          "mean_original": 0.2635248593553832,
+          "mean_recalibrated": 0.22921651866385254
+        },
+        {
+          "quarter": 3,
+          "rows": 6514,
+          "realised_rate": 0.22167638931532085,
+          "mean_original": 0.2746816357187617,
+          "mean_recalibrated": 0.22828145196160232
+        },
+        {
+          "quarter": 4,
+          "rows": 4525,
+          "realised_rate": 0.21193370165745856,
+          "mean_original": 0.27470349421948836,
+          "mean_recalibrated": 0.20674261568048186
+        }
+      ]
+    }
+  },
+  "shifts": [
+    {
+      "cutoff": "2016-01-04",
+      "trailing_rows": 0,
+      "trailing_weeks": 0,
+      "applied": false
+    },
+    {
+      "cutoff": "2016-01-08",
+      "trailing_rows": 0,
+      "trailing_weeks": 0,
+      "applied": false
+    },
+    {
+      "cutoff": "2016-01-15",
+      "trailing_rows": 0,
+      "trailing_weeks": 0,
+      "applied": false
+    },
+    {
+      "cutoff": "2016-01-22",
+      "trailing_rows": 0,
+      "trailing_weeks": 0,
+      "applied": false
+    },
+    {
+      "cutoff": "2016-01-29",
+      "trailing_rows": 0,
+      "trailing_weeks": 0,
+      "applied": false
+    },
+    {
+      "cutoff": "2016-02-05",
+      "trailing_rows": 490,
+      "trailing_weeks": 1,
+      "applied": false,
+      "trailing_event_rate": 0.7755102040816326,
+      "trailing_mean_prediction": 0.3147412246026904
+    },
+    {
+      "cutoff": "2016-02-12",
+      "trailing_rows": 980,
+      "trailing_weeks": 2,
+      "applied": false,
+      "trailing_event_rate": 0.7357142857142858,
+      "trailing_mean_prediction": 0.3152349853372059
+    },
+    {
+      "cutoff": "2016-02-19",
+      "trailing_rows": 1472,
+      "trailing_weeks": 3,
+      "applied": false,
+      "trailing_event_rate": 0.6440217391304348,
+      "trailing_mean_prediction": 0.3183690850664968
+    },
+    {
+      "cutoff": "2016-02-26",
+      "trailing_rows": 1964,
+      "trailing_weeks": 4,
+      "applied": false,
+      "trailing_event_rate": 0.6206720977596741,
+      "trailing_mean_prediction": 0.32005699190263115
+    },
+    {
+      "cutoff": "2016-03-04",
+      "trailing_rows": 2456,
+      "trailing_weeks": 5,
+      "applied": false,
+      "trailing_event_rate": 0.6001628664495114,
+      "trailing_mean_prediction": 0.32478661134308856
+    },
+    {
+      "cutoff": "2016-03-11",
+      "trailing_rows": 2948,
+      "trailing_weeks": 6,
+      "applied": false,
+      "trailing_event_rate": 0.5956580732700135,
+      "trailing_mean_prediction": 0.3309688185725383
+    },
+    {
+      "cutoff": "2016-03-18",
+      "trailing_rows": 3932,
+      "trailing_weeks": 8,
+      "applied": false,
+      "trailing_event_rate": 0.4557477110885046,
+      "trailing_mean_prediction": 0.340188856725827
+    },
+    {
+      "cutoff": "2016-03-28",
+      "trailing_rows": 4424,
+      "trailing_weeks": 9,
+      "applied": false,
+      "trailing_event_rate": 0.41455696202531644,
+      "trailing_mean_prediction": 0.34250204115328564
+    },
+    {
+      "cutoff": "2016-04-01",
+      "trailing_rows": 4424,
+      "trailing_weeks": 9,
+      "applied": false,
+      "trailing_event_rate": 0.41455696202531644,
+      "trailing_mean_prediction": 0.34250204115328564
+    },
+    {
+      "cutoff": "2016-04-08",
+      "trailing_rows": 4916,
+      "trailing_weeks": 10,
+      "applied": false,
+      "trailing_event_rate": 0.38588283157038245,
+      "trailing_mean_prediction": 0.34314945455370627
+    },
+    {
+      "cutoff": "2016-04-15",
+      "trailing_rows": 5408,
+      "trailing_weeks": 11,
+      "applied": false,
+      "trailing_event_rate": 0.36261094674556216,
+      "trailing_mean_prediction": 0.34171007138680015
+    },
+    {
+      "cutoff": "2016-04-22",
+      "trailing_rows": 5900,
+      "trailing_weeks": 12,
+      "applied": false,
+      "trailing_event_rate": 0.3525423728813559,
+      "trailing_mean_prediction": 0.33913356962464647
+    },
+    {
+      "cutoff": "2016-04-29",
+      "trailing_rows": 6884,
+      "trailing_weeks": 14,
+      "applied": true,
+      "trailing_event_rate": 0.3330912260313771,
+      "trailing_mean_prediction": 0.33283823318381606,
+      "shift_logit": 0.0011588995971681393
+    },
+    {
+      "cutoff": "2016-05-06",
+      "trailing_rows": 7377,
+      "trailing_weeks": 15,
+      "applied": true,
+      "trailing_event_rate": 0.32723329266639556,
+      "trailing_mean_prediction": 0.3299451864300265,
+      "shift_logit": -0.012509624812306969
+    },
+    {
+      "cutoff": "2016-05-13",
+      "trailing_rows": 7871,
+      "trailing_weeks": 16,
+      "applied": true,
+      "trailing_event_rate": 0.32524456866980056,
+      "trailing_mean_prediction": 0.327212841738581,
+      "shift_logit": -0.0091159489046852
+    },
+    {
+      "cutoff": "2016-05-20",
+      "trailing_rows": 8363,
+      "trailing_weeks": 17,
+      "applied": true,
+      "trailing_event_rate": 0.3297859619753677,
+      "trailing_mean_prediction": 0.3248627361286885,
+      "shift_logit": 0.022768116005560335
+    },
+    {
+      "cutoff": "2016-05-27",
+      "trailing_rows": 8855,
+      "trailing_weeks": 18,
+      "applied": true,
+      "trailing_event_rate": 0.3308865047995483,
+      "trailing_mean_prediction": 0.3233399074612724,
+      "shift_logit": 0.034916184906275904
+    },
+    {
+      "cutoff": "2016-06-03",
+      "trailing_rows": 8855,
+      "trailing_weeks": 18,
+      "applied": true,
+      "trailing_event_rate": 0.3308865047995483,
+      "trailing_mean_prediction": 0.3233399074612724,
+      "shift_logit": 0.034916184906275904
+    },
+    {
+      "cutoff": "2016-06-10",
+      "trailing_rows": 9347,
+      "trailing_weeks": 19,
+      "applied": true,
+      "trailing_event_rate": 0.3219214721300952,
+      "trailing_mean_prediction": 0.32202933564121416,
+      "shift_logit": -0.0005031744849491315
+    },
+    {
+      "cutoff": "2016-06-17",
+      "trailing_rows": 9839,
+      "trailing_weeks": 20,
+      "applied": true,
+      "trailing_event_rate": 0.31243012501270456,
+      "trailing_mean_prediction": 0.3210192624152581,
+      "shift_logit": -0.0404164080543557
+    },
+    {
+      "cutoff": "2016-06-24",
+      "trailing_rows": 10331,
+      "trailing_weeks": 21,
+      "applied": true,
+      "trailing_event_rate": 0.30345561901074436,
+      "trailing_mean_prediction": 0.32014879581322464,
+      "shift_logit": -0.07921757461636564
+    },
+    {
+      "cutoff": "2016-07-01",
+      "trailing_rows": 11315,
+      "trailing_weeks": 23,
+      "applied": true,
+      "trailing_event_rate": 0.3151568714096332,
+      "trailing_mean_prediction": 0.3176670274565779,
+      "shift_logit": -0.011816378293165952
+    },
+    {
+      "cutoff": "2016-07-08",
+      "trailing_rows": 11315,
+      "trailing_weeks": 23,
+      "applied": true,
+      "trailing_event_rate": 0.3151568714096332,
+      "trailing_mean_prediction": 0.3176670274565779,
+      "shift_logit": -0.011816378293165952
+    },
+    {
+      "cutoff": "2016-07-15",
+      "trailing_rows": 11808,
+      "trailing_weeks": 24,
+      "applied": true,
+      "trailing_event_rate": 0.32596544715447157,
+      "trailing_mean_prediction": 0.3159726877918033,
+      "shift_logit": 0.04669713999447944
+    },
+    {
+      "cutoff": "2016-07-22",
+      "trailing_rows": 12301,
+      "trailing_weeks": 25,
+      "applied": true,
+      "trailing_event_rate": 0.3303796439313877,
+      "trailing_mean_prediction": 0.3141571525658978,
+      "shift_logit": 0.0756779885235771
+    },
+    {
+      "cutoff": "2016-07-29",
+      "trailing_rows": 12794,
+      "trailing_weeks": 26,
+      "applied": true,
+      "trailing_event_rate": 0.32921682038455524,
+      "trailing_mean_prediction": 0.3122801868750574,
+      "shift_logit": 0.07923239174662083
+    },
+    {
+      "cutoff": "2016-08-05",
+      "trailing_rows": 13782,
+      "trailing_weeks": 28,
+      "applied": true,
+      "trailing_event_rate": 0.3134523291249456,
+      "trailing_mean_prediction": 0.3134006915467919,
+      "shift_logit": 0.0002444539616234809
+    },
+    {
+      "cutoff": "2016-08-12",
+      "trailing_rows": 14276,
+      "trailing_weeks": 29,
+      "applied": true,
+      "trailing_event_rate": 0.3118520594003923,
+      "trailing_mean_prediction": 0.3139958700508213,
+      "shift_logit": -0.010156973300787187
+    },
+    {
+      "cutoff": "2016-08-19",
+      "trailing_rows": 14770,
+      "trailing_weeks": 30,
+      "applied": true,
+      "trailing_event_rate": 0.3096817874069059,
+      "trailing_mean_prediction": 0.31458301309251036,
+      "shift_logit": -0.02325176001088053
+    },
+    {
+      "cutoff": "2016-08-26",
+      "trailing_rows": 15264,
+      "trailing_weeks": 31,
+      "applied": true,
+      "trailing_event_rate": 0.30660377358490565,
+      "trailing_mean_prediction": 0.31359700491617704,
+      "shift_logit": -0.03329455259072983
+    },
+    {
+      "cutoff": "2016-09-02",
+      "trailing_rows": 15758,
+      "trailing_weeks": 32,
+      "applied": true,
+      "trailing_event_rate": 0.3026399289249905,
+      "trailing_mean_prediction": 0.3126372863984691,
+      "shift_logit": -0.047810141359691305
+    },
+    {
+      "cutoff": "2016-09-09",
+      "trailing_rows": 15758,
+      "trailing_weeks": 32,
+      "applied": true,
+      "trailing_event_rate": 0.3026399289249905,
+      "trailing_mean_prediction": 0.3126372863984691,
+      "shift_logit": -0.047810141359691305
+    },
+    {
+      "cutoff": "2016-09-16",
+      "trailing_rows": 16253,
+      "trailing_weeks": 33,
+      "applied": true,
+      "trailing_event_rate": 0.3032055620500831,
+      "trailing_mean_prediction": 0.31159832832847006,
+      "shift_logit": -0.040159512840794276
+    },
+    {
+      "cutoff": "2016-09-23",
+      "trailing_rows": 16749,
+      "trailing_weeks": 34,
+      "applied": true,
+      "trailing_event_rate": 0.3047346110215535,
+      "trailing_mean_prediction": 0.3106234510352172,
+      "shift_logit": -0.02816697685713676
+    },
+    {
+      "cutoff": "2016-09-30",
+      "trailing_rows": 17245,
+      "trailing_weeks": 35,
+      "applied": true,
+      "trailing_event_rate": 0.3060017396346767,
+      "trailing_mean_prediction": 0.3094330851413526,
+      "shift_logit": -0.016415800658691915
+    },
+    {
+      "cutoff": "2016-10-07",
+      "trailing_rows": 18238,
+      "trailing_weeks": 37,
+      "applied": true,
+      "trailing_event_rate": 0.30814782322623097,
+      "trailing_mean_prediction": 0.3063673292744467,
+      "shift_logit": 0.008531746659346414
+    },
+    {
+      "cutoff": "2016-10-14",
+      "trailing_rows": 18735,
+      "trailing_weeks": 38,
+      "applied": true,
+      "trailing_event_rate": 0.3042967707499333,
+      "trailing_mean_prediction": 0.3058200672469222,
+      "shift_logit": -0.0073270979918407045
+    },
+    {
+      "cutoff": "2016-10-21",
+      "trailing_rows": 19232,
+      "trailing_weeks": 39,
+      "applied": true,
+      "trailing_event_rate": 0.3058964226289517,
+      "trailing_mean_prediction": 0.3053839618476469,
+      "shift_logit": 0.0024618323556177546
+    },
+    {
+      "cutoff": "2016-10-28",
+      "trailing_rows": 19730,
+      "trailing_weeks": 40,
+      "applied": true,
+      "trailing_event_rate": 0.30957932083122147,
+      "trailing_mean_prediction": 0.30512116838270936,
+      "shift_logit": 0.021346147340677857
+    },
+    {
+      "cutoff": "2016-11-04",
+      "trailing_rows": 20228,
+      "trailing_weeks": 41,
+      "applied": true,
+      "trailing_event_rate": 0.3140696064860589,
+      "trailing_mean_prediction": 0.30492643310625095,
+      "shift_logit": 0.043602700964393504
+    },
+    {
+      "cutoff": "2016-11-11",
+      "trailing_rows": 20726,
+      "trailing_weeks": 42,
+      "applied": true,
+      "trailing_event_rate": 0.3164624143587764,
+      "trailing_mean_prediction": 0.3043181765375156,
+      "shift_logit": 0.057819686831441064
+    },
+    {
+      "cutoff": "2016-11-18",
+      "trailing_rows": 21224,
+      "trailing_weeks": 43,
+      "applied": true,
+      "trailing_event_rate": 0.31808330192235207,
+      "trailing_mean_prediction": 0.3036924836148041,
+      "shift_logit": 0.0684543977904633
+    },
+    {
+      "cutoff": "2016-11-25",
+      "trailing_rows": 21224,
+      "trailing_weeks": 43,
+      "applied": true,
+      "trailing_event_rate": 0.31808330192235207,
+      "trailing_mean_prediction": 0.3036924836148041,
+      "shift_logit": 0.0684543977904633
+    },
+    {
+      "cutoff": "2016-12-02",
+      "trailing_rows": 21722,
+      "trailing_weeks": 44,
+      "applied": true,
+      "trailing_event_rate": 0.3170978731240217,
+      "trailing_mean_prediction": 0.3032133763482464,
+      "shift_logit": 0.06612562290653651
+    },
+    {
+      "cutoff": "2016-12-09",
+      "trailing_rows": 22220,
+      "trailing_weeks": 45,
+      "applied": true,
+      "trailing_event_rate": 0.3134113411341134,
+      "trailing_mean_prediction": 0.30297985893414847,
+      "shift_logit": 0.04984737242631149
+    },
+    {
+      "cutoff": "2016-12-16",
+      "trailing_rows": 22718,
+      "trailing_weeks": 46,
+      "applied": true,
+      "trailing_event_rate": 0.3097103618276257,
+      "trailing_mean_prediction": 0.3034213648565845,
+      "shift_logit": 0.03013587588856137
+    },
+    {
+      "cutoff": "2016-12-23",
+      "trailing_rows": 23714,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.3049675297292738,
+      "trailing_mean_prediction": 0.3044912425064131,
+      "shift_logit": 0.0022895688409291792
+    },
+    {
+      "cutoff": "2016-12-30",
+      "trailing_rows": 23714,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.3049675297292738,
+      "trailing_mean_prediction": 0.3044912425064131,
+      "shift_logit": 0.0022895688409291792
+    },
+    {
+      "cutoff": "2017-01-06",
+      "trailing_rows": 23722,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2909957001939128,
+      "trailing_mean_prediction": 0.3047227829860387,
+      "shift_logit": -0.06685027982824865
+    },
+    {
+      "cutoff": "2017-01-13",
+      "trailing_rows": 23730,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2816266329540666,
+      "trailing_mean_prediction": 0.304591548831869,
+      "shift_logit": -0.11290293558042724
+    },
+    {
+      "cutoff": "2017-01-20",
+      "trailing_rows": 23736,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2753623188405797,
+      "trailing_mean_prediction": 0.30399193801470753,
+      "shift_logit": -0.14175115844094816
+    },
+    {
+      "cutoff": "2017-01-27",
+      "trailing_rows": 23742,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2665318844242271,
+      "trailing_mean_prediction": 0.30328276706284474,
+      "shift_logit": -0.18381965449623838
+    },
+    {
+      "cutoff": "2017-02-03",
+      "trailing_rows": 23748,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.258548088260064,
+      "trailing_mean_prediction": 0.30191351689112006,
+      "shift_logit": -0.219136144621915
+    },
+    {
+      "cutoff": "2017-02-10",
+      "trailing_rows": 23754,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2512839942746485,
+      "trailing_mean_prediction": 0.30008412524913636,
+      "shift_logit": -0.24911364636965772
+    },
+    {
+      "cutoff": "2017-02-17",
+      "trailing_rows": 24258,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.25335971638222443,
+      "trailing_mean_prediction": 0.29724166464531426,
+      "shift_logit": -0.22406650737431943
+    },
+    {
+      "cutoff": "2017-02-24",
+      "trailing_rows": 23766,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.25755280653033746,
+      "trailing_mean_prediction": 0.2957580881331822,
+      "shift_logit": -0.19433572316792674
+    },
+    {
+      "cutoff": "2017-03-03",
+      "trailing_rows": 23772,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2595490493016995,
+      "trailing_mean_prediction": 0.2939598524772405,
+      "shift_logit": -0.17489325945635859
+    },
+    {
+      "cutoff": "2017-03-10",
+      "trailing_rows": 23778,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2591471107746657,
+      "trailing_mean_prediction": 0.29255449530791017,
+      "shift_logit": -0.1700819287689999
+    },
+    {
+      "cutoff": "2017-03-17",
+      "trailing_rows": 23784,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2597544567776657,
+      "trailing_mean_prediction": 0.2916076122830335,
+      "shift_logit": -0.16220205241787694
+    },
+    {
+      "cutoff": "2017-03-24",
+      "trailing_rows": 24288,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.25757575757575757,
+      "trailing_mean_prediction": 0.290727156064216,
+      "shift_logit": -0.16940665444765152
+    },
+    {
+      "cutoff": "2017-03-31",
+      "trailing_rows": 24295,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.25943609796254374,
+      "trailing_mean_prediction": 0.29012184855076323,
+      "shift_logit": -0.1565686641610201
+    },
+    {
+      "cutoff": "2017-04-07",
+      "trailing_rows": 24302,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.2589087317916221,
+      "trailing_mean_prediction": 0.289705126934573,
+      "shift_logit": -0.15729769773701646
+    },
+    {
+      "cutoff": "2017-04-17",
+      "trailing_rows": 23814,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.25888133030990174,
+      "trailing_mean_prediction": 0.28923896453235237,
+      "shift_logit": -0.15515625585397735
+    },
+    {
+      "cutoff": "2017-04-21",
+      "trailing_rows": 23814,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.25888133030990174,
+      "trailing_mean_prediction": 0.28923896453235237,
+      "shift_logit": -0.15515625585397735
+    },
+    {
+      "cutoff": "2017-04-28",
+      "trailing_rows": 23821,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2532219470215356,
+      "trailing_mean_prediction": 0.28875530050863185,
+      "shift_logit": -0.1829424730737409
+    },
+    {
+      "cutoff": "2017-05-05",
+      "trailing_rows": 23828,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.25054557663253313,
+      "trailing_mean_prediction": 0.2878277738090055,
+      "shift_logit": -0.19278482446887507
+    },
+    {
+      "cutoff": "2017-05-12",
+      "trailing_rows": 23836,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2511746937405605,
+      "trailing_mean_prediction": 0.2868270760034856,
+      "shift_logit": -0.18443287738330655
+    },
+    {
+      "cutoff": "2017-05-19",
+      "trailing_rows": 24344,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.2517663489976996,
+      "trailing_mean_prediction": 0.2847428563564842,
+      "shift_logit": -0.17092474463142537
+    },
+    {
+      "cutoff": "2017-05-26",
+      "trailing_rows": 24352,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.2558722076215506,
+      "trailing_mean_prediction": 0.2838312349146334,
+      "shift_logit": -0.14435133148091872
+    },
+    {
+      "cutoff": "2017-06-02",
+      "trailing_rows": 23860,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2546102263202012,
+      "trailing_mean_prediction": 0.2835358190091768,
+      "shift_logit": -0.1496262403215306
+    },
+    {
+      "cutoff": "2017-06-09",
+      "trailing_rows": 23868,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.24815652756829226,
+      "trailing_mean_prediction": 0.2831773479200451,
+      "shift_logit": -0.1826893512347708
+    },
+    {
+      "cutoff": "2017-06-16",
+      "trailing_rows": 23875,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.24025130890052357,
+      "trailing_mean_prediction": 0.28311192704834054,
+      "shift_logit": -0.22588766246506709
+    },
+    {
+      "cutoff": "2017-06-23",
+      "trailing_rows": 23882,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.23377439075454318,
+      "trailing_mean_prediction": 0.28330848326241687,
+      "shift_logit": -0.26324859437517945
+    },
+    {
+      "cutoff": "2017-06-30",
+      "trailing_rows": 24389,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.2308827750215261,
+      "trailing_mean_prediction": 0.2832133060725997,
+      "shift_logit": -0.2792347193771564
+    },
+    {
+      "cutoff": "2017-07-07",
+      "trailing_rows": 23895,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2335635070098347,
+      "trailing_mean_prediction": 0.28231014824923706,
+      "shift_logit": -0.25940148759186366
+    },
+    {
+      "cutoff": "2017-07-14",
+      "trailing_rows": 23901,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.23555499769884106,
+      "trailing_mean_prediction": 0.28100794087042863,
+      "shift_logit": -0.2415520075892546
+    },
+    {
+      "cutoff": "2017-07-21",
+      "trailing_rows": 23907,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.23436650353452965,
+      "trailing_mean_prediction": 0.27956437412449436,
+      "shift_logit": -0.24094831458720845
+    },
+    {
+      "cutoff": "2017-07-28",
+      "trailing_rows": 23913,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.23259315016936394,
+      "trailing_mean_prediction": 0.2782252765474041,
+      "shift_logit": -0.24417788397670626
+    },
+    {
+      "cutoff": "2017-08-04",
+      "trailing_rows": 24421,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.23049834159125343,
+      "trailing_mean_prediction": 0.27784661063303956,
+      "shift_logit": -0.2541994675990583
+    },
+    {
+      "cutoff": "2017-08-11",
+      "trailing_rows": 24428,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.23247912231865073,
+      "trailing_mean_prediction": 0.27756878384668826,
+      "shift_logit": -0.24148754714356657
+    },
+    {
+      "cutoff": "2017-08-18",
+      "trailing_rows": 24434,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.2331587132683965,
+      "trailing_mean_prediction": 0.2772839961247931,
+      "shift_logit": -0.2361700932215675
+    },
+    {
+      "cutoff": "2017-08-25",
+      "trailing_rows": 24439,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.23335652031588855,
+      "trailing_mean_prediction": 0.277150830517041,
+      "shift_logit": -0.2343691655770569
+    },
+    {
+      "cutoff": "2017-09-01",
+      "trailing_rows": 24444,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.23375879561446572,
+      "trailing_mean_prediction": 0.2772973776083149,
+      "shift_logit": -0.23282254052680806
+    },
+    {
+      "cutoff": "2017-09-08",
+      "trailing_rows": 23948,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.23062468682144646,
+      "trailing_mean_prediction": 0.27777955949333055,
+      "shift_logit": -0.2530760317566666
+    },
+    {
+      "cutoff": "2017-09-15",
+      "trailing_rows": 23952,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.22908316633266534,
+      "trailing_mean_prediction": 0.2784176182261094,
+      "shift_logit": -0.2651187351278269
+    },
+    {
+      "cutoff": "2017-09-22",
+      "trailing_rows": 23956,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.22846051093671732,
+      "trailing_mean_prediction": 0.27845441072542126,
+      "shift_logit": -0.2689113757718552
+    },
+    {
+      "cutoff": "2017-09-29",
+      "trailing_rows": 23960,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.22445742904841404,
+      "trailing_mean_prediction": 0.27825959783062554,
+      "shift_logit": -0.2911494088115699
+    },
+    {
+      "cutoff": "2017-10-06",
+      "trailing_rows": 24464,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.2179937867887508,
+      "trailing_mean_prediction": 0.2775678217719648,
+      "shift_logit": -0.3257346902842744
+    },
+    {
+      "cutoff": "2017-10-13",
+      "trailing_rows": 24467,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.21208157927003718,
+      "trailing_mean_prediction": 0.277160602603344,
+      "shift_logit": -0.35924360101349284
+    },
+    {
+      "cutoff": "2017-10-20",
+      "trailing_rows": 24470,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.20543522680833673,
+      "trailing_mean_prediction": 0.27700307353477155,
+      "shift_logit": -0.3993257987100679
+    },
+    {
+      "cutoff": "2017-10-27",
+      "trailing_rows": 24474,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.20098880444553405,
+      "trailing_mean_prediction": 0.27696400622666134,
+      "shift_logit": -0.427028687358179
+    },
+    {
+      "cutoff": "2017-11-03",
+      "trailing_rows": 24478,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.20111937249775308,
+      "trailing_mean_prediction": 0.27665777594834734,
+      "shift_logit": -0.42470840894731265
+    },
+    {
+      "cutoff": "2017-11-10",
+      "trailing_rows": 24482,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.20410914141001552,
+      "trailing_mean_prediction": 0.2759624576035939,
+      "shift_logit": -0.4024344757179129
+    },
+    {
+      "cutoff": "2017-11-17",
+      "trailing_rows": 24486,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.20754716981132076,
+      "trailing_mean_prediction": 0.27451647582262645,
+      "shift_logit": -0.3736920506935554
+    },
+    {
+      "cutoff": "2017-11-24",
+      "trailing_rows": 23988,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.20818742704685675,
+      "trailing_mean_prediction": 0.2733521840043979,
+      "shift_logit": -0.3637195970379056
+    },
+    {
+      "cutoff": "2017-12-01",
+      "trailing_rows": 23993,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.20847747259617389,
+      "trailing_mean_prediction": 0.27191429599642963,
+      "shift_logit": -0.3545044824593363
+    },
+    {
+      "cutoff": "2017-12-08",
+      "trailing_rows": 23998,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2098508209017418,
+      "trailing_mean_prediction": 0.2709119655068426,
+      "shift_logit": -0.34088998486662936
+    },
+    {
+      "cutoff": "2017-12-15",
+      "trailing_rows": 24003,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.2080573261675624,
+      "trailing_mean_prediction": 0.2705028747452935,
+      "shift_logit": -0.3498009961681132
+    },
+    {
+      "cutoff": "2017-12-22",
+      "trailing_rows": 24511,
+      "trailing_weeks": 49,
+      "applied": true,
+      "trailing_event_rate": 0.2062747337929909,
+      "trailing_mean_prediction": 0.2708375243443807,
+      "shift_logit": -0.3626183864546121
+    },
+    {
+      "cutoff": "2017-12-29",
+      "trailing_rows": 24013,
+      "trailing_weeks": 48,
+      "applied": true,
+      "trailing_event_rate": 0.207929038437513,
+      "trailing_mean_prediction": 0.27041848604661095,
+      "shift_logit": -0.3502682591450269
+    }
+  ]
+}
