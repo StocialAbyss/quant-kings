@@ -1,0 +1,78 @@
+{
+  "scope": "Permutation tests on the saved scores of the frozen model and baseline; no fitting, selection or rescoring. 2017 was read for the single recorded test; this re-analyses those fixed scores.",
+  "application_id": "application_1794740662902_0011",
+  "years": {
+    "2016": {
+      "weeks": 49,
+      "rows": 24212,
+      "model_vs_chance": {
+        "observed": 0.40938000363139027,
+        "p_value": 0.000999000999000999,
+        "null_mean": 0.30910921769152216,
+        "null_q95": 0.31401003551293855,
+        "null_q99": 0.3163958862013733,
+        "replicates": 1000,
+        "seed": 3250,
+        "recorded_mean_weekly_ap": 0.4093800036313903
+      },
+      "baseline_vs_chance": {
+        "observed": 0.3751695657292378,
+        "p_value": 0.000999000999000999,
+        "null_mean": 0.30815782161520555,
+        "null_q95": 0.3130316174550444,
+        "null_q99": 0.3149365588023514,
+        "replicates": 1000,
+        "seed": 3251,
+        "recorded_mean_weekly_ap": 0.37516956572923776
+      },
+      "model_minus_baseline": {
+        "observed_mean_difference": 0.03421043790215245,
+        "weeks": 49,
+        "block_weeks": 8,
+        "blocks": 7,
+        "p_value_two_sided": 0.09375,
+        "minimum_attainable_p": 0.015625,
+        "method": "exact enumeration of all 128 block sign patterns",
+        "null_q025": -0.03632368864141416,
+        "null_q975": 0.036323688641414165,
+        "recorded_interval_mean": 0.03421043790215238
+      }
+    },
+    "2017": {
+      "weeks": 48,
+      "rows": 24019,
+      "model_vs_chance": {
+        "observed": 0.31302927947634335,
+        "p_value": 0.000999000999000999,
+        "null_mean": 0.21807358125349036,
+        "null_q95": 0.2226598100269772,
+        "null_q99": 0.22475202368868247,
+        "replicates": 1000,
+        "seed": 3251,
+        "recorded_mean_weekly_ap": 0.3130292794763433
+      },
+      "baseline_vs_chance": {
+        "observed": 0.3387700909243016,
+        "p_value": 0.000999000999000999,
+        "null_mean": 0.21728422847299692,
+        "null_q95": 0.2217979154362737,
+        "null_q99": 0.2237258956072482,
+        "replicates": 1000,
+        "seed": 3252,
+        "recorded_mean_weekly_ap": 0.3387700909243016
+      },
+      "model_minus_baseline": {
+        "observed_mean_difference": -0.025740811447958294,
+        "weeks": 48,
+        "block_weeks": 8,
+        "blocks": 6,
+        "p_value_two_sided": 0.0625,
+        "minimum_attainable_p": 0.03125,
+        "method": "exact enumeration of all 64 block sign patterns",
+        "null_q025": -0.02300667196372899,
+        "null_q975": 0.023006671963728974,
+        "recorded_interval_mean": -0.02574081144795833
+      }
+    }
+  }
+}

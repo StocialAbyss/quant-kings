@@ -1,0 +1,642 @@
+{
+  "retrieved_utc": "2026-11-15T12:53:12.929901+00:00",
+  "location": "Asia Pacific (Sydney)",
+  "definitions": "cluster_per_hour      sum over nodes of (EC2 price + EMR fee) + EBS (gp3, per GB-month / 730)\n  per_run               cluster_per_hour x processing seconds (staging and start-up excluded,\n                        as in the timing study): the marginal cost of one more run\n  marking_run           cluster_per_hour x (cluster start-up + first-run staging + median processing):\n                        what one rerun on a fresh cluster costs, as the marker would do it\nExcluded: S3 requests and storage, data transfer, CloudShell (all negligible here) and tax.",
+  "series": [
+    {
+      "series": "reference",
+      "cluster_per_hour": 0.9284383561643834,
+      "runs": 3,
+      "completed": 3,
+      "processing_seconds": [
+        2055.6104219790013,
+        2086.1119167749966,
+        2146.997970158005
+      ],
+      "median_processing_seconds": 2086.1119167749966,
+      "per_run_usd": [
+        0.5301409891934885,
+        0.5380073107737524,
+        0.5537097961393794
+      ],
+      "median_per_run_usd": 0.5380073107737524,
+      "startup_seconds": 533.13,
+      "staging_seconds": 391.6924683439995,
+      "marking_run_usd": 0.7765186030663054,
+      "label": "Reference: 1+2 m5.xlarge On-Demand, 4 maps",
+      "within_brief_spec": true,
+      "resources": {},
+      "estimate": false,
+      "note": null,
+      "nodes": [
+        {
+          "role": "MASTER",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND",
+          "emr_per_hour": 0.048,
+          "ec2_per_hour": 0.24,
+          "ec2_price_basis": "On-Demand list price"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND",
+          "emr_per_hour": 0.048,
+          "ec2_per_hour": 0.24,
+          "ec2_price_basis": "On-Demand list price"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND",
+          "emr_per_hour": 0.048,
+          "ec2_per_hour": 0.24,
+          "ec2_price_basis": "On-Demand list price"
+        }
+      ],
+      "ebs_gb": 490,
+      "failed_or_missing_runs": [],
+      "interrupted_or_replaced_nodes": [],
+      "run_details": [
+        {
+          "run_id": "t4-full-ref-1",
+          "status": "completed",
+          "processing_seconds": 2055.6104219790013,
+          "staging_seconds": 0,
+          "started_utc": "2026-11-09T12:20:48.598676+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 4
+          }
+        },
+        {
+          "run_id": "t4-full-ref-2",
+          "status": "completed",
+          "processing_seconds": 2086.1119167749966,
+          "staging_seconds": 0,
+          "started_utc": "2026-11-09T13:27:08.005175+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 4
+          }
+        },
+        {
+          "run_id": "t4-full-ref-3",
+          "status": "completed",
+          "processing_seconds": 2146.997970158005,
+          "staging_seconds": 0,
+          "started_utc": "2026-11-09T14:35:36.977448+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 4
+          }
+        }
+      ],
+      "time_vs_reference": 0.0,
+      "per_run_cost_vs_reference": 0.0
+    },
+    {
+      "series": "reference_8maps",
+      "cluster_per_hour": 0.9284383561643834,
+      "runs": 3,
+      "completed": 3,
+      "processing_seconds": [
+        1849.139775708998,
+        1948.7051319720013,
+        1888.750568991003
+      ],
+      "median_processing_seconds": 1888.750568991003,
+      "per_run_usd": [
+        0.4768923037992886,
+        0.502570163715884,
+        0.4871079092995974
+      ],
+      "median_per_run_usd": 0.4871079092995974,
+      "startup_seconds": 533.13,
+      "staging_seconds": 391.6924683439995,
+      "marking_run_usd": 0.7256192015921503,
+      "label": "Reference cluster, 8 Streaming maps (existing alternative)",
+      "within_brief_spec": true,
+      "resources": {
+        "streaming_map_limit": 8
+      },
+      "estimate": false,
+      "note": null,
+      "nodes": [
+        {
+          "role": "MASTER",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND",
+          "emr_per_hour": 0.048,
+          "ec2_per_hour": 0.24,
+          "ec2_price_basis": "On-Demand list price"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND",
+          "emr_per_hour": 0.048,
+          "ec2_per_hour": 0.24,
+          "ec2_price_basis": "On-Demand list price"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND",
+          "emr_per_hour": 0.048,
+          "ec2_per_hour": 0.24,
+          "ec2_price_basis": "On-Demand list price"
+        }
+      ],
+      "ebs_gb": 490,
+      "failed_or_missing_runs": [],
+      "interrupted_or_replaced_nodes": [],
+      "run_details": [
+        {
+          "run_id": "t4-full-alt-1",
+          "status": "completed",
+          "processing_seconds": 1849.139775708998,
+          "staging_seconds": 0,
+          "started_utc": "2026-11-09T12:55:40.757001+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 8
+          }
+        },
+        {
+          "run_id": "t4-full-alt-2",
+          "status": "completed",
+          "processing_seconds": 1948.7051319720013,
+          "staging_seconds": 0,
+          "started_utc": "2026-11-09T14:02:31.877550+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 8
+          }
+        },
+        {
+          "run_id": "t4-full-alt-3",
+          "status": "completed",
+          "processing_seconds": 1888.750568991003,
+          "staging_seconds": 0,
+          "started_utc": "2026-11-09T15:12:01.125000+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 8
+          }
+        }
+      ],
+      "time_vs_reference": -0.09460726732681835,
+      "per_run_cost_vs_reference": -0.09460726732681835
+    },
+    {
+      "series": "spot_estimate",
+      "cluster_per_hour": 0.762717409626259,
+      "runs": 3,
+      "completed": 3,
+      "processing_seconds": [
+        2055.6104219790013,
+        2086.1119167749966,
+        2146.997970158005
+      ],
+      "median_processing_seconds": 2086.1119167749966,
+      "per_run_usd": [
+        0.4355138489590459,
+        0.4419760770425265,
+        0.45487575840881933
+      ],
+      "median_per_run_usd": 0.4419760770425265,
+      "startup_seconds": 533.13,
+      "staging_seconds": 391.6924683439995,
+      "marking_run_usd": 0.6379144652146094,
+      "label": "Spot core: 1 On-Demand + 1 Spot core m5.xlarge, 4 maps",
+      "within_brief_spec": true,
+      "resources": {},
+      "estimate": true,
+      "note": "Not measured: the account's AWS Organizations service control policy denies Spot RunInstances (clusters j-03078022UCIB69AEHB7E and j-0370680YAZDN4ZKMK4I, 15 Nov 2026; evidence/cost/spot-denied-cloudtrail.txt). Estimate = the measured reference runs re-priced with one core node at the actual Spot price in the same AZ over the same hours; assumes no interruption.",
+      "nodes": [
+        {
+          "role": "MASTER",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND",
+          "start": "2026-11-09T12:20:48+00:00",
+          "end": "2026-11-09T15:11:57+00:00",
+          "emr_per_hour": 0.048,
+          "ec2_per_hour": 0.24,
+          "ec2_price_basis": "On-Demand list price"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND",
+          "start": "2026-11-09T12:20:48+00:00",
+          "end": "2026-11-09T15:11:57+00:00",
+          "emr_per_hour": 0.048,
+          "ec2_per_hour": 0.24,
+          "ec2_price_basis": "On-Demand list price"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "SPOT",
+          "start": "2026-11-09T12:20:48+00:00",
+          "end": "2026-11-09T15:11:57+00:00",
+          "emr_per_hour": 0.048,
+          "ec2_per_hour": 0.07427905346187555,
+          "ec2_price_basis": "ESTIMATE: Spot price in ap-southeast-2a over the hours of the measured runs"
+        }
+      ],
+      "ebs_gb": 490,
+      "failed_or_missing_runs": [],
+      "interrupted_or_replaced_nodes": [],
+      "run_details": [
+        {
+          "run_id": "t4-full-ref-1",
+          "status": "completed",
+          "processing_seconds": 2055.6104219790013,
+          "staging_seconds": 0,
+          "started_utc": "2026-11-09T12:20:48.598676+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 4
+          }
+        },
+        {
+          "run_id": "t4-full-ref-2",
+          "status": "completed",
+          "processing_seconds": 2086.1119167749966,
+          "staging_seconds": 0,
+          "started_utc": "2026-11-09T13:27:08.005175+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 4
+          }
+        },
+        {
+          "run_id": "t4-full-ref-3",
+          "status": "completed",
+          "processing_seconds": 2146.997970158005,
+          "staging_seconds": 0,
+          "started_utc": "2026-11-09T14:35:36.977448+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 4
+          }
+        }
+      ],
+      "time_vs_reference": 0.0,
+      "per_run_cost_vs_reference": -0.1784942914495261
+    },
+    {
+      "series": "graviton",
+      "cluster_per_hour": 0.7988383561643835,
+      "runs": 3,
+      "completed": 3,
+      "processing_seconds": [
+        1464.5874320809999,
+        1444.1096933640015,
+        1458.3241899139975
+      ],
+      "median_processing_seconds": 1458.3241899139975,
+      "per_run_usd": [
+        0.32499128241738934,
+        0.320447281546653,
+        0.32360147184045945
+      ],
+      "median_per_run_usd": 0.32360147184045945,
+      "startup_seconds": 376.451,
+      "staging_seconds": 316.5070446549999,
+      "marking_run_usd": 0.4773685455302054,
+      "label": "Graviton: 1+2 m7g.xlarge On-Demand, 4 maps",
+      "within_brief_spec": false,
+      "resources": {},
+      "estimate": false,
+      "note": null,
+      "nodes": [
+        {
+          "role": "CORE",
+          "type": "m7g.xlarge",
+          "market": "ON_DEMAND",
+          "ec2_instance_id": "i-056b0528e2947d772",
+          "start": "2026-11-15T08:49:03.253000+00:00",
+          "end": "2026-11-15T10:57:13.436000+00:00",
+          "state": "TERMINATED",
+          "reason": "Instance was terminated.",
+          "emr_per_hour": 0.0408,
+          "ec2_per_hour": 0.204,
+          "ec2_price_basis": "On-Demand list price"
+        },
+        {
+          "role": "CORE",
+          "type": "m7g.xlarge",
+          "market": "ON_DEMAND",
+          "ec2_instance_id": "i-021cdd76abbbf18de",
+          "start": "2026-11-15T08:49:03.271000+00:00",
+          "end": "2026-11-15T10:57:13.436000+00:00",
+          "state": "TERMINATED",
+          "reason": "Instance was terminated.",
+          "emr_per_hour": 0.0408,
+          "ec2_per_hour": 0.204,
+          "ec2_price_basis": "On-Demand list price"
+        },
+        {
+          "role": "MASTER",
+          "type": "m7g.xlarge",
+          "market": "ON_DEMAND",
+          "ec2_instance_id": "i-08150cd57d866a4b6",
+          "start": "2026-11-15T08:49:03.293000+00:00",
+          "end": "2026-11-15T10:57:13.436000+00:00",
+          "state": "TERMINATED",
+          "reason": "Instance was terminated.",
+          "emr_per_hour": 0.0408,
+          "ec2_per_hour": 0.204,
+          "ec2_price_basis": "On-Demand list price"
+        }
+      ],
+      "ebs_gb": 490,
+      "failed_or_missing_runs": [],
+      "interrupted_or_replaced_nodes": [],
+      "run_details": [
+        {
+          "run_id": "cost-grav-1",
+          "status": "completed",
+          "processing_seconds": 1464.5874320809999,
+          "staging_seconds": 316.5070446549999,
+          "started_utc": "2026-11-15T08:57:07.153384+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 4
+          }
+        },
+        {
+          "run_id": "cost-grav-2",
+          "status": "completed",
+          "processing_seconds": 1444.1096933640015,
+          "staging_seconds": 27.929300025999964,
+          "started_utc": "2026-11-15T09:27:36.750470+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 4
+          }
+        },
+        {
+          "run_id": "cost-grav-3",
+          "status": "completed",
+          "processing_seconds": 1458.3241899139975,
+          "staging_seconds": 26.767273578999266,
+          "started_utc": "2026-11-15T09:52:37.988292+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 4
+          }
+        }
+      ],
+      "time_vs_reference": -0.3009367435240584,
+      "per_run_cost_vs_reference": -0.39851844880125953
+    },
+    {
+      "series": "scaleout",
+      "cluster_per_hour": 1.2466849315068493,
+      "runs": 3,
+      "completed": 3,
+      "processing_seconds": [
+        1742.8806622540003,
+        1748.7269577760017,
+        1754.542595400998
+      ],
+      "median_processing_seconds": 1748.7269577760017,
+      "per_run_usd": [
+        0.6035619608463169,
+        0.6055865409942099,
+        0.607600504270373
+      ],
+      "median_per_run_usd": 0.6055865409942099,
+      "startup_seconds": 500.29,
+      "staging_seconds": 336.90525721400013,
+      "marking_run_usd": 0.8955084054102361,
+      "label": "Scale-out: 1+3 m5.xlarge On-Demand, 6 maps, 3 executors",
+      "within_brief_spec": false,
+      "resources": {
+        "num_executors": 3,
+        "streaming_map_limit": 6
+      },
+      "estimate": false,
+      "note": null,
+      "nodes": [
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND",
+          "ec2_instance_id": "i-027315ea53d1c7911",
+          "start": "2026-11-15T10:57:51.242000+00:00",
+          "end": "2026-11-15T12:48:15.208000+00:00",
+          "state": "TERMINATED",
+          "reason": "Instance was terminated.",
+          "emr_per_hour": 0.048,
+          "ec2_per_hour": 0.24,
+          "ec2_price_basis": "On-Demand list price"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND",
+          "ec2_instance_id": "i-02dc87f2721d7bb21",
+          "start": "2026-11-15T10:57:51.257000+00:00",
+          "end": "2026-11-15T12:48:15.208000+00:00",
+          "state": "TERMINATED",
+          "reason": "Instance was terminated.",
+          "emr_per_hour": 0.048,
+          "ec2_per_hour": 0.24,
+          "ec2_price_basis": "On-Demand list price"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND",
+          "ec2_instance_id": "i-08d258ec3c2a5d200",
+          "start": "2026-11-15T10:57:51.259000+00:00",
+          "end": "2026-11-15T12:48:15.208000+00:00",
+          "state": "TERMINATED",
+          "reason": "Instance was terminated.",
+          "emr_per_hour": 0.048,
+          "ec2_per_hour": 0.24,
+          "ec2_price_basis": "On-Demand list price"
+        },
+        {
+          "role": "MASTER",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND",
+          "ec2_instance_id": "i-0347ba6cdb9616a90",
+          "start": "2026-11-15T10:57:51.261000+00:00",
+          "end": "2026-11-15T12:48:15.208000+00:00",
+          "state": "TERMINATED",
+          "reason": "Instance was terminated.",
+          "emr_per_hour": 0.048,
+          "ec2_per_hour": 0.24,
+          "ec2_price_basis": "On-Demand list price"
+        }
+      ],
+      "ebs_gb": 720,
+      "failed_or_missing_runs": [],
+      "interrupted_or_replaced_nodes": [],
+      "run_details": [
+        {
+          "run_id": "cost-scale-1",
+          "status": "completed",
+          "processing_seconds": 1742.8806622540003,
+          "staging_seconds": 336.90525721400013,
+          "started_utc": "2026-11-15T11:07:42.637059+00:00",
+          "resources": {
+            "num_executors": 3,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 6
+          }
+        },
+        {
+          "run_id": "cost-scale-2",
+          "status": "completed",
+          "processing_seconds": 1748.7269577760017,
+          "staging_seconds": 39.6318523660002,
+          "started_utc": "2026-11-15T11:43:26.913481+00:00",
+          "resources": {
+            "num_executors": 3,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 6
+          }
+        },
+        {
+          "run_id": "cost-scale-3",
+          "status": "completed",
+          "processing_seconds": 1754.542595400998,
+          "staging_seconds": 39.035646024000016,
+          "started_utc": "2026-11-15T12:13:52.614522+00:00",
+          "resources": {
+            "num_executors": 3,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 6
+          }
+        }
+      ],
+      "time_vs_reference": -0.1617290790038589,
+      "per_run_cost_vs_reference": 0.12561024519028607
+    }
+  ],
+  "prices": [
+    {
+      "service": "AmazonEC2",
+      "filters": {
+        "productFamily": "Storage",
+        "volumeApiName": "gp3",
+        "location": "Asia Pacific (Sydney)"
+      },
+      "unit": "GB-Mo",
+      "usd": 0.096,
+      "sku": [
+        "QR74UAP3E9WUYT9B"
+      ]
+    },
+    {
+      "service": "ElasticMapReduce",
+      "filters": {
+        "instanceType": "m5.xlarge",
+        "location": "Asia Pacific (Sydney)"
+      },
+      "unit": "Hrs",
+      "usd": 0.048,
+      "sku": [
+        "39GS5936FR8KXGEC"
+      ]
+    },
+    {
+      "service": "AmazonEC2",
+      "filters": {
+        "instanceType": "m5.xlarge",
+        "location": "Asia Pacific (Sydney)",
+        "operatingSystem": "Linux",
+        "tenancy": "Shared",
+        "preInstalledSw": "NA",
+        "capacitystatus": "Used",
+        "licenseModel": "No License required"
+      },
+      "unit": "Hrs",
+      "usd": 0.24,
+      "sku": [
+        "YTSUFB5KUMQURKW5"
+      ]
+    },
+    {
+      "service": "ElasticMapReduce",
+      "filters": {
+        "instanceType": "m7g.xlarge",
+        "location": "Asia Pacific (Sydney)"
+      },
+      "unit": "Hrs",
+      "usd": 0.0408,
+      "sku": [
+        "F3KRNQNFMQDJBASJ"
+      ]
+    },
+    {
+      "service": "AmazonEC2",
+      "filters": {
+        "instanceType": "m7g.xlarge",
+        "location": "Asia Pacific (Sydney)",
+        "operatingSystem": "Linux",
+        "tenancy": "Shared",
+        "preInstalledSw": "NA",
+        "capacitystatus": "Used",
+        "licenseModel": "No License required"
+      },
+      "unit": "Hrs",
+      "usd": 0.204,
+      "sku": [
+        "R7NGHV92WSP6X4C5"
+      ]
+    },
+    {
+      "gp3_usd_per_gb_month": 0.096
+    }
+  ]
+}
