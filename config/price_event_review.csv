@@ -15,15 +15,15 @@ BAX,2015-07-01,69.93,37.55,-0.4630,-0.0023,JUMP_REVIEW,SPIN_OFF,Baxalta spin-off
 NI,2015-07-02,45.45,17.61,-0.6125,-0.0024,JUMP_REVIEW,SPIN_OFF,Columbia Pipeline Group spin-off,,,
 EBAY,2015-07-20,66.29,26.89,-0.5944,-0.0147,JUMP_REVIEW,SPIN_OFF,PayPal spin-off,,,
 ILMN,2016-10-11,184.85,135.1,-0.2691,0.0071,JUMP_REVIEW,GENUINE_MOVE,Preliminary revenue warning,,,
-YUM,2016-11-01,86.28,62.21,-0.2790,-0.0003,JUMP_REVIEW,SPIN_OFF,Yum China spin-off,,,
-XRX,2017-01-03,34.92,26.12,-0.2520,0.0218,JUMP_REVIEW,SPIN_OFF,Conduent spin-off,,,
+YUM,2016-11-01,86.28,62.21,-0.2790,-0.0003,JUMP_REVIEW,SPIN_OFF,Yum China spin-off,SPIN_OFF,https://www.sec.gov/Archives/edgar/data/0001041061/000104106116000097/form8k11316.htm,Mowli
+XRX,2017-01-03,34.92,26.12,-0.2520,0.0218,JUMP_REVIEW,SPIN_OFF,Conduent spin-off,SPIN_OFF,https://www.sec.gov/Archives/edgar/data/0001677703/000119312517000332/d260662dex992.htm,Mowli
 UA,2017-01-31,25.09,18.78,-0.2515,0.0146,JUMP_REVIEW,GENUINE_MOVE,Quarterly earnings,,,
 UAA,2017-01-31,28.94,21.0,-0.2744,0.0074,JUMP_REVIEW,GENUINE_MOVE,Quarterly earnings,,,
-BHGE,2017-07-05,57.68,40.8,-0.2926,0.0226,JUMP_REVIEW,CORPORATE_ACTION,Baker Hughes/GE Oil & Gas combination and special dividend,,,
-FLR,2017-09-14,40.14,50.81,0.2658,-0.2009,JUMP_REVIEW|SPIKE_REVERSAL,BAD_BAR,Spike reverses next session; several tickers affected on same date,,,
-MRO,2017-09-14,11.91,15.495,0.3010,-0.2534,JUMP_REVIEW|SPIKE_REVERSAL,BAD_BAR,Spike reverses next session; several tickers affected on same date,,,
-NWL,2017-09-14,44.22,31.11,-0.2965,0.3999,JUMP_REVIEW|SPIKE_REVERSAL,BAD_BAR,Spike reverses next session; several tickers affected on same date,,,
-MRO,2017-09-15,16.02,11.96,-0.2534,-0.0050,JUMP_REVIEW,BAD_BAR,Reversal half of the 2017-09-14 spike,,,
-NWL,2017-09-15,30.81,43.13,0.3999,-0.0002,JUMP_REVIEW,BAD_BAR,Reversal half of the 2017-09-14 spike,,,
+BHGE,2017-07-05,57.68,40.8,-0.2926,0.0226,JUMP_REVIEW,CORPORATE_ACTION,Baker Hughes/GE Oil & Gas combination and special dividend,CORPORATE_ACTION,https://www.sec.gov/Archives/edgar/data/0001701605/000119312517220852/d343521d8k12b.htm,Mowli
+FLR,2017-09-14,40.14,50.81,0.2658,-0.2009,JUMP_REVIEW|SPIKE_REVERSAL,BAD_BAR,Spike reverses next session; several tickers affected on same date,BAD_BAR,"No external source. Raw rows show a complete bar off-level on 2017-09-14 that reverts next session; FLR, MRO and NWL affected on the same date",Mowli
+MRO,2017-09-14,11.91,15.495,0.3010,-0.2534,JUMP_REVIEW|SPIKE_REVERSAL,BAD_BAR,Spike reverses next session; several tickers affected on same date,BAD_BAR,"No external source. Raw rows show a complete bar off-level on 2017-09-14 that reverts next session; FLR, MRO and NWL affected on the same date",Mowli
+NWL,2017-09-14,44.22,31.11,-0.2965,0.3999,JUMP_REVIEW|SPIKE_REVERSAL,BAD_BAR,Spike reverses next session; several tickers affected on same date,BAD_BAR,"No external source. Raw rows show a complete bar off-level on 2017-09-14 that reverts next session; FLR, MRO and NWL affected on the same date",Mowli
+MRO,2017-09-15,16.02,11.96,-0.2534,-0.0050,JUMP_REVIEW,BAD_BAR,Reversal half of the 2017-09-14 spike,BAD_BAR,"No external source. Raw rows show a complete bar off-level on 2017-09-14 that reverts next session; FLR, MRO and NWL affected on the same date",Mowli
+NWL,2017-09-15,30.81,43.13,0.3999,-0.0002,JUMP_REVIEW,BAD_BAR,Reversal half of the 2017-09-14 spike,BAD_BAR,"No external source. Raw rows show a complete bar off-level on 2017-09-14 that reverts next session; FLR, MRO and NWL affected on the same date",Mowli
 EVHC,2017-11-01,42.6,30.07,-0.2941,-0.0235,JUMP_REVIEW,GENUINE_MOVE,Quarterly earnings,,,
 FL,2017-11-17,31.85,41.33,0.2976,0.0000,JUMP_REVIEW,GENUINE_MOVE,Quarterly earnings,,,
