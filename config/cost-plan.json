@@ -1,0 +1,117 @@
+{
+  "region": "ap-southeast-2",
+  "location": "Asia Pacific (Sydney)",
+  "bucket": "quant-kings-corpus-043472819396-ap-southeast-2-an",
+  "ebs": {
+    "core_gb": 200,
+    "root_gb": 30
+  },
+  "series": [
+    {
+      "name": "reference",
+      "label": "Reference: 1+2 m5.xlarge On-Demand, 4 maps",
+      "within_brief_spec": true,
+      "runs": [
+        "t4-full-ref-1",
+        "t4-full-ref-2",
+        "t4-full-ref-3"
+      ],
+      "cluster_id": null,
+      "nodes": [
+        {
+          "role": "MASTER",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND"
+        }
+      ],
+      "startup_cluster_id": "j-067291217T0H3QQPK0FP",
+      "startup_staging_run": "final-full-ref-2",
+      "prediction": "Baseline: about $0.93/hour (3 x [$0.240 EC2 + ~$0.048 EMR] + 490 GB gp3)."
+    },
+    {
+      "name": "reference_8maps",
+      "label": "Reference cluster, 8 Streaming maps (existing alternative)",
+      "within_brief_spec": true,
+      "resources": {
+        "streaming_map_limit": 8
+      },
+      "runs": [
+        "t4-full-alt-1",
+        "t4-full-alt-2",
+        "t4-full-alt-3"
+      ],
+      "cluster_id": null,
+      "nodes": [
+        {
+          "role": "MASTER",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND"
+        }
+      ],
+      "startup_cluster_id": "j-067291217T0H3QQPK0FP",
+      "startup_staging_run": "final-full-ref-2",
+      "prediction": "Same hourly price; about 9% faster (measured earlier), so about 9% cheaper per run."
+    },
+    {
+      "name": "spot",
+      "label": "Spot core: 1 On-Demand + 1 Spot core m5.xlarge, 4 maps",
+      "within_brief_spec": true,
+      "runs": [
+        "cost-spot-1",
+        "cost-spot-2",
+        "cost-spot-3"
+      ],
+      "cluster_id": "FILL_IN_AFTER_LAUNCH",
+      "prediction": "Same speed as reference within 5%; about 15-20% cheaper per run (one core node at Spot price). Some risk of an interrupted run."
+    },
+    {
+      "name": "graviton",
+      "label": "Graviton: 1+2 m7g.xlarge On-Demand, 4 maps",
+      "within_brief_spec": false,
+      "runs": [
+        "cost-grav-1",
+        "cost-grav-2",
+        "cost-grav-3"
+      ],
+      "cluster_id": "FILL_IN_AFTER_LAUNCH",
+      "prediction": "About 10% cheaper per hour; Streaming faster because each m7g vCPU is a full core, so 20-35% cheaper per run if the Python mapper speeds up as expected."
+    },
+    {
+      "name": "scaleout",
+      "label": "Scale-out: 1+3 m5.xlarge On-Demand, 6 maps, 3 executors",
+      "within_brief_spec": false,
+      "resources": {
+        "num_executors": 3,
+        "streaming_map_limit": 6
+      },
+      "runs": [
+        "cost-scale-1",
+        "cost-scale-2",
+        "cost-scale-3"
+      ],
+      "cluster_id": "FILL_IN_AFTER_LAUNCH",
+      "prediction": "About 34% dearer per hour; Streaming (61% of time) gets 50% more CPU, so about 15-20% faster overall and slightly MORE expensive per run."
+    }
+  ],
+  "registered_before_runs": "Predictions written and committed before any cost-test cluster was launched."
+}
