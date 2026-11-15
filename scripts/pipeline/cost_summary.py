@@ -221,20 +221,27 @@ def main():
             staging = first['staging_seconds'] if first else None
         else:
             nodes = [dict(n) for n in s['nodes']]
-            az = None
+            az = s.get('az')
             startup = startup_seconds(emr, s['startup_cluster_id'])
             staging = read_run(s3, plan['bucket'], s['startup_staging_run'])['staging_seconds']
+            if s.get('spot_window'):
+                # Estimate only: Spot price over the hours the measured runs actually took.
+                window = [dt.datetime.fromisoformat(x.replace('Z', '+00:00')) for x in s['spot_window']]
+                for n in nodes:
+                    n['start'], n['end'] = window
         for n in nodes:
             n['emr_per_hour'] = prices.emr(n['type'])
             if n['market'] == 'SPOT':
                 n['ec2_per_hour'] = spot_average(ec2, n['type'], az, n['start'], n['end'])
-                n['ec2_price_basis'] = 'Spot, time-weighted over the node lifetime in %s' % az
+                n['ec2_price_basis'] = ('Spot, time-weighted over the node lifetime in %s' % az if s.get('cluster_id')
+                                        else 'ESTIMATE: Spot price in %s over the hours of the measured runs' % az)
             else:
                 n['ec2_per_hour'] = prices.ec2(n['type'])
                 n['ec2_price_basis'] = 'On-Demand list price'
         hourly = cluster_per_hour(nodes, ebs_gb(nodes, plan), gp3)
         row = summarise(s['name'], hourly, runs, startup, staging)
         row.update({'label': s['label'], 'within_brief_spec': s['within_brief_spec'], 'resources': s.get('resources', {}),
+                    'estimate': bool(s.get('estimate')), 'note': s.get('note'),
                     'nodes': [{k: (v.isoformat() if isinstance(v, dt.datetime) else v) for k, v in n.items()} for n in nodes],
                     'ebs_gb': ebs_gb(nodes, plan), 'failed_or_missing_runs': [r['run_id'] for r in runs if r['status'] != 'completed'],
                     'interrupted_or_replaced_nodes': [{k: (v.isoformat() if isinstance(v, dt.datetime) else v)
@@ -264,10 +271,13 @@ def markdown(r):
              '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     for s in r['series']:
         lines.append('| %s | %s | %s | %d/%d | %s | %s | %s | %s | %s | %d |' % (
-            s['label'], 'yes' if s['within_brief_spec'] else 'no (what-if)', money(s['cluster_per_hour']),
+            s['label'] + (' (estimate)' if s.get('estimate') else ''), 'yes' if s['within_brief_spec'] else 'no (what-if)', money(s['cluster_per_hour']),
             s['completed'], s['runs'], '%.0f' % s['median_processing_seconds'] if s['median_processing_seconds'] else 'n/a',
             pct(s.get('time_vs_reference')), money(s['median_per_run_usd']), pct(s.get('per_run_cost_vs_reference')),
             money(s['marking_run_usd']), len(s['interrupted_or_replaced_nodes'])))
+    notes = ['- %s: %s' % (x['series'], x['note']) for x in r['series'] if x.get('note')]
+    if notes:
+        lines += [''] + notes
     lines += ['', '| Series | Node | Market | EC2 $/h | EMR $/h | Basis |', '|---|---|---|---:|---:|---|']
     for s in r['series']:
         for n in s['nodes']:

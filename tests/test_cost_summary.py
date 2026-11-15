@@ -129,7 +129,14 @@ class EndToEnd(unittest.TestCase):
                                       {'role': 'CORE', 'type': 'm5.xlarge', 'market': 'ON_DEMAND'}],
                             'startup_cluster_id': 'j-ref', 'startup_staging_run': 'r1'},
                            {'name': 'spot', 'label': 'Spot', 'within_brief_spec': True,
-                            'runs': ['s1', 's2', 's3'], 'cluster_id': 'j-spot'}]}
+                            'runs': ['s1', 's2', 's3'], 'cluster_id': 'j-spot'},
+                           {'name': 'estimate', 'label': 'Est', 'within_brief_spec': True, 'estimate': True,
+                            'note': 'not measured', 'runs': ['r1', 'r2', 'r3'], 'cluster_id': None,
+                            'nodes': [{'role': 'MASTER', 'type': 'm5.xlarge', 'market': 'ON_DEMAND'},
+                                      {'role': 'CORE', 'type': 'm5.xlarge', 'market': 'ON_DEMAND'},
+                                      {'role': 'CORE', 'type': 'm5.xlarge', 'market': 'SPOT'}],
+                            'az': 'ap-southeast-2a', 'spot_window': ['2026-11-16T00:00:00Z', '2026-11-16T03:00:00Z'],
+                            'startup_cluster_id': 'j-ref', 'startup_staging_run': 'r1'}]}
         with tempfile.TemporaryDirectory() as d:
             path = os.path.join(d, 'plan.json')
             json.dump(plan, open(path, 'w'))
@@ -141,7 +148,10 @@ class EndToEnd(unittest.TestCase):
             finally:
                 del sys.modules['boto3']
             report = json.load(open(os.path.join(d, 'out', 'cost-summary.json')))
-        ref, spot = report['series']
+        ref, spot, est = report['series']
+        self.assertTrue(est['estimate'])
+        self.assertAlmostEqual(est['cluster_per_hour'], spot['cluster_per_hour'])
+        self.assertAlmostEqual(est['median_processing_seconds'], ref['median_processing_seconds'])
         ebs = 490 * .096 / 730
         self.assertAlmostEqual(ref['cluster_per_hour'], 3 * (.24 + .06) + ebs)
         self.assertAlmostEqual(spot['cluster_per_hour'], 2 * (.24 + .06) + (.07 + .06) + ebs)

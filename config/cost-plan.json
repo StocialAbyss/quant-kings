@@ -73,16 +73,42 @@
       "prediction": "Same hourly price; about 9% faster (measured earlier), so about 9% cheaper per run."
     },
     {
-      "name": "spot",
+      "name": "spot_estimate",
       "label": "Spot core: 1 On-Demand + 1 Spot core m5.xlarge, 4 maps",
       "within_brief_spec": true,
+      "estimate": true,
       "runs": [
-        "cost-spot-1",
-        "cost-spot-2",
-        "cost-spot-3"
+        "t4-full-ref-1",
+        "t4-full-ref-2",
+        "t4-full-ref-3"
       ],
-      "cluster_id": "FILL_IN_AFTER_LAUNCH",
-      "prediction": "Same speed as reference within 5%; about 15-20% cheaper per run (one core node at Spot price). Some risk of an interrupted run."
+      "cluster_id": null,
+      "nodes": [
+        {
+          "role": "MASTER",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "ON_DEMAND"
+        },
+        {
+          "role": "CORE",
+          "type": "m5.xlarge",
+          "market": "SPOT"
+        }
+      ],
+      "az": "ap-southeast-2a",
+      "spot_window": [
+        "2026-11-09T12:20:48Z",
+        "2026-11-09T15:11:57Z"
+      ],
+      "startup_cluster_id": "j-067291217T0H3QQPK0FP",
+      "startup_staging_run": "final-full-ref-2",
+      "prediction": "Same speed as reference within 5%; about 15-20% cheaper per run (one core node at Spot price). Some risk of an interrupted run.",
+      "note": "Not measured: the account's AWS Organizations service control policy denies Spot RunInstances (clusters j-03078022UCIB69AEHB7E and j-0370680YAZDN4ZKMK4I, 15 Nov 2026; evidence/cost/spot-denied-cloudtrail.txt). Estimate = the measured reference runs re-priced with one core node at the actual Spot price in the same AZ over the same hours; assumes no interruption."
     },
     {
       "name": "graviton",
@@ -93,7 +119,7 @@
         "cost-grav-2",
         "cost-grav-3"
       ],
-      "cluster_id": "FILL_IN_AFTER_LAUNCH",
+      "cluster_id": "j-069699113DSLVXPWSADH",
       "prediction": "About 10% cheaper per hour; Streaming faster because each m7g vCPU is a full core, so 20-35% cheaper per run if the Python mapper speeds up as expected."
     },
     {
@@ -109,7 +135,7 @@
         "cost-scale-2",
         "cost-scale-3"
       ],
-      "cluster_id": "FILL_IN_AFTER_LAUNCH",
+      "cluster_id": "j-03792607P5I8CLCQRPU",
       "prediction": "About 34% dearer per hour; Streaming (61% of time) gets 50% more CPU, so about 15-20% faster overall and slightly MORE expensive per run."
     }
   ],
