@@ -1,0 +1,414 @@
+{
+  "purpose": "Corporate-action sensitivity for the frozen downside model.",
+  "categories_excluded": [
+    "ADJUSTMENT_INCONSISTENCY",
+    "BAD_BAR",
+    "CORPORATE_ACTION",
+    "SPIN_OFF"
+  ],
+  "events_used": [
+    {
+      "Name": "YUM",
+      "event_date": "2016-11-01",
+      "category": "SPIN_OFF",
+      "source": "https://www.sec.gov/Archives/edgar/data/0001041061/000104106116000097/form8k11316.htm"
+    },
+    {
+      "Name": "XRX",
+      "event_date": "2017-01-03",
+      "category": "SPIN_OFF",
+      "source": "https://www.sec.gov/Archives/edgar/data/0001677703/000119312517000332/d260662dex992.htm"
+    },
+    {
+      "Name": "BHGE",
+      "event_date": "2017-07-05",
+      "category": "CORPORATE_ACTION",
+      "source": "https://www.sec.gov/Archives/edgar/data/0001701605/000119312517220852/d343521d8k12b.htm"
+    },
+    {
+      "Name": "FLR",
+      "event_date": "2017-09-14",
+      "category": "BAD_BAR",
+      "source": "No external source. Raw rows show a complete bar off-level on 2017-09-14 that reverts next session; FLR, MRO and NWL affected on the same date"
+    },
+    {
+      "Name": "MRO",
+      "event_date": "2017-09-14",
+      "category": "BAD_BAR",
+      "source": "No external source. Raw rows show a complete bar off-level on 2017-09-14 that reverts next session; FLR, MRO and NWL affected on the same date"
+    },
+    {
+      "Name": "NWL",
+      "event_date": "2017-09-14",
+      "category": "BAD_BAR",
+      "source": "No external source. Raw rows show a complete bar off-level on 2017-09-14 that reverts next session; FLR, MRO and NWL affected on the same date"
+    },
+    {
+      "Name": "MRO",
+      "event_date": "2017-09-15",
+      "category": "BAD_BAR",
+      "source": "No external source. Raw rows show a complete bar off-level on 2017-09-14 that reverts next session; FLR, MRO and NWL affected on the same date"
+    },
+    {
+      "Name": "NWL",
+      "event_date": "2017-09-15",
+      "category": "BAD_BAR",
+      "source": "No external source. Raw rows show a complete bar off-level on 2017-09-14 that reverts next session; FLR, MRO and NWL affected on the same date"
+    }
+  ],
+  "unconfirmed_events_used": 0,
+  "reproduction": {
+    "S0_risk_only_2016": {
+      "matches_recorded": true,
+      "max_gap": 0
+    },
+    "history_frequency_2016": {
+      "matches_recorded": true,
+      "max_gap": 1.6653345369377348e-16
+    },
+    "S0_risk_only_2017": {
+      "matches_recorded": true,
+      "max_gap": 5.551115123125783e-17
+    },
+    "history_frequency_2017": {
+      "matches_recorded": true,
+      "max_gap": 1.1102230246251565e-16
+    }
+  },
+  "results": [
+    {
+      "rows": 24212,
+      "events": 7283,
+      "alerts": 2450,
+      "tp": 1101,
+      "weeks": 49,
+      "mean_weekly_ap": 0.4093800036313903,
+      "precision_at_alert_budget": 0.4493877551020408,
+      "recall_at_alert_budget": 0.15117396677193465,
+      "brier": 0.20828103644819254,
+      "id": "S0_risk_only",
+      "year": 2016,
+      "rule": "recorded",
+      "alerted_rows_excluded": 0,
+      "cutoff_rows_excluded": 0,
+      "ap_minus_history_frequency": 0.034210437902152446
+    },
+    {
+      "rows": 24207,
+      "events": 7281,
+      "alerts": 2445,
+      "tp": 1099,
+      "weeks": 49,
+      "mean_weekly_ap": 0.4092025801823785,
+      "precision_at_alert_budget": 0.4494887525562372,
+      "recall_at_alert_budget": 0.15094080483450076,
+      "brier": 0.2082769021799168,
+      "id": "S0_risk_only",
+      "year": 2016,
+      "rule": "existing_40pct",
+      "alerted_rows_excluded": 5,
+      "cutoff_rows_excluded": 5,
+      "ap_minus_history_frequency": 0.03401659547809005
+    },
+    {
+      "rows": 24204,
+      "events": 7279,
+      "alerts": 2446,
+      "tp": 1101,
+      "weeks": 49,
+      "mean_weekly_ap": 0.4097414183779773,
+      "precision_at_alert_budget": 0.4501226492232216,
+      "recall_at_alert_budget": 0.151257040802308,
+      "brier": 0.20820730221586567,
+      "id": "S0_risk_only",
+      "year": 2016,
+      "rule": "reviewed_events",
+      "alerted_rows_excluded": 4,
+      "cutoff_rows_excluded": 12,
+      "ap_minus_history_frequency": 0.03455647528600897
+    },
+    {
+      "rows": 24199,
+      "events": 7277,
+      "alerts": 2441,
+      "tp": 1099,
+      "weeks": 49,
+      "mean_weekly_ap": 0.40956399492896545,
+      "precision_at_alert_budget": 0.4502253174928308,
+      "recall_at_alert_budget": 0.15102377353304933,
+      "brier": 0.20820316794758992,
+      "id": "S0_risk_only",
+      "year": 2016,
+      "rule": "both",
+      "alerted_rows_excluded": 9,
+      "cutoff_rows_excluded": 17,
+      "ap_minus_history_frequency": 0.03436263286194663
+    },
+    {
+      "rows": 24212,
+      "events": 7283,
+      "alerts": 2448,
+      "tp": 991,
+      "weeks": 49,
+      "mean_weekly_ap": 0.3751695657292379,
+      "precision_at_alert_budget": 0.4048202614379085,
+      "recall_at_alert_budget": 0.13607030070026088,
+      "brier": 0.25316530491338657,
+      "id": "history_frequency",
+      "year": 2016,
+      "rule": "recorded",
+      "alerted_rows_excluded": 0,
+      "cutoff_rows_excluded": 0
+    },
+    {
+      "rows": 24207,
+      "events": 7281,
+      "alerts": 2448,
+      "tp": 991,
+      "weeks": 49,
+      "mean_weekly_ap": 0.37518598470428843,
+      "precision_at_alert_budget": 0.4048202614379085,
+      "recall_at_alert_budget": 0.13610767751682462,
+      "brier": 0.2531658026239418,
+      "id": "history_frequency",
+      "year": 2016,
+      "rule": "existing_40pct",
+      "alerted_rows_excluded": 0,
+      "cutoff_rows_excluded": 5
+    },
+    {
+      "rows": 24204,
+      "events": 7279,
+      "alerts": 2448,
+      "tp": 991,
+      "weeks": 49,
+      "mean_weekly_ap": 0.3751849430919683,
+      "precision_at_alert_budget": 0.4048202614379085,
+      "recall_at_alert_budget": 0.1361450748729221,
+      "brier": 0.253084578651085,
+      "id": "history_frequency",
+      "year": 2016,
+      "rule": "reviewed_events",
+      "alerted_rows_excluded": 0,
+      "cutoff_rows_excluded": 12
+    },
+    {
+      "rows": 24199,
+      "events": 7277,
+      "alerts": 2448,
+      "tp": 991,
+      "weeks": 49,
+      "mean_weekly_ap": 0.3752013620670188,
+      "precision_at_alert_budget": 0.4048202614379085,
+      "recall_at_alert_budget": 0.13618249278548852,
+      "brier": 0.25308507636164024,
+      "id": "history_frequency",
+      "year": 2016,
+      "rule": "both",
+      "alerted_rows_excluded": 0,
+      "cutoff_rows_excluded": 17
+    },
+    {
+      "rows": 24019,
+      "events": 5015,
+      "alerts": 2423,
+      "tp": 891,
+      "weeks": 48,
+      "mean_weekly_ap": 0.31302927947634335,
+      "precision_at_alert_budget": 0.36772595955427156,
+      "recall_at_alert_budget": 0.17766699900299102,
+      "brier": 0.16428955524112315,
+      "id": "S0_risk_only",
+      "year": 2017,
+      "rule": "recorded",
+      "alerted_rows_excluded": 0,
+      "cutoff_rows_excluded": 0,
+      "ap_minus_history_frequency": -0.02574081144795831
+    },
+    {
+      "rows": 24014,
+      "events": 5010,
+      "alerts": 2422,
+      "tp": 890,
+      "weeks": 48,
+      "mean_weekly_ap": 0.31251780889899544,
+      "precision_at_alert_budget": 0.3674649050371594,
+      "recall_at_alert_budget": 0.17764471057884232,
+      "brier": 0.1642331605301261,
+      "id": "S0_risk_only",
+      "year": 2017,
+      "rule": "existing_40pct",
+      "alerted_rows_excluded": 1,
+      "cutoff_rows_excluded": 5,
+      "ap_minus_history_frequency": -0.026082684857239635
+    },
+    {
+      "rows": 23989,
+      "events": 5008,
+      "alerts": 2401,
+      "tp": 888,
+      "weeks": 48,
+      "mean_weekly_ap": 0.31389884698468,
+      "precision_at_alert_budget": 0.36984589754269054,
+      "recall_at_alert_budget": 0.17731629392971246,
+      "brier": 0.16415847372110212,
+      "id": "S0_risk_only",
+      "year": 2017,
+      "rule": "reviewed_events",
+      "alerted_rows_excluded": 22,
+      "cutoff_rows_excluded": 30,
+      "ap_minus_history_frequency": -0.025058939903687516
+    },
+    {
+      "rows": 23989,
+      "events": 5008,
+      "alerts": 2401,
+      "tp": 888,
+      "weeks": 48,
+      "mean_weekly_ap": 0.31389884698468,
+      "precision_at_alert_budget": 0.36984589754269054,
+      "recall_at_alert_budget": 0.17731629392971246,
+      "brier": 0.16415847372110212,
+      "id": "S0_risk_only",
+      "year": 2017,
+      "rule": "both",
+      "alerted_rows_excluded": 22,
+      "cutoff_rows_excluded": 30,
+      "ap_minus_history_frequency": -0.025058939903687516
+    },
+    {
+      "rows": 24019,
+      "events": 5015,
+      "alerts": 2423,
+      "tp": 1017,
+      "weeks": 48,
+      "mean_weekly_ap": 0.33877009092430166,
+      "precision_at_alert_budget": 0.4197276104003302,
+      "recall_at_alert_budget": 0.20279162512462612,
+      "brier": 0.1760020525247826,
+      "id": "history_frequency",
+      "year": 2017,
+      "rule": "recorded",
+      "alerted_rows_excluded": 0,
+      "cutoff_rows_excluded": 0
+    },
+    {
+      "rows": 24014,
+      "events": 5010,
+      "alerts": 2423,
+      "tp": 1017,
+      "weeks": 48,
+      "mean_weekly_ap": 0.3386004937562351,
+      "precision_at_alert_budget": 0.4197276104003302,
+      "recall_at_alert_budget": 0.2029940119760479,
+      "brier": 0.17594034750888846,
+      "id": "history_frequency",
+      "year": 2017,
+      "rule": "existing_40pct",
+      "alerted_rows_excluded": 0,
+      "cutoff_rows_excluded": 5
+    },
+    {
+      "rows": 23989,
+      "events": 5008,
+      "alerts": 2413,
+      "tp": 1015,
+      "weeks": 48,
+      "mean_weekly_ap": 0.33895778688836753,
+      "precision_at_alert_budget": 0.420638209697472,
+      "recall_at_alert_budget": 0.20267571884984026,
+      "brier": 0.1758094069046798,
+      "id": "history_frequency",
+      "year": 2017,
+      "rule": "reviewed_events",
+      "alerted_rows_excluded": 10,
+      "cutoff_rows_excluded": 30
+    },
+    {
+      "rows": 23989,
+      "events": 5008,
+      "alerts": 2413,
+      "tp": 1015,
+      "weeks": 48,
+      "mean_weekly_ap": 0.33895778688836753,
+      "precision_at_alert_budget": 0.420638209697472,
+      "recall_at_alert_budget": 0.20267571884984026,
+      "brier": 0.1758094069046798,
+      "id": "history_frequency",
+      "year": 2017,
+      "rule": "both",
+      "alerted_rows_excluded": 10,
+      "cutoff_rows_excluded": 30
+    }
+  ],
+  "excluded_by_event": {
+    "2016": [
+      {
+        "ticker": "YUM",
+        "event_date": "2016-11-01",
+        "category": "SPIN_OFF",
+        "outcome_window_rows": 4,
+        "feature_window_rows": 4,
+        "rows_excluded": 8
+      },
+      {
+        "ticker": "XRX",
+        "event_date": "2017-01-03",
+        "category": "SPIN_OFF",
+        "outcome_window_rows": 4,
+        "feature_window_rows": 0,
+        "rows_excluded": 4
+      }
+    ],
+    "2017": [
+      {
+        "ticker": "XRX",
+        "event_date": "2017-01-03",
+        "category": "SPIN_OFF",
+        "outcome_window_rows": 0,
+        "feature_window_rows": 4,
+        "rows_excluded": 4
+      },
+      {
+        "ticker": "FLR",
+        "event_date": "2017-09-14",
+        "category": "BAD_BAR",
+        "outcome_window_rows": 4,
+        "feature_window_rows": 4,
+        "rows_excluded": 8
+      },
+      {
+        "ticker": "MRO",
+        "event_date": "2017-09-14",
+        "category": "BAD_BAR",
+        "outcome_window_rows": 4,
+        "feature_window_rows": 4,
+        "rows_excluded": 8
+      },
+      {
+        "ticker": "NWL",
+        "event_date": "2017-09-14",
+        "category": "BAD_BAR",
+        "outcome_window_rows": 4,
+        "feature_window_rows": 4,
+        "rows_excluded": 8
+      },
+      {
+        "ticker": "MRO",
+        "event_date": "2017-09-15",
+        "category": "BAD_BAR",
+        "outcome_window_rows": 4,
+        "feature_window_rows": 4,
+        "rows_excluded": 8
+      },
+      {
+        "ticker": "NWL",
+        "event_date": "2017-09-15",
+        "category": "BAD_BAR",
+        "outcome_window_rows": 4,
+        "feature_window_rows": 4,
+        "rows_excluded": 8
+      }
+    ]
+  }
+}
