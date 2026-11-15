@@ -1,5 +1,5 @@
 {
-  "retrieved_utc": "2026-11-15T12:53:12.929901+00:00",
+  "retrieved_utc": "2026-11-15T14:49:02.225575+00:00",
   "location": "Asia Pacific (Sydney)",
   "definitions": "cluster_per_hour      sum over nodes of (EC2 price + EMR fee) + EBS (gp3, per GB-month / 730)\n  per_run               cluster_per_hour x processing seconds (staging and start-up excluded,\n                        as in the timing study): the marginal cost of one more run\n  marking_run           cluster_per_hour x (cluster start-up + first-run staging + median processing):\n                        what one rerun on a fresh cluster costs, as the marker would do it\nExcluded: S3 requests and storage, data transfer, CloudShell (all negligible here) and tax.",
   "series": [
@@ -561,6 +561,124 @@
       ],
       "time_vs_reference": -0.1617290790038589,
       "per_run_cost_vs_reference": 0.12561024519028607
+    },
+    {
+      "series": "graviton_8maps",
+      "cluster_per_hour": 0.7988383561643835,
+      "runs": 3,
+      "completed": 3,
+      "processing_seconds": [
+        1362.853781327,
+        1351.214918918,
+        1349.0505565660023
+      ],
+      "median_processing_seconds": 1351.214918918,
+      "per_run_usd": [
+        0.3024166317687985,
+        0.2998339735147905,
+        0.2993537024971756
+      ],
+      "median_per_run_usd": 0.2998339735147905,
+      "startup_seconds": 346.637,
+      "staging_seconds": 308.0329105219998,
+      "marking_run_usd": 0.44510492772359006,
+      "label": "Graviton + 8 maps: 1+2 m7g.xlarge On-Demand",
+      "within_brief_spec": false,
+      "resources": {
+        "streaming_map_limit": 8
+      },
+      "estimate": false,
+      "note": null,
+      "nodes": [
+        {
+          "role": "CORE",
+          "type": "m7g.xlarge",
+          "market": "ON_DEMAND",
+          "ec2_instance_id": "i-097db6b56660e4afb",
+          "start": "2026-11-15T12:59:57.262000+00:00",
+          "end": "2026-11-15T14:28:54.932000+00:00",
+          "state": "TERMINATED",
+          "reason": "Instance was terminated.",
+          "emr_per_hour": 0.0408,
+          "ec2_per_hour": 0.204,
+          "ec2_price_basis": "On-Demand list price"
+        },
+        {
+          "role": "CORE",
+          "type": "m7g.xlarge",
+          "market": "ON_DEMAND",
+          "ec2_instance_id": "i-0378520a2a2f88a75",
+          "start": "2026-11-15T12:59:57.282000+00:00",
+          "end": "2026-11-15T14:28:54.932000+00:00",
+          "state": "TERMINATED",
+          "reason": "Instance was terminated.",
+          "emr_per_hour": 0.0408,
+          "ec2_per_hour": 0.204,
+          "ec2_price_basis": "On-Demand list price"
+        },
+        {
+          "role": "MASTER",
+          "type": "m7g.xlarge",
+          "market": "ON_DEMAND",
+          "ec2_instance_id": "i-0579d6aba792ea18e",
+          "start": "2026-11-15T12:59:57.290000+00:00",
+          "end": "2026-11-15T14:28:54.932000+00:00",
+          "state": "TERMINATED",
+          "reason": "Instance was terminated.",
+          "emr_per_hour": 0.0408,
+          "ec2_per_hour": 0.204,
+          "ec2_price_basis": "On-Demand list price"
+        }
+      ],
+      "ebs_gb": 490,
+      "failed_or_missing_runs": [],
+      "interrupted_or_replaced_nodes": [],
+      "run_details": [
+        {
+          "run_id": "cost-grav8-1",
+          "status": "completed",
+          "processing_seconds": 1362.853781327,
+          "staging_seconds": 308.0329105219998,
+          "started_utc": "2026-11-15T13:08:00.343723+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 8
+          }
+        },
+        {
+          "run_id": "cost-grav8-2",
+          "status": "completed",
+          "processing_seconds": 1351.214918918,
+          "staging_seconds": 27.44607661300006,
+          "started_utc": "2026-11-15T13:36:39.755026+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 8
+          }
+        },
+        {
+          "run_id": "cost-grav8-3",
+          "status": "completed",
+          "processing_seconds": 1349.0505565660023,
+          "staging_seconds": 27.40854451300038,
+          "started_utc": "2026-11-15T14:00:07.076857+00:00",
+          "resources": {
+            "num_executors": 2,
+            "executor_cores": 2,
+            "executor_memory": "6g",
+            "shuffle_partitions": 32,
+            "streaming_map_limit": 8
+          }
+        }
+      ],
+      "time_vs_reference": -0.35228071511767367,
+      "per_run_cost_vs_reference": -0.44269535467171495
     }
   ],
   "prices": [
