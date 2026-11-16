@@ -60,6 +60,16 @@ The frozen model, `S0_risk_only`, is a Spark ML logistic regression on log 20-se
 
 Candidates were compared on expanding folds (2014, then 2015) under pre-registered rules, and 2016 confirmed the choice. Adding inputs never beat the one-input model in both early years, so the simplest model was frozen ([docs/downside-decisions.md](docs/downside-decisions.md)).
 
+#### The guys who solved the market
+
+We tried eight-input logistic models, random forests, sixteen shallow gradient-boosted trees and, later, neural networks. One input, volatility, kept winning.
+
+> A person who thinks all the time has nothing to think about except thoughts.
+
+<img width="1280" height="720" alt="monkey-thinking-meme-hero" src="https://github.com/user-attachments/assets/d6a00aaf-7838-46dc-88f3-346580ebca68" />
+
+*Us, after every extra feature lost to log volatility.*
+
 ### 4. Analyse the results (Task 4)
 
 [sql/05_task4_downside.sql](sql/05_task4_downside.sql) runs on Hive on Tez in every run and fits nothing: it reads the saved forecasts, the baseline alerts and the GDELT event features. Cut points come from 2016, and Hive's counts must equal the Spark evaluation before the run can pass.
@@ -157,9 +167,3 @@ The unit tests use synthetic data and local Spark; they are not EMR evidence. Th
 | Pipeline code and Hive queries | `scripts/`, `sql/` |
 | Dated run evidence | `evidence/` |
 | Design notes and runbooks | `docs/` |
-
-## The guys who solved the market
-
-A person who thinks all the time has nothing to think about except thoughts.
-
-<img width="1280" height="720" alt="monkey-thinking-meme-hero" src="https://github.com/user-attachments/assets/d6a00aaf-7838-46dc-88f3-346580ebca68" />
