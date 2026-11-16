@@ -1,5 +1,7 @@
 # Combined pipeline: one fresh EMR session, raw corpus to final outputs
 
+**Current portable setup and packaging:** use [submission-rerun.md](submission-rerun.md). Historical measurements below retain their recorded source versions. The revised runner needs its own dated EMR validation.
+
 Created 8 November 2026. This is the project's single entry point for the assessed run and for Appendix A. It reuses the existing, tested stage code and does not reimplement it.
 
 | Piece | Role |
@@ -23,7 +25,7 @@ Created 8 November 2026. This is the project's single entry point for the assess
 | 4 | Price cleaning, cutoff audit, weekly candidates, splits (`spark_features`) | PySpark | Yes |
 | 5 | Downside: rebuild 2013-2017, refit risk-only on ≤2015, verify against frozen, score 2016/2017 (`downside_train`) | PySpark / Spark ML | Yes |
 | 6 | Downside: fresh-session reload of the saved PipelineModel (`downside_reload`) | Spark ML | Yes |
-| 6a | Downside: permutation tests on the saved 2016/2017 scores, no fitting (`downside_significance`, from 11 Nov) | PySpark read, NumPy | No (added after the timing series) |
+| 6a | Downside: permutation tests on the saved 2016/2017 scores, no fitting (`downside_significance`, from 11 Nov) | PySpark read, NumPy | Yes in current source; excluded in the historical timing series |
 | 7-9 | Task 3B: prepare, train (freeze on 2016), evaluate (2017 once per run; 1,000 permutations) | PySpark / Spark ML | Yes |
 | 10 | Task 3B registration and analytics (`hive_task3b`) | Hive on Tez | Yes |
 | 11 | Task 4: watchlist reliability against the Task 3 baseline, unusual volume and news conditions (`task4_analytics`) | Hive on Tez | Yes |
@@ -31,7 +33,7 @@ Created 8 November 2026. This is the project's single entry point for the assess
 | 13 | Reproduction checks against the recorded runs | Python | No (seconds) |
 | 14 | Copy every HDFS output to S3 (`export`) | s3-dist-cp | Yes |
 
-**Reproduction mode.** The downside model and Task 3B are refitted from this run's own Task 2 output with the frozen specifications, then compared with the recorded runs:
+**Historical reproduction mode (original dated runs).** The downside model and Task 3B are refitted from this run's own Task 2 output with the frozen specifications, then compared with the recorded runs:
 - the frozen downside table and model;
 - the single 2017 downside test (`evidence/downside-test/downside-test-20261108/test.json`);
 - Task 3B run `combined-full-01`, the first deterministic Task 3B run (before 9 November the reference was `t3b-dev-20261108`);
@@ -39,7 +41,7 @@ Created 8 November 2026. This is the project's single entry point for the assess
 
 Nothing is selected or tuned. Any difference is reported in `reproduction.json`; nothing is silently replaced.
 
-## Run (Appendix A, step 4)
+## Historical execution commands (use submission-rerun.md for current source)
 
 1. **Launch the cluster.** Use the reference configuration (`config/emr-task1-reference.json`), with `scripts/pipeline/bootstrap.sh` uploaded to S3 as the bootstrap action and an idle timeout of at least 1 hour. Do not include any steps.
 2. **Connect** to the primary node through Session Manager, then `sudo su - hadoop`.
@@ -121,11 +123,9 @@ Twelve runs from `scripts/pipeline/timed_runs.sh`: 3 repeats × dev/full × refe
   - Task 3B reproduced `combined-full-01` exactly, GBTs included, confirming the determinism fix;
   - Task 4's Hive counts reconciled with the Spark evaluation.
 
-## Final submission runs (planned)
+## Completed historical final runs
 
-These run on a fresh cluster on the final commit:
-- `final-full-ref-1` and `final-full-alt-1`, with `timing_summary.py --prefix final`;
-- the same input manifest and output checks as the timing series.
+`final-full-ref-1` and `final-full-alt-1` completed on 10 November; `final-full-ref-2` completed on 11 November as the Appendix A rerun. See their `evidence/project/<run-id>/run.json` and executed notebook exports. The definitive historical notebook is `final-full-ref-2`; current portable instructions are in `docs/submission-rerun.md`.
 
 They provide:
 - the dated fresh-session rerun for Appendix A;
@@ -141,3 +141,4 @@ Profiles `quarter` (first 183 of the 731 sorted archives) and `half` (first 365)
 
 
 **Results (11 November 2026, cluster `j-067291217T0H3QQPK0FP`, commit `ef72597`).** `final-full-ref-2`, the Appendix A rerun, passed every reproduction check in 2,183 s of processing. All six scaling runs completed. Across the 12 reference runs, processing = 818 s + 1.74 s per archive (R² 0.997) and Streaming = 30 s + 1.72 s per archive; both intermediate medians lie within 2% of the dev-to-full line. The second cluster's full run was 4.6% slower than the t4 full median. Details: `evidence/project/scaling-summary/scaling.md`.
+

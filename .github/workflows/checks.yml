@@ -22,4 +22,13 @@ jobs:
       - run: python scripts/verify_task1_checkpoint.py
       - run: python -m compileall -q scripts
       - run: python -m unittest discover -s tests -v
+      - run: python scripts/verify_report_numbers.py
+      - run: python scripts/build_submission.py --check --technical-only
+      - run: python scripts/build_submission.py --technical-only --out submission/QuantKings-technical-review.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuantKings-technical-review
+          path: submission/QuantKings-technical-review.zip
+          retention-days: 14
+
 

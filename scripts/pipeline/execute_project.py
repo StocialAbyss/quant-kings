@@ -10,6 +10,7 @@ s3://<bucket>/evidence/project/<run-id>/.
 import argparse
 import copy
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -40,16 +41,23 @@ def inject(notebook, run_id, profile, source_commit, resources, task3b_reference
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--bucket', default=os.environ.get('QK_BUCKET'))
+    ap.add_argument('--region', default=os.environ.get('QK_REGION', 'ap-southeast-2'))
     ap.add_argument('--run-id', required=True)
     ap.add_argument('--profile', choices=['dev', 'quarter', 'half', 'full'], required=True)
     ap.add_argument('--source-commit', required=True)
     ap.add_argument('--resources', default='{}', help='JSON overrides, e.g. {"streaming_map_limit": 8}')
     ap.add_argument('--timeout', type=int, default=7200, help='Seconds allowed per cell')
     ap.add_argument('--task3b-reference', default='evidence/project/combined-full-01/task3b',
-                    help='S3 prefix of the reference Task 3B selection.json/evaluation.json')
+                    help='Repository-relative directory of the committed Task 3B reference records')
     a = ap.parse_args()
     sys.path.insert(0, str(REPO / 'scripts' / 'pipeline'))
+    from portable_inputs import require_bucket, check_reference_files
+    require_bucket(a.bucket)
+    check_reference_files(REPO, a.task3b_reference)
+    os.environ['QK_BUCKET'], os.environ['QK_REGION'] = a.bucket, a.region
     import project_stages as ps
+    ps.BUCKET, ps.REGION = a.bucket, a.region
     resources = json.loads(a.resources)
     ps.validate_run(a.run_id, a.profile, resources)
     import boto3
@@ -79,3 +87,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

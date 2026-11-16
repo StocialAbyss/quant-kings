@@ -1,9 +1,8 @@
 {
   "source": "Professor Q&A, 30 October 2026",
   "region": "ap-southeast-2",
-  "recorded_cluster_id": "j-028318938WIFHSHRLDUG",
   "configuration": {
-    "Name": "QuantKings-Task1",
+    "Name": "QuantKings-Submission",
     "ReleaseLabel": "emr-7.10.0",
     "Applications": [
       {
@@ -54,7 +53,7 @@
           }
         }
       ],
-      "Ec2SubnetId": "subnet-0c710209fa848d525"
+      "Ec2SubnetId": "<subnet-id>"
     },
     "Configurations": [
       {
@@ -81,7 +80,7 @@
     ],
     "ServiceRole": "EMR_DefaultRole_V2",
     "JobFlowRole": "EMR_EC2_DefaultRole",
-    "LogUri": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/logs/emr/",
+    "LogUri": "s3://<bucket>/logs/emr/",
     "VisibleToAllUsers": true,
     "Tags": [
       {
@@ -95,15 +94,15 @@
     ],
     "BootstrapActions": [
       {
-        "Name": "Enable Session Manager and Python AWS SDK",
+        "Name": "Quant Kings pipeline dependencies",
         "ScriptBootstrapAction": {
-          "Path": "s3://quant-kings-corpus-043472819396-ap-southeast-2-an/scripts/emr-bootstrap.sh"
+          "Path": "s3://<bucket>/scripts/pipeline/bootstrap.sh"
         }
       }
     ],
     "AutoTerminationPolicy": {
-      "IdleTimeout": 1800
+      "IdleTimeout": 3600
     }
   },
-  "note": "Recorded launch configuration; update account-specific subnet, roles and bucket before reuse. EMR also added primary scratch EBS; see audit report."
+  "note": "Portable reference template. Render with scripts/pipeline/render_emr_config.py; historical launch settings remain in dated execution evidence."
 }

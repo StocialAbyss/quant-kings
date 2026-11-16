@@ -1,4 +1,4 @@
-"""Recompute every headline number in report.pdf from the submitted evidence files.
+"""Verify a fixed list of report claims against evidence; this does not parse report.pdf.
 
     python3 scripts/verify_report_numbers.py            # check, print a table, exit 1 on any mismatch
     python3 scripts/verify_report_numbers.py --write    # also write evidence/project/verification/
@@ -144,6 +144,15 @@ def checks():
     yield from added_11_november()
 
 
+def scoped_evidence(kind, filename):
+    """Explicit historical population; missing records are errors, later runs cannot alter it."""
+    scope = load('config/report-evidence-scope.json')
+    runs = scope[kind]
+    if len(runs) != len(set(runs)):
+        raise ValueError('Duplicate run IDs in report evidence scope: ' + kind)
+    return [load('evidence/project/' + run + '/' + filename) for run in runs]
+
+
 def added_11_november():
     """Numbers from the Appendix A rerun (R2/) and the scaling series, added on 11 November."""
     sig = load(RERUN + 'downside-significance.json')['years']
@@ -167,8 +176,8 @@ def added_11_november():
     yield '5', '2017 realised rate rises at every decile step (of 9)', 9, cal[2017]['rising_steps'], 0, src_c
     yield '5', '2016 mean predicted probability (%)', 30.5, 100 * cal[2016]['mean_predicted'], 1, src_c
     yield '5', '2016 realised event rate (%)', 30.1, 100 * cal[2016]['event_rate'], 1, src_c
-    reconciled = sum(1 for p in sorted((ROOT / 'evidence/project').glob('*/reproduction.json'))
-                     if json.loads(p.read_text()).get('task4', {}).get('hive_counts_match_spark_evaluation') is True)
+    reconciled = sum(1 for record in scoped_evidence('task4_runs', 'reproduction.json')
+                     if record.get('task4', {}).get('hive_counts_match_spark_evaluation') is True)
     yield '5', 'runs whose Hive counts matched Spark', 21, reconciled, 0, 'evidence/project/*/reproduction.json'
 
     sc = load(SCALING)
@@ -196,7 +205,7 @@ def added_11_november():
                 and not any(o.get('output_type') == 'error' for o in c.get('outputs', [])))
     yield 'B', 'rerun code cells run without error (of 20)', 20, clean, 0, RERUN + 'QuantKings_Combined_Pipeline_final-full-ref-2.ipynb'
     ref = load(FINAL + 'preparation-summary.json')['study_a']
-    same = [json.loads(p.read_text())['study_a'] == ref for p in (ROOT / 'evidence/project').glob('*/preparation-summary.json')]
+    same = [record['study_a'] == ref for record in scoped_evidence('study_a_runs', 'preparation-summary.json')]
     yield 'A', 'runs with Study A identical to the final run (of 23)', 23, sum(same), 0, 'evidence/project/*/preparation-summary.json'
 
 
@@ -234,3 +243,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

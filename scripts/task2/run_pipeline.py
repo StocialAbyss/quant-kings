@@ -4,6 +4,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 import glob
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -12,7 +13,7 @@ import time
 import traceback
 import boto3
 
-BUCKET = "quant-kings-corpus-043472819396-ap-southeast-2-an"
+BUCKET = os.environ.get("QK_BUCKET", "")
 RAW_ROOT = "/user/hadoop/quant-kings/raw"
 
 
@@ -50,9 +51,10 @@ def export_tree(client, source, destination):
 
 def restore(client, log_command):
     started = time.monotonic()
-    response = client.get_object(Bucket=BUCKET, Key="metadata/staging/raw-manifest.jsonl")
-    with response["Body"] as stream:
-        manifest = [json.loads(line) for line in stream.read().decode().splitlines() if line.strip()]
+    if not BUCKET:
+        raise ValueError("Set QK_BUCKET to the bucket containing the selected raw originals")
+    manifest_path = Path(__file__).resolve().parents[2] / "evidence/task1/raw-manifest.jsonl"
+    manifest = [json.loads(line) for line in manifest_path.read_text().splitlines() if line.strip()]
     if len(manifest) != 1045:
         raise ValueError("Unexpected selected corpus manifest")
     hdfs("-mkdir", "-p", "/user/hadoop/quant-kings/provenance")
@@ -79,7 +81,7 @@ def restore(client, log_command):
     if actual != {r["relative_path"]: r["bytes"] for r in manifest}:
         raise ValueError("Restaged names/bytes differ from Task 1 selection")
     return {"files": len(manifest), "bytes": sum(r["bytes"] for r in manifest),
-            "manifest_version_id": response.get("VersionId"), "staging_seconds": time.monotonic() - started,
+            "manifest_source": "evidence/task1/raw-manifest.jsonl", "staging_seconds": time.monotonic() - started,
             "names_and_sizes_match": True, "excluded_from_processing_time": True}
 
 
@@ -99,7 +101,7 @@ def main():
     root = "/user/hadoop/quant-kings/task2/" + args.run_id
     database = "qk_t2_" + args.run_id.lower().replace("-", "_")
     prefix = "evidence/task2/" + args.run_id + "/"
-    client = boto3.client("s3", region_name="ap-southeast-2")
+    client = boto3.client("s3", region_name=os.environ.get("QK_REGION", "ap-southeast-2"))
     state = {"run_id": args.run_id, "started_utc": datetime.now(timezone.utc).isoformat(),
              "status": "running", "hdfs_root": root, "hive_database": database,
              "archive_limit": args.archive_limit, "stages": [], "commands": []}
@@ -184,3 +186,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

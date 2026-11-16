@@ -69,7 +69,7 @@ class CommandTests(unittest.TestCase):
         for profile, archives in [('dev', 42), ('quarter', 183), ('half', 365), ('full', 731)]:
             self.assertEqual(ps.PROFILES[profile], archives)
             ps.validate_run('sc-' + profile + '-ref-1', profile, {})
-        self.assertNotIn('downside_significance', ps.PROCESSING_STAGES)
+        self.assertIn('downside_significance', ps.PROCESSING_STAGES)
         for bad in [('Bad_ID', 'dev', {}), ('combined-dev-01', 'huge', {}), ('combined-dev-01', 'dev', {'gpus': 1}),
                     ('combined-dev-01', 'dev', {'executor_memory': 'lots'})]:
             with self.assertRaises(ValueError):
@@ -138,3 +138,4 @@ class DiskSummaryTests(unittest.TestCase):
                                   'peak_total_used': 41.0, 'min_remaining': 154.0})
         self.assertEqual(s['b']['min_remaining'], 162.0)
         self.assertEqual(ps.disk_summary([]), {})
+

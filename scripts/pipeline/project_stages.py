@@ -16,6 +16,7 @@ memory every 10 seconds. Nothing here creates or deletes AWS resources.
 from datetime import datetime, timezone
 import glob
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -28,8 +29,8 @@ import time
 import urllib.request
 
 REPO = Path(__file__).resolve().parents[2]
-BUCKET = 'quant-kings-corpus-043472819396-ap-southeast-2-an'
-REGION = 'ap-southeast-2'
+BUCKET = os.environ.get('QK_BUCKET', '')
+REGION = os.environ.get('QK_REGION', 'ap-southeast-2')
 RAW_ROOT = '/user/hadoop/quant-kings/raw'
 RAW_FILES = 1045
 # dev and full are the assessed profiles; quarter and half exist only for the Streaming scaling series
@@ -38,11 +39,11 @@ PROFILES = {'dev': 42, 'quarter': 183, 'half': 365, 'full': 731}
 DEFAULT_RESOURCES = {'num_executors': 2, 'executor_cores': 2, 'executor_memory': '6g',
                      'shuffle_partitions': 32, 'streaming_map_limit': 4}
 PROCESSING_STAGES = ['streaming', 'hive_events', 'spark_features', 'downside_train', 'downside_reload',
-                     'task3b_prepare', 'task3b_train', 'task3b_evaluate', 'hive_task3b', 'task4_analytics',
+                     'downside_significance', 'task3b_prepare', 'task3b_train', 'task3b_evaluate', 'hive_task3b', 'task4_analytics',
                      'task4_report', 'export']
 RECORDED = {'downside_test': 'evidence/downside-test/downside-test-20261108/test.json',
             'task2_preparation': REPO / 'evidence' / 'task2' / 'preparation-summary-20261031.json'}
-# S3 prefix holding the reference Task 3B selection.json/evaluation.json for reproduction checks:
+# Repository-relative directory holding the committed Task 3B reference records:
 # combined-full-01, the first run after the GBT determinism fix.
 DEFAULT_TASK3B_REFERENCE = 'evidence/project/combined-full-01/task3b'
 RECOVERY = REPO / 'scripts' / 'recovery'
@@ -205,12 +206,16 @@ class Sampler(threading.Thread):
 class Run:
     def __init__(self, run_id, profile, source_commit, resources=None, work=None, task3b_reference=DEFAULT_TASK3B_REFERENCE):
         import boto3
+        from portable_inputs import require_bucket, check_reference_files
+        require_bucket(BUCKET)
+        check_reference_files(REPO, task3b_reference)
         self.task3b_reference = task3b_reference.rstrip('/')
         self.resources = validate_run(run_id, profile, resources or {})
         self.run_id, self.profile, self.source_commit = run_id, profile, source_commit
         self.archive_limit = PROFILES[profile]
         self.root = '/user/hadoop/quant-kings/project/' + run_id
         self.task2_root = self.root + '/task2'
+        self.reference_model = self.root + '/reference/S0_risk_only'
         self.database = 'qk_' + run_id.replace('-', '_')
         self.work = Path(work or (REPO / 'runs' / run_id))
         self.logs, self.evidence = self.work / 'logs', self.work / 'evidence'
@@ -220,7 +225,7 @@ class Run:
         self.s3 = boto3.client('s3', region_name=REGION)
         self.sampler, self.processing_started = None, None
         self.state = {'run_id': run_id, 'profile': profile, 'archive_limit': self.archive_limit,
-                      'source_commit': source_commit, 'resources': self.resources, 'hdfs_root': self.root,
+                      'source_commit': source_commit, 'bucket': BUCKET, 'region': REGION, 'resources': self.resources, 'hdfs_root': self.root,
                       'hive_database': self.database, 'task3b_reference': self.task3b_reference,
                       'started_utc': utc(), 'stages': [], 'status': 'running'}
         self.save()
@@ -280,19 +285,14 @@ class Run:
 
     def stage_raw(self):
         """Restore the 1,045 selected originals into HDFS (excluded from processing time)."""
-        try:
-            listing = [l.split() for l in self.hdfs('-ls', '-R', RAW_ROOT).splitlines()]
-            files = [p for p in listing if len(p) >= 8 and p[0].startswith('-')]
-        except subprocess.CalledProcessError:
-            files = []
-        if len(files) == RAW_FILES:
-            self.state['staging'] = {'skipped': 'already staged on this cluster', 'files': len(files)}
-            self.save()
-            return self.state['staging']
         sys.path.insert(0, str(REPO / 'scripts' / 'task2'))
         import run_pipeline
         tick = time.monotonic()
+        run_pipeline.BUCKET = BUCKET
         staging = run_pipeline.restore(self.s3, self.command)
+        self.hdfs('-mkdir', '-p', self.root + '/reference')
+        self.command('stage-reference-model', ['hdfs', 'dfs', '-put',
+                     str(REPO / 'models' / 'downside' / 'S0_risk_only'), self.root + '/reference'])
         summary = self.evidence / 'integrity-summary.json'
         self.spark('verify_staged', REPO / 'scripts' / 'task2' / 'verify_staged.py', ['--summary', summary])
         staging['integrity'] = json.loads(summary.read_text()) if summary.exists() else None
@@ -342,7 +342,9 @@ class Run:
     def _downside(self, phase):
         self.spark('downside_' + phase, REPO / 'scripts' / 'pipeline' / 'run_downside_pipeline.py',
                    ['--phase', phase, '--task2-root', self.task2_root, '--output-root', self.root + '/downside',
-                    '--plan', REPO / 'config' / 'downside-test-plan.json', '--recorded-test', RECORDED['downside_test'],
+                    '--plan', REPO / 'config' / 'downside-test-plan.json', '--recorded-test', REPO / RECORDED['downside_test'],
+                    '--reference-model', self.reference_model,
+                    '--reference-summary', REPO / 'evidence/project/final-full-ref-2/downside-train.json',
                     '--evidence-dir', self.evidence, '--shuffle-partitions', 8], DOWNSIDE_PY_FILES)
         return json.loads((self.evidence / ('downside-' + phase + '.json')).read_text())
 
@@ -355,8 +357,7 @@ class Run:
         return self._downside('reload')['reload']
 
     def downside_significance(self):
-        """Permutation tests on the saved 2016/2017 scores (no fitting). Not a processing stage: it is
-        analysis added after the timing series, so it is excluded from processing time like staging."""
+        """Permutation tests on saved scores; included in current processing time."""
         out = self.evidence / 'downside-significance.json'
         self.spark('downside_significance', REPO / 'scripts' / 'pipeline' / 'downside_significance.py',
                    ['--downside-root', self.root + '/downside', '--recorded', self.evidence / 'downside-train.json',
@@ -427,18 +428,18 @@ class Run:
         return self.state['task4']
 
     def _recorded(self, key):
-        with self.s3.get_object(Bucket=BUCKET, Key=key)['Body'] as body:
-            return json.loads(body.read())
+        from portable_inputs import repository_path
+        return json.loads(repository_path(REPO, key).read_text())
 
     def reproduction(self):
         out = {}
         old = json.loads(Path(RECORDED['task2_preparation']).read_text())
         new = self.state['preparation']
         out['task2'] = {'checks_all_true': all(new['checks'].values()),
-                        'study_a_matches_recorded': self.profile == 'full' and new['study_a'] == old['study_a'],
+                        'study_a_matches_recorded': new['study_a'] == old['study_a'],
                         'note': 'Recorded counts come from the full 31 October run; a reduced profile changes GDELT coverage only.'}
         d = json.loads((self.evidence / 'downside-train.json').read_text())
-        out['downside'] = {'rebuilt_from_raw_identical_to_frozen': d['reproduction_from_raw']['identical'],
+        out['downside'] = {'rebuilt_counts_match_recorded': d['reproduction_from_raw']['counts_match_recorded'],
                            'refit_equivalent_to_frozen': d['refit_vs_frozen']['equivalent'],
                            'metrics_match_recorded_2017_test': d['matches_recorded_test']['all_equal']}
         t4 = json.loads((self.evidence / 'task4' / 'task4-analytics.json').read_text())
@@ -448,9 +449,17 @@ class Run:
         out['task3b'] = compare_task3b(new_sel, self._recorded(self.task3b_reference + '/selection.json'), new_eval,
                                        self._recorded(self.task3b_reference + '/evaluation.json'))
         out['task3b']['reference'] = self.task3b_reference
+        out['scope'] = {'mode': 'portable', 'historical_row_comparison_performed': False,
+                        'note': 'Rebuilt counts, leakage checks, submitted-model equivalence and all recorded metrics are checked. Historical per-row prepared-table equality remains evidence from the dated original runs.'}
+        passed = (all(out['task2'][k] for k in ['checks_all_true', 'study_a_matches_recorded'])
+                  and all(out['downside'].values()) and all(out['task4'].values()) and out['task3b']['reproduced'])
+        # Study A is price-only and must agree even for reduced GDELT profiles.
+        out['passed'] = passed
         self.state['reproduction'] = out
         (self.evidence / 'reproduction.json').write_text(json.dumps(out, indent=2, default=str))
         self.save()
+        if not passed:
+            raise ValueError('Reproduction checks failed; see reproduction.json')
         return out
 
     def export(self):
@@ -467,6 +476,11 @@ class Run:
         if self.processing_started is not None:
             self.state['wall_seconds_from_processing_start'] = time.monotonic() - self.processing_started
         self.state['timing'] = summarize_stages(self.state['stages'])
+        self.state['timing']['processing_stage_seconds'] = self.state['timing']['processing_seconds']
+        self.state['timing']['end_to_end_seconds'] = self.state.get('wall_seconds_from_processing_start')
+        if self.processing_started is not None:
+            self.state['timing']['processing_seconds'] = self.state['wall_seconds_from_processing_start']
+        self.state['timing']['policy'] = 'Current source: all processing stages including significance; end-to-end wall includes orchestration and checks. Only staging/setup excluded.'
         text = '\n'.join(p.read_text(errors='replace') for p in self.logs.glob('*.log'))
         self.state['mapreduce_job_ids'] = sorted(set(re.findall(r'job_\d+_\d+', text)))
         self.state['application_ids'] = sorted(set(re.findall(r'application_\d+_\d+', text)))
@@ -483,3 +497,4 @@ class Run:
                 self.s3.upload_file(str(path), BUCKET, self.prefix + '/' + path.relative_to(self.evidence).as_posix(),
                                     ExtraArgs={'ServerSideEncryption': 'AES256'})
         return self.state['timing']
+

@@ -3,7 +3,7 @@
 Phase `train` (one Spark application):
 1. builds the downside table for 2013-2017 from THIS run's Task 2 outputs (cleaned prices and the
    weekly candidate audit) with the frozen `downside_features.py`;
-2. compares every 2013-2016 row with the frozen prepared table (reproduction from raw);
+2. checks rebuilt cohort counts against committed evidence and enforces leakage/feature validity;
 3. refits the agreed risk-only specification on outcomes matured by 2015, exactly as recorded
    (same partitioning and order), and compares it with the frozen saved model;
 4. scores 2016 and 2017 with the refitted model and fixed baselines, and compares every metric
@@ -26,7 +26,7 @@ from downside_features import HORIZON, LOSS, EXPANDED, make_universe, realised, 
 from downside_metrics import alerts, weekly, summary, rank_metrics  # noqa: E402
 from downside_sparse import baseline, pipeline  # noqa: E402
 from metrics import block_interval  # noqa: E402
-from review_io import client, now, uri  # noqa: E402
+from review_io import now  # noqa: E402
 from run_downside_test import score_model, score_baseline, CONSTANT  # noqa: E402
 
 # The strongest fixed baseline on the 2017 test (mean weekly AP 0.339 vs the model's 0.313); Task 4 needs its rows.
@@ -46,7 +46,9 @@ def arguments():
     p.add_argument('--task2-root', required=True, help='HDFS root of this run\'s Task 2 outputs')
     p.add_argument('--output-root', required=True, help='HDFS root for this stage\'s outputs')
     p.add_argument('--plan', required=True, help='config/downside-test-plan.json (frozen references)')
-    p.add_argument('--recorded-test', required=True, help='S3 key of the recorded single 2017 test.json')
+    p.add_argument('--recorded-test', required=True, help='Local recorded 2017 test.json')
+    p.add_argument('--reference-model', required=True, help='Submitted PipelineModel staged in HDFS')
+    p.add_argument('--reference-summary', required=True, help='Local original downside-train.json')
     p.add_argument('--evidence-dir', required=True)
     p.add_argument('--shuffle-partitions', default='8')
     a = p.parse_args()
@@ -141,27 +143,22 @@ def main():
     if not all(r['checks'].values()):
         write_json(Path(a.evidence_dir) / 'downside-train-failed.json', r)
         raise ValueError('Downside table checks failed: ' + str(r['checks']))
-    # Reproduction from raw: compare with the frozen prepared table (reported, not used to select anything).
-    frozen = spark.read.parquet(uri(p, p['frozen_prepared_prefix']))
+    # Portable checks use submitted records; no historical prepared features are required.
+    reference = json.loads(Path(a.reference_summary).read_text())
     earlier = universe.where(F.year('anchor_date') < p['test_year'])
-    joined = frozen.alias('f').join(earlier.alias('u'), KEYS, 'full_outer')
-    mismatch = F.lit(False)
-    for c in DATES:
-        mismatch = mismatch | ~F.col('f.' + c).eqNullSafe(F.col('u.' + c))
-    for c in NUMBERS:
-        both = F.col('f.' + c).isNotNull() & F.col('u.' + c).isNotNull()
-        mismatch = mismatch | (F.col('f.' + c).isNull() != F.col('u.' + c).isNull()) | \
-            (both & (F.abs(F.col('f.' + c) - F.col('u.' + c)) > p['feature_match_tolerance']))
-    matured = F.col('f.label_complete') & (F.col('f.label_end_date') < F.lit(str(p['test_year']) + '-01-01').cast('date'))
+    rebuilt = earlier.count()
+    expected = reference['reproduction_from_raw']
     r['reproduction_from_raw'] = {
-        'frozen_rows': frozen.count(), 'rebuilt_earlier_rows': earlier.count(), 'rebuilt_total_rows': n,
-        'key_differences': joined.where(F.col('f.history_date').isNull() | F.col('u.history_date').isNull()).count(),
-        'feature_differences': joined.where(mismatch).count(),
-        'matured_label_differences': joined.where(matured & ~F.col('f.downside_label').eqNullSafe(F.col('u.downside_label'))).count(),
-        'feature_tolerance': p['feature_match_tolerance']}
+        'reference_mode': 'portable', 'reference_summary': str(a.reference_summary),
+        'rebuilt_earlier_rows': rebuilt, 'rebuilt_total_rows': n,
+        'expected_earlier_rows': expected['rebuilt_earlier_rows'],
+        'expected_total_rows': expected['rebuilt_total_rows'],
+        'counts_match_recorded': rebuilt == expected['rebuilt_earlier_rows'] and n == expected['rebuilt_total_rows'],
+        'historical_row_comparison_performed': False,
+        'scope': 'Counts and leakage/feature checks; this does not claim per-row equality to the historical prepared table.'}
     rep = r['reproduction_from_raw']
-    rep['identical'] = (rep['frozen_rows'] == rep['rebuilt_earlier_rows'] and rep['key_differences'] == 0
-                        and rep['feature_differences'] == 0 and rep['matured_label_differences'] == 0)
+    if not rep['counts_match_recorded']:
+        raise ValueError('Rebuilt downside cohort differs from the submitted reference')
     r['stage_seconds'] = {'rebuild': time.monotonic() - tick}
 
     # 2. Refit the agreed specification exactly as recorded.
@@ -173,16 +170,18 @@ def main():
     prior = p['training_through_2015']
     r['training'] = {'rows': stat.rows, 'events': stat.events, 'latest_label': str(stat.latest_label),
                      'matches_recorded_counts': stat.rows == prior['rows'] and stat.events == prior['events']}
+    if not r['training']['matches_recorded_counts']:
+        raise ValueError('Rebuilt training counts differ from the frozen specification')
     if str(stat.latest_label) >= '2016-01-01':
         raise ValueError('Training label crosses into validation year')
     model = pipeline(baseline()).fit(train)
     model.write().save(model_path)
-    fitted, frozen_model = model.stages[-1], PipelineModel.load(p['risk_model_uri'])
+    fitted, frozen_model = model.stages[-1], PipelineModel.load(a.reference_model)
     frozen_lr = frozen_model.stages[-1]
     validation = universe.where(F.year('anchor_date') == 2016).cache()
     test = universe.where(F.year('anchor_date') == p['test_year']).cache()
     new_2016 = alerts(score_model(model, validation), p['primary_fraction']).select(*KEYS, F.col('risk_score').alias('new'), F.col('alert').alias('new_alert'))
-    old_2016 = spark.read.parquet(uri(p, p['risk_reference_2016'])).select(*KEYS, 'risk_score', 'alert')
+    old_2016 = alerts(score_model(frozen_model, validation), p['primary_fraction']).select(*KEYS, 'risk_score', 'alert')
     both = new_2016.join(old_2016, KEYS, 'full_outer')
     r['refit_vs_frozen'] = {
         'coefficients_new': list(map(float, fitted.coefficients)), 'coefficients_frozen': list(map(float, frozen_lr.coefficients)),
@@ -196,6 +195,8 @@ def main():
     fit_check['equivalent'] = (fit_check['missing_2016'] == 0 and fit_check['different_alerts_2016'] == 0
                                and fit_check['max_probability_difference_2016'] is not None
                                and fit_check['max_probability_difference_2016'] <= tol)
+    if not fit_check['equivalent']:
+        raise ValueError('Refitted model differs from the submitted checkpoint')
     r['stage_seconds']['fit'] = time.monotonic() - tick
 
     # 3. Score 2016 and 2017 in reproduction mode, save scores, frames and watchlists.
@@ -262,11 +263,12 @@ def main():
                if x['year'] == p['test_year'] and x['fraction'] == p['primary_fraction']}
     r['assessment'] = assess({k: v['average_precision'] for k, v in r['intervals'][str(p['test_year'])].items()},
                              test_ap['S0_risk_only'], test_ap['historical_sigma'])
-    s3 = client(p)
-    with s3.get_object(Bucket=p['bucket'], Key=a.recorded_test)['Body'] as body:
-        recorded = json.loads(body.read())
+    recorded = json.loads(Path(a.recorded_test).read_text())
     r['matches_recorded_test'] = compare_to_recorded(r['results'], recorded['results'])
-    r['recorded_test_key'] = a.recorded_test
+    r['recorded_test_file'] = a.recorded_test
+    if not r['matches_recorded_test']['all_equal']:
+        write_json(Path(a.evidence_dir) / 'downside-train-failed.json', r)
+        raise ValueError('Recomputed metrics differ from the recorded assessment')
     r['fit_called'] = True
     r['selection_changed'] = False
     r['completed_utc'] = now()
@@ -275,11 +277,12 @@ def main():
     write_json(Path(a.evidence_dir) / 'downside-train.json', r)
     s = next(x['metrics'] for x in r['results'] if x['id'] == 'S0_risk_only' and x['year'] == p['test_year']
              and x['fraction'] == p['primary_fraction'])
-    print('DOWNSIDE_PIPELINE rebuilt_identical=%s refit_equivalent=%s matches_recorded=%s ap2017=%s precision=%s' % (
-        rep['identical'], fit_check['equivalent'], r['matches_recorded_test']['all_equal'], s['mean_weekly_ap'],
+    print('DOWNSIDE_PIPELINE rebuilt_counts_match=%s refit_equivalent=%s matches_recorded=%s ap2017=%s precision=%s' % (
+        rep['counts_match_recorded'], fit_check['equivalent'], r['matches_recorded_test']['all_equal'], s['mean_weekly_ap'],
         s['precision_at_alert_budget']), flush=True)
     spark.stop()
 
 
 if __name__ == '__main__':
     main()
+

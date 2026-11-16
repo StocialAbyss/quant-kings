@@ -1,3 +1,5 @@
+> Current portable acquisition/setup: [submission-rerun.md](submission-rerun.md). Historical AWS acquisition metadata below is not a prerequisite for the revised runner.
+
 # Task 1 reproduction and recovery
 
 This records the completed 30 October 2026 audit. These instructions do not launch a cluster or Task 2. EMR commands incur charges when executed.
@@ -72,7 +74,7 @@ These are execution-history examples, not an unattended fresh-run recipe. HDFS a
 
 ## SEC acquisition and local checks
 
-`data/SEC_Filing_Inventory.csv` is authoritative. Its projection `data/sec-filings.csv` works with the original local corpus helper. The exact CloudShell helper is `acquire_official_sec.py --bucket BUCKET --contact YOUR_CONTACT_EMAIL`. It expects the saved `metadata/sec/official-20261030/reconciliation.json` and its `filings` array containing accession, CIK, form, filed_at, URL and s3_key. It verifies existing files, downloads missing originals, checks headers/completeness, conditionally creates missing objects and records hashes/status. It does not choose a new collection. Do not rerun the old seeded selector.
+`data/SEC_Filing_Inventory.csv` is authoritative. Its projection `data/sec-filings.csv` works with the original local corpus helper. The helper captured for the original acquisition is `acquire_official_sec.py` (kept byte-identical; its hash is pinned in `evidence/task1/script-sha256.json`). For a rerun use `acquire_official_sec_portable.py --bucket BUCKET --region REGION --contact YOUR_CONTACT_EMAIL`. The portable helper derives accession, CIK, form, filed date, URL, S3 key, size and hash from the included `data/SEC_Filing_Inventory.csv` and `evidence/task1/raw-manifest.jsonl`; it does not require an S3 reconciliation JSON. It verifies existing files, downloads missing originals, checks headers/completeness, conditionally creates missing objects and records hashes/status. It does not choose a new collection. Do not rerun the old seeded selector.
 
 Run `python scripts/verify_task1_checkpoint.py` offline to reconcile the committed inventory, hashes and selected-file metadata. `python scripts/corpus.py plan` should plan 1 price, 731 GDELT, 311 SEC and 2 Wikinews files. Local `corpus.py inventory` inspects local files only, not the completed remote corpus. GitHub CI runs synthetic checks with PySpark; local/CI checks are not new EMR results. Do not install another Spark over EMR's bundled distribution.
 
@@ -83,3 +85,4 @@ The prediction cutoff, price field, session gaps and external-feature availabili
 Compare reference and justified alternative resources using identical inputs/output checks, the median of three runs and measured resource use/trade-offs. If 60 minutes is infeasible, identify bottlenecks and propose an enhanced plan. Preserve evidence before terminating paid resources.
 
 AI assisted code and documentation preparation; distinguish that assistance from actual team contributions and measured execution.
+
