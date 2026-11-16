@@ -1,0 +1,28 @@
+{
+  "task2": {
+    "checks_all_true": true,
+    "study_a_matches_recorded": true,
+    "note": "Recorded counts come from the full 31 October run; a reduced profile changes GDELT coverage only."
+  },
+  "downside": {
+    "rebuilt_counts_match_recorded": true,
+    "refit_equivalent_to_frozen": true,
+    "metrics_match_recorded_2017_test": true
+  },
+  "task4": {
+    "hive_counts_match_spark_evaluation": true
+  },
+  "task3b": {
+    "same_selected": true,
+    "same_validation_order": true,
+    "differences": [],
+    "reproduced": true,
+    "reference": "evidence/project/combined-full-01/task3b"
+  },
+  "scope": {
+    "mode": "portable",
+    "historical_row_comparison_performed": false,
+    "note": "Rebuilt counts, leakage checks, submitted-model equivalence and all recorded metrics are checked. Historical per-row prepared-table equality remains evidence from the dated original runs."
+  },
+  "passed": true
+}

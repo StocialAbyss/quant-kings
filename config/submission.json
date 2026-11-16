@@ -1,8 +1,12 @@
 {
-  "executed_notebook": "evidence/project/final-full-ref-2/QuantKings_Combined_Pipeline_final-full-ref-2.ipynb",
-  "executed_source_commit": "ef72597958cacf334903255f656f08c8e7bc0e89",
-  "executed_run": "final-full-ref-2",
-  "scope": "Historical assessed execution; current portable runner requires its own dated EMR validation before claiming current-source execution.",
+  "executed_notebook": "evidence/project/submission-full-20261116-1/QuantKings_Combined_Pipeline_submission-full-20261116-1.ipynb",
+  "executed_source_commit": "ca25abae2a8da99b142dde82e43432a82d00266b",
+  "executed_run": "submission-full-20261116-1",
+  "scope": "Current portable source executed on a fresh reference EMR cluster on 16 November 2026 (cluster j-07044282SFEV8X09FLXH). Portable verification: historical per-row prepared-table comparison not performed. Earlier exports remain dated history.",
+  "historical_runs": {
+    "final-full-ref-1": "255e3aa (10 November 2026)",
+    "final-full-ref-2": "ef72597958cacf334903255f656f08c8e7bc0e89 (11 November 2026)"
+  },
   "models": [
     "models/downside/S0_risk_only",
     "models/task3b/ridge_010",
@@ -12,13 +16,16 @@
     "models/task3b/gbt_d3"
   ],
   "required": [
-    "README.md", "SUBMISSION.md", "docs/submission-rerun.md",
+    "README.md",
+    "SUBMISSION.md",
+    "docs/submission-rerun.md",
     "notebooks/QuantKings_Combined_Pipeline.ipynb",
     "evidence/task1/raw-manifest.jsonl",
     "data/SEC_Filing_Inventory.csv",
     "config/report-evidence-scope.json",
-    "evidence/project/final-full-ref-2/run.json",
-    "evidence/project/final-full-ref-2/downside-reload.json",
-    "evidence/project/final-full-ref-2/reproduction.json"
+    "evidence/project/submission-full-20261116-1/run.json",
+    "evidence/project/submission-full-20261116-1/downside-reload.json",
+    "evidence/project/submission-full-20261116-1/reproduction.json",
+    "docs/submission-execution-20261116.md"
   ]
 }

@@ -4,8 +4,9 @@
 
 | Asset | Path |
 | --- | --- |
-| Historical assessed EMR export, fresh session, 20 executed cells | `evidence/project/final-full-ref-2/QuantKings_Combined_Pipeline_final-full-ref-2.ipynb` |
-| Its source commit and run record | `ef72597958cacf334903255f656f08c8e7bc0e89`; `evidence/project/final-full-ref-2/run.json` |
+| Definitive EMR export of the current source, fresh cluster and session, 16 November 2026, 20 executed cells, no errors | `evidence/project/submission-full-20261116-1/QuantKings_Combined_Pipeline_submission-full-20261116-1.ipynb` |
+| Its source commit, run record and execution record | `ca25abae2a8da99b142dde82e43432a82d00266b`; `evidence/project/submission-full-20261116-1/run.json`; [docs/submission-execution-20261116.md](docs/submission-execution-20261116.md) |
+| Earlier dated exports (history, unchanged) | `evidence/project/final-full-ref-2/` (11 November, `ef72597`), `evidence/project/final-full-ref-1/` (10 November, `255e3aa`) |
 | Current editable source | `notebooks/QuantKings_Combined_Pipeline.ipynb` |
 | Current setup/rerun/package guide | [docs/submission-rerun.md](docs/submission-rerun.md) |
 | Submission manifest | `config/submission.json` |
@@ -16,15 +17,15 @@
 
 ## Current status and evidence boundary
 
-The historical assessed export ran on EMR on 11 November 2026 and its recorded reload/reproduction checks passed. The 10 November export `final-full-ref-1` remains evidence for original report figures; it is not the definitive notebook listed here.
+The current portable source (commit `ca25aba`) ran on a fresh reference EMR cluster on 16 November 2026 as `submission-full-20261116-1`: all 20 code cells executed without error, the fresh-session reload ran without fitting, and every reproduction check passed in 2,157 s of processing. Details are in [docs/submission-execution-20261116.md](docs/submission-execution-20261116.md). Commits after `ca25aba` add this run's evidence, the manifest and documentation only; no pipeline code changed. The 10 and 11 November exports remain the evidence for the original report figures and timing series.
 
 The current portable runner accepts `--bucket`/`--region` (or `QK_BUCKET`/`QK_REGION`), stages the submitted model in HDFS, reads the committed raw manifest/reference metrics locally, and refits from this run's raw-derived training rows. It does not require historical prepared tables or reference predictions in the team's original S3 bucket. SEC acquisition uses the included inventory and corpus manifest. The launch renderer uses the pipeline bootstrap and a one-hour idle timeout.
 
 Verification scope is explicit: portable runs check cohort counts/leakage, submitted-model equivalence, recorded metrics, fresh reload, Task 3B and Hive/Spark reconciliation. They record that the historical per-row prepared-table comparison was **not** performed. The stronger original comparison remains dated historical evidence. All mismatches fail the current run.
 
-**A fresh dated EMR execution of the revised portable source is still needed before claiming that it has run on EMR.** Existing exports are not relabelled as current-source execution, and CI is not EMR evidence. No additional model search is planned.
+Earlier exports are not relabelled as current-source execution, and CI is not EMR evidence. No additional model search is planned.
 
-The report has not been edited in this preparation work. Its cover, contributions, word count, page numbering, interpretation and references still need finalisation.
+The report has not been edited in this preparation work. Its cover, contributions, word count, page numbering, interpretation, references and its definitive-run locators still need finalisation.
 
 ## Evidence map
 
@@ -33,9 +34,9 @@ The report has not been edited in this preparation work. Its cover, contribution
 | Corpus inventory and quality | `evidence/task1/raw-manifest.jsonl`, `evidence/task1/quality-summary-20261030.json`, `docs/data-dictionary.md`, `docs/task1-quality-audit-20261030.md` |
 | Pinned price reacquisition | `evidence/task1/price-reacquisition-20261103.json` |
 | Original downside assessment | `evidence/downside-test/downside-test-20261108/test.json` |
-| Fresh-session model reload | `evidence/project/final-full-ref-2/downside-reload.json` |
-| Task 3B selection and reload | `evidence/project/final-full-ref-2/task3b/` |
-| Hive outputs, reconciliation and six charts | `evidence/project/final-full-ref-2/task4/` |
+| Fresh-session model reload | `evidence/project/submission-full-20261116-1/downside-reload.json` |
+| Task 3B selection and reload | `evidence/project/submission-full-20261116-1/task3b/` |
+| Hive outputs, reconciliation and six charts | `evidence/project/submission-full-20261116-1/task4/` |
 | Original 12-run timing series | `evidence/project/timing-summary-t4/`; `evidence/project/t4-*/` |
 | Scaling and cost studies | `evidence/project/scaling-summary/`, `evidence/cost/` |
 | Fixed report-verification population | `config/report-evidence-scope.json`: 21 Task 4 runs and 23 Study A runs; later cost studies excluded |

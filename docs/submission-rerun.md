@@ -1,8 +1,8 @@
 # Portable submission rerun
 
-This is the current source-code runbook. The report is maintained separately. The definitive **historical assessed export** is `evidence/project/final-full-ref-2/QuantKings_Combined_Pipeline_final-full-ref-2.ipynb`, executed on 11 November 2026 at `ef72597958cacf334903255f656f08c8e7bc0e89`. Its 20 code cells executed without errors. The editable source is `notebooks/QuantKings_Combined_Pipeline.ipynb`.
+This is the current source-code runbook. The report is maintained separately. The definitive export is `evidence/project/submission-full-20261116-1/QuantKings_Combined_Pipeline_submission-full-20261116-1.ipynb`, executed on a fresh reference EMR cluster on 16 November 2026 at `ca25abae2a8da99b142dde82e43432a82d00266b` by following this runbook. Its 20 code cells executed without errors; see [submission-execution-20261116.md](submission-execution-20261116.md). The editable source is `notebooks/QuantKings_Combined_Pipeline.ipynb`. The earlier exports `final-full-ref-1` (10 November) and `final-full-ref-2` (11 November, `ef72597958cacf334903255f656f08c8e7bc0e89`) are retained without modification.
 
-The portable runner now uses local submitted reference records and the submitted checkpoint. It does not read historical prepared tables or reference predictions from the original team's S3 bucket. This changes verification plumbing, not the frozen features, training split, model specification, selection rules or metrics. A dated EMR execution of this revised source is still needed before claiming that the current source has been verified on EMR. Historical evidence is retained without modification.
+The portable runner uses local submitted reference records and the submitted checkpoint. It does not read historical prepared tables or reference predictions from the original team's S3 bucket. This changes verification plumbing, not the frozen features, training split, model specification, selection rules or metrics.
 
 ## 1. Configure AWS and the reference cluster
 
@@ -70,7 +70,7 @@ Use lowercase letters/digits/hyphens in the actual run ID. `--profile dev` parse
 
 The executor runs every notebook cell in order: stage/verify originals and checkpoint; Streaming; Hive event features; distributed price features and labels; refit/score downside; fresh-application reload; significance checks; Task 3B prepare/train/evaluate; Hive analytics; charts/reconciliation; reproduction checks; output export.
 
-Current processing includes significance tests. `run.json` records stage sums and end-to-end wall time, which also includes orchestration and required checks. Only setup/input staging is excluded. The original benchmark medians (34.8 minutes reference, 31.5 minutes eight maps) apply to their recorded source versions. The historical `final-full-ref-2` wall time was about 37.2 minutes. Do not relabel old measurements as a benchmark of revised source.
+Current processing includes significance tests. `run.json` records stage sums and end-to-end wall time, which also includes orchestration and required checks. Only setup/input staging is excluded. The original benchmark medians (34.8 minutes reference, 31.5 minutes eight maps) apply to their recorded source versions. The historical `final-full-ref-2` wall time was about 37.2 minutes. The revised source measured 2,157 s (36.0 minutes) end to end in `submission-full-20261116-1`, a single run, not a repeated benchmark. Do not relabel old measurements as a benchmark of revised source.
 
 ## 5. Verify and preserve evidence
 
@@ -102,6 +102,6 @@ python3 scripts/build_submission.py --report /path/to/final/report.pdf --out sub
 
 The package script verifies required files, complete checkpoints and the definitive notebook; excludes raw data, caches, runtime directories and credential-like files; writes per-file hashes; and checks the actual ZIP contents. `--technical-only --out submission/technical-review.zip` creates a review bundle without a report and explicitly records `report_included: false`. It is not the final submission.
 
-`config/submission.json` currently identifies the historical assessed export and records its exact source commit. After a new portable EMR run succeeds, add its evidence and update that manifest deliberately. Do not overwrite the historical export or claim that CI substitutes for EMR execution. Completing the report and reconciling its references remain separate final steps.
+`config/submission.json` identifies `submission-full-20261116-1` as the definitive export and records its exact source commit. After any further portable EMR run, add its evidence and update that manifest deliberately. Do not overwrite earlier exports or claim that CI substitutes for EMR execution. Completing the report and reconciling its references remain separate final steps.
 
 Confirm output uploads, then terminate the cluster and verify its instances/volumes are removed. Idle termination is a backstop. Retain S3 originals and evidence for marking. Diagnose failures from `runs/<run-id>/logs/<stage>.log`; use a fresh run ID after a failed attempt and preserve the failed record.
