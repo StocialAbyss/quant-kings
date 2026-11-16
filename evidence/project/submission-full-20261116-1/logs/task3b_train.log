@@ -1,0 +1,152 @@
+REDACTED COPY: infrastructure identifiers removed; see logs-original-sha256.json.
+$ spark-submit --master yarn --deploy-mode client --num-executors 2 --executor-cores 2 --executor-memory 6g --conf spark.dynamicAllocation.enabled=false --py-files [PATH] [PATH] --output-root [PATH] --evidence-dir [PATH] --run-id submission-full-20261116-1 --source-commit ca25abae2a8da99b142dde82e43432a82d00266b --plan [PATH]
+26/11/16 04:43:59 INFO EMRParamSideChannel: Setting FGAC mode to false
+26/11/16 04:43:59 INFO SparkContext: Running Spark version 3.5.5-amzn-1
+26/11/16 04:43:59 INFO SparkContext: OS info Linux, 6.1.189-236.400.amzn2023.x86_64, amd64
+26/11/16 04:43:59 INFO SparkContext: Java version 17.0.21
+26/11/16 04:43:59 INFO ResourceUtils: ==============================================================
+26/11/16 04:43:59 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/16 04:43:59 INFO ResourceUtils: ==============================================================
+26/11/16 04:43:59 INFO SparkContext: Submitted application: QuantKings-Task3B-Train-Validation
+26/11/16 04:43:59 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(executorType -> name: executorType, amount: 1, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 6144, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/16 04:43:59 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/16 04:43:59 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/16 04:43:59 INFO ResourceProfile: User executor ResourceProfile created, executor resources: Map(executorType -> name: executorType, amount: 1, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 6144, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/16 04:43:59 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/16 04:43:59 INFO ResourceProfileManager: Added ResourceProfile id: 1
+26/11/16 04:43:59 INFO SecurityManager: Changing view acls to: hadoop
+26/11/16 04:43:59 INFO SecurityManager: Changing modify acls to: hadoop
+26/11/16 04:43:59 INFO SecurityManager: Changing view acls groups to: 
+26/11/16 04:43:59 INFO SecurityManager: Changing modify acls groups to: 
+26/11/16 04:43:59 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hadoop; groups with view permissions: EMPTY; users with modify permissions: hadoop; groups with modify permissions: EMPTY
+26/11/16 04:44:00 INFO Utils: Successfully started service 'sparkDriver' on port 35661.
+26/11/16 04:44:00 INFO SparkEnv: Registering MapOutputTracker
+26/11/16 04:44:00 INFO SparkEnv: Registering BlockManagerMaster
+26/11/16 04:44:00 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/16 04:44:00 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/16 04:44:00 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/16 04:44:00 INFO DiskBlockManager: Created local directory at [PATH]
+26/11/16 04:44:00 INFO MemoryStore: MemoryStore started with capacity 1048.8 MiB
+26/11/16 04:44:00 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/16 04:44:00 INFO SubResultCacheManager: Sub-result caches are disabled.
+26/11/16 04:44:00 INFO JettyUtils: Start Jetty [IP]:4040 for SparkUI
+26/11/16 04:44:00 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/16 04:44:00 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at [HOST][PATH]
+26/11/16 04:44:01 INFO Configuration: resource-types.xml not found
+26/11/16 04:44:01 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/11/16 04:44:01 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (12288 MB per container)
+26/11/16 04:44:01 INFO Client: Will allocate AM container, with 896 MB memory including 384 MB overhead
+26/11/16 04:44:01 INFO Client: Setting up container launch context for our AM
+26/11/16 04:44:01 INFO Client: Setting up the launch environment for our AM container
+26/11/16 04:44:01 INFO Client: Preparing resources for our AM container
+26/11/16 04:44:01 WARN Client: Neither spark.yarn.jars nor spark.yarn.archive is set, falling back to uploading libraries under SPARK_HOME.
+26/11/16 04:44:02 INFO Client: Uploading resource file:[PATH] -> [URI]
+26/11/16 04:44:03 INFO Client: Uploading resource file:[PATH] -> [URI]
+26/11/16 04:44:03 INFO Client: Uploading resource file:[PATH] -> [URI]
+26/11/16 04:44:03 INFO Client: Uploading resource file:[PATH] -> [URI]
+26/11/16 04:44:03 INFO Client: Uploading resource file:[PATH] -> [URI]
+26/11/16 04:44:03 INFO Client: Uploading resource file:[PATH] -> [URI]
+26/11/16 04:44:03 INFO Client: Uploading resource file:[PATH] -> [URI]
+26/11/16 04:44:03 INFO SecurityManager: Changing view acls to: hadoop
+26/11/16 04:44:03 INFO SecurityManager: Changing modify acls to: hadoop
+26/11/16 04:44:03 INFO SecurityManager: Changing view acls groups to: 
+26/11/16 04:44:03 INFO SecurityManager: Changing modify acls groups to: 
+26/11/16 04:44:03 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hadoop; groups with view permissions: EMPTY; users with modify permissions: hadoop; groups with modify permissions: EMPTY
+26/11/16 04:44:03 INFO Client: Submitting application [APPLICATION_ID] to ResourceManager
+26/11/16 04:44:03 INFO YarnClientImpl: Submitted application [APPLICATION_ID]
+26/11/16 04:44:04 INFO Client: Application report for [APPLICATION_ID] (state: ACCEPTED)
+26/11/16 04:44:04 INFO Client: 
+	 client token: N/A
+	 diagnostics: AM container is launched, waiting for AM container to Register with RM
+	 ApplicationMaster host: N/A
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1794804243820
+	 final status: UNDEFINED
+	 tracking URL: [URI]
+	 user: hadoop
+26/11/16 04:44:08 INFO YarnClientSchedulerBackend: Add WebUI Filter. org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter, Map(PROXY_HOSTS -> [HOST], PROXY_URI_BASES -> [URI] [PATH]
+26/11/16 04:44:08 INFO YarnSchedulerBackend$YarnSchedulerEndpoint: ApplicationMaster registered as NettyRpcEndpointRef(spark-client:[PATH])
+26/11/16 04:44:08 INFO Client: Application report for [APPLICATION_ID] (state: RUNNING)
+26/11/16 04:44:08 INFO Client: 
+	 client token: N/A
+	 diagnostics: N/A
+	 ApplicationMaster host: [IP]
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1794804243820
+	 final status: UNDEFINED
+	 tracking URL: [URI]
+	 user: hadoop
+26/11/16 04:44:08 INFO YarnClientSchedulerBackend: Application [APPLICATION_ID] has started running.
+26/11/16 04:44:08 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36717.
+26/11/16 04:44:08 INFO NettyBlockTransferService: Server created on [HOST]:36717
+26/11/16 04:44:08 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/16 04:44:08 INFO BlockManager: external shuffle service port = 7337
+26/11/16 04:44:08 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, [HOST], 36717, None)
+26/11/16 04:44:08 INFO BlockManagerMasterEndpoint: Registering block manager [HOST]:36717 with 1048.8 MiB RAM, BlockManagerId(driver, [HOST], 36717, None)
+26/11/16 04:44:08 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, [HOST], 36717, None)
+26/11/16 04:44:08 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, [HOST], 36717, None)
+26/11/16 04:44:09 INFO SingleEventLogFileWriter: Logging events to hdfs:[PATH]
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:44:09 INFO YarnClientSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/11/16 04:44:16 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/11/16 04:44:25 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.JNIBLAS
+26/11/16 04:44:25 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.VectorBLAS
+26/11/16 04:44:25 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.lapack.JNILAPACK
+FITTED ridge_010
+FITTED ridge_100
+FITTED logistic_001
+FITTED gbt_d2
+FITTED gbt_d3
+SELECTED basket_reversal20 order=['basket_reversal20', 'peer_reversal20', 'basket_reversal5', 'gbt_d3', 'gbt_d2', 'peer_reversal5', 'ridge_100', 'ridge_010', 'logistic_001']
+	Command being timed: "spark-submit --master yarn --deploy-mode client --num-executors 2 --executor-cores 2 --executor-memory 6g --conf spark.dynamicAllocation.enabled=false --py-files [PATH] [PATH] --output-root [PATH] --evidence-dir [PATH] --run-id submission-full-20261116-1 --source-commit ca25abae2a8da99b142dde82e43432a82d00266b --plan [PATH]"
+	User time (seconds): 110.83
+	System time (seconds): 5.62
+	Percent of CPU this job got: 128%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:30.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1151504
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 215937
+	Voluntary context switches: 203037
+	Involuntary context switches: 64494
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 737232
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

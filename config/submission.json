@@ -2,7 +2,8 @@
   "executed_notebook": "evidence/project/submission-full-20261116-1/QuantKings_Combined_Pipeline_submission-full-20261116-1.ipynb",
   "executed_source_commit": "ca25abae2a8da99b142dde82e43432a82d00266b",
   "executed_run": "submission-full-20261116-1",
-  "scope": "Current portable source executed on a fresh reference EMR cluster on 16 November 2026 (cluster j-07044282SFEV8X09FLXH). Portable verification: historical per-row prepared-table comparison not performed. Earlier exports remain dated history.",
+  "execution_log_index": "evidence/project/submission-full-20261116-1/hive-query-index.json",
+  "scope": "Assessed portable source ca25aba executed on a fresh reference EMR cluster on 16 November 2026 (cluster j-07044282SFEV8X09FLXH). Later collection/query-index fixes are separate from that execution. Portable verification: historical per-row prepared-table comparison not performed. Earlier exports remain dated history.",
   "historical_runs": {
     "final-full-ref-1": "255e3aa (10 November 2026)",
     "final-full-ref-2": "ef72597958cacf334903255f656f08c8e7bc0e89 (11 November 2026)"

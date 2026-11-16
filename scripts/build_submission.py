@@ -17,6 +17,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts/pipeline'))
 from portable_inputs import checkpoint_files, check_reference_files, repository_path
+from execution_evidence import verify_query_index
 
 EXCLUDED = {'.git', '.aws', '.codex', '.agents', '__pycache__', 'runs', 'submission', 'node_modules', '.venv'}
 SECRET_NAME = re.compile(r'^(\.env(?:\..*)?|credentials|id_rsa|id_ed25519)$', re.I)
@@ -72,6 +73,11 @@ def validate(root, report=None, technical_only=False):
     reload = json.loads((root / 'evidence/project' / spec['executed_run'] / 'downside-reload.json').read_text())
     if reload['fit_called'] is not False or not all(x['passed'] for x in reload['reload'].values()):
         raise ValueError('Missing successful fresh-session reload without fitting')
+    if spec.get('execution_log_index'):
+        index = json.loads(repository_path(root, spec['execution_log_index']).read_text())
+        if index['run_id'] != spec['executed_run']:
+            raise ValueError('Log index belongs to a different definitive run')
+        verify_query_index(index, root / 'evidence/project' / spec['executed_run'])
     paths = list(selected_files(root))
     if not technical_only:
         report = Path(report or root / 'report.pdf')

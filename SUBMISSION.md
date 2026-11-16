@@ -35,6 +35,7 @@ The report has not been edited in this preparation work. Its cover, contribution
 | Pinned price reacquisition | `evidence/task1/price-reacquisition-20261103.json` |
 | Original downside assessment | `evidence/downside-test/downside-test-20261108/test.json` |
 | Fresh-session model reload | `evidence/project/submission-full-20261116-1/downside-reload.json` |
+| Redacted stage-log copies, original hashes and Hive query-ID index | `evidence/project/submission-full-20261116-1/logs/`, `logs-original-sha256.json`, `hive-query-index.json` (last two under the same run directory) |
 | Task 3B selection and reload | `evidence/project/submission-full-20261116-1/task3b/` |
 | Hive outputs, reconciliation and six charts | `evidence/project/submission-full-20261116-1/task4/` |
 | Original 12-run timing series | `evidence/project/timing-summary-t4/`; `evidence/project/t4-*/` |
@@ -43,6 +44,10 @@ The report has not been edited in this preparation work. Its cover, contribution
 | Report-number verifier | `python3 scripts/verify_report_numbers.py`; checks registered claims, not PDF text |
 
 Historical timings retain their original scope. Revised source includes significance in processing time and records end-to-end wall time including orchestration/checks. Do not label old measurements as a revised-source benchmark.
+
+The stage logs are labelled redacted derivatives: internal hosts/IPs, absolute paths, URIs, account numbers and application/job identifiers are removed. Private originals remain unchanged; `logs-original-sha256.json` records their byte counts and hashes. The supplemental index extracts 22 explicit Hive query IDs and records both original and redacted log hashes. Original `run.json` retains its empty `hive_query_ids` field and the executed notebook is unchanged. This indexing/collection correction is not another EMR execution; the assessed source remains `ca25aba`.
+
+Collect the selected run and its matching models with `QK_BUCKET=your-bucket bash scripts/pipeline/collect_submission_evidence.sh`. The default comes from `config/submission.json`; pass a run ID to override it. The collector verifies required evidence, checkpoints and archive hashes before upload. Technical packaging also verifies the saved log index against every bundled original.
 
 ## Completed exploratory supplements
 

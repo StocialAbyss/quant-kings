@@ -56,3 +56,9 @@ Resources observed: both core nodes peaked at 12,288 MB of YARN memory; each cor
 Local checks at `ca25aba` before the run: 201 of 201 unit tests, 109 of 109 report numbers and the technical package check passed; the GitHub Actions workflow passed on `daryl`.
 
 This run was launched, monitored and collected with AI assistance (Claude) through the team's AWS session; the team remains responsible for verifying the record against the evidence files.
+
+## Later evidence indexing and collection correction
+
+Labelled redacted copies of the 19 stage logs are bundled under `logs/`; private originals remain unchanged. `logs-original-sha256.json` records original byte counts and hashes. Internal hosts/IPs, absolute paths, URIs, account numbers and application/job identifiers are removed from these copies. `hive-query-index.json` is a dated supplemental extraction of 22 explicit `Query ID = ...` values, with original and redacted hashes plus the original run-record hash. It records `execution_performed: false`.
+
+The original run's query-ID regex expected `hive_...` while these logs use `hadoop_...`; therefore the preserved `run.json` has an empty `hive_query_ids` list. The parser is corrected for future runs. The evidence collector also now always includes its selected run and derives its default from the submission manifest. These later changes do not imply a new EMR run or alter the recorded source commit, notebook, model, metrics or timings.

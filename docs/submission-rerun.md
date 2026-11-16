@@ -94,6 +94,26 @@ Evidence goes to `evidence/project/<run-id>/` in your bucket, and every HDFS out
 
 ## 6. Package and clean up
 
+To collect the saved evidence/models without a running cluster, use an authenticated AWS CLI session:
+
+```bash
+export QK_BUCKET=your-project-bucket
+export QK_REGION=ap-southeast-2
+bash scripts/pipeline/collect_submission_evidence.sh
+# Optional explicit override: bash scripts/pipeline/collect_submission_evidence.sh RUN_ID
+```
+
+The default run is read from `config/submission.json`. The selected run is always collected exactly once, along with the historical benchmark folders, and both model groups come from that selected run. The verified archive is written to `~/qk-evidence-bundle.zip` and uploaded to `s3://$QK_BUCKET/submission/qk-evidence-bundle.zip`. Collection fails if the selected run lacks its notebook, successful reproduction/reload, required logs or complete submitted checkpoints. Extract the archive into the project root before packaging.
+
+The repository includes labelled redacted copies of the 16 November logs, original-file hashes in `logs-original-sha256.json`, and a supplemental `hive-query-index.json` with 22 IDs and original/derivative hashes. Private originals remain in the existing saved run evidence; collection from S3 retrieves those originals. Verify the bundled copies without fitting or executing the pipeline:
+
+```bash
+python3 scripts/pipeline/execution_evidence.py \
+  --evidence evidence/project/submission-full-20261116-1 --check
+```
+
+The index is a later extraction from saved logs. It does not replace original `run.json` (whose older extractor missed the `hadoop_...` IDs), change the executed notebook, or claim that the corrected parser/collector ran in the 16 November execution. For another saved run, omit `--check` to create a new dated index; existing index files are never silently overwritten.
+
 ```bash
 python3 scripts/verify_report_numbers.py
 python3 scripts/build_submission.py --check --technical-only

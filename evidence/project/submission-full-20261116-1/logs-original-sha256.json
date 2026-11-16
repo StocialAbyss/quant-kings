@@ -1,0 +1,114 @@
+{
+  "created_utc": "2026-11-16T12:24:31.966250+00:00",
+  "execution_performed": false,
+  "scope": "SHA-256 and byte counts of private originals; logs/ contains labelled redacted derivatives.",
+  "retained": "Hive query IDs, stage results and numerical diagnostics",
+  "removed": [
+    "URI",
+    "ARN",
+    "HOST",
+    "HOST",
+    "IP",
+    "WINDOWS_PATH",
+    "PATH",
+    "APPLICATION_ID",
+    "ACCOUNT"
+  ],
+  "files": [
+    {
+      "path": "logs/downside_reload.log",
+      "bytes": 19017,
+      "sha256": "8215bdfa65eaf0a2e9b6646badf4e3fcfcd5fb1cc65f18e1c1cb62d3729cbb3a"
+    },
+    {
+      "path": "logs/downside_significance.log",
+      "bytes": 78365,
+      "sha256": "19ff2cef04099b1a68bfbf91f0852f5908271fcb7549a2535b76ac2f04709b3a"
+    },
+    {
+      "path": "logs/downside_train.log",
+      "bytes": 88403,
+      "sha256": "5ab9e963b38a64c657e89e13cd45b1e25ab029ac0d46c2ce7c561e4d2d53a448"
+    },
+    {
+      "path": "logs/export.log",
+      "bytes": 8398,
+      "sha256": "1104a443be4ec54bf5dce09aa7b55a250fa14aebcc3bc05b77bfbed130e3d3e3"
+    },
+    {
+      "path": "logs/hive_events.log",
+      "bytes": 4413,
+      "sha256": "5d234a935d3cdc1548ef09aafbd6f8914a181be3edb755e1f3c5ee1c40ea766c"
+    },
+    {
+      "path": "logs/hive_task3b.log",
+      "bytes": 9517,
+      "sha256": "cdac76f84b6f2555c8aba219b353aebcf4a4b93099f1525a0e786863e03f84f8"
+    },
+    {
+      "path": "logs/spark_features.log",
+      "bytes": 838963,
+      "sha256": "97a33115b29a192012df9b1575062222afbfa2c9dcc03abb49e85d34eabf1482"
+    },
+    {
+      "path": "logs/stage-gdelt-archives.log",
+      "bytes": 297277,
+      "sha256": "f575adde8594566c26d9af0ef5526bb01deed2903bf605f4e648541c0688ccd7"
+    },
+    {
+      "path": "logs/stage-prices.log",
+      "bytes": 7249,
+      "sha256": "e3bac558b1cd432c4d60386142cf8fca08bbe6dc36ccb0fbdc258a55463eace9"
+    },
+    {
+      "path": "logs/stage-reference-model.log",
+      "bytes": 1002,
+      "sha256": "d64a1b07339889150eec07d6794cda5124b19ac333b54c9b99d67de67c4a38c4"
+    },
+    {
+      "path": "logs/stage-sec-filings.log",
+      "bytes": 133432,
+      "sha256": "378cf62746306e547050334092038fc7259d3a6f72c3400a2e27a63b7b2c1a7d"
+    },
+    {
+      "path": "logs/stage-wikinews.log",
+      "bytes": 7738,
+      "sha256": "78165d6ea34ae1dd869e4e482faa85f09c9aca25502f9c79efe56390b5971c5c"
+    },
+    {
+      "path": "logs/streaming.log",
+      "bytes": 14499,
+      "sha256": "ab01df9138b76717f9fda1e94a874f282859f57c40e428b8ec91a170b28d53bb"
+    },
+    {
+      "path": "logs/task3b_evaluate.log",
+      "bytes": 15668,
+      "sha256": "8b0491eb40c6091d27e0ef5ed542b55b69ee62b5b17819847fc37864f0331afa"
+    },
+    {
+      "path": "logs/task3b_prepare.log",
+      "bytes": 857003,
+      "sha256": "fe73c6240e847c4b47e8ded90b35ec4363a7ea4f97a3d27562c7133006a68954"
+    },
+    {
+      "path": "logs/task3b_train.log",
+      "bytes": 16001,
+      "sha256": "56559ce44a00608555785335c7f412ec69f87e6bca5934524906139927553b99"
+    },
+    {
+      "path": "logs/task4_analytics.log",
+      "bytes": 11473,
+      "sha256": "9b634e2b4655d9150a3fd1e6b30f5cda2fe7a7b8467604e340692151dc0fbd42"
+    },
+    {
+      "path": "logs/task4_report.log",
+      "bytes": 5438,
+      "sha256": "fae91715ded87c16f1b087763b4d9f7914058804b795a7e9544dee2fc4df2da3"
+    },
+    {
+      "path": "logs/verify_staged.log",
+      "bytes": 211668,
+      "sha256": "3e0ce558ba3b5c167cbed9a58e3a0047b616ace7a6100d40ee094eb41400fa24"
+    }
+  ]
+}

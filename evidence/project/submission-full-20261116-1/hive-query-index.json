@@ -1,0 +1,233 @@
+{
+  "run_id": "submission-full-20261116-1",
+  "executed_source_commit": "ca25abae2a8da99b142dde82e43432a82d00266b",
+  "extracted_utc": "2026-11-16T12:24:33.703911+00:00",
+  "execution_performed": false,
+  "scope": "Derived index of labelled redacted log copies; original hashes are recorded separately.",
+  "tool": "scripts/pipeline/execution_evidence.py",
+  "tool_sha256": "7d3ed60abb35a5206189d78bf80af86b71c5f5aa7638ffd519530e28711f6806",
+  "source_run_record": "run.json",
+  "source_run_record_sha256": "63559cb8ad998e4748459616636aedb727cde1308af01177e2c6b8275732bdf0",
+  "hive_query_ids": [
+    "hadoop_20261116043702_981b71c6-04ae-410d-a1f8-ffbb16da1327",
+    "hadoop_20261116043714_a2b7788e-78ab-4226-8a42-031cd205044a",
+    "hadoop_20261116043715_2c5bb1a9-befc-4d99-ada9-cf804f97ea30",
+    "hadoop_20261116043716_f8aa90eb-2158-40c6-b0ae-972d74a8da87",
+    "hadoop_20261116043717_57eab0e5-065a-40ca-adf9-c872ea544b8a",
+    "hadoop_20261116043718_41d0c049-2db1-4107-86fb-f6e62cd77ebf",
+    "hadoop_20261116043718_7e3f810a-b3af-4f00-ae11-f68856fb2a2a",
+    "hadoop_20261116043719_4af0a63f-1f72-4518-9b42-e5e606f17be1",
+    "hadoop_20261116044900_1697b4ca-7f02-4377-b413-6c44f1f9ce34",
+    "hadoop_20261116044913_3b21800e-cb1a-41b7-8b68-93ebd2a467e5",
+    "hadoop_20261116044922_73380a8c-fe82-4285-bc9c-c43cb0b53988",
+    "hadoop_20261116044936_0a003c64-da1b-4c49-9988-197a56bb1ae7",
+    "hadoop_20261116044937_1f9e914b-f4d9-41c8-babe-c7996f43a650",
+    "hadoop_20261116044937_da010b29-5dc2-48e0-ac62-c4dc7df2fc4a",
+    "hadoop_20261116044949_1f6f40de-6c83-4d4d-9b8c-16ea492bd698",
+    "hadoop_20261116045005_8f4183df-fc10-4198-9754-6e22db1e60bf",
+    "hadoop_20261116045011_fc7f5acd-10c1-4b2e-a666-f9855c338fc0",
+    "hadoop_20261116045014_aed355b7-31a7-4a68-816f-ab71903283c4",
+    "hadoop_20261116045015_11612e42-cb37-49eb-96ac-caec0524d936",
+    "hadoop_20261116045015_46130e36-8e81-4f4b-a223-f056a8e8b13b",
+    "hadoop_20261116045015_6c5be24c-df6a-46ec-9cf2-97817abe12da",
+    "hadoop_20261116045016_d69c90d8-a701-45ce-b1a2-10533608320c"
+  ],
+  "logs": [
+    {
+      "path": "logs/downside_reload.log",
+      "bytes": 13580,
+      "sha256": "7e65477cc5ffe9b7a18c9674aecb4a3e21672e03703c9ff06c0fdf0dc0433e03",
+      "query_ids": [],
+      "original_sha256": "8215bdfa65eaf0a2e9b6646badf4e3fcfcd5fb1cc65f18e1c1cb62d3729cbb3a",
+      "original_bytes": 19017,
+      "redacted": true
+    },
+    {
+      "path": "logs/downside_significance.log",
+      "bytes": 65810,
+      "sha256": "d100d8761075d56d850e6d877061b7b1de32f82c084fef5a42db5bcf513fbe3d",
+      "query_ids": [],
+      "original_sha256": "19ff2cef04099b1a68bfbf91f0852f5908271fcb7549a2535b76ac2f04709b3a",
+      "original_bytes": 78365,
+      "redacted": true
+    },
+    {
+      "path": "logs/downside_train.log",
+      "bytes": 82965,
+      "sha256": "de7f7b38a00c27848cf24b99f1fd8e5f2fe48ed76041bcdcc6c664785fdeb08e",
+      "query_ids": [],
+      "original_sha256": "5ab9e963b38a64c657e89e13cd45b1e25ab029ac0d46c2ce7c561e4d2d53a448",
+      "original_bytes": 88403,
+      "redacted": true
+    },
+    {
+      "path": "logs/export.log",
+      "bytes": 6694,
+      "sha256": "4762da42e8be2dae3fb4f4a5d095a42849ff3a9db6150c299d27986332c0b051",
+      "query_ids": [],
+      "original_sha256": "1104a443be4ec54bf5dce09aa7b55a250fa14aebcc3bc05b77bfbed130e3d3e3",
+      "original_bytes": 8398,
+      "redacted": true
+    },
+    {
+      "path": "logs/hive_events.log",
+      "bytes": 4189,
+      "sha256": "b7e9911f3a4704da9bdd3644baa1af01714fa251cd582e486627728ace0b0fa5",
+      "query_ids": [
+        "hadoop_20261116043702_981b71c6-04ae-410d-a1f8-ffbb16da1327",
+        "hadoop_20261116043714_a2b7788e-78ab-4226-8a42-031cd205044a",
+        "hadoop_20261116043715_2c5bb1a9-befc-4d99-ada9-cf804f97ea30",
+        "hadoop_20261116043716_f8aa90eb-2158-40c6-b0ae-972d74a8da87",
+        "hadoop_20261116043717_57eab0e5-065a-40ca-adf9-c872ea544b8a",
+        "hadoop_20261116043718_41d0c049-2db1-4107-86fb-f6e62cd77ebf",
+        "hadoop_20261116043718_7e3f810a-b3af-4f00-ae11-f68856fb2a2a",
+        "hadoop_20261116043719_4af0a63f-1f72-4518-9b42-e5e606f17be1"
+      ],
+      "original_sha256": "5d234a935d3cdc1548ef09aafbd6f8914a181be3edb755e1f3c5ee1c40ea766c",
+      "original_bytes": 4413,
+      "redacted": true
+    },
+    {
+      "path": "logs/hive_task3b.log",
+      "bytes": 9407,
+      "sha256": "0d548158a0d3378967a04d54f165b7119273d94c1380e26c5e700c3cb467d8d4",
+      "query_ids": [
+        "hadoop_20261116044900_1697b4ca-7f02-4377-b413-6c44f1f9ce34",
+        "hadoop_20261116044913_3b21800e-cb1a-41b7-8b68-93ebd2a467e5",
+        "hadoop_20261116044922_73380a8c-fe82-4285-bc9c-c43cb0b53988",
+        "hadoop_20261116044936_0a003c64-da1b-4c49-9988-197a56bb1ae7",
+        "hadoop_20261116044937_1f9e914b-f4d9-41c8-babe-c7996f43a650",
+        "hadoop_20261116044937_da010b29-5dc2-48e0-ac62-c4dc7df2fc4a"
+      ],
+      "original_sha256": "cdac76f84b6f2555c8aba219b353aebcf4a4b93099f1525a0e786863e03f84f8",
+      "original_bytes": 9517,
+      "redacted": true
+    },
+    {
+      "path": "logs/spark_features.log",
+      "bytes": 689720,
+      "sha256": "9c1fb02e31f028482d683d250b11dc7a7c304ae6ca016f39584db06a693c8b61",
+      "query_ids": [],
+      "original_sha256": "97a33115b29a192012df9b1575062222afbfa2c9dcc03abb49e85d34eabf1482",
+      "original_bytes": 838963,
+      "redacted": true
+    },
+    {
+      "path": "logs/stage-gdelt-archives.log",
+      "bytes": 190698,
+      "sha256": "ddf01f8b3ebc61cf5f78d03b04114078b60bb5e89fb14d1992550bcae9f3c450",
+      "query_ids": [],
+      "original_sha256": "f575adde8594566c26d9af0ef5526bb01deed2903bf605f4e648541c0688ccd7",
+      "original_bytes": 297277,
+      "redacted": true
+    },
+    {
+      "path": "logs/stage-prices.log",
+      "bytes": 6598,
+      "sha256": "186f143406ea4d43383a197ea808501c696f335d9c91e569b544867f701ec56d",
+      "query_ids": [],
+      "original_sha256": "e3bac558b1cd432c4d60386142cf8fca08bbe6dc36ccb0fbdc258a55463eace9",
+      "original_bytes": 7249,
+      "redacted": true
+    },
+    {
+      "path": "logs/stage-reference-model.log",
+      "bytes": 864,
+      "sha256": "271e7dff526877e55ba18c6a1722f1adb1d4612530786bd6134fa041979b9909",
+      "query_ids": [],
+      "original_sha256": "d64a1b07339889150eec07d6794cda5124b19ac333b54c9b99d67de67c4a38c4",
+      "original_bytes": 1002,
+      "redacted": true
+    },
+    {
+      "path": "logs/stage-sec-filings.log",
+      "bytes": 84951,
+      "sha256": "b9a7840c7e6122ee34ab11295db9a9350029d5e0415a6ea81dae38c7b8546269",
+      "query_ids": [],
+      "original_sha256": "378cf62746306e547050334092038fc7259d3a6f72c3400a2e27a63b7b2c1a7d",
+      "original_bytes": 133432,
+      "redacted": true
+    },
+    {
+      "path": "logs/stage-wikinews.log",
+      "bytes": 6924,
+      "sha256": "712766547ddccf9f2ddcc62b277136e3454ed1ac0325a6ef2ef35f7a4081ba97",
+      "query_ids": [],
+      "original_sha256": "78165d6ea34ae1dd869e4e482faa85f09c9aca25502f9c79efe56390b5971c5c",
+      "original_bytes": 7738,
+      "redacted": true
+    },
+    {
+      "path": "logs/streaming.log",
+      "bytes": 13548,
+      "sha256": "1246bd775356507c4c1c9f3a65b71b1e715b80e7a123c56e4d5b8313991ac313",
+      "query_ids": [],
+      "original_sha256": "ab01df9138b76717f9fda1e94a874f282859f57c40e428b8ec91a170b28d53bb",
+      "original_bytes": 14499,
+      "redacted": true
+    },
+    {
+      "path": "logs/task3b_evaluate.log",
+      "bytes": 12871,
+      "sha256": "13a7e29cbb81a2210b43010cd7329cf9fef170014f000bd6184a151e2b25b119",
+      "query_ids": [],
+      "original_sha256": "8b0491eb40c6091d27e0ef5ed542b55b69ee62b5b17819847fc37864f0331afa",
+      "original_bytes": 15668,
+      "redacted": true
+    },
+    {
+      "path": "logs/task3b_prepare.log",
+      "bytes": 697199,
+      "sha256": "3211b7c720c68e089804187532c0179c95f8549c41528d7c121fb11f2b84f5cd",
+      "query_ids": [],
+      "original_sha256": "fe73c6240e847c4b47e8ded90b35ec4363a7ea4f97a3d27562c7133006a68954",
+      "original_bytes": 857003,
+      "redacted": true
+    },
+    {
+      "path": "logs/task3b_train.log",
+      "bytes": 13208,
+      "sha256": "1bff3aa7d89c6c6ded08a97df6177928b2051d4b05eeb1606b0174080c2a3d02",
+      "query_ids": [],
+      "original_sha256": "56559ce44a00608555785335c7f412ec69f87e6bca5934524906139927553b99",
+      "original_bytes": 16001,
+      "redacted": true
+    },
+    {
+      "path": "logs/task4_analytics.log",
+      "bytes": 11254,
+      "sha256": "88cdaaa57c838980400f9f2c1bb6c702f2ddfa4c315e8b40c8975f9ad29ed14e",
+      "query_ids": [
+        "hadoop_20261116044949_1f6f40de-6c83-4d4d-9b8c-16ea492bd698",
+        "hadoop_20261116045005_8f4183df-fc10-4198-9754-6e22db1e60bf",
+        "hadoop_20261116045011_fc7f5acd-10c1-4b2e-a666-f9855c338fc0",
+        "hadoop_20261116045014_aed355b7-31a7-4a68-816f-ab71903283c4",
+        "hadoop_20261116045015_11612e42-cb37-49eb-96ac-caec0524d936",
+        "hadoop_20261116045015_46130e36-8e81-4f4b-a223-f056a8e8b13b",
+        "hadoop_20261116045015_6c5be24c-df6a-46ec-9cf2-97817abe12da",
+        "hadoop_20261116045016_d69c90d8-a701-45ce-b1a2-10533608320c"
+      ],
+      "original_sha256": "9b634e2b4655d9150a3fd1e6b30f5cda2fe7a7b8467604e340692151dc0fbd42",
+      "original_bytes": 11473,
+      "redacted": true
+    },
+    {
+      "path": "logs/task4_report.log",
+      "bytes": 4798,
+      "sha256": "cdb13316034bdbb9e513393865479e3e8c2fa68d460b5fd70fa3d905a014067a",
+      "query_ids": [],
+      "original_sha256": "fae91715ded87c16f1b087763b4d9f7914058804b795a7e9544dee2fc4df2da3",
+      "original_bytes": 5438,
+      "redacted": true
+    },
+    {
+      "path": "logs/verify_staged.log",
+      "bytes": 170647,
+      "sha256": "77e03d9c7a8f917b0340efab3ea255ea1b17a3cb9dd4698d025e1356dac707c8",
+      "query_ids": [],
+      "original_sha256": "3e0ce558ba3b5c167cbed9a58e3a0047b616ace7a6100d40ee094eb41400fa24",
+      "original_bytes": 211668,
+      "redacted": true
+    }
+  ]
+}

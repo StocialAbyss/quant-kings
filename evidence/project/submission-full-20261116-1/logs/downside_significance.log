@@ -1,0 +1,607 @@
+REDACTED COPY: infrastructure identifiers removed; see logs-original-sha256.json.
+$ spark-submit --master yarn --deploy-mode client --num-executors 2 --executor-cores 2 --executor-memory 6g --conf spark.dynamicAllocation.enabled=false [PATH] --downside-root [PATH] --recorded [PATH] --out [PATH]
+26/11/16 04:41:43 INFO EMRParamSideChannel: Setting FGAC mode to false
+26/11/16 04:41:43 INFO SparkContext: Running Spark version 3.5.5-amzn-1
+26/11/16 04:41:43 INFO SparkContext: OS info Linux, 6.1.189-236.400.amzn2023.x86_64, amd64
+26/11/16 04:41:43 INFO SparkContext: Java version 17.0.21
+26/11/16 04:41:44 INFO ResourceUtils: ==============================================================
+26/11/16 04:41:44 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/16 04:41:44 INFO ResourceUtils: ==============================================================
+26/11/16 04:41:44 INFO SparkContext: Submitted application: qk-downside-significance
+26/11/16 04:41:44 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(executorType -> name: executorType, amount: 1, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 6144, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/16 04:41:44 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/16 04:41:44 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/16 04:41:44 INFO ResourceProfile: User executor ResourceProfile created, executor resources: Map(executorType -> name: executorType, amount: 1, script: , vendor: , cores -> name: cores, amount: 2, script: , vendor: , memory -> name: memory, amount: 6144, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/16 04:41:44 INFO ResourceProfile: Limiting resource is cpus at 2 tasks per executor
+26/11/16 04:41:44 INFO ResourceProfileManager: Added ResourceProfile id: 1
+26/11/16 04:41:44 INFO SecurityManager: Changing view acls to: hadoop
+26/11/16 04:41:44 INFO SecurityManager: Changing modify acls to: hadoop
+26/11/16 04:41:44 INFO SecurityManager: Changing view acls groups to: 
+26/11/16 04:41:44 INFO SecurityManager: Changing modify acls groups to: 
+26/11/16 04:41:44 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hadoop; groups with view permissions: EMPTY; users with modify permissions: hadoop; groups with modify permissions: EMPTY
+26/11/16 04:41:44 INFO Utils: Successfully started service 'sparkDriver' on port 36231.
+26/11/16 04:41:44 INFO SparkEnv: Registering MapOutputTracker
+26/11/16 04:41:44 INFO SparkEnv: Registering BlockManagerMaster
+26/11/16 04:41:44 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/16 04:41:44 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/16 04:41:44 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/16 04:41:44 INFO DiskBlockManager: Created local directory at [PATH]
+26/11/16 04:41:44 INFO MemoryStore: MemoryStore started with capacity 1048.8 MiB
+26/11/16 04:41:44 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/16 04:41:44 INFO SubResultCacheManager: Sub-result caches are disabled.
+26/11/16 04:41:44 INFO JettyUtils: Start Jetty [IP]:4040 for SparkUI
+26/11/16 04:41:44 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/16 04:41:45 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at [HOST][PATH]
+26/11/16 04:41:45 INFO Configuration: resource-types.xml not found
+26/11/16 04:41:45 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/11/16 04:41:45 INFO Client: Verifying our application has not requested more than the maximum memory capability of the cluster (12288 MB per container)
+26/11/16 04:41:45 INFO Client: Will allocate AM container, with 896 MB memory including 384 MB overhead
+26/11/16 04:41:45 INFO Client: Setting up container launch context for our AM
+26/11/16 04:41:45 INFO Client: Setting up the launch environment for our AM container
+26/11/16 04:41:45 INFO Client: Preparing resources for our AM container
+26/11/16 04:41:45 WARN Client: Neither spark.yarn.jars nor spark.yarn.archive is set, falling back to uploading libraries under SPARK_HOME.
+26/11/16 04:41:47 INFO Client: Uploading resource file:[PATH] -> [URI]
+26/11/16 04:41:47 INFO Client: Uploading resource file:[PATH] -> [URI]
+26/11/16 04:41:47 INFO Client: Uploading resource file:[PATH] -> [URI]
+26/11/16 04:41:47 INFO Client: Uploading resource file:[PATH] -> [URI]
+26/11/16 04:41:47 INFO Client: Uploading resource file:[PATH] -> [URI]
+26/11/16 04:41:48 INFO Client: Uploading resource file:[PATH] -> [URI]
+26/11/16 04:41:48 INFO SecurityManager: Changing view acls to: hadoop
+26/11/16 04:41:48 INFO SecurityManager: Changing modify acls to: hadoop
+26/11/16 04:41:48 INFO SecurityManager: Changing view acls groups to: 
+26/11/16 04:41:48 INFO SecurityManager: Changing modify acls groups to: 
+26/11/16 04:41:48 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: hadoop; groups with view permissions: EMPTY; users with modify permissions: hadoop; groups with modify permissions: EMPTY
+26/11/16 04:41:48 INFO Client: Submitting application [APPLICATION_ID] to ResourceManager
+26/11/16 04:41:48 INFO YarnClientImpl: Submitted application [APPLICATION_ID]
+26/11/16 04:41:49 INFO Client: Application report for [APPLICATION_ID] (state: ACCEPTED)
+26/11/16 04:41:49 INFO Client: 
+	 client token: N/A
+	 diagnostics: AM container is launched, waiting for AM container to Register with RM
+	 ApplicationMaster host: N/A
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1794804108189
+	 final status: UNDEFINED
+	 tracking URL: [URI]
+	 user: hadoop
+26/11/16 04:41:52 INFO YarnClientSchedulerBackend: Add WebUI Filter. org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter, Map(PROXY_HOSTS -> [HOST], PROXY_URI_BASES -> [URI] [PATH]
+26/11/16 04:41:53 INFO YarnSchedulerBackend$YarnSchedulerEndpoint: ApplicationMaster registered as NettyRpcEndpointRef(spark-client:[PATH])
+26/11/16 04:41:53 INFO Client: Application report for [APPLICATION_ID] (state: RUNNING)
+26/11/16 04:41:53 INFO Client: 
+	 client token: N/A
+	 diagnostics: N/A
+	 ApplicationMaster host: [IP]
+	 ApplicationMaster RPC port: -1
+	 queue: root.default
+	 start time: 1794804108189
+	 final status: UNDEFINED
+	 tracking URL: [URI]
+	 user: hadoop
+26/11/16 04:41:53 INFO YarnClientSchedulerBackend: Application [APPLICATION_ID] has started running.
+26/11/16 04:41:53 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38429.
+26/11/16 04:41:53 INFO NettyBlockTransferService: Server created on [HOST]:38429
+26/11/16 04:41:53 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/16 04:41:53 INFO BlockManager: external shuffle service port = 7337
+26/11/16 04:41:53 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, [HOST], 38429, None)
+26/11/16 04:41:53 INFO BlockManagerMasterEndpoint: Registering block manager [HOST]:38429 with 1048.8 MiB RAM, BlockManagerId(driver, [HOST], 38429, None)
+26/11/16 04:41:53 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, [HOST], 38429, None)
+26/11/16 04:41:53 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, [HOST], 38429, None)
+26/11/16 04:41:53 INFO SingleEventLogFileWriter: Logging events to hdfs:[PATH]
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO YarnClientSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+26/11/16 04:41:53 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+26/11/16 04:41:53 INFO SharedState: Warehouse path is '[URI]'.
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:53 INFO ServerInfo: Adding filter to [PATH] org.apache.hadoop.yarn.server.webproxy.amfilter.AmIpFilter
+26/11/16 04:41:54 INFO InMemoryFileIndex: It took 57 ms to list leaf files for 1 paths.
+26/11/16 04:41:54 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/11/16 04:41:54 INFO DAGScheduler: Got job 0 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/11/16 04:41:54 INFO DAGScheduler: Final stage: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0)
+26/11/16 04:41:54 INFO DAGScheduler: Parents of final stage: List()
+26/11/16 04:41:54 INFO DAGScheduler: Missing parents: List()
+26/11/16 04:41:54 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[1] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/11/16 04:41:55 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 142.9 KiB, free 1048.7 MiB)
+26/11/16 04:41:55 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 53.5 KiB, actual size: 53.5 KiB, free 1048.6 MiB)
+26/11/16 04:41:55 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on [HOST]:38429 (size: 53.5 KiB, free: 1048.7 MiB)
+26/11/16 04:41:55 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1664
+26/11/16 04:41:55 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (MapPartitionsRDD[1] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/11/16 04:41:55 INFO YarnScheduler: Adding task set 0.0 with 1 tasks resource profile 0
+26/11/16 04:41:56 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client:[PATH]) ([IP]:49438) with ID 1,  ResourceProfileId 0
+26/11/16 04:41:56 INFO BlockManagerMasterEndpoint: Registering block manager [HOST]:46129 with 3.0 GiB RAM, BlockManagerId(1, [HOST], 46129, None)
+26/11/16 04:41:56 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) ([HOST], executor 1, partition 0, PROCESS_LOCAL, 9461 bytes) 
+26/11/16 04:41:56 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on [HOST]:46129 (size: 53.5 KiB, free: 3.0 GiB)
+26/11/16 04:41:58 INFO YarnSchedulerBackend$YarnDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client:[PATH]) ([IP]:46076) with ID 2,  ResourceProfileId 0
+26/11/16 04:41:58 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 1630 ms on [HOST] (executor 1) (1/1)
+26/11/16 04:41:58 INFO YarnScheduler: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/11/16 04:41:58 INFO DAGScheduler: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0) finished in 3.067 s
+26/11/16 04:41:58 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/16 04:41:58 INFO YarnScheduler: Killing all running tasks in stage 0: Stage finished
+26/11/16 04:41:58 INFO DAGScheduler: Job 0 finished: parquet at NativeMethodAccessorImpl.java:0, took 3.122952 s
+26/11/16 04:41:58 INFO BlockManagerMasterEndpoint: Registering block manager [HOST]:35353 with 3.0 GiB RAM, BlockManagerId(2, [HOST], 35353, None)
+26/11/16 04:41:58 INFO InMemoryFileIndex: It took 11 ms to list leaf files for 1 paths.
+26/11/16 04:41:58 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/11/16 04:41:58 INFO DAGScheduler: Got job 1 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/11/16 04:41:58 INFO DAGScheduler: Final stage: ResultStage 1 (parquet at NativeMethodAccessorImpl.java:0)
+26/11/16 04:41:58 INFO DAGScheduler: Parents of final stage: List()
+26/11/16 04:41:58 INFO DAGScheduler: Missing parents: List()
+26/11/16 04:41:58 INFO DAGScheduler: Submitting ResultStage 1 (MapPartitionsRDD[3] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/11/16 04:41:58 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 142.9 KiB, free 1048.5 MiB)
+26/11/16 04:41:58 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 53.5 KiB, actual size: 53.5 KiB, free 1048.4 MiB)
+26/11/16 04:41:58 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on [HOST]:38429 (size: 53.5 KiB, free: 1048.7 MiB)
+26/11/16 04:41:58 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1664
+26/11/16 04:41:58 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 1 (MapPartitionsRDD[3] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/11/16 04:41:58 INFO YarnScheduler: Adding task set 1.0 with 1 tasks resource profile 0
+26/11/16 04:41:58 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 1) ([HOST], executor 2, partition 0, PROCESS_LOCAL, 9461 bytes) 
+26/11/16 04:41:59 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on [HOST]:35353 (size: 53.5 KiB, free: 3.0 GiB)
+26/11/16 04:42:00 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 1) in 1284 ms on [HOST] (executor 2) (1/1)
+26/11/16 04:42:00 INFO YarnScheduler: Removed TaskSet 1.0, whose tasks have all completed, from pool 
+26/11/16 04:42:00 INFO DAGScheduler: ResultStage 1 (parquet at NativeMethodAccessorImpl.java:0) finished in 1.311 s
+26/11/16 04:42:00 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/16 04:42:00 INFO YarnScheduler: Killing all running tasks in stage 1: Stage finished
+26/11/16 04:42:00 INFO DAGScheduler: Job 1 finished: parquet at NativeMethodAccessorImpl.java:0, took 1.316549 s
+26/11/16 04:42:00 INFO InMemoryFileIndex: It took 5 ms to list leaf files for 1 paths.
+26/11/16 04:42:00 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/11/16 04:42:00 INFO DAGScheduler: Got job 2 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/11/16 04:42:00 INFO DAGScheduler: Final stage: ResultStage 2 (parquet at NativeMethodAccessorImpl.java:0)
+26/11/16 04:42:00 INFO DAGScheduler: Parents of final stage: List()
+26/11/16 04:42:00 INFO DAGScheduler: Missing parents: List()
+26/11/16 04:42:00 INFO DAGScheduler: Submitting ResultStage 2 (MapPartitionsRDD[5] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/11/16 04:42:00 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 142.9 KiB, free 1048.3 MiB)
+26/11/16 04:42:00 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 53.5 KiB, actual size: 53.5 KiB, free 1048.2 MiB)
+26/11/16 04:42:00 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on [HOST]:38429 (size: 53.5 KiB, free: 1048.6 MiB)
+26/11/16 04:42:00 INFO SparkContext: Created broadcast 2 from broadcast at DAGScheduler.scala:1664
+26/11/16 04:42:00 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 2 (MapPartitionsRDD[5] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/11/16 04:42:00 INFO YarnScheduler: Adding task set 2.0 with 1 tasks resource profile 0
+26/11/16 04:42:00 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 2) ([HOST], executor 2, partition 0, PROCESS_LOCAL, 9482 bytes) 
+26/11/16 04:42:00 INFO BlockManagerInfo: Removed broadcast_0_piece0 on [HOST]:38429 in memory (size: 53.5 KiB, free: 1048.7 MiB)
+26/11/16 04:42:00 INFO BlockManagerInfo: Removed broadcast_0_piece0 on [HOST]:46129 in memory (size: 53.5 KiB, free: 3.0 GiB)
+26/11/16 04:42:00 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on [HOST]:35353 (size: 53.5 KiB, free: 3.0 GiB)
+26/11/16 04:42:00 INFO BlockManagerInfo: Removed broadcast_1_piece0 on [HOST]:38429 in memory (size: 53.5 KiB, free: 1048.7 MiB)
+26/11/16 04:42:00 INFO BlockManagerInfo: Removed broadcast_1_piece0 on [HOST]:35353 in memory (size: 53.5 KiB, free: 3.0 GiB)
+26/11/16 04:42:00 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 2) in 51 ms on [HOST] (executor 2) (1/1)
+26/11/16 04:42:00 INFO YarnScheduler: Removed TaskSet 2.0, whose tasks have all completed, from pool 
+26/11/16 04:42:00 INFO DAGScheduler: ResultStage 2 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.093 s
+26/11/16 04:42:00 INFO DAGScheduler: Job 2 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/16 04:42:00 INFO YarnScheduler: Killing all running tasks in stage 2: Stage finished
+26/11/16 04:42:00 INFO DAGScheduler: Job 2 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.097584 s
+26/11/16 04:42:01 INFO FileSourceStrategy: Pushed Filters: IsNotNull(label_complete),IsNotNull(label_end_date),EqualTo(label_complete,true),LessThan(label_end_date,2017-01-01),IsNotNull(Name),IsNotNull(anchor_date)
+26/11/16 04:42:01 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(label_complete#21),isnotnull(label_end_date#19),label_complete#21,(label_end_date#19 < 2017-01-01),isnotnull(Name#0),isnotnull(anchor_date#1)
+26/11/16 04:42:01 INFO FileSourceStrategy: Pushed Filters: IsNotNull(Name),IsNotNull(anchor_date)
+26/11/16 04:42:01 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(Name#51),isnotnull(anchor_date#52)
+26/11/16 04:42:01 INFO FileSourceStrategy: Pushed Filters: IsNotNull(Name),IsNotNull(anchor_date)
+26/11/16 04:42:01 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(Name#64),isnotnull(anchor_date#65)
+26/11/16 04:42:01 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 286.2 KiB, free 1048.3 MiB)
+26/11/16 04:42:01 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 286.2 KiB, free 1048.0 MiB)
+26/11/16 04:42:01 INFO BlockManagerInfo: Removed broadcast_2_piece0 on [HOST]:35353 in memory (size: 53.5 KiB, free: 3.0 GiB)
+26/11/16 04:42:01 INFO BlockManagerInfo: Removed broadcast_2_piece0 on [HOST]:38429 in memory (size: 53.5 KiB, free: 1048.8 MiB)
+26/11/16 04:42:01 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 51.7 KiB, actual size: 51.7 KiB, free 1048.2 MiB)
+26/11/16 04:42:01 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on [HOST]:38429 (size: 51.7 KiB, free: 1048.7 MiB)
+26/11/16 04:42:01 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 51.7 KiB, actual size: 51.7 KiB, free 1048.1 MiB)
+26/11/16 04:42:01 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on [HOST]:38429 (size: 51.7 KiB, free: 1048.7 MiB)
+26/11/16 04:42:01 INFO SparkContext: Created broadcast 3 from collect at [PATH]
+26/11/16 04:42:01 INFO SparkContext: Created broadcast 4 from collect at [PATH]
+26/11/16 04:42:01 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 286.2 KiB, free 1047.9 MiB)
+26/11/16 04:42:01 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 286.2 KiB, free 1047.6 MiB)
+26/11/16 04:42:01 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 51.7 KiB, actual size: 51.7 KiB, free 1047.5 MiB)
+26/11/16 04:42:01 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on [HOST]:38429 (size: 51.7 KiB, free: 1048.6 MiB)
+26/11/16 04:42:01 INFO SparkContext: Created broadcast 5 from collect at [PATH]
+26/11/16 04:42:01 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 51.7 KiB, actual size: 51.7 KiB, free 1047.5 MiB)
+26/11/16 04:42:01 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on [HOST]:38429 (size: 51.7 KiB, free: 1048.6 MiB)
+26/11/16 04:42:01 INFO SparkContext: Created broadcast 6 from collect at [PATH]
+26/11/16 04:42:01 INFO FileSourceScanExec: Planning scan with bin packing, max size: 8406482 bytes, open cost is considered as scanning 4194304 bytes, number of split files: 8, prefetch: false
+26/11/16 04:42:01 INFO FileSourceScanExec: Planning scan with bin packing, max size: 8456232 bytes, open cost is considered as scanning 4194304 bytes, number of split files: 8, prefetch: false
+26/11/16 04:42:01 INFO FileSourceScanExec: relation: None, fileSplitsInPartitionHistogram: Vector((2 fileSplits,4))
+26/11/16 04:42:01 INFO FileSourceScanExec: relation: None, fileSplitsInPartitionHistogram: Vector((2 fileSplits,4))
+26/11/16 04:42:02 INFO CodeGenerator: Code generated in 236.89172 ms
+26/11/16 04:42:02 INFO CodeGenerator: Code generated in 237.428752 ms
+26/11/16 04:42:02 INFO SparkContext: Starting job: collect at [PATH]
+26/11/16 04:42:02 INFO DAGScheduler: Got job 3 (collect at [PATH]) with 4 output partitions
+26/11/16 04:42:02 INFO DAGScheduler: Final stage: ResultStage 3 (collect at [PATH])
+26/11/16 04:42:02 INFO DAGScheduler: Parents of final stage: List()
+26/11/16 04:42:02 INFO DAGScheduler: Missing parents: List()
+26/11/16 04:42:02 INFO DAGScheduler: Submitting ResultStage 3 (MapPartitionsRDD[13] at collect at [PATH]), which has no missing parents
+26/11/16 04:42:02 INFO SparkContext: Starting job: collect at [PATH]
+26/11/16 04:42:02 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 29.1 KiB, free 1047.5 MiB)
+26/11/16 04:42:02 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 12.9 KiB, actual size: 12.9 KiB, free 1047.4 MiB)
+26/11/16 04:42:02 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on [HOST]:38429 (size: 12.9 KiB, free: 1048.6 MiB)
+26/11/16 04:42:02 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1664
+26/11/16 04:42:02 INFO DAGScheduler: Submitting 4 missing tasks from ResultStage 3 (MapPartitionsRDD[13] at collect at [PATH]) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/11/16 04:42:02 INFO YarnScheduler: Adding task set 3.0 with 4 tasks resource profile 0
+26/11/16 04:42:02 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 3) ([HOST], executor 2, partition 0, NODE_LOCAL, 10307 bytes) 
+26/11/16 04:42:02 INFO TaskSetManager: Starting task 1.0 in stage 3.0 (TID 4) ([HOST], executor 1, partition 1, NODE_LOCAL, 10307 bytes) 
+26/11/16 04:42:02 INFO TaskSetManager: Starting task 2.0 in stage 3.0 (TID 5) ([HOST], executor 2, partition 2, NODE_LOCAL, 10307 bytes) 
+26/11/16 04:42:02 INFO TaskSetManager: Starting task 3.0 in stage 3.0 (TID 6) ([HOST], executor 1, partition 3, NODE_LOCAL, 10307 bytes) 
+26/11/16 04:42:02 INFO DAGScheduler: Got job 4 (collect at [PATH]) with 4 output partitions
+26/11/16 04:42:02 INFO DAGScheduler: Final stage: ResultStage 4 (collect at [PATH])
+26/11/16 04:42:02 INFO DAGScheduler: Parents of final stage: List()
+26/11/16 04:42:02 INFO DAGScheduler: Missing parents: List()
+26/11/16 04:42:02 INFO DAGScheduler: Submitting ResultStage 4 (MapPartitionsRDD[12] at collect at [PATH]), which has no missing parents
+26/11/16 04:42:02 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on [HOST]:35353 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/16 04:42:02 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 29.1 KiB, free 1047.4 MiB)
+26/11/16 04:42:02 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 12.9 KiB, actual size: 12.9 KiB, free 1047.4 MiB)
+26/11/16 04:42:02 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on [HOST]:38429 (size: 12.9 KiB, free: 1048.6 MiB)
+26/11/16 04:42:02 INFO SparkContext: Created broadcast 8 from broadcast at DAGScheduler.scala:1664
+26/11/16 04:42:02 INFO DAGScheduler: Submitting 4 missing tasks from ResultStage 4 (MapPartitionsRDD[12] at collect at [PATH]) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/11/16 04:42:02 INFO YarnScheduler: Adding task set 4.0 with 4 tasks resource profile 0
+26/11/16 04:42:02 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on [HOST]:46129 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/16 04:42:02 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on [HOST]:35353 (size: 51.7 KiB, free: 3.0 GiB)
+26/11/16 04:42:02 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on [HOST]:46129 (size: 51.7 KiB, free: 3.0 GiB)
+26/11/16 04:42:03 INFO TaskSetManager: Starting task 0.0 in stage 4.0 (TID 7) ([HOST], executor 2, partition 0, NODE_LOCAL, 10349 bytes) 
+26/11/16 04:42:03 INFO TaskSetManager: Starting task 1.0 in stage 4.0 (TID 8) ([HOST], executor 2, partition 1, NODE_LOCAL, 10349 bytes) 
+26/11/16 04:42:03 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 3) in 937 ms on [HOST] (executor 2) (1/4)
+26/11/16 04:42:03 INFO TaskSetManager: Finished task 2.0 in stage 3.0 (TID 5) in 931 ms on [HOST] (executor 2) (2/4)
+26/11/16 04:42:03 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on [HOST]:35353 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on [HOST]:35353 (size: 51.7 KiB, free: 3.0 GiB)
+26/11/16 04:42:03 INFO TaskSetManager: Starting task 2.0 in stage 4.0 (TID 9) ([HOST], executor 1, partition 2, NODE_LOCAL, 10349 bytes) 
+26/11/16 04:42:03 INFO TaskSetManager: Finished task 3.0 in stage 3.0 (TID 6) in 1005 ms on [HOST] (executor 1) (3/4)
+26/11/16 04:42:03 INFO TaskSetManager: Finished task 1.0 in stage 3.0 (TID 4) in 1009 ms on [HOST] (executor 1) (4/4)
+26/11/16 04:42:03 INFO YarnScheduler: Removed TaskSet 3.0, whose tasks have all completed, from pool 
+26/11/16 04:42:03 INFO DAGScheduler: ResultStage 3 (collect at [PATH]) finished in 1.052 s
+26/11/16 04:42:03 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/16 04:42:03 INFO YarnScheduler: Killing all running tasks in stage 3: Stage finished
+26/11/16 04:42:03 INFO DAGScheduler: Job 3 finished: collect at [PATH], took 1.063813 s
+26/11/16 04:42:03 INFO TaskSetManager: Starting task 3.0 in stage 4.0 (TID 10) ([HOST], executor 1, partition 3, NODE_LOCAL, 10349 bytes) 
+26/11/16 04:42:03 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on [HOST]:46129 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Removed broadcast_7_piece0 on [HOST]:35353 in memory (size: 12.9 KiB, free: 3.0 GiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Removed broadcast_7_piece0 on [HOST]:46129 in memory (size: 12.9 KiB, free: 3.0 GiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Removed broadcast_7_piece0 on [HOST]:38429 in memory (size: 12.9 KiB, free: 1048.6 MiB)
+26/11/16 04:42:03 INFO CodeGenerator: Code generated in 14.031649 ms
+26/11/16 04:42:03 INFO TaskSetManager: Finished task 1.0 in stage 4.0 (TID 8) in 152 ms on [HOST] (executor 2) (1/4)
+26/11/16 04:42:03 INFO TaskSetManager: Finished task 0.0 in stage 4.0 (TID 7) in 155 ms on [HOST] (executor 2) (2/4)
+26/11/16 04:42:03 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on [HOST]:46129 (size: 51.7 KiB, free: 3.0 GiB)
+26/11/16 04:42:03 INFO TaskSetManager: Finished task 3.0 in stage 4.0 (TID 10) in 154 ms on [HOST] (executor 1) (3/4)
+26/11/16 04:42:03 INFO TaskSetManager: Finished task 2.0 in stage 4.0 (TID 9) in 171 ms on [HOST] (executor 1) (4/4)
+26/11/16 04:42:03 INFO YarnScheduler: Removed TaskSet 4.0, whose tasks have all completed, from pool 
+26/11/16 04:42:03 INFO DAGScheduler: ResultStage 4 (collect at [PATH]) finished in 1.156 s
+26/11/16 04:42:03 INFO DAGScheduler: Job 4 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/16 04:42:03 INFO YarnScheduler: Killing all running tasks in stage 4: Stage finished
+26/11/16 04:42:03 INFO DAGScheduler: Job 4 finished: collect at [PATH], took 1.225094 s
+26/11/16 04:42:03 INFO BlockManagerInfo: Removed broadcast_8_piece0 on [HOST]:35353 in memory (size: 12.9 KiB, free: 3.0 GiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Removed broadcast_8_piece0 on [HOST]:46129 in memory (size: 12.9 KiB, free: 3.0 GiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Removed broadcast_8_piece0 on [HOST]:38429 in memory (size: 12.9 KiB, free: 1048.6 MiB)
+26/11/16 04:42:03 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 570.1 KiB, actual size: 570.1 KiB, free 1046.2 MiB)
+26/11/16 04:42:03 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 726.1 KiB, actual size: 726.1 KiB, free 1046.2 MiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on [HOST]:38429 (size: 570.1 KiB, free: 1048.0 MiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on [HOST]:38429 (size: 726.1 KiB, free: 1047.3 MiB)
+26/11/16 04:42:03 INFO SparkContext: Created broadcast 10 from collect at [PATH]
+26/11/16 04:42:03 INFO SparkContext: Created broadcast 9 from collect at [PATH]
+26/11/16 04:42:03 INFO FileSourceStrategy: Pushed Filters: IsNotNull(label_complete),IsNotNull(label_end_date),EqualTo(label_complete,true),LessThan(label_end_date,2017-01-01),IsNotNull(Name),IsNotNull(anchor_date)
+26/11/16 04:42:03 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(label_complete#21),isnotnull(label_end_date#19),label_complete#21,(label_end_date#19 < 2017-01-01),isnotnull(Name#0),isnotnull(anchor_date#1)
+26/11/16 04:42:03 INFO FileSourceStrategy: Pushed Filters: IsNotNull(label_complete),IsNotNull(label_end_date),EqualTo(label_complete,true),LessThan(label_end_date,2017-01-01),IsNotNull(Name),IsNotNull(anchor_date)
+26/11/16 04:42:03 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(label_complete#21),isnotnull(label_end_date#19),label_complete#21,(label_end_date#19 < 2017-01-01),isnotnull(Name#0),isnotnull(anchor_date#1)
+26/11/16 04:42:03 INFO MemoryStore: Block broadcast_11 stored as values in memory (estimated size 286.4 KiB, free 1045.9 MiB)
+26/11/16 04:42:03 INFO MemoryStore: Block broadcast_11_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1045.9 MiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Added broadcast_11_piece0 in memory on [HOST]:38429 (size: 51.8 KiB, free: 1047.3 MiB)
+26/11/16 04:42:03 INFO SparkContext: Created broadcast 11 from collect at [PATH]
+26/11/16 04:42:03 INFO MemoryStore: Block broadcast_12 stored as values in memory (estimated size 286.5 KiB, free 1045.6 MiB)
+26/11/16 04:42:03 INFO MemoryStore: Block broadcast_12_piece0 stored as bytes in memory (estimated size 51.7 KiB, actual size: 51.7 KiB, free 1045.6 MiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on [HOST]:38429 (size: 51.7 KiB, free: 1047.2 MiB)
+26/11/16 04:42:03 INFO SparkContext: Created broadcast 12 from collect at [PATH]
+26/11/16 04:42:03 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4894252 bytes, open cost is considered as scanning 4194304 bytes, number of split files: 4, prefetch: false
+26/11/16 04:42:03 INFO FileSourceScanExec: relation: None, fileSplitsInPartitionHistogram: Vector((1 fileSplits,4))
+26/11/16 04:42:03 INFO TorrentBroadcast: Started reading broadcast variable 9 with 1 pieces (estimated total size 4.0 MiB)
+26/11/16 04:42:03 INFO TorrentBroadcast: Reading broadcast variable 9 took 1 ms
+26/11/16 04:42:03 INFO TorrentBroadcast: Started reading broadcast variable 10 with 1 pieces (estimated total size 4.0 MiB)
+26/11/16 04:42:03 INFO TorrentBroadcast: Reading broadcast variable 10 took 0 ms
+26/11/16 04:42:03 INFO TorrentBroadcast: Started reading broadcast variable 9 with 1 pieces (estimated total size 4.0 MiB)
+26/11/16 04:42:03 INFO TorrentBroadcast: Reading broadcast variable 9 took 0 ms
+26/11/16 04:42:03 INFO CodeGenerator: Code generated in 40.47796 ms
+26/11/16 04:42:03 INFO SparkContext: Starting job: collect at [PATH]
+26/11/16 04:42:03 INFO DAGScheduler: Got job 5 (collect at [PATH]) with 4 output partitions
+26/11/16 04:42:03 INFO DAGScheduler: Final stage: ResultStage 5 (collect at [PATH])
+26/11/16 04:42:03 INFO DAGScheduler: Parents of final stage: List()
+26/11/16 04:42:03 INFO DAGScheduler: Missing parents: List()
+26/11/16 04:42:03 INFO DAGScheduler: Submitting ResultStage 5 (MapPartitionsRDD[17] at collect at [PATH]), which has no missing parents
+26/11/16 04:42:03 INFO MemoryStore: Block broadcast_13 stored as values in memory (estimated size 35.3 KiB, free 1045.5 MiB)
+26/11/16 04:42:03 INFO MemoryStore: Block broadcast_13_piece0 stored as bytes in memory (estimated size 15.3 KiB, actual size: 15.3 KiB, free 1045.5 MiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on [HOST]:38429 (size: 15.3 KiB, free: 1047.2 MiB)
+26/11/16 04:42:03 INFO SparkContext: Created broadcast 13 from broadcast at DAGScheduler.scala:1664
+26/11/16 04:42:03 INFO DAGScheduler: Submitting 4 missing tasks from ResultStage 5 (MapPartitionsRDD[17] at collect at [PATH]) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/11/16 04:42:03 INFO YarnScheduler: Adding task set 5.0 with 4 tasks resource profile 0
+26/11/16 04:42:03 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 11) ([HOST], executor 1, partition 0, NODE_LOCAL, 10040 bytes) 
+26/11/16 04:42:03 INFO TaskSetManager: Starting task 1.0 in stage 5.0 (TID 12) ([HOST], executor 2, partition 1, NODE_LOCAL, 10040 bytes) 
+26/11/16 04:42:03 INFO TaskSetManager: Starting task 2.0 in stage 5.0 (TID 13) ([HOST], executor 1, partition 2, NODE_LOCAL, 10040 bytes) 
+26/11/16 04:42:03 INFO TaskSetManager: Starting task 3.0 in stage 5.0 (TID 14) ([HOST], executor 2, partition 3, NODE_LOCAL, 10040 bytes) 
+26/11/16 04:42:03 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on [HOST]:35353 (size: 15.3 KiB, free: 3.0 GiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on [HOST]:46129 (size: 15.3 KiB, free: 3.0 GiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on [HOST]:35353 (size: 726.1 KiB, free: 3.0 GiB)
+26/11/16 04:42:03 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on [HOST]:46129 (size: 726.1 KiB, free: 3.0 GiB)
+26/11/16 04:42:04 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on [HOST]:35353 (size: 570.1 KiB, free: 3.0 GiB)
+26/11/16 04:42:04 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on [HOST]:46129 (size: 570.1 KiB, free: 3.0 GiB)
+26/11/16 04:42:04 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on [HOST]:35353 (size: 51.7 KiB, free: 3.0 GiB)
+26/11/16 04:42:04 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on [HOST]:46129 (size: 51.7 KiB, free: 3.0 GiB)
+26/11/16 04:42:04 INFO TaskSetManager: Finished task 3.0 in stage 5.0 (TID 14) in 563 ms on [HOST] (executor 2) (1/4)
+26/11/16 04:42:04 INFO TaskSetManager: Finished task 1.0 in stage 5.0 (TID 12) in 564 ms on [HOST] (executor 2) (2/4)
+26/11/16 04:42:04 INFO TaskSetManager: Finished task 2.0 in stage 5.0 (TID 13) in 589 ms on [HOST] (executor 1) (3/4)
+26/11/16 04:42:04 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 11) in 591 ms on [HOST] (executor 1) (4/4)
+26/11/16 04:42:04 INFO YarnScheduler: Removed TaskSet 5.0, whose tasks have all completed, from pool 
+26/11/16 04:42:04 INFO DAGScheduler: ResultStage 5 (collect at [PATH]) finished in 0.601 s
+26/11/16 04:42:04 INFO DAGScheduler: Job 5 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/16 04:42:04 INFO YarnScheduler: Killing all running tasks in stage 5: Stage finished
+26/11/16 04:42:04 INFO DAGScheduler: Job 5 finished: collect at [PATH], took 0.607382 s
+26/11/16 04:42:04 INFO SQLExecution: Generating and posting SparkListenerSQLExecutionObfuscatedInfo...
+26/11/16 04:42:04 INFO SQLExecution: Posted SparkListenerSQLExecutionObfuscatedInfo in 6 ms
+26/11/16 04:42:09 INFO InMemoryFileIndex: It took 4 ms to list leaf files for 1 paths.
+26/11/16 04:42:10 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/11/16 04:42:10 INFO DAGScheduler: Got job 6 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/11/16 04:42:10 INFO DAGScheduler: Final stage: ResultStage 6 (parquet at NativeMethodAccessorImpl.java:0)
+26/11/16 04:42:10 INFO DAGScheduler: Parents of final stage: List()
+26/11/16 04:42:10 INFO DAGScheduler: Missing parents: List()
+26/11/16 04:42:10 INFO DAGScheduler: Submitting ResultStage 6 (MapPartitionsRDD[19] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_14 stored as values in memory (estimated size 142.9 KiB, free 1045.4 MiB)
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_14_piece0 stored as bytes in memory (estimated size 53.5 KiB, actual size: 53.5 KiB, free 1045.3 MiB)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_14_piece0 in memory on [HOST]:38429 (size: 53.5 KiB, free: 1047.2 MiB)
+26/11/16 04:42:10 INFO SparkContext: Created broadcast 14 from broadcast at DAGScheduler.scala:1664
+26/11/16 04:42:10 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 6 (MapPartitionsRDD[19] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/11/16 04:42:10 INFO YarnScheduler: Adding task set 6.0 with 1 tasks resource profile 0
+26/11/16 04:42:10 INFO TaskSetManager: Starting task 0.0 in stage 6.0 (TID 15) ([HOST], executor 1, partition 0, PROCESS_LOCAL, 9461 bytes) 
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_14_piece0 in memory on [HOST]:46129 (size: 53.5 KiB, free: 3.0 GiB)
+26/11/16 04:42:10 INFO TaskSetManager: Finished task 0.0 in stage 6.0 (TID 15) in 33 ms on [HOST] (executor 1) (1/1)
+26/11/16 04:42:10 INFO YarnScheduler: Removed TaskSet 6.0, whose tasks have all completed, from pool 
+26/11/16 04:42:10 INFO DAGScheduler: ResultStage 6 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.050 s
+26/11/16 04:42:10 INFO DAGScheduler: Job 6 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/16 04:42:10 INFO YarnScheduler: Killing all running tasks in stage 6: Stage finished
+26/11/16 04:42:10 INFO DAGScheduler: Job 6 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.053743 s
+26/11/16 04:42:10 INFO InMemoryFileIndex: It took 6 ms to list leaf files for 1 paths.
+26/11/16 04:42:10 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/11/16 04:42:10 INFO DAGScheduler: Got job 7 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/11/16 04:42:10 INFO DAGScheduler: Final stage: ResultStage 7 (parquet at NativeMethodAccessorImpl.java:0)
+26/11/16 04:42:10 INFO DAGScheduler: Parents of final stage: List()
+26/11/16 04:42:10 INFO DAGScheduler: Missing parents: List()
+26/11/16 04:42:10 INFO DAGScheduler: Submitting ResultStage 7 (MapPartitionsRDD[21] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_15 stored as values in memory (estimated size 142.9 KiB, free 1045.2 MiB)
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_15_piece0 stored as bytes in memory (estimated size 53.5 KiB, actual size: 53.5 KiB, free 1045.1 MiB)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_15_piece0 in memory on [HOST]:38429 (size: 53.5 KiB, free: 1047.1 MiB)
+26/11/16 04:42:10 INFO SparkContext: Created broadcast 15 from broadcast at DAGScheduler.scala:1664
+26/11/16 04:42:10 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 7 (MapPartitionsRDD[21] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/11/16 04:42:10 INFO YarnScheduler: Adding task set 7.0 with 1 tasks resource profile 0
+26/11/16 04:42:10 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 16) ([HOST], executor 2, partition 0, PROCESS_LOCAL, 9461 bytes) 
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_15_piece0 in memory on [HOST]:35353 (size: 53.5 KiB, free: 3.0 GiB)
+26/11/16 04:42:10 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 16) in 31 ms on [HOST] (executor 2) (1/1)
+26/11/16 04:42:10 INFO YarnScheduler: Removed TaskSet 7.0, whose tasks have all completed, from pool 
+26/11/16 04:42:10 INFO DAGScheduler: ResultStage 7 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.054 s
+26/11/16 04:42:10 INFO DAGScheduler: Job 7 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/16 04:42:10 INFO YarnScheduler: Killing all running tasks in stage 7: Stage finished
+26/11/16 04:42:10 INFO DAGScheduler: Job 7 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.059222 s
+26/11/16 04:42:10 INFO InMemoryFileIndex: It took 6 ms to list leaf files for 1 paths.
+26/11/16 04:42:10 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/11/16 04:42:10 INFO DAGScheduler: Got job 8 (parquet at NativeMethodAccessorImpl.java:0) with 1 output partitions
+26/11/16 04:42:10 INFO DAGScheduler: Final stage: ResultStage 8 (parquet at NativeMethodAccessorImpl.java:0)
+26/11/16 04:42:10 INFO DAGScheduler: Parents of final stage: List()
+26/11/16 04:42:10 INFO DAGScheduler: Missing parents: List()
+26/11/16 04:42:10 INFO DAGScheduler: Submitting ResultStage 8 (MapPartitionsRDD[23] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_16 stored as values in memory (estimated size 142.9 KiB, free 1045.0 MiB)
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_16_piece0 stored as bytes in memory (estimated size 53.5 KiB, actual size: 53.5 KiB, free 1044.9 MiB)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_16_piece0 in memory on [HOST]:38429 (size: 53.5 KiB, free: 1047.1 MiB)
+26/11/16 04:42:10 INFO SparkContext: Created broadcast 16 from broadcast at DAGScheduler.scala:1664
+26/11/16 04:42:10 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 8 (MapPartitionsRDD[23] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0))
+26/11/16 04:42:10 INFO YarnScheduler: Adding task set 8.0 with 1 tasks resource profile 0
+26/11/16 04:42:10 INFO TaskSetManager: Starting task 0.0 in stage 8.0 (TID 17) ([HOST], executor 2, partition 0, PROCESS_LOCAL, 9482 bytes) 
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_16_piece0 in memory on [HOST]:35353 (size: 53.5 KiB, free: 3.0 GiB)
+26/11/16 04:42:10 INFO TaskSetManager: Finished task 0.0 in stage 8.0 (TID 17) in 31 ms on [HOST] (executor 2) (1/1)
+26/11/16 04:42:10 INFO YarnScheduler: Removed TaskSet 8.0, whose tasks have all completed, from pool 
+26/11/16 04:42:10 INFO DAGScheduler: ResultStage 8 (parquet at NativeMethodAccessorImpl.java:0) finished in 0.055 s
+26/11/16 04:42:10 INFO DAGScheduler: Job 8 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/16 04:42:10 INFO YarnScheduler: Killing all running tasks in stage 8: Stage finished
+26/11/16 04:42:10 INFO DAGScheduler: Job 8 finished: parquet at NativeMethodAccessorImpl.java:0, took 0.060507 s
+26/11/16 04:42:10 INFO FileSourceStrategy: Pushed Filters: IsNotNull(label_complete),IsNotNull(label_end_date),EqualTo(label_complete,true),LessThan(label_end_date,2018-01-01),IsNotNull(Name),IsNotNull(anchor_date)
+26/11/16 04:42:10 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(label_complete#147),isnotnull(label_end_date#145),label_complete#147,(label_end_date#145 < 2018-01-01),isnotnull(Name#126),isnotnull(anchor_date#127)
+26/11/16 04:42:10 INFO FileSourceStrategy: Pushed Filters: IsNotNull(Name),IsNotNull(anchor_date)
+26/11/16 04:42:10 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(Name#177),isnotnull(anchor_date#178)
+26/11/16 04:42:10 INFO FileSourceStrategy: Pushed Filters: IsNotNull(Name),IsNotNull(anchor_date)
+26/11/16 04:42:10 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(Name#190),isnotnull(anchor_date#191)
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_17 stored as values in memory (estimated size 286.2 KiB, free 1044.6 MiB)
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_18 stored as values in memory (estimated size 286.2 KiB, free 1044.4 MiB)
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_17_piece0 stored as bytes in memory (estimated size 51.7 KiB, actual size: 51.7 KiB, free 1044.3 MiB)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_17_piece0 in memory on [HOST]:38429 (size: 51.7 KiB, free: 1047.0 MiB)
+26/11/16 04:42:10 INFO SparkContext: Created broadcast 17 from collect at [PATH]
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_19 stored as values in memory (estimated size 286.2 KiB, free 1044.0 MiB)
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_18_piece0 stored as bytes in memory (estimated size 51.7 KiB, actual size: 51.7 KiB, free 1044.0 MiB)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_18_piece0 in memory on [HOST]:38429 (size: 51.7 KiB, free: 1047.0 MiB)
+26/11/16 04:42:10 INFO SparkContext: Created broadcast 18 from collect at [PATH]
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_20 stored as values in memory (estimated size 286.2 KiB, free 1043.7 MiB)
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_19_piece0 stored as bytes in memory (estimated size 51.7 KiB, actual size: 51.7 KiB, free 1043.7 MiB)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on [HOST]:38429 (size: 51.7 KiB, free: 1046.9 MiB)
+26/11/16 04:42:10 INFO SparkContext: Created broadcast 19 from collect at [PATH]
+26/11/16 04:42:10 INFO FileSourceScanExec: Planning scan with bin packing, max size: 8455848 bytes, open cost is considered as scanning 4194304 bytes, number of split files: 8, prefetch: false
+26/11/16 04:42:10 INFO FileSourceScanExec: relation: None, fileSplitsInPartitionHistogram: Vector((2 fileSplits,4))
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_20_piece0 stored as bytes in memory (estimated size 51.7 KiB, actual size: 51.7 KiB, free 1043.6 MiB)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on [HOST]:38429 (size: 51.7 KiB, free: 1046.9 MiB)
+26/11/16 04:42:10 INFO SparkContext: Created broadcast 20 from collect at [PATH]
+26/11/16 04:42:10 INFO FileSourceScanExec: Planning scan with bin packing, max size: 8406085 bytes, open cost is considered as scanning 4194304 bytes, number of split files: 8, prefetch: false
+26/11/16 04:42:10 INFO FileSourceScanExec: relation: None, fileSplitsInPartitionHistogram: Vector((2 fileSplits,4))
+26/11/16 04:42:10 INFO SparkContext: Starting job: collect at [PATH]
+26/11/16 04:42:10 INFO DAGScheduler: Got job 9 (collect at [PATH]) with 4 output partitions
+26/11/16 04:42:10 INFO DAGScheduler: Final stage: ResultStage 9 (collect at [PATH])
+26/11/16 04:42:10 INFO DAGScheduler: Parents of final stage: List()
+26/11/16 04:42:10 INFO DAGScheduler: Missing parents: List()
+26/11/16 04:42:10 INFO DAGScheduler: Submitting ResultStage 9 (MapPartitionsRDD[27] at collect at [PATH]), which has no missing parents
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_21 stored as values in memory (estimated size 29.1 KiB, free 1043.6 MiB)
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_21_piece0 stored as bytes in memory (estimated size 12.9 KiB, actual size: 12.9 KiB, free 1043.6 MiB)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on [HOST]:38429 (size: 12.9 KiB, free: 1046.8 MiB)
+26/11/16 04:42:10 INFO SparkContext: Created broadcast 21 from broadcast at DAGScheduler.scala:1664
+26/11/16 04:42:10 INFO DAGScheduler: Submitting 4 missing tasks from ResultStage 9 (MapPartitionsRDD[27] at collect at [PATH]) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/11/16 04:42:10 INFO YarnScheduler: Adding task set 9.0 with 4 tasks resource profile 0
+26/11/16 04:42:10 INFO TaskSetManager: Starting task 0.0 in stage 9.0 (TID 18) ([HOST], executor 1, partition 0, NODE_LOCAL, 10307 bytes) 
+26/11/16 04:42:10 INFO TaskSetManager: Starting task 1.0 in stage 9.0 (TID 19) ([HOST], executor 2, partition 1, NODE_LOCAL, 10307 bytes) 
+26/11/16 04:42:10 INFO TaskSetManager: Starting task 2.0 in stage 9.0 (TID 20) ([HOST], executor 1, partition 2, NODE_LOCAL, 10307 bytes) 
+26/11/16 04:42:10 INFO TaskSetManager: Starting task 3.0 in stage 9.0 (TID 21) ([HOST], executor 2, partition 3, NODE_LOCAL, 10307 bytes) 
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on [HOST]:46129 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on [HOST]:35353 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/16 04:42:10 INFO SparkContext: Starting job: collect at [PATH]
+26/11/16 04:42:10 INFO DAGScheduler: Got job 10 (collect at [PATH]) with 4 output partitions
+26/11/16 04:42:10 INFO DAGScheduler: Final stage: ResultStage 10 (collect at [PATH])
+26/11/16 04:42:10 INFO DAGScheduler: Parents of final stage: List()
+26/11/16 04:42:10 INFO DAGScheduler: Missing parents: List()
+26/11/16 04:42:10 INFO DAGScheduler: Submitting ResultStage 10 (MapPartitionsRDD[31] at collect at [PATH]), which has no missing parents
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_22 stored as values in memory (estimated size 29.1 KiB, free 1043.5 MiB)
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_22_piece0 stored as bytes in memory (estimated size 12.9 KiB, actual size: 12.9 KiB, free 1043.5 MiB)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on [HOST]:38429 (size: 12.9 KiB, free: 1046.8 MiB)
+26/11/16 04:42:10 INFO SparkContext: Created broadcast 22 from broadcast at DAGScheduler.scala:1664
+26/11/16 04:42:10 INFO DAGScheduler: Submitting 4 missing tasks from ResultStage 10 (MapPartitionsRDD[31] at collect at [PATH]) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/11/16 04:42:10 INFO YarnScheduler: Adding task set 10.0 with 4 tasks resource profile 0
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on [HOST]:46129 (size: 51.7 KiB, free: 3.0 GiB)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on [HOST]:35353 (size: 51.7 KiB, free: 3.0 GiB)
+26/11/16 04:42:10 INFO TaskSetManager: Starting task 0.0 in stage 10.0 (TID 22) ([HOST], executor 1, partition 0, NODE_LOCAL, 10349 bytes) 
+26/11/16 04:42:10 INFO TaskSetManager: Finished task 0.0 in stage 9.0 (TID 18) in 91 ms on [HOST] (executor 1) (1/4)
+26/11/16 04:42:10 INFO TaskSetManager: Starting task 1.0 in stage 10.0 (TID 23) ([HOST], executor 1, partition 1, NODE_LOCAL, 10349 bytes) 
+26/11/16 04:42:10 INFO TaskSetManager: Finished task 2.0 in stage 9.0 (TID 20) in 100 ms on [HOST] (executor 1) (2/4)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on [HOST]:46129 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on [HOST]:46129 (size: 51.7 KiB, free: 3.0 GiB)
+26/11/16 04:42:10 INFO TaskSetManager: Starting task 2.0 in stage 10.0 (TID 24) ([HOST], executor 2, partition 2, NODE_LOCAL, 10349 bytes) 
+26/11/16 04:42:10 INFO TaskSetManager: Finished task 3.0 in stage 9.0 (TID 21) in 156 ms on [HOST] (executor 2) (3/4)
+26/11/16 04:42:10 INFO TaskSetManager: Starting task 3.0 in stage 10.0 (TID 25) ([HOST], executor 2, partition 3, NODE_LOCAL, 10349 bytes) 
+26/11/16 04:42:10 INFO TaskSetManager: Finished task 1.0 in stage 9.0 (TID 19) in 162 ms on [HOST] (executor 2) (4/4)
+26/11/16 04:42:10 INFO YarnScheduler: Removed TaskSet 9.0, whose tasks have all completed, from pool 
+26/11/16 04:42:10 INFO DAGScheduler: ResultStage 9 (collect at [PATH]) finished in 0.174 s
+26/11/16 04:42:10 INFO DAGScheduler: Job 9 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/16 04:42:10 INFO YarnScheduler: Killing all running tasks in stage 9: Stage finished
+26/11/16 04:42:10 INFO DAGScheduler: Job 9 finished: collect at [PATH], took 0.180151 s
+26/11/16 04:42:10 INFO TaskSetManager: Finished task 0.0 in stage 10.0 (TID 22) in 103 ms on [HOST] (executor 1) (1/4)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on [HOST]:35353 (size: 12.9 KiB, free: 3.0 GiB)
+26/11/16 04:42:10 INFO TaskSetManager: Finished task 1.0 in stage 10.0 (TID 23) in 113 ms on [HOST] (executor 1) (2/4)
+26/11/16 04:42:10 INFO MemoryStore: Block broadcast_23_piece0 stored as bytes in memory (estimated size 720.5 KiB, actual size: 720.5 KiB, free 1042.8 MiB)
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on [HOST]:38429 (size: 720.5 KiB, free: 1046.1 MiB)
+26/11/16 04:42:10 INFO SparkContext: Created broadcast 23 from collect at [PATH]
+26/11/16 04:42:10 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on [HOST]:35353 (size: 51.7 KiB, free: 3.0 GiB)
+26/11/16 04:42:10 INFO FileSourceStrategy: Pushed Filters: IsNotNull(label_complete),IsNotNull(label_end_date),EqualTo(label_complete,true),LessThan(label_end_date,2018-01-01),IsNotNull(Name),IsNotNull(anchor_date)
+26/11/16 04:42:10 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(label_complete#147),isnotnull(label_end_date#145),label_complete#147,(label_end_date#145 < 2018-01-01),isnotnull(Name#126),isnotnull(anchor_date#127)
+26/11/16 04:42:11 INFO TaskSetManager: Finished task 3.0 in stage 10.0 (TID 25) in 192 ms on [HOST] (executor 2) (3/4)
+26/11/16 04:42:11 INFO TaskSetManager: Finished task 2.0 in stage 10.0 (TID 24) in 200 ms on [HOST] (executor 2) (4/4)
+26/11/16 04:42:11 INFO YarnScheduler: Removed TaskSet 10.0, whose tasks have all completed, from pool 
+26/11/16 04:42:11 INFO DAGScheduler: ResultStage 10 (collect at [PATH]) finished in 0.336 s
+26/11/16 04:42:11 INFO DAGScheduler: Job 10 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/16 04:42:11 INFO YarnScheduler: Killing all running tasks in stage 10: Stage finished
+26/11/16 04:42:11 INFO DAGScheduler: Job 10 finished: collect at [PATH], took 0.339408 s
+26/11/16 04:42:11 INFO MemoryStore: Block broadcast_24_piece0 stored as bytes in memory (estimated size 561.5 KiB, actual size: 561.5 KiB, free 1042.3 MiB)
+26/11/16 04:42:11 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on [HOST]:38429 (size: 561.5 KiB, free: 1045.6 MiB)
+26/11/16 04:42:11 INFO SparkContext: Created broadcast 24 from collect at [PATH]
+26/11/16 04:42:11 INFO FileSourceStrategy: Pushed Filters: IsNotNull(label_complete),IsNotNull(label_end_date),EqualTo(label_complete,true),LessThan(label_end_date,2018-01-01),IsNotNull(Name),IsNotNull(anchor_date)
+26/11/16 04:42:11 INFO FileSourceStrategy: Post-Scan Filters: isnotnull(label_complete#147),isnotnull(label_end_date#145),label_complete#147,(label_end_date#145 < 2018-01-01),isnotnull(Name#126),isnotnull(anchor_date#127)
+26/11/16 04:42:11 INFO MemoryStore: Block broadcast_25 stored as values in memory (estimated size 286.4 KiB, free 1042.0 MiB)
+26/11/16 04:42:11 INFO MemoryStore: Block broadcast_25_piece0 stored as bytes in memory (estimated size 51.8 KiB, actual size: 51.8 KiB, free 1041.9 MiB)
+26/11/16 04:42:11 INFO BlockManagerInfo: Added broadcast_25_piece0 in memory on [HOST]:38429 (size: 51.8 KiB, free: 1045.5 MiB)
+26/11/16 04:42:11 INFO SparkContext: Created broadcast 25 from collect at [PATH]
+26/11/16 04:42:11 INFO MemoryStore: Block broadcast_26 stored as values in memory (estimated size 286.5 KiB, free 1041.7 MiB)
+26/11/16 04:42:11 INFO MemoryStore: Block broadcast_26_piece0 stored as bytes in memory (estimated size 51.7 KiB, actual size: 51.7 KiB, free 1041.6 MiB)
+26/11/16 04:42:11 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on [HOST]:38429 (size: 51.7 KiB, free: 1045.5 MiB)
+26/11/16 04:42:11 INFO SparkContext: Created broadcast 26 from collect at [PATH]
+26/11/16 04:42:11 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4883417 bytes, open cost is considered as scanning 4194304 bytes, number of split files: 4, prefetch: false
+26/11/16 04:42:11 INFO FileSourceScanExec: relation: None, fileSplitsInPartitionHistogram: Vector((1 fileSplits,4))
+26/11/16 04:42:11 INFO CodeGenerator: Code generated in 34.17946 ms
+26/11/16 04:42:11 INFO SparkContext: Starting job: collect at [PATH]
+26/11/16 04:42:11 INFO DAGScheduler: Got job 11 (collect at [PATH]) with 4 output partitions
+26/11/16 04:42:11 INFO DAGScheduler: Final stage: ResultStage 11 (collect at [PATH])
+26/11/16 04:42:11 INFO DAGScheduler: Parents of final stage: List()
+26/11/16 04:42:11 INFO DAGScheduler: Missing parents: List()
+26/11/16 04:42:11 INFO DAGScheduler: Submitting ResultStage 11 (MapPartitionsRDD[35] at collect at [PATH]), which has no missing parents
+26/11/16 04:42:11 INFO MemoryStore: Block broadcast_27 stored as values in memory (estimated size 35.2 KiB, free 1041.6 MiB)
+26/11/16 04:42:11 INFO MemoryStore: Block broadcast_27_piece0 stored as bytes in memory (estimated size 15.3 KiB, actual size: 15.3 KiB, free 1041.6 MiB)
+26/11/16 04:42:11 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on [HOST]:38429 (size: 15.3 KiB, free: 1045.5 MiB)
+26/11/16 04:42:11 INFO SparkContext: Created broadcast 27 from broadcast at DAGScheduler.scala:1664
+26/11/16 04:42:11 INFO DAGScheduler: Submitting 4 missing tasks from ResultStage 11 (MapPartitionsRDD[35] at collect at [PATH]) (first 15 tasks are for partitions Vector(0, 1, 2, 3))
+26/11/16 04:42:11 INFO YarnScheduler: Adding task set 11.0 with 4 tasks resource profile 0
+26/11/16 04:42:11 INFO TaskSetManager: Starting task 0.0 in stage 11.0 (TID 26) ([HOST], executor 1, partition 0, NODE_LOCAL, 10040 bytes) 
+26/11/16 04:42:11 INFO TaskSetManager: Starting task 1.0 in stage 11.0 (TID 27) ([HOST], executor 2, partition 1, NODE_LOCAL, 10040 bytes) 
+26/11/16 04:42:11 INFO TaskSetManager: Starting task 2.0 in stage 11.0 (TID 28) ([HOST], executor 1, partition 2, NODE_LOCAL, 10040 bytes) 
+26/11/16 04:42:11 INFO TaskSetManager: Starting task 3.0 in stage 11.0 (TID 29) ([HOST], executor 2, partition 3, NODE_LOCAL, 10040 bytes) 
+26/11/16 04:42:11 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on [HOST]:35353 (size: 15.3 KiB, free: 3.0 GiB)
+26/11/16 04:42:11 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on [HOST]:46129 (size: 15.3 KiB, free: 3.0 GiB)
+26/11/16 04:42:11 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on [HOST]:35353 (size: 720.5 KiB, free: 3.0 GiB)
+26/11/16 04:42:11 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on [HOST]:46129 (size: 720.5 KiB, free: 3.0 GiB)
+26/11/16 04:42:11 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on [HOST]:35353 (size: 561.5 KiB, free: 3.0 GiB)
+26/11/16 04:42:11 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on [HOST]:35353 (size: 51.7 KiB, free: 3.0 GiB)
+26/11/16 04:42:11 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on [HOST]:46129 (size: 561.5 KiB, free: 3.0 GiB)
+26/11/16 04:42:11 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on [HOST]:46129 (size: 51.7 KiB, free: 3.0 GiB)
+26/11/16 04:42:11 INFO TaskSetManager: Finished task 3.0 in stage 11.0 (TID 29) in 188 ms on [HOST] (executor 2) (1/4)
+26/11/16 04:42:11 INFO TaskSetManager: Finished task 1.0 in stage 11.0 (TID 27) in 194 ms on [HOST] (executor 2) (2/4)
+26/11/16 04:42:11 INFO TaskSetManager: Finished task 2.0 in stage 11.0 (TID 28) in 237 ms on [HOST] (executor 1) (3/4)
+26/11/16 04:42:11 INFO TaskSetManager: Finished task 0.0 in stage 11.0 (TID 26) in 239 ms on [HOST] (executor 1) (4/4)
+26/11/16 04:42:11 INFO YarnScheduler: Removed TaskSet 11.0, whose tasks have all completed, from pool 
+26/11/16 04:42:11 INFO DAGScheduler: ResultStage 11 (collect at [PATH]) finished in 0.248 s
+26/11/16 04:42:11 INFO DAGScheduler: Job 11 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/16 04:42:11 INFO YarnScheduler: Killing all running tasks in stage 11: Stage finished
+26/11/16 04:42:11 INFO DAGScheduler: Job 11 finished: collect at [PATH], took 0.252388 s
+26/11/16 04:42:11 INFO SQLExecution: Generating and posting SparkListenerSQLExecutionObfuscatedInfo...
+26/11/16 04:42:11 INFO SQLExecution: Posted SparkListenerSQLExecutionObfuscatedInfo in 1 ms
+{
+  "2016": {
+    "model_p": 0.000999000999000999,
+    "model_minus_baseline": 0.03421043790215245,
+    "paired_p": 0.09375
+  },
+  "2017": {
+    "model_p": 0.000999000999000999,
+    "model_minus_baseline": -0.025740811447958294,
+    "paired_p": 0.0625
+  }
+}
+26/11/16 04:42:16 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/11/16 04:42:17 INFO SparkUI: Stopped Spark web UI at [URI]
+26/11/16 04:42:17 INFO YarnClientSchedulerBackend: Interrupting monitor thread
+26/11/16 04:42:17 INFO YarnClientSchedulerBackend: Shutting down all executors
+26/11/16 04:42:17 INFO YarnSchedulerBackend$YarnDriverEndpoint: Asking each executor to shut down
+26/11/16 04:42:17 INFO YarnClientSchedulerBackend: YARN client scheduler backend Stopped
+26/11/16 04:42:17 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/11/16 04:42:17 INFO MemoryStore: MemoryStore cleared
+26/11/16 04:42:17 INFO BlockManager: BlockManager stopped
+26/11/16 04:42:17 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/11/16 04:42:17 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/11/16 04:42:17 INFO SparkContext: Successfully stopped SparkContext
+26/11/16 04:42:17 INFO ShutdownHookManager: Shutdown hook called
+26/11/16 04:42:17 INFO ShutdownHookManager: Deleting directory [PATH]
+26/11/16 04:42:17 INFO ShutdownHookManager: Deleting directory [PATH]
+26/11/16 04:42:17 INFO ShutdownHookManager: Deleting directory [PATH]
+	Command being timed: "spark-submit --master yarn --deploy-mode client --num-executors 2 --executor-cores 2 --executor-memory 6g --conf spark.dynamicAllocation.enabled=false [PATH] --downside-root [PATH] --recorded [PATH] --out [PATH]"
+	User time (seconds): 49.53
+	System time (seconds): 2.80
+	Percent of CPU this job got: 135%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:38.60
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 944932
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 14
+	Minor (reclaiming a frame) page faults: 141310
+	Voluntary context switches: 30836
+	Involuntary context switches: 19595
+	Swaps: 0
+	File system inputs: 2984
+	File system outputs: 732480
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

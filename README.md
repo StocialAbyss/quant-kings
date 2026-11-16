@@ -26,7 +26,7 @@ One notebook, [notebooks/QuantKings_Combined_Pipeline.ipynb](notebooks/QuantKing
 
 ### 1. Build the corpus (Task 1)
 
-We stage 1,045 original files (13,080,675,994 bytes) in S3, copy them to HDFS with replication 2, and re-verify every size and SHA-256 hash in each run against [evidence/task1/raw-manifest.jsonl](evidence/task1/raw-manifest.jsonl).
+We stage 1,045 original files (13,080,675,994 bytes) in S3, copy them to HDFS with replication 2, and verify every size and all 1,044 available acquisition-receipt hashes against [evidence/task1/raw-manifest.jsonl](evidence/task1/raw-manifest.jsonl). The price file has a separately documented source/reacquisition hash.
 
 | Source | Files | Size | Raw records |
 | --- | ---: | ---: | --- |
@@ -52,7 +52,7 @@ The splits are chronological: train on outcomes matured by 2015, validate on 201
 
 For each stock and weekly cutoff, the model predicts whether any of the next 20 closes falls at least 5% below the entry-session open. Each week's top 10% of names by probability form the watchlist; selected names share review attention equally and the rest get none.
 
-The frozen model, `S0_risk_only`, is a Spark ML logistic regression on log 20-session volatility. A simple simulation shows why volatility alone carries so much of the signal: with identical zero-drift random walks, a volatile stock crosses the 5% line far more often than a calm one.
+The frozen model, `S0_risk_only`, is a Spark ML logistic regression on log 20-session volatility. Its monotonic probability mapping preserves the raw-volatility ranking; the fitted component supplies probability estimates. Selected names receive review weight `1/k` within a week and the rest receive zero. A simple simulation shows why volatility alone carries so much of the signal: with identical zero-drift random walks, a volatile stock crosses the 5% line far more often than a calm one.
 
 ![Simulated paths: a volatile stock drops 5% far more often than a calm one](evidence/significance/monte-carlo-paths.png)
 
@@ -140,6 +140,7 @@ Across 12 reference runs at four input sizes, processing takes 818 s plus 1.74 s
 
 ## Limitations
 
+- 2017 was excluded from fitting the frozen downside model but had been inspected in earlier project work; it is not an untouched holdout. Later neural and recalibration studies are exploratory. Per-run markers prevent accidental repeated execution, not prior research exposure.
 - One validation year chose the model, and the leading simple rule changed between 2016 and 2017.
 - The 505 tickers are a survivor universe, and price adjustments were checked only for reviewed jumps.
 - GDELT is market-wide and ends in mid-2017; SEC filings and Wikinews are not linked to tickers.
@@ -155,6 +156,8 @@ python3 scripts/build_submission.py --report /path/to/report.pdf --out submissio
 ```
 
 The unit tests use synthetic data and local Spark; they are not EMR evidence. The number verifier recomputes 109 report figures from the evidence files. To rerun the pipeline itself on EMR, follow [docs/submission-rerun.md](docs/submission-rerun.md).
+
+Labelled redacted copies of the 16 November stage logs, hashes of their private originals, and a derived [22-query Hive index](evidence/project/submission-full-20261116-1/hive-query-index.json) are included. Verify them with `python3 scripts/pipeline/execution_evidence.py --evidence evidence/project/submission-full-20261116-1 --check`. Collect saved evidence and matching models with `QK_BUCKET=your-bucket bash scripts/pipeline/collect_submission_evidence.sh`; the selected run defaults to the submission manifest. This collection/indexing update does not change the original execution record or require another cluster.
 
 ## Where things are
 

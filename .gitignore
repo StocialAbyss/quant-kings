@@ -76,3 +76,6 @@ Desktop.ini
 /spark-events/
 derby.log
 *.log
+
+# Dated submission evidence is versioned; unrelated runtime logs remain ignored.
+!/evidence/project/submission-full-20261116-1/logs/*.log

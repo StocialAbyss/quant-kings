@@ -1,0 +1,1583 @@
+REDACTED COPY: infrastructure identifiers removed; see logs-original-sha256.json.
+$ hadoop distcp -update -m 2 -f [PATH] [PATH]
+2026-11-16 04:08:52,358 INFO tools.DistCp: Input Options: DistCpOptions{atomicCommit=false, syncFolder=true, deleteMissing=false, ignoreFailures=false, overwrite=false, append=false, useDiff=false, useRdiff=false, fromSnapshot=null, toSnapshot=null, skipCRC=false, blocking=true, numListstatusThreads=0, maxMaps=2, mapBandwidth=0.0, copyStrategy='uniformsize', preserveStatus=[], atomicWorkPath=null, logPath=null, sourceFileListing=[PATH], sourcePaths=null, targetPath=[PATH], filtersFile='null', blocksPerChunk=0, copyBufferSize=8192, verboseLog=false, directWrite=false, useiterator=false, updateRoot=false}, sourcePaths=null, targetPathExists=true, preserveRawXattrs=false
+2026-11-16 04:08:52,682 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at [HOST][PATH]
+2026-11-16 04:08:52,876 INFO client.AHSProxy: Connecting to Application History server at [HOST][PATH]
+2026-11-16 04:08:53,570 INFO s3a.EMRFSToS3AConfigMapping: Mapping EMRFS config fs.s3.sts.endpoint to S3A config fs.s3a.assumed.role.sts.endpoint
+2026-11-16 04:08:53,570 INFO s3a.EMRFSToS3AConfigMapping: Mapping EMRFS config fs.s3.buffer.dir to S3A config fs.s3a.buffer.dir
+2026-11-16 04:08:53,718 INFO impl.MetricsConfig: Loaded properties from hadoop-metrics2.properties
+2026-11-16 04:08:53,866 INFO impl.MetricsSystemImpl: Scheduled Metric snapshot period at 300 second(s).
+2026-11-16 04:08:53,866 INFO impl.MetricsSystemImpl: s3a-file-system metrics system started
+2026-11-16 04:09:07,655 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,657 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.002s
+2026-11-16 04:09:07,673 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,673 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:07,689 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,690 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:07,705 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,706 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:07,722 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,722 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:07,739 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,740 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:07,756 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,757 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:07,774 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,775 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:07,795 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,796 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:07,813 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,814 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:07,830 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,830 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:07,846 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,846 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:07,862 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,862 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:07,881 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,881 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:07,899 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,899 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:07,916 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,916 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:07,932 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,933 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:07,948 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,948 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:07,965 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,965 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:07,983 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,984 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:07,998 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:07,998 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,012 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,013 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,028 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,028 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,044 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,044 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,062 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,062 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,077 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,078 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,092 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,093 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,112 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,113 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,128 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,129 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,145 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,145 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,159 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,159 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,177 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,177 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,194 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,194 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,211 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,212 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,228 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,228 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,243 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,243 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,260 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,261 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,280 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,280 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,298 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,298 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,315 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,315 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,333 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,333 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,349 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,350 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,367 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,367 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,384 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,384 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,400 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,400 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,415 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,415 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,432 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,432 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,450 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,450 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,469 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,469 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,484 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,484 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,503 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,503 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,520 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,521 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,539 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,539 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,555 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,555 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,572 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,572 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,588 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,589 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,604 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,605 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,619 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,619 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,636 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,637 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,654 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,654 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,671 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,671 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,686 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,686 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,702 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,702 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,719 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,719 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,732 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,733 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,749 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,749 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,763 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,764 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,778 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,778 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,793 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,793 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,820 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,821 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,836 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,836 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,855 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,856 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,872 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,872 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,887 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,887 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,903 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,903 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,918 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,918 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,933 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,933 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,950 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,950 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:08,967 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,968 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:08,984 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:08,984 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,002 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,003 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,018 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,018 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,034 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,035 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,050 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,051 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,069 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,069 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,085 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,085 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,100 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,100 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,116 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,116 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,132 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,132 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,149 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,150 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,167 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,167 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,184 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,184 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,200 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,200 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,215 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,215 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,230 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,231 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,246 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,246 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,265 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,266 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,281 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,281 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,297 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,297 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,313 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,314 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,330 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,330 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,346 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,346 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,361 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,361 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,376 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,376 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,395 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,395 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,412 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,412 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,427 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,428 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,442 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,442 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,458 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,458 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,472 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,473 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,488 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,488 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,505 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,505 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,520 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,520 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,535 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,535 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,551 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,552 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,566 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,566 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,581 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,581 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,599 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,599 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,617 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,617 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,631 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,631 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,655 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,655 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,672 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,672 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,687 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,688 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,703 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,703 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,719 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,720 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,737 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,738 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,753 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,754 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,770 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,770 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,785 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,785 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,802 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,802 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,818 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,819 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,836 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,836 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,852 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,852 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,869 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,869 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,883 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,883 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,898 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,899 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,915 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,916 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:09,931 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,931 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,949 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,949 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,963 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,963 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,979 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,979 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:09,995 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:09,995 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,010 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,010 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,026 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,026 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,045 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,045 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,060 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,060 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,075 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,075 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,090 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,090 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,105 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,105 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,122 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,122 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,138 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,138 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,154 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,154 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,170 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,170 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,185 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,185 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,202 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,202 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,218 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,218 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,233 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,233 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,248 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,248 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,264 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,264 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,277 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,278 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:10,296 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,296 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,312 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,313 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:10,328 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,328 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,344 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,345 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:10,362 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,363 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,380 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,380 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,396 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,396 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,413 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,413 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,431 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,432 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:10,480 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,481 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:10,498 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,498 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,513 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,513 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,530 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,530 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,546 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,546 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,560 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,560 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,574 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,574 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,589 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,589 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,603 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,603 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,619 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,619 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,635 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,635 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,650 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,650 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,663 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,664 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:10,678 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,678 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,698 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,698 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,713 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,713 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,727 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,727 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,743 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,743 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,757 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,757 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,774 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,774 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,788 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,789 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:10,805 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,805 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,820 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,820 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,835 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,836 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:10,850 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,850 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,865 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,865 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,880 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,880 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,897 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,898 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:10,913 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,913 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,929 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,929 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,944 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,944 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,959 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,959 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,973 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,973 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:10,989 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:10,989 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,002 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,002 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,018 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,018 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,033 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,034 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:11,048 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,048 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,062 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,062 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,080 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,081 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:11,095 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,095 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,109 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,109 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,124 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,124 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,140 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,140 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,157 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,157 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,172 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,173 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:11,187 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,188 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:11,203 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,203 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,219 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,220 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:11,236 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,236 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,251 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,252 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:11,269 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,269 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,284 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,284 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,298 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,299 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,314 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,314 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,329 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,329 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,344 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,345 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,360 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,360 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,375 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,375 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,391 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,391 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,409 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,409 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,423 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,423 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,438 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,438 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,453 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,453 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,469 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,469 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,486 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,486 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,502 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,503 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,518 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,518 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,535 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,535 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,550 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,551 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:11,566 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,566 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,582 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,582 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,597 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,597 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,612 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,612 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,626 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,627 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:11,645 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,645 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,662 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,662 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,679 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,679 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,695 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,695 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,709 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,709 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,724 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,724 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,740 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,740 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,755 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,755 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,770 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,771 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:11,787 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,787 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,801 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,802 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:11,818 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,818 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,833 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,833 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,847 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,847 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,861 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,862 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:11,879 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,879 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,894 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,894 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,909 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,910 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:11,925 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,926 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:11,941 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,941 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,957 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,957 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,974 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,974 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:11,991 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:11,991 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,005 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,005 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,020 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,020 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,048 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,048 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,063 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,063 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,079 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,079 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,093 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,093 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,109 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,109 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,125 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,125 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,140 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,141 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:12,157 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,157 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,173 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,173 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,188 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,188 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,204 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,205 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:12,220 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,220 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,236 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,236 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,255 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,255 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,269 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,269 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,285 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,285 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,298 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,299 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:12,315 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,315 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,330 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,330 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,345 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,345 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,359 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,359 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,377 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,377 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,392 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,392 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,409 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,410 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:12,428 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,429 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,444 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,444 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,460 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,460 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,474 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,474 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,489 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,490 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:12,503 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,503 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,519 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,519 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,537 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,537 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,554 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,554 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,572 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,572 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,587 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,587 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,602 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,602 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,615 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,616 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,631 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,631 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,645 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,645 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,660 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,661 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:12,675 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,675 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,690 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,691 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:12,704 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,704 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,721 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,721 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,736 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,736 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,751 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,751 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,765 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,765 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,784 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,784 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,801 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,801 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,817 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,817 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,834 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,834 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,852 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,852 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,866 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,867 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:12,883 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,883 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,897 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,897 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,913 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,913 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,926 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,926 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,940 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,940 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,955 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,955 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,972 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,972 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:12,989 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:12,989 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,005 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,006 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,019 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,020 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,035 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,035 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,051 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,051 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,067 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,068 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,084 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,084 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,100 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,101 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,115 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,116 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,130 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,130 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,145 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,145 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,160 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,160 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,178 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,178 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,193 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,194 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,209 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,209 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,224 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,225 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,243 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,243 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,260 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,260 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,274 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,275 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,291 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,292 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,307 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,308 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,324 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,324 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,339 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,340 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,354 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,354 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,371 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,371 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,389 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,389 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,405 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,405 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,422 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,423 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,444 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,444 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,460 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,460 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,475 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,475 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,488 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,489 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,505 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,506 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,520 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,520 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,534 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,534 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,548 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,548 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,562 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,563 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,576 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,577 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,592 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,592 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,608 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,608 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,637 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,637 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,653 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,653 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,668 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,668 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,686 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,686 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,703 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,703 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,717 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,717 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,731 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,732 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,746 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,746 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,762 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,762 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,776 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,777 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,791 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,791 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,806 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,806 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,824 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,825 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,838 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,839 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:13,852 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,852 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,868 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,868 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,884 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,884 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,902 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,902 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,919 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,919 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,935 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,935 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,950 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,950 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,966 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,966 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,981 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,981 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:13,999 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:13,999 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,017 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,017 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,034 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,034 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,052 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,052 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,066 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,067 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:14,081 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,081 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,101 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,101 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,116 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,116 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,130 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,130 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,149 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,149 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,166 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,166 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,183 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,183 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,200 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,200 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,214 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,214 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,230 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,230 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,248 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,249 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:14,264 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,264 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,279 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,279 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,296 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,296 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,313 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,313 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,329 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,329 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,345 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,345 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,361 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,362 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:14,375 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,376 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:14,392 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,393 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:14,407 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,407 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,422 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,422 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,438 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,439 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:14,458 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,458 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,473 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,473 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,491 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,491 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,506 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,506 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,522 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,522 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,537 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,538 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:14,555 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,555 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,569 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,569 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,585 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,585 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,601 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,601 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,615 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,615 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,631 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,631 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,646 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,646 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,661 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,661 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,676 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,676 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,690 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,690 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,707 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,707 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,721 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,722 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:14,737 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,737 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,754 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,755 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:14,768 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,768 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,783 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,783 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,801 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,801 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,818 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,819 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,833 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,833 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,847 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,847 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,864 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,864 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,879 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,880 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:14,897 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,898 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:14,912 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,912 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,927 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,927 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,943 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,943 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,958 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,958 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,972 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,972 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:14,988 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:14,988 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,004 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,004 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,020 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,020 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,039 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,039 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,053 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,054 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:15,071 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,071 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,085 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,085 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,099 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,099 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,112 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,112 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,129 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,129 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:15,144 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,144 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,158 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,158 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,173 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,173 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,189 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,189 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,203 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,204 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,248 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,248 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,263 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,263 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,279 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,279 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,293 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,293 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,308 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,308 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,324 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,324 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,338 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,338 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,353 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,353 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,368 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,368 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,384 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,384 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,402 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,403 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:15,418 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,418 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,433 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,434 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:15,450 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,450 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,466 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,466 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,481 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,481 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,499 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,499 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,515 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,515 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,529 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,530 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:15,542 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,543 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,566 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,566 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,583 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,583 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,600 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,600 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,619 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,619 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,636 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,636 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,652 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,652 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,666 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,666 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,680 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,680 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,697 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,697 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,715 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,715 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,728 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,728 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,744 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,745 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:15,760 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,760 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,776 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,776 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,789 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,789 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,804 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,804 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,819 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,819 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,834 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,834 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,849 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,849 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,866 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,866 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,883 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,883 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,897 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,898 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:15,915 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,916 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:15,930 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,931 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:15,947 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,948 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:15,963 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,963 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:15,981 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,982 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:15,999 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:15,999 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,015 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,015 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,031 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,031 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,047 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,047 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,060 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,061 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:16,075 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,075 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,089 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,089 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,104 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,105 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,121 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,121 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,137 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,137 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,153 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,153 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,168 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,168 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,186 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,186 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,202 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,202 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,216 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,216 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,233 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,233 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,249 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,250 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:16,267 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,267 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,281 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,281 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,298 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,298 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,314 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,314 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,329 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,329 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,343 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,343 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,361 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,362 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,380 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,380 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,396 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,397 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:16,412 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,412 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,428 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,428 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,445 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,446 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:16,462 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,462 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,478 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,478 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,494 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,494 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,511 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,511 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,527 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,527 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,544 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,544 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,567 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,567 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,586 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,586 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,601 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,601 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,616 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,616 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,632 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,632 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,648 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,648 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,662 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,663 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:16,677 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,677 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,692 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,692 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,707 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,707 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,722 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,722 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,737 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,737 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,751 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,751 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,769 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,769 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,784 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,784 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,802 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,803 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,818 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,818 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,834 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,835 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:16,881 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,881 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,895 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,895 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,909 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,909 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,923 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,923 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,938 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,938 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,954 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,954 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:16,970 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,971 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:16,986 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:16,986 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,001 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,001 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,017 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,017 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,035 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,035 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,053 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,053 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,070 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,070 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,086 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,086 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,101 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,102 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:17,117 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,117 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,133 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,133 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,147 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,147 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,163 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,163 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,179 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,179 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,195 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,195 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,213 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,213 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,228 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,229 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:17,246 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,246 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,262 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,263 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,277 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,277 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,291 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,291 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,306 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,306 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,321 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,321 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,336 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,336 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,352 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,352 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,372 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,373 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:17,388 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,388 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,404 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,404 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,422 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,422 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,437 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,437 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,451 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,452 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,469 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,469 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,483 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,484 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:17,500 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,500 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,517 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,518 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:17,533 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,534 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,553 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,553 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,572 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,572 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,586 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,587 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:17,604 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,604 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,623 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,623 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,640 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,641 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:17,658 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,659 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:17,678 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,679 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:17,695 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,695 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,711 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,711 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,729 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,729 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,748 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,748 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,764 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,764 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,780 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,781 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,798 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,798 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,813 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,813 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,829 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,829 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,845 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,845 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,862 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,862 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,877 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,877 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,892 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,892 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,910 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,910 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,926 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,926 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,941 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,941 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,957 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,957 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:17,973 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,974 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:17,991 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:17,992 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:18,007 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,007 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,022 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,022 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,038 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,038 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,055 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,055 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,069 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,069 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,084 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,084 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,101 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,101 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,116 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,116 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,130 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,131 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:18,145 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,145 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,162 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,162 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,176 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,177 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:18,191 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,191 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,208 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,208 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,225 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,226 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:18,241 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,241 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,255 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,255 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,273 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,273 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,288 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,288 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,303 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,303 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,318 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,319 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:18,334 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,334 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,349 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,349 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,364 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,364 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,379 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,379 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,395 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,395 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,409 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,410 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,426 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,426 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,442 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,442 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,458 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,459 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:18,475 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,475 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,515 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,515 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,534 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,534 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,550 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,550 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,566 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,566 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,582 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,583 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:18,602 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,602 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,618 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,619 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:18,636 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,636 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,654 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,654 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,670 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,670 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,688 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,688 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,703 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,703 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,717 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,717 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,733 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,733 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,751 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,751 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,767 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,768 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:18,784 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,784 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,802 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,802 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,817 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,817 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,834 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,834 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,851 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,851 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,867 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,867 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,881 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,882 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:18,896 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,896 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,916 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,916 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,932 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,932 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,947 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,947 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,962 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,962 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:18,978 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,979 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:18,992 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:18,993 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:19,009 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,009 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,024 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,025 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:19,041 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,041 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,057 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,057 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,073 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,074 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:19,090 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,090 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,104 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,104 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,119 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,119 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,133 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,133 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,150 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,150 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,163 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,164 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:19,180 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,180 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,194 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,194 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,210 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,210 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,227 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,227 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,242 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,242 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,259 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,259 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:19,275 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,275 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,290 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,290 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,305 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,305 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,320 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,321 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.001s
+2026-11-16 04:09:19,339 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,339 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,356 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,356 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,373 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,373 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,390 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,390 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,406 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,406 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,420 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,420 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,435 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,435 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,454 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,454 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,470 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,470 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,484 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,484 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,499 INFO tools.SimpleCopyListing: Starting: Building listing using multi threaded approach for [URI]
+2026-11-16 04:09:19,499 INFO tools.SimpleCopyListing: Building listing using multi threaded approach for [URI] duration 0:00.000s
+2026-11-16 04:09:19,554 INFO tools.SimpleCopyListing: Paths (files+dirs) cnt = 731; dirCnt = 0
+2026-11-16 04:09:19,555 INFO tools.SimpleCopyListing: Build file listing completed.
+2026-11-16 04:09:19,556 INFO Configuration.deprecation: io.sort.mb is deprecated. Instead, use mapreduce.task.io.sort.mb
+2026-11-16 04:09:19,556 INFO Configuration.deprecation: io.sort.factor is deprecated. Instead, use mapreduce.task.io.sort.factor
+2026-11-16 04:09:19,644 INFO tools.DistCp: Number of paths in the copy list: 731
+2026-11-16 04:09:19,713 INFO tools.DistCp: Number of paths in the copy list: 731
+2026-11-16 04:09:19,796 INFO tools.DistCp: Number of paths in the copy list: 731
+2026-11-16 04:09:19,822 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at [HOST][PATH]
+2026-11-16 04:09:19,823 INFO client.AHSProxy: Connecting to Application History server at [HOST][PATH]
+2026-11-16 04:09:19,932 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: [PATH]
+2026-11-16 04:09:20,045 INFO mapreduce.JobSubmitter: number of splits:3
+2026-11-16 04:09:20,185 INFO mapreduce.JobSubmitter: Submitting tokens for job: [APPLICATION_ID]
+2026-11-16 04:09:20,185 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-11-16 04:09:20,340 INFO conf.Configuration: resource-types.xml not found
+2026-11-16 04:09:20,340 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-11-16 04:09:20,849 INFO impl.YarnClientImpl: Submitted application [APPLICATION_ID]
+2026-11-16 04:09:20,913 INFO mapreduce.Job: The url to track the job: [URI]
+2026-11-16 04:09:20,913 INFO tools.DistCp: DistCp job-id: [APPLICATION_ID]
+2026-11-16 04:09:20,928 INFO mapreduce.Job: Running job: [APPLICATION_ID]
+2026-11-16 04:09:28,027 INFO mapreduce.Job: Job [APPLICATION_ID] running in uber mode : false
+2026-11-16 04:09:28,029 INFO mapreduce.Job:  map 0% reduce 0%
+2026-11-16 04:09:37,109 INFO mapreduce.Job:  map 33% reduce 0%
+2026-11-16 04:09:46,151 INFO mapreduce.Job:  map 41% reduce 0%
+2026-11-16 04:09:52,178 INFO mapreduce.Job:  map 47% reduce 0%
+2026-11-16 04:09:58,207 INFO mapreduce.Job:  map 52% reduce 0%
+2026-11-16 04:10:04,241 INFO mapreduce.Job:  map 57% reduce 0%
+2026-11-16 04:10:10,267 INFO mapreduce.Job:  map 63% reduce 0%
+2026-11-16 04:10:16,289 INFO mapreduce.Job:  map 69% reduce 0%
+2026-11-16 04:10:22,311 INFO mapreduce.Job:  map 75% reduce 0%
+2026-11-16 04:10:28,334 INFO mapreduce.Job:  map 81% reduce 0%
+2026-11-16 04:10:34,355 INFO mapreduce.Job:  map 87% reduce 0%
+2026-11-16 04:10:40,375 INFO mapreduce.Job:  map 93% reduce 0%
+2026-11-16 04:10:45,395 INFO mapreduce.Job:  map 95% reduce 0%
+2026-11-16 04:10:46,399 INFO mapreduce.Job:  map 98% reduce 0%
+2026-11-16 04:10:50,412 INFO mapreduce.Job:  map 100% reduce 0%
+2026-11-16 04:10:50,417 INFO mapreduce.Job: Job [APPLICATION_ID] completed successfully
+2026-11-16 04:10:50,482 INFO mapreduce.Job: Counters: 42
+	File System Counters
+		FILE: Number of bytes read=0
+		FILE: Number of bytes written=990444
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=167128
+		HDFS: Number of bytes written=9611684528
+		HDFS: Number of read operations=2220
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=2199
+		HDFS: Number of bytes read erasure-coded=0
+		S3: Number of bytes read=9611684528
+		S3: Number of bytes written=0
+		S3: Number of read operations=731
+		S3: Number of large read operations=0
+		S3: Number of write operations=0
+	Job Counters 
+		Launched map tasks=3
+		Other local map tasks=3
+		Total time spent by all maps in occupied slots (ms)=501590016
+		Total time spent by all reduces in occupied slots (ms)=0
+		Total time spent by all map tasks (ms)=163278
+		Total vcore-milliseconds taken by all map tasks=163278
+		Total megabyte-milliseconds taken by all map tasks=501590016
+	Map-Reduce Framework
+		Map input records=731
+		Map output records=0
+		Input split bytes=411
+		Spilled Records=0
+		Failed Shuffles=0
+		Merged Map outputs=0
+		GC time elapsed (ms)=572
+		CPU time spent (ms)=95220
+		Physical memory (bytes) snapshot=1499295744
+		Virtual memory (bytes) snapshot=13839413248
+		Total committed heap usage (bytes)=1044381696
+		Peak Map Physical memory (bytes)=627355648
+		Peak Map Virtual memory (bytes)=4655800320
+	File Input Format Counters 
+		Bytes Read=166717
+	File Output Format Counters 
+		Bytes Written=0
+	DistCp Counters
+		Bandwidth in Bytes=136293875
+		Bytes Copied=9611684528
+		Bytes Expected=9611684528
+		Files Copied=731
+2026-11-16 04:10:50,488 INFO impl.MetricsSystemImpl: Stopping s3a-file-system metrics system...
+2026-11-16 04:10:50,488 INFO impl.MetricsSystemImpl: s3a-file-system metrics system stopped.
+2026-11-16 04:10:50,488 INFO impl.MetricsSystemImpl: s3a-file-system metrics system shutdown complete.
+	Command being timed: "hadoop distcp -update -m 2 -f [PATH] [PATH]"
+	User time (seconds): 26.16
+	System time (seconds): 1.08
+	Percent of CPU this job got: 22%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:00.51
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 475508
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 149128
+	Voluntary context switches: 32045
+	Involuntary context switches: 7653
+	Swaps: 0
+	File system inputs: 6584
+	File system outputs: 1144
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

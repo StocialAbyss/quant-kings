@@ -9,7 +9,8 @@ The combined notebook (`notebooks/QuantKings_Combined_Pipeline.ipynb`) calls one
 Each command runs under `/usr/bin/time -v`; its log, exit code and wall time are recorded and the
 state is saved locally and to S3 after every stage. Staging (restoring the selected originals into
 HDFS) is timed separately and excluded from processing time, as the Q&A allows. Processing time is the
-sum of the processing stages; wall time runs from `start_processing` to the end of `export`.
+end-to-end wall time from `start_processing`, including required checks and orchestration; summed
+processing-stage durations are also retained separately.
 A background sampler records YARN node memory/vcores (ResourceManager REST API) and primary-host
 memory every 10 seconds. Nothing here creates or deletes AWS resources.
 """
@@ -27,6 +28,7 @@ import tempfile
 import threading
 import time
 import urllib.request
+from execution_evidence import execution_ids
 
 REPO = Path(__file__).resolve().parents[2]
 BUCKET = os.environ.get('QK_BUCKET', '')
@@ -482,9 +484,7 @@ class Run:
             self.state['timing']['processing_seconds'] = self.state['wall_seconds_from_processing_start']
         self.state['timing']['policy'] = 'Current source: all processing stages including significance; end-to-end wall includes orchestration and checks. Only staging/setup excluded.'
         text = '\n'.join(p.read_text(errors='replace') for p in self.logs.glob('*.log'))
-        self.state['mapreduce_job_ids'] = sorted(set(re.findall(r'job_\d+_\d+', text)))
-        self.state['application_ids'] = sorted(set(re.findall(r'application_\d+_\d+', text)))
-        self.state['hive_query_ids'] = sorted(set(re.findall(r'hive_\d+_[A-Za-z0-9_-]+', text)))
+        self.state.update(execution_ids(text))
         try:
             self.state['hdfs_usage'] = self.hdfs('-du', '-s', '-h', self.root).strip()
         except subprocess.CalledProcessError:
