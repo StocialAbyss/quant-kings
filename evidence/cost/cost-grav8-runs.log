@@ -1,0 +1,7 @@
+2026-11-15T13:07:58Z START cost-grav8-1 resources={"streaming_map_limit": 8}
+2026-11-15T13:36:37Z DONE  cost-grav8-1
+2026-11-15T13:36:37Z START cost-grav8-2 resources={"streaming_map_limit": 8}
+2026-11-15T14:00:05Z DONE  cost-grav8-2
+2026-11-15T14:00:05Z START cost-grav8-3 resources={"streaming_map_limit": 8}
+2026-11-15T14:23:30Z DONE  cost-grav8-3
+2026-11-15T14:23:30Z SERIES cost-grav8 COMPLETE

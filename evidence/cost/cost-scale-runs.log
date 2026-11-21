@@ -1,0 +1,7 @@
+2026-11-15T11:07:40Z START cost-scale-1 resources={"num_executors": 3, "streaming_map_limit": 6}
+2026-11-15T11:43:24Z DONE  cost-scale-1
+2026-11-15T11:43:24Z START cost-scale-2 resources={"num_executors": 3, "streaming_map_limit": 6}
+2026-11-15T12:13:50Z DONE  cost-scale-2
+2026-11-15T12:13:50Z START cost-scale-3 resources={"num_executors": 3, "streaming_map_limit": 6}
+2026-11-15T12:44:21Z DONE  cost-scale-3
+2026-11-15T12:44:21Z SERIES cost-scale COMPLETE
